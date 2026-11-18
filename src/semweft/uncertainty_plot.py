@@ -68,7 +68,7 @@ def uncertainty(evidence):
             (
                 r
                 for r in evidence["smoothing"]["rows"]
-                if r["dimension"] == dimension and r["grid_size"] == 81
+                if r["dimension"] == dimension and r["grid_size"] == max(evidence["config"]["smoothing"]["grid_sizes"])
             ),
             key=lambda r: r["bandwidth_scale"],
         )

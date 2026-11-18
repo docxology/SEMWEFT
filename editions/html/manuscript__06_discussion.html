@@ -618,32 +618,32 @@ mjx-container[display="true"] {
 
 </style>
 <script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
-</head>
+<style id="semweft-edition-layout">body{font-size:15px;max-width:52em;padding:1.4rem 22px;line-height:1.43}nav[data-edition-navigation]{display:flex;align-items:baseline;gap:.75em;flex-wrap:wrap}figure img{max-width:100%;height:auto} table{font-variant-numeric:tabular-nums}@media(max-width:600px){body{padding:1rem .8rem} table{display:block;overflow-x:auto} span.math.display{display:block;overflow-x:auto}}</style></head>
 <body>
-<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__05z_codepaths.html">Previous section</a>  <a href="manuscript__06a_uncertainty.html">Next section</a>  <a href="atlas/index.html">Explore the measurements</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
+<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__05z_codepaths.html">Previous section</a>  <a href="manuscript__06a_uncertainty.html">Next section</a>  <a href="atlas/index.html">Explore the measurements</a><a href="atlas/depth.html">Explore layers and training seeds</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
 <h1 data-number="7" id="sec:discussion"><span class="header-section-number">7</span> What the experiments
 identify</h1>
 <p>For the synthetic path, all parameters of the observation are
 available. The density is invariant to reversing time; the signed
 current distinguishes the direction of this path. In the Qwen
-experiment, the model gives access to a more stringent check. The sum of
-the two displayed-coordinate contributions, the hidden residual, and the
-intercept can be compared to the actual decoder log-odds. This equality
+experiment, the model gives access to a more stringent check. We
+compared the sum of the chart contribution, the signed fiber residual,
+and the training intercept with the decoder log-odds. This equality
 tests an observation model. Choosing a different token pair changes the
 direction being measured, even with the same hidden states and the same
 two axes.</p>
 <p>The <em>bank</em> experiment demonstrates the difference between a
 decodable feature and a prediction the decoder favors. A
-nearest-centroid classifier fitted on held-out-family-independent
-training points correctly labels every held-out target occurrence. The
-measured decoder options, taken at the later decision cue, jointly
-attract about one thousandth of the vocabulary probability. A reader who
-knew only the two heatmaps could infer that the selected contexts
-separate in this chart. Deploying that finding as evidence that the
-model usually answers the question correctly would require measuring the
-full set of acceptable responses. The choice of reading position matters
-as much as the choice of projection.</p>
+nearest-centroid classifier fitted on the training families correctly
+labels 16 of 16 held-out target occurrences. The measured decoder
+options, taken at the later decision cue, jointly receive an average
+probability mass of 0.0010. A reader who knew only the two heatmaps
+could infer that the selected contexts separate in this chart. Deploying
+that finding as evidence that the model usually answers the question
+correctly would require measuring the full set of acceptable responses.
+The choice of reading position matters as much as the choice of
+projection.</p>
 <p>The training intervention asks a different question. Fixing target
 densities and adding a differentiable field loss gives the optimizer a
 direct way to arrange displayed states. The reduction in held-out

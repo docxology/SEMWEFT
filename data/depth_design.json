@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "model": "Qwen/Qwen3-0.6B",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "readout": "Use the published final RMSNorm and vocabulary head at the embedding and after each block. Only the final lens is the deployed readout. Check its value against an independent full-vocabulary terminal head.",
+  "sampling": "Every family crosses every contrast, sense, and both wording variants. Templates and scenario vocabulary are disjoint between training and test. Five-letter ASCII labels are not required. Alternate label order by family and variant, identically within each sense pair.",
+  "depths": "embedding and all 28 block outputs before final RMSNorm",
+  "primary_depth": 28,
+  "primary_bandwidth": 0.35,
+  "bandwidths": [0.18, 0.35, 0.7, 1.1],
+  "peak_rule": {"domain_sd": 5.0, "grid_nodes": 401, "prominence_fraction": 0.06, "median_match_sd": 0.65, "min_median_separation_sd": 0.5},
+  "chart": "Independently per contrast, token position and depth, pool training families equally, fit a centered PCA chart on the RMSNorm image; each row has equal weight. Held-out rows never set axes, means, or KDE scale. A second frame uses the terminal-depth basis at every depth.",
+  "fiber": "Compute single-token logit contrast minus the prediction of its affine head on the first one or two training PCs. Record sign changes, held-out R squared, RMSE and exact family deletions.",
+  "primary_estimands": ["paired family mean of full-lens minus 2D-chart accuracy at depth 28, macro-averaged across four contrasts", "family-delete stability of sense-associated bimodality at depth 28 and bandwidth 0.35", "descriptive depth-by-contrast sweeps"],
+  "inference": "Eight held-out families are blocks crossed with contrasts, senses and phrasing. Enumerate sign assignments as a symmetry sensitivity analysis; family deletions quantify stability. Use one predeclared primary endpoint; other layers, widths and contrasts are descriptive.",
+  "families": [
+    ["memo", "train", "prose", "A memo records that {clue}. It mentions the {anchor}."],
+    ["dialogue", "train", "prose", "A witness said, \"{clue}.\" We discussed the {anchor}."],
+    ["caption", "train", "prose", "The caption says that {clue}. Shown nearby is the {anchor}."],
+    ["lesson", "train", "prose", "In today's lesson, {clue}. The example concerns the {anchor}."],
+    ["csv", "train", "structured", "evidence,term\n\"{clue}\",\"the {anchor}\""],
+    ["mapping", "train", "structured", "entry = {{'clue': '{clue}', 'term': 'the {anchor}'}}"],
+    ["ledger", "train", "structured", "OBSERVATION | {clue}\nITEM | the {anchor}"],
+    ["checklist", "train", "structured", "- Evidence: {clue}.\n- Object: the {anchor}."],
+    ["dispatch", "test", "prose", "A correspondent reports that {clue}. The story concerns the {anchor}."],
+    ["recollection", "test", "prose", "I remember that {clue}. What stood out was the {anchor}."],
+    ["rationale", "test", "prose", "Because {clue}, the reviewer singled out the {anchor}."],
+    ["quiz", "test", "prose", "Suppose that {clue}. In that setting, interpret the {anchor}."],
+    ["xml", "test", "structured", "<evidence>{clue}</evidence><term>the {anchor}</term>"],
+    ["ticket", "test", "structured", "[record]\ndescription = {clue}\nsubject = the {anchor}"],
+    ["comment", "test", "structured", "# trace: {clue}\n# reference: the {anchor}"],
+    ["transcript", "test", "structured", "EVIDENCE >> {clue}.\nENTITY >> the {anchor}."]
+  ],
+  "contrasts": {
+    "bank": {"anchor": "bank", "choices": [" finance", " geography"], "train": [["the teller approved a mortgage", "the cashier counted deposits"], ["silt accumulated beside the stream", "willows overhung the river"]], "test": [["a borrower repaid her loan", "a customer transferred savings"], ["the floodwater eroded the slope", "reeds lined the creek"]]},
+    "bat": {"anchor": "bat", "choices": [" animal", " sport"], "train": [["a winged mammal roosted overhead", "the cave echoed with ultrasonic calls"], ["the batter swung at the ball", "a striker gripped the wooden handle"]], "test": [["the colony hunted moths at dusk", "a small creature hung upside down"], ["the hitter struck a fastball", "the slugger prepared for a home run"]]},
+    "crane": {"anchor": "crane", "choices": [" bird", " machine"], "train": [["long white wings spread above the marsh", "a long beak probed the wetland"], ["the operator hoisted a steel beam", "the tower winch raised concrete"]], "test": [["a flock migrated on broad wings", "feathers gleamed above the reeds"], ["a cable lifted a shipping container", "the boom swung over the construction site"]]},
+    "pitch": {"anchor": "pitch", "choices": [" music", " baseball"], "train": [["the singer tuned the note", "the violinist adjusted the frequency"], ["the catcher signaled for a curveball", "the umpire called a strike"]], "test": [["the soprano matched the tuning fork", "the choir corrected an octave"], ["the pitcher delivered a slider", "the batter watched a fastball"]]}
+  }
+}

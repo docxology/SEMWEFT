@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import matplotlib.pyplot as plt
 import numpy as np
 
-from semweft import atlas
+from semweft import atlas, depth_plates
 from semweft.readout_figure import plot_readout
 from semweft.uncertainty_plot import uncertainty
 
@@ -21,7 +21,7 @@ PLATES = [
         "01z_direction",
         "Reading a trajectory in both directions",
         SYNTH,
-        "Forward and reversed traversals of 360 segments share the same time-weighted occupation. White arrows show local signed current on a common scale. The bottom panels expose time order and two hidden lifts.",
+        "Forward and reversed traversals of {segments} segments share the same time-weighted occupation. White arrows show local signed current on a common scale. The bottom panels expose time order and two hidden lifts.",
         "The two maps have matching bright lobes and opposing arrows. The hidden coordinate curves diverge despite identical displayed positions.",
     ),
     (
@@ -29,7 +29,7 @@ PLATES = [
         "02z_modes",
         "When a rare mode survives",
         SYNTH,
-        "Top row shows the fraction of 32 independent samples per cell recovering the population modes within 0.6 standard deviations and yielding the correct peak count. The dashed curve gives the symmetric population smoothing threshold. The bottom row compares density estimates and planar iso-density contours; crosses mark component centers.",
+        "Top row shows the fraction of {replicates} independent samples per cell recovering the population modes within {tolerance:g} standard deviations and yielding the correct peak count. The dashed curve gives the symmetric population smoothing threshold. The bottom row compares density estimates and planar iso-density contours; crosses mark component centers.",
         "Recovery depends on separation, smoothing and component mass. The broad fit loses the small right-hand mode and merges two-dimensional contours.",
     ),
     (
@@ -37,7 +37,7 @@ PLATES = [
         "02zz_frames",
         "Which geometric measurements survive a frame change",
         SYNTH,
-        "The local frame varies along the same synthetic path. Coordinates change and the fiber norm agrees pointwise. Perturbing one vertex produces disagreements on its two incident overlaps. A separate four-coordinate PCA control displays 600 held-out examples on the first and third axes.",
+        "The local frame varies along the same synthetic path. Coordinates change and the fiber norm agrees pointwise. Perturbing one vertex produces disagreements on its two incident overlaps. A separate four-coordinate PCA control displays {pca_test} held-out examples on the first and third axes.",
         "A rotating coordinate system alters the plotted coordinate but preserves length. The third principal coordinate separates the two classes.",
     ),
     (
@@ -45,7 +45,7 @@ PLATES = [
         "03z_context",
         "Occupation and semantic intensity in real prefixes",
         ["qwen_fields.json"],
-        "Each observed prefix in 16 held-out passages contributes one visit. Arrows give the signed current of the 412 within-passage transitions. Gaussian bandwidths equal 0.28 training-prefix standard deviations on each bank-state axis. White in the intensity map masks density below 2% of its maximum or effective kernel support below five prefix observations. Panel C integrates out the second coordinate. Panel D uses the distinct terminal-cue chart; vertical displacement from the diagonal is the signed hidden-fiber contribution.",
+        "Panels A–C project every prefix from {qwen_test} held-out passages into a chart fitted at the training bank token. Each of {qwen_prefixes} prefixes has equal probability mass. Arrows show signed current over {qwen_segments} within-passage transitions. Bandwidths equal {width:g} training-prefix standard deviations per bank-state axis. White in the intensity map masks density below {floor:.0%} of its maximum or effective kernel support below {prefixes} prefix observations. Panel C integrates out the second coordinate. Panel D uses a separately fitted training-cue chart. Vertical displacement from the diagonal measures the signed fiber contribution to the terminal log-odds.",
         "The prefix density and finance-minus-geography fields differ. The scatter shows the two-dimensional decoder estimate against the actual log-odds.",
     ),
     (
@@ -53,7 +53,7 @@ PLATES = [
         "04z_intervention",
         "Field shaping across training",
         ["training/summary.json"],
-        "Lines give the mean across five paired seeds at each recorded checkpoint. Shading spans one seed standard deviation. The horizontal spacing separates saved updates categorically. Each point in panel D is one seed evaluated on the same held-out families.",
+        "Lines give the mean across {original_seeds} paired seeds at each recorded checkpoint. Shading spans one seed standard deviation. The horizontal spacing separates saved updates categorically. Each point in panel D is one seed evaluated on the same held-out families.",
         "Field matching has the lowest endpoint discrepancy. Per-seed continuation accuracy overlaps across objectives.",
     ),
     (
@@ -61,7 +61,7 @@ PLATES = [
         "05z_codepaths",
         "Edited environments and historical code",
         ["niche_pairs.json", "history_trajectory.json"],
-        "Each line on the left joins the same two-edit fixture with its first patch suppressed or applied. Bars count successes over 12 fixtures, including two scripted arms and a patch replay. The history panels show Euclidean hidden-state displacement from the preceding observed revision, using four named readouts and 29 stable context anchors across 12 integration events.",
+        "Each line on the left joins the same two-edit fixture with its first patch suppressed or applied. Bars count successes over {fixtures} fixtures, including {scripted} scripted arms and a patch replay. The history panels show Euclidean hidden-state displacement from the preceding observed revision, using {readouts} named readouts and {anchors} stable context anchors across {revisions} integration events.",
         "Paired choices show small changes under code edits. Historical revisions produce uneven displacement across shared tokens and the terminal readout.",
     ),
     (
@@ -69,8 +69,8 @@ PLATES = [
         "06z_uncertainty_plate",
         "Sampling units and field sensitivity",
         ["uncertainty.json"],
-        "Panel A pairs terminal decoder and centroid-probe accuracy in each held-out prompt family. Panel B shows five paired endpoint continuation-accuracy differences per training comparator. Diamonds give means. Panel C ranks the paired target log-odds changes from applying the first edit across twelve fixtures. Panel D plots the fraction of grid cells and occupation mass passing the family-aware support rule at three bandwidths on the 81-node-per-axis grid.",
-        "The probe exceeds the decoder in all four families. Seed contrasts and fixture changes vary in sign. More grid cells pass the family-aware support rule as smoothing increases.",
+        "Panel A pairs terminal decoder and centroid-probe accuracy in each held-out prompt family. Panel B shows {paired_seeds} paired endpoint continuation-accuracy differences per training comparator. Diamonds give means. Panel C ranks the paired target log-odds changes from applying the first edit across {paired_fixtures} fixtures. Panel D plots the fraction of grid cells and occupation mass passing the family-aware support rule at {width_count} bandwidths on the {nodes}-node-per-axis grid.",
+        "The probe exceeds the decoder in all {family_count} families. Seed contrasts and fixture changes vary in sign. More grid cells pass the family-aware support rule as smoothing increases.",
     ),
     (
         "readout_sweep",
@@ -80,6 +80,30 @@ PLATES = [
         "Training-state variance, readout alignment and held-out reconstruction across all identifiable principal-component cuts. The one-dimensional decoder-aligned chart uses the known output weights. The mean-only reference uses the training intercept.",
         "The principal directions capture different fractions of state variance and decoder weight. The decoder-aligned axis reproduces the two-token preference to numerical precision.",
     ),
+    (
+        "layer_fibers",
+        "08z_depth",
+        "Following a preference through the decoder",
+        ["depth_capture.json", "depth_observations.npz"],
+        "Each curve follows {depths} depth cuts in a frozen decoder across held-out families. Panel A averages the intended-token margin for each contrast. Panel B gives the RMS error of the train-fitted two-coordinate cue chart. Panel C follows both senses of {first_pair} in one fixed final-cue frame. Small dots mark every fourth depth, open circles mark the embedding and diamonds mark the final state. Panel D counts changes in token preference at the final cue. Earlier layers use the normalized vocabulary lens.",
+        "Four panels relate layerwise token preferences, fiber magnitude, one pair of sense trajectories, and endpoint chart reversals.",
+    ),
+    (
+        "layer_modes",
+        "08zz_modes",
+        "Which semantic peaks survive a family deletion?",
+        ["depth_results.json"],
+        "Each row holds bandwidth fixed in training-anchor standard deviations, and each column holds depth fixed. Color gives the share of {family_deletions} single-family deletions that retained two sense-associated maxima. Rings mark the combined held-out sample meeting the same rule. Gray indicates an unresolved training axis.",
+        "For each token contrast a bandwidth-by-depth matrix displays the family-deletion stability of sense-associated modes.",
+    ),
+    (
+        "seed_replication",
+        "08zzz_seeds",
+        "Replicating field training across seeds",
+        ["seed_replication.json"],
+        "Panels A and B average {fresh} fresh paired seeds at {checkpoints} saved training updates. At the last update, panel C shows one accuracy difference per seed. Gold circles identify {old} original seeds, and green squares identify the fresh seeds. Panel D compares original, fresh and pooled means across {pooled} total seeds. Horizontal bars are percentile seed-bootstrap intervals.",
+        "Fresh training curves, paired endpoint differences, and bootstrap intervals show how the result depends on the training objective and seed cohort.",
+    ),
 ]
 
 
@@ -88,14 +112,74 @@ def sha(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+def caption_values():
+    synth = atlas.load("synthetic_summary.json")
+    qwen = atlas.load("qwen_fields.json")
+    training = atlas.load("training/summary.json")
+    hist = atlas.load("history_trajectory.json")
+    edit = atlas.load("niche_pairs.json")
+    uncertainty = atlas.load("uncertainty.json")
+    depth = atlas.load("depth_capture.json")
+    results = atlas.load("depth_results.json")
+    seeds = atlas.load("seed_replication.json")
+    held = [r for r in qwen["rows"] if r["split"] == "test"]
+    smooth = uncertainty["config"]["smoothing"]
+    peak = next(r for r in results["peak_rows"] if r["eligible"])
+    return dict(
+        segments=synth["path"]["n_vertices"] - 1,
+        replicates=synth["phase"]["replicates"],
+        tolerance=synth["phase"]["location_tolerance_sigma"],
+        pca_test=synth["pca"]["test_n"],
+        qwen_test=len(held),
+        qwen_prefixes=sum(len(r["prefix_xy"]) for r in held),
+        qwen_segments=sum(len(r["prefix_xy"]) - 1 for r in held),
+        width=atlas.SEMANTIC_BANDWIDTH,
+        floor=atlas.SEMANTIC_DENSITY_FLOOR,
+        prefixes=atlas.SEMANTIC_EFFECTIVE_PREFIXES,
+        original_seeds=len(training["seeds"]),
+        fixtures=len(edit["rows"]),
+        scripted=sum(k.startswith("script_") for k in edit["rows"][0]["arms"]),
+        readouts=len(hist["rows"][0]["readouts"]),
+        anchors=len(hist["anchors"]),
+        revisions=len(hist["rows"]),
+        paired_seeds=len(uncertainty["training"]["rows"][0]["unit_ids"]),
+        paired_fixtures=len(uncertainty["fixtures"]["rows"]),
+        family_count=len(uncertainty["families"]["rows"]),
+        width_count=len(smooth["bandwidth_scales"]),
+        nodes=max(smooth["grid_sizes"]),
+        depths=depth["depths"],
+        first_pair=depth["contrast_order"][0],
+        family_deletions=len(peak["deletion_by_family"]),
+        fresh=len(seeds["cohorts"]["fresh"]),
+        old=len(seeds["cohorts"]["original"]),
+        pooled=len(seeds["cohorts"]["pooled"]),
+        checkpoints=len(seeds["runs"][0]["checkpoints"]),
+    )
+
+
 def main():
     output = ROOT / "output/figures"
     output.mkdir(parents=True, exist_ok=True)
     registry = {}
+    variables = caption_values()
     with np.load(ROOT / "evidence" / SYNTH[0]) as z:
         for i, (name, section, heading, inputs, caption, alt) in enumerate(PLATES):
+            caption = caption.format_map(variables)
+            alt = alt.format_map(variables)
             audit_plots = {"uncertainty": uncertainty, "readout_sweep": plot_readout}
-            if name in audit_plots:
+            if name == "layer_fibers":
+                draw = depth_plates.layer_fibers
+                with np.load(
+                    ROOT / "evidence" / inputs[1], allow_pickle=False
+                ) as arrays:
+                    fig = draw(atlas.load(inputs[0]), arrays)
+            elif name == "layer_modes":
+                draw = depth_plates.layer_modes
+                fig = draw(atlas.load(inputs[0])["peak_rows"])
+            elif name == "seed_replication":
+                draw = depth_plates.seed_replication
+                fig = draw(atlas.load(inputs[0]))
+            elif name in audit_plots:
                 draw = audit_plots[name]
                 fig = draw(atlas.load(inputs[0]))
             else:

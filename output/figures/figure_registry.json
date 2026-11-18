@@ -48,21 +48,21 @@
     "figure_id": "figure_003",
     "label": "fig:semantic",
     "filename": "semantic.png",
-    "caption": "Each observed prefix in 16 held-out passages contributes one visit. Arrows give the signed current of the 412 within-passage transitions. Gaussian bandwidths equal 0.28 training-prefix standard deviations on each bank-state axis. White in the intensity map masks density below 2% of its maximum or effective kernel support below five prefix observations. Panel C integrates out the second coordinate. Panel D uses the distinct terminal-cue chart; vertical displacement from the diagonal is the signed hidden-fiber contribution.",
+    "caption": "Panels A\u2013C project every prefix from 16 held-out passages into a chart fitted at the training bank token. Each of 428 prefixes has equal probability mass. Arrows show signed current over 412 within-passage transitions. Bandwidths equal 0.28 training-prefix standard deviations per bank-state axis. White in the intensity map masks density below 2% of its maximum or effective kernel support below 5 prefix observations. Panel C integrates out the second coordinate. Panel D uses a separately fitted training-cue chart. Vertical displacement from the diagonal measures the signed fiber contribution to the terminal log-odds.",
     "generated_by": "semweft.atlas.semantic",
     "metadata": {
       "alt_text": "The prefix density and finance-minus-geography fields differ. The scatter shows the two-dimensional decoder estimate against the actual log-odds.",
       "inputs": {
         "qwen_fields.json": "dc6ed9a5b1768f404f4cb4154f031644546c7084889435a957e4a1bb1a97d325"
       },
-      "figure_sha256": "aa9e41f297bd4caeca9306140883a1cc513fc012b2a7d06a642ccfcc8a135b7f"
+      "figure_sha256": "8dc3ff1f285ded54483739afcd4084ea67ac819b2f3b78ae23805fcfe5fe6abb"
     }
   },
   "fig:learning": {
     "figure_id": "figure_004",
     "label": "fig:learning",
     "filename": "learning.png",
-    "caption": "Lines give the mean across five paired seeds at each recorded checkpoint. Shading spans one seed standard deviation. The horizontal spacing separates saved updates categorically. Each point in panel D is one seed evaluated on the same held-out families.",
+    "caption": "Lines give the mean across 5 paired seeds at each recorded checkpoint. Shading spans one seed standard deviation. The horizontal spacing separates saved updates categorically. Each point in panel D is one seed evaluated on the same held-out families.",
     "generated_by": "semweft.atlas.learning",
     "metadata": {
       "alt_text": "Field matching has the lowest endpoint discrepancy. Per-seed continuation accuracy overlaps across objectives.",
@@ -96,7 +96,7 @@
     "figure_id": "figure_005",
     "label": "fig:code",
     "filename": "code.png",
-    "caption": "Each line on the left joins the same two-edit fixture with its first patch suppressed or applied. Bars count successes over 12 fixtures, including two scripted arms and a patch replay. The history panels show Euclidean hidden-state displacement from the preceding observed revision, using four named readouts and 29 stable context anchors across 12 integration events.",
+    "caption": "Each line on the left joins the same two-edit fixture with its first patch suppressed or applied. Bars count successes over 12 fixtures, including 2 scripted arms and a patch replay. The history panels show Euclidean hidden-state displacement from the preceding observed revision, using 4 named readouts and 29 stable context anchors across 12 integration events.",
     "generated_by": "semweft.atlas.code",
     "metadata": {
       "alt_text": "Paired choices show small changes under code edits. Historical revisions produce uneven displacement across shared tokens and the terminal readout.",
@@ -111,10 +111,10 @@
     "figure_id": "figure_006",
     "label": "fig:uncertainty",
     "filename": "uncertainty.png",
-    "caption": "Panel A pairs terminal decoder and centroid-probe accuracy in each held-out prompt family. Panel B shows five paired endpoint continuation-accuracy differences per training comparator. Diamonds give means. Panel C ranks the paired target log-odds changes from applying the first edit across twelve fixtures. Panel D plots the fraction of grid cells and occupation mass passing the family-aware support rule at three bandwidths on the 81-node-per-axis grid.",
+    "caption": "Panel A pairs terminal decoder and centroid-probe accuracy in each held-out prompt family. Panel B shows 5 paired endpoint continuation-accuracy differences per training comparator. Diamonds give means. Panel C ranks the paired target log-odds changes from applying the first edit across 12 fixtures. Panel D plots the fraction of grid cells and occupation mass passing the family-aware support rule at 3 bandwidths on the 81-node-per-axis grid.",
     "generated_by": "semweft.uncertainty_plot.uncertainty",
     "metadata": {
-      "alt_text": "The probe exceeds the decoder in all four families. Seed contrasts and fixture changes vary in sign. More grid cells pass the family-aware support rule as smoothing increases.",
+      "alt_text": "The probe exceeds the decoder in all 4 families. Seed contrasts and fixture changes vary in sign. More grid cells pass the family-aware support rule as smoothing increases.",
       "inputs": {
         "uncertainty.json": "10a060d33d185c647fc2adc69c15e4920764c9dd3e7eceeabc6613b6838b1b37"
       },
@@ -133,6 +133,49 @@
         "readout_audit.json": "3a0a1355e48a96b7d06a7ea4807ce2988c8dc774fdc8014af2a0a6747fa7c779"
       },
       "figure_sha256": "5f64f592c582b61e03e92eb8db368727cd543a2f15aead09dbb969bfd5f8425a"
+    }
+  },
+  "fig:layer-fibers": {
+    "figure_id": "figure_008",
+    "label": "fig:layer-fibers",
+    "filename": "layer_fibers.png",
+    "caption": "Each curve follows 29 depth cuts in a frozen decoder across held-out families. Panel A averages the intended-token margin for each contrast. Panel B gives the RMS error of the train-fitted two-coordinate cue chart. Panel C follows both senses of bank in one fixed final-cue frame. Small dots mark every fourth depth, open circles mark the embedding and diamonds mark the final state. Panel D counts changes in token preference at the final cue. Earlier layers use the normalized vocabulary lens.",
+    "generated_by": "semweft.depth_plates.layer_fibers",
+    "metadata": {
+      "alt_text": "Four panels relate layerwise token preferences, fiber magnitude, one pair of sense trajectories, and endpoint chart reversals.",
+      "inputs": {
+        "depth_capture.json": "1d6b29de76b51db154104347bf1845f297d67546e4dfc8a7f021666ee71bc3fc",
+        "depth_observations.npz": "e2d182c069debacb0bb062fe4852fcd8734dc7553ceac22f4031d594183e0a5e"
+      },
+      "figure_sha256": "b5edd7944ad1d53c9b72d0593c5574ee65d79454b1b08fca94847f3f4d24a958"
+    }
+  },
+  "fig:layer-modes": {
+    "figure_id": "figure_009",
+    "label": "fig:layer-modes",
+    "filename": "layer_modes.png",
+    "caption": "Each row holds bandwidth fixed in training-anchor standard deviations, and each column holds depth fixed. Color gives the share of 8 single-family deletions that retained two sense-associated maxima. Rings mark the combined held-out sample meeting the same rule. Gray indicates an unresolved training axis.",
+    "generated_by": "semweft.depth_plates.layer_modes",
+    "metadata": {
+      "alt_text": "For each token contrast a bandwidth-by-depth matrix displays the family-deletion stability of sense-associated modes.",
+      "inputs": {
+        "depth_results.json": "b14b6a9bc02d06c318530435e7aa365dda163a654c98b1658d4ae24f484c159e"
+      },
+      "figure_sha256": "4c15ac4305efcfc760bb0c0bf3a4f33f4b78e41464ed6993b6c1fab2ded6b39b"
+    }
+  },
+  "fig:seed-replication": {
+    "figure_id": "figure_010",
+    "label": "fig:seed-replication",
+    "filename": "seed_replication.png",
+    "caption": "Panels A and B average 7 fresh paired seeds at 5 saved training updates. At the last update, panel C shows one accuracy difference per seed. Gold circles identify 5 original seeds, and green squares identify the fresh seeds. Panel D compares original, fresh and pooled means across 12 total seeds. Horizontal bars are percentile seed-bootstrap intervals.",
+    "generated_by": "semweft.depth_plates.seed_replication",
+    "metadata": {
+      "alt_text": "Fresh training curves, paired endpoint differences, and bootstrap intervals show how the result depends on the training objective and seed cohort.",
+      "inputs": {
+        "seed_replication.json": "1f3bedffdf6c187695fd6e142c9002fbd3cf4b10f795fd09a1812efbfd3dea9e"
+      },
+      "figure_sha256": "24d40c0cb5ae32dd6e998f0f6bef73cc293578ce3b92e268b62f7bf1ce5b6276"
     }
   }
 }

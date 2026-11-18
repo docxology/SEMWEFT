@@ -618,9 +618,9 @@ mjx-container[display="true"] {
 
 </style>
 <script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
-</head>
+<style id="semweft-edition-layout">body{font-size:15px;max-width:52em;padding:1.4rem 22px;line-height:1.43}nav[data-edition-navigation]{display:flex;align-items:baseline;gap:.75em;flex-wrap:wrap}figure img{max-width:100%;height:auto} table{font-variant-numeric:tabular-nums}@media(max-width:600px){body{padding:1rem .8rem} table{display:block;overflow-x:auto} span.math.display{display:block;overflow-x:auto}}</style></head>
 <body>
-<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__03z_context.html">Previous section</a>  <a href="manuscript__04z_intervention.html">Next section</a>  <a href="atlas/index.html">Explore the measurements</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
+<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__03z_context.html">Previous section</a>  <a href="manuscript__04z_intervention.html">Next section</a>  <a href="atlas/index.html">Explore the measurements</a><a href="atlas/depth.html">Explore layers and training seeds</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
 <h1 data-number="5" id="sec:training"><span class="header-section-number">5</span> Teaching a decoder a fixed
 semantic chart</h1>
@@ -628,81 +628,81 @@ semantic chart</h1>
 coordinates, and does that placement transfer to new ways of asking the
 same question? A controlled decoder lets us change the objective while
 holding its initialization, token stream, update count, and evaluation
-prompts fixed. The clock here counts optimizer updates. At step 512, for
-example, we score every probe against the model after its 512th
-parameter update.</p>
+prompts fixed. The clock here counts optimizer updates. At each saved
+step we score every probe against the weights produced by that many
+parameter updates.</p>
 <h2 data-number="5.1" id="corpus-and-paired-intervention"><span class="header-section-number">5.1</span> Corpus and paired
 intervention</h2>
-<p>The four target continuations are <em>shore</em> and <em>lender</em>
-for <strong>bank</strong>, and <em>bird</em> and <em>hoist</em> for
-<strong>crane</strong>. Each sense has four cues. A river, stream,
-flood, or water cue selects the shore sense. Loan, mortgage, credit, or
-cash selects the lender sense. English prompts ask for an
-interpretation. Python snippets express the same choice as a dictionary
-value, a function return, or an assignment inside a conditional. For
-example, reversing the order of the two keys in the dictionary-record
-format tests whether the learned cue survives a change in source
-layout.</p>
-<p>The training set crosses 16 cue–sense pairs with six families (three
-English and three Python), giving 96 sequences. The test set crosses the
-same pairs with four held-out families (two per genre), giving 64.
-Family holdout assesses transfer to new constructions over this
-vocabulary. It gives no independent sample of new words, new domains, or
-native speakers’ judgments. Tokenization separates words, punctuation
-and line breaks. The readout is the final prefix position immediately
-before the sense word. Every earlier token is available to that position
-under causal masking.</p>
-<p>The decoder has two pre-normalized Transformer blocks, four attention
+<p>The 4 target continuations are <em>shore</em> and <em>lender</em> for
+<strong>bank</strong>, and <em>bird</em> and <em>hoist</em> for
+<strong>crane</strong>. Each sense has 4 cues. A river, stream, flood,
+or water cue selects the shore sense. Loan, mortgage, credit, or cash
+selects the lender sense. English prompts ask for an interpretation.
+Python snippets express the same choice as a dictionary value, a
+function return, or an assignment inside a conditional. For example,
+reversing the order of the two keys in the dictionary-record format
+tests whether the learned cue survives a change in source layout.</p>
+<p>The training set crosses 16 cue–sense pairs with 6 English and Python
+families, giving 96 sequences. The test set crosses the same pairs with
+4 held-out English and Python families, giving 64. Family holdout
+assesses transfer to new constructions over this vocabulary. It gives no
+independent sample of new words, new domains, or native speakers’
+judgments. Tokenization separates words, punctuation and line breaks.
+The readout is the final prefix position immediately before the sense
+word. Every earlier token is available to that position under causal
+masking.</p>
+<p>The decoder has 2 pre-normalized Transformer blocks, 4 attention
 heads, width 128 and a 256-unit GELU feed-forward layer <span class="citation" data-cites="vaswani2017">(<a href="index.html#ref-vaswani2017" role="doc-biblioref">Vaswani et al. 2017</a>)</span>. The model contains
 281,656 parameters including the auxiliary head. After the last
-normalization, the first two hidden coordinates give the chart <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mn>1</mn></msub><mo>,</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">z=(h_1,h_2)</annotation></semantics></math></span>. These axes are fixed across
-updates and seeds. We put the target distributions for shore, lender,
-bird and hoist at the corners <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1.5</mn><mo>,</mo><mi>−</mi><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1.5</mn><mo>,</mo><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>1.5</mn><mo>,</mo><mi>−</mi><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>1.5</mn><mo>,</mo><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1.5,-1.5),(-1.5,1.5),(1.5,-1.5),(1.5,1.5)</annotation></semantics></math></span>,
-respectively. Each target <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mi>c</mi></msub><annotation encoding="application/x-tex">Q_c</annotation></semantics></math></span> is a
-bivariate Gaussian with standard deviation 0.35 on each axis. These
-locations prescribe an arrangement for the decoder to learn.</p>
+normalization, the first two hidden coordinates give the chart <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mn>1</mn></msub><mo>,</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">z=(h_1,h_2)</annotation></semantics></math></span>. The coordinate indices
+remain fixed across updates and seeds. Their learned representations can
+differ between independently trained models. We put the target
+distributions for shore, lender, bird and hoist at the corners <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1.5</mn><mo>,</mo><mi>−</mi><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1.5</mn><mo>,</mo><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>1.5</mn><mo>,</mo><mi>−</mi><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>1.5</mn><mo>,</mo><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1.5, -1.5), (-1.5, 1.5), (1.5, -1.5), (1.5,
+1.5)</annotation></semantics></math></span>, respectively. Each target <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mi>c</mi></msub><annotation encoding="application/x-tex">Q_c</annotation></semantics></math></span> is a bivariate Gaussian with standard
+deviation 0.35 on each axis. These locations prescribe an arrangement
+for the decoder to learn.</p>
 <p>Let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>c</mi></msub><annotation encoding="application/x-tex">P_c</annotation></semantics></math></span> be the empirical chart
-distribution for class <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math></span>, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></span> the unit-bandwidth Gaussian kernel and
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">C=4</annotation></semantics></math></span>. We use squared maximum mean
-discrepancy (MMD) to measure agreement with the specified field <span class="citation" data-cites="gretton2012">(<a href="index.html#ref-gretton2012" role="doc-biblioref">Gretton et al. 2012</a>)</span>. With independent
-draws denoted by primed variables, the loss is</p>
+distribution for class <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math></span>, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></span> the Gaussian kernel with bandwidth 1
+and <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">C=4</annotation></semantics></math></span>. We use squared maximum
+mean discrepancy (MMD) to measure agreement with the specified field
+<span class="citation" data-cites="gretton2012">(<a href="index.html#ref-gretton2012" role="doc-biblioref">Gretton et al.
+2012</a>)</span>. With independent draws denoted by primed variables,
+the loss is</p>
 <p><span id="eq:training_mmd"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒟</mi><mo>=</mo><mfrac><mn>1</mn><mi>C</mi></mfrac><munderover><mo>∑</mo><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><mi>C</mi></munderover><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi mathvariant="double-struck">𝔼</mi><mrow><msub><mi>P</mi><mi>c</mi></msub><msub><mi>P</mi><mi>c</mi></msub></mrow></msub><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>,</mo><msup><mi>Z</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>2</mn><msub><mi mathvariant="double-struck">𝔼</mi><mrow><msub><mi>P</mi><mi>c</mi></msub><msub><mi>Q</mi><mi>c</mi></msub></mrow></msub><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi mathvariant="double-struck">𝔼</mi><mrow><msub><mi>Q</mi><mi>c</mi></msub><msub><mi>Q</mi><mi>c</mi></msub></mrow></msub><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>,</mo><msup><mi>Y</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal D =
 \frac{1}{C}\sum_{c=1}^{C}\left[
 \mathbb E_{P_c P_c} k(Z,Z') - 2\mathbb E_{P_c Q_c} k(Z,Y) +
 \mathbb E_{Q_c Q_c} k(Y,Y')\right].\qquad{(10)}</annotation></semantics></math></span></span></p>
 <p>The empirical within-class expectation in eq. <a href="#eq:training_mmd">10</a> includes diagonal pairs. We evaluate both
 target expectations by Gaussian integration. This gives a differentiable
-target with no random target draws. Each step samples four examples from
+target with no random target draws. Each step samples 4 examples from
 each class with replacement. The <strong>ordinary</strong> arm minimizes
 mean next-token cross-entropy over all non-padding targets. The
 <strong>field</strong> arm adds <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mi mathvariant="script">𝒟</mi></mrow><annotation encoding="application/x-tex">0.5\mathcal
 D</annotation></semantics></math></span>. The <strong>classifier</strong> arm instead adds 0.5 times
-the cross-entropy of a learned four-class linear readout of the full
+the cross-entropy of a learned 4-class linear readout of the full
 128-dimensional state at the same position. The
 <strong>shuffled</strong> arm uses the field loss with a fresh
 permutation of the 16 class assignments each step. Each shuffle retains
-the four class counts while disrupting their relationship to the
-examples. During evaluation all arms use the original labels. The equal
-numerical loss weights compare these four specified recipes. Each
-auxiliary objective produces its own gradient scale.</p>
-<p>The five seeds are 11, 23, 37, 53 and 71, with four arms per seed.
-All 20 runs use CPU float32, no dropout, AdamW with learning rate 0.0008
-and weight decay 0.01, and a gradient norm cap of 1. We save weights and
-evaluate both splits at updates 0, 32, 128, 512 and 1,024. The 100
-stored checkpoints reproduce all 200 split-level evaluations, including
-family accuracies and class coordinates. The paired initial weights and
-batch-order hashes agree for every seed.</p>
+the class counts while disrupting their relationship to the examples.
+During evaluation all arms use the original labels. The equal numerical
+loss weights compare these 4 specified recipes. Each auxiliary objective
+produces its own gradient scale.</p>
+<p>The original 5 seeds are 11, 23, 37, 53, 71, with 4 arms per seed.
+All 20 runs use 1 CPU thread, float32 arithmetic, no dropout, AdamW with
+learning rate 0.0008 and weight decay 0.01, and a gradient norm cap of
+1. We save weights and evaluate both splits at updates 0, 32, 128, 512,
+1024. The 100 stored checkpoints reproduce all 200 split-level
+evaluations, including family accuracies and class coordinates. The
+paired initial weights and batch-order hashes agree for every seed.</p>
 <h2 data-number="5.2" id="what-transferred-to-held-out-constructions"><span class="header-section-number">5.2</span> What transferred to held-out
 constructions</h2>
-<p>Terminal training continuation accuracy reached 100% in all arms. The
-requested arrangement transferred only partly. The field arm’s mean
-squared MMD was 0.0200 on training families and 0.4644 on held-out
-families. Its held-out error improved from 1.1563 at initialization to
-0.8162, 0.7216, 0.4868 and 0.4644 across the four later checkpoints. The
-whole-vocabulary decision at the sense position and the loss over every
-token rank the training arms differently tbl. <a href="#tbl:training_outcomes">1</a>.</p>
-<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 1: Mean outcomes over five paired seeds at update 1,024. Field error is class-averaged squared MMD. Next-token…"><table id="tbl:training_outcomes" data-responsive-table="true">
-<caption>Table 1: Mean outcomes over five paired seeds at update 1,024.
+<p>The field arm’s mean squared MMD was 0.0200 on training families at
+the endpoint. Its mean held-out discrepancies at successive checkpoints
+were 1.1563, 0.8162, 0.7216, 0.4869, 0.4644. The whole-vocabulary
+decision at the sense position and the loss over every token rank the
+arms differently tbl. <a href="#tbl:training_outcomes">2</a>.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 2: Mean outcomes over 5 paired seeds at update 1,024. Field error is class-averaged squared MMD. Next-token neg…"><table id="tbl:training_outcomes" data-responsive-table="true">
+<caption>Table 2: Mean outcomes over 5 paired seeds at update 1,024.
 Field error is class-averaged squared MMD. Next-token negative log
 likelihood is in nats per non-padding token.</caption>
 <colgroup>
@@ -749,12 +749,13 @@ likelihood is in nats per non-padding token.</caption>
 <p>Against ordinary training the aligned field lowered held-out field
 error by 0.661 and raised continuation accuracy by 16.25 percentage
 points on average. Relative to the shuffled control it lowered field
-error by 0.316, with four of five paired seeds improving. The mean
-accuracy difference against shuffled targets was 2.50 points, with a
-paired seed-bootstrap interval of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>11.88</mn><mo>,</mo><mn>12.19</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-11.88,12.19]</annotation></semantics></math></span> points. Against the
-classifier it was 8.44 points, with an interval of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>7.81</mn><mo>,</mo><mn>26.56</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-7.81,26.56]</annotation></semantics></math></span>. The intervals enumerate
-the <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>5</mn><mn>5</mn></msup><annotation encoding="application/x-tex">5^5</annotation></semantics></math></span> possible with-replacement
-resamples of the five seed blocks. They describe initialization and
+error by 0.316, with 4 of 5 paired seeds improving. The mean accuracy
+difference against shuffled targets was 2.50 points, with a paired
+seed-bootstrap interval of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>11.88</mn><mo>,</mo><mn>12.19</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-11.88,
+12.19]</annotation></semantics></math></span> points. Against the classifier it was 8.44 points, with
+an interval of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>7.81</mn><mo>,</mo><mn>26.56</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-7.81, 26.56]</annotation></semantics></math></span>. The
+intervals enumerate the 3,125 possible ordered with-replacement
+resamples of the 5 seed blocks. They describe initialization and
 minibatch variability conditional on this one corpus. In particular, the
 shuffled control supplies little evidence for an accuracy benefit unique
 to class-aligned targets.</p>

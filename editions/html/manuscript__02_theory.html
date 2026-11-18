@@ -618,9 +618,9 @@ mjx-container[display="true"] {
 
 </style>
 <script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
-</head>
+<style id="semweft-edition-layout">body{font-size:15px;max-width:52em;padding:1.4rem 22px;line-height:1.43}nav[data-edition-navigation]{display:flex;align-items:baseline;gap:.75em;flex-wrap:wrap}figure img{max-width:100%;height:auto} table{font-variant-numeric:tabular-nums}@media(max-width:600px){body{padding:1rem .8rem} table{display:block;overflow-x:auto} span.math.display{display:block;overflow-x:auto}}</style></head>
 <body>
-<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__01z_direction.html">Previous section</a>  <a href="manuscript__02z_modes.html">Next section</a>  <a href="atlas/index.html">Explore the measurements</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
+<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__01z_direction.html">Previous section</a>  <a href="manuscript__02z_modes.html">Next section</a>  <a href="atlas/index.html">Explore the measurements</a><a href="atlas/depth.html">Explore layers and training seeds</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
 <h1 data-number="3" id="from-an-ordered-process-to-a-semantic-field"><span class="header-section-number">3</span> From an ordered process to a
 semantic field</h1>
@@ -735,18 +735,68 @@ boundary applies to the symmetric population slice. Other slices use
 numerical maxima of the exact unequal-weight density. Pointwise binomial
 intervals describe replicate uncertainty in a fixed cell; bandwidths
 share the same sampled observations.</p>
-<p>With right-component mass <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.06</mn><annotation encoding="application/x-tex">0.06</annotation></semantics></math></span>,
-separation <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>σ</mi></mrow><annotation encoding="application/x-tex">5\sigma</annotation></semantics></math></span> and bandwidth
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mi>σ</mi></mrow><annotation encoding="application/x-tex">0.5\sigma</annotation></semantics></math></span>, an independent size
-sweep used 64 samples per size. Recovery increased from 29/64 at <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">n=64</annotation></semantics></math></span> (pointwise Wilson 95% interval
-0.34–0.57) to 61/64 at <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">n=1024</annotation></semantics></math></span>
-(0.87–0.98). The intermediate counts at <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>128</mn><mo>,</mo><mn>256</mn><mo>,</mo><mn>512</mn></mrow><annotation encoding="application/x-tex">n=128,256,512</annotation></semantics></math></span> were 45, 44 and 56. Among
-replicates with exactly two detected peaks, the median of the larger of
-the two absolute location errors was respectively <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.40</mn><mo>,</mo><mn>0.38</mn><mo>,</mo><mn>0.35</mn><mo>,</mo><mn>0.22</mn><mo>,</mo><mn>0.16</mn></mrow><annotation encoding="application/x-tex">0.40,0.38,0.35,0.22,0.16</annotation></semantics></math></span> in units of
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span>. Those conditional
-denominators were 46, 59, 58, 59 and 63; dividing each recovery count by
-all 64 replicates retains missing and extra peaks in the failure
-rate.</p>
+<p>At right-component mass 0.06, separation 5 standard deviations and
+kernel bandwidth 0.5 standard deviations, we generated 64 independent
+samples per size. The recovery denominator includes missing and extra
+modes. The location diagnostic conditions on the subset with the correct
+count tbl. <a href="#tbl:sample_sweep">1</a>.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 1: Peak recovery, uncertainty and conditional location error."><table id="tbl:sample_sweep" data-responsive-table="true">
+<caption>Table 1: Peak recovery, uncertainty and conditional location
+error.</caption>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">Sample size</th>
+<th style="text-align: right;">Both modes recovered</th>
+<th style="text-align: right;">Pointwise Wilson interval</th>
+<th style="text-align: right;">Correct count</th>
+<th style="text-align: right;">Median larger location error (SD)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">29/64</td>
+<td style="text-align: right;">0.34–0.57</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">0.40</td>
+</tr>
+<tr>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">45/64</td>
+<td style="text-align: right;">0.58–0.80</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">0.38</td>
+</tr>
+<tr>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">44/64</td>
+<td style="text-align: right;">0.57–0.79</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">0.35</td>
+</tr>
+<tr>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">56/64</td>
+<td style="text-align: right;">0.77–0.94</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">0.22</td>
+</tr>
+<tr>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">61/64</td>
+<td style="text-align: right;">0.87–0.98</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">0.16</td>
+</tr>
+</tbody>
+</table></div>
 <h2 data-number="3.3" id="a-lift-a-frame-and-a-compatibility-test"><span class="header-section-number">3.3</span> A lift, a frame and a
 compatibility test</h2>
 <p>Take a linear chart with orthonormal columns <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mrow><mi>D</mi><mo>×</mo><mi>d</mi></mrow></msup></mrow><annotation encoding="application/x-tex">P\in\mathbb R^{D\times d}</annotation></semantics></math></span> and an
@@ -761,7 +811,7 @@ the hidden process while preserving <span class="math inline"><math display="inl
 eq. <a href="#eq:occupation">1</a> and eq. <a href="#eq:current">2</a>.
 This is a constructive non-identifiability result. For PCA, large
 explained variance quantifies preserved second moment; its ordering
-contains no label-recovery objective. Our four-coordinate control puts
+contains no label-recovery objective. Our 4-coordinate control puts
 label dependence into a low-variance axis, fits the chart on training
 observations, and evaluates recognition on new draws.</p>
 <p>For a two-coordinate fiber use <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>i</mi></msub><annotation encoding="application/x-tex">z_i</annotation></semantics></math></span> at vertex <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span> and an orthogonal transport <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">U_{ij}</annotation></semantics></math></span> from vertex <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span> to vertex <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></span>. Changing frames by independent
@@ -799,10 +849,11 @@ independently justified overlapping observations and mappings between
 them.</p>
 <p>For the synthetic lift we also reconstructed each physical fiber
 coordinate from its rotated representation and co-rotated a unit linear
-readout. Across all 361 states, both reconstruction and
-scalar-prediction discrepancies were below <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><annotation encoding="application/x-tex">10^{-12}</annotation></semantics></math></span>. A frame-dependent change in the
-plotted coordinate can therefore coexist with agreement in a specified
-prediction.</p>
+readout. Across all 361 states, the largest reconstruction error was
+<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.22</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.22\times10^{-16}</annotation></semantics></math></span> and the largest
+scalar-readout error was <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.22</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.22\times10^{-16}</annotation></semantics></math></span>. A frame-dependent
+change in the plotted coordinate can therefore coexist with agreement in
+a specified prediction.</p>
 </main>
 </body>
 </html>

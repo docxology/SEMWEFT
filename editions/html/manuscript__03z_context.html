@@ -618,23 +618,24 @@ mjx-container[display="true"] {
 
 </style>
 <script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
-</head>
+<style id="semweft-edition-layout">body{font-size:15px;max-width:52em;padding:1.4rem 22px;line-height:1.43}nav[data-edition-navigation]{display:flex;align-items:baseline;gap:.75em;flex-wrap:wrap}figure img{max-width:100%;height:auto} table{font-variant-numeric:tabular-nums}@media(max-width:600px){body{padding:1rem .8rem} table{display:block;overflow-x:auto} span.math.display{display:block;overflow-x:auto}}</style></head>
 <body>
-<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__03_context.html">Previous section</a>  <a href="manuscript__04_training.html">Next section</a>  <a href="atlas/index.html">Explore the measurements</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
+<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__03_context.html">Previous section</a>  <a href="manuscript__04_training.html">Next section</a>  <a href="atlas/index.html">Explore the measurements</a><a href="atlas/depth.html">Explore layers and training seeds</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
 <h2 data-number="4.3" id="occupation-and-semantic-intensity-in-real-prefixes"><span class="header-section-number">4.3</span> Occupation and semantic
 intensity in real prefixes</h2>
 <figure id="fig:semantic">
-<a class="figure-full-size-link" href="assets/figures/semantic.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 4, Each observed prefix in 16 held-out passages contributes one visit."><img src="assets/figures/semantic.png" style="width:100.0%" alt="The prefix density and finance-minus-geography fields differ. The scatter shows the two-dimensional decoder estimate against the actual log-odds."><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 4: Each observed prefix in 16
-held-out passages contributes one visit. Arrows give the signed current
-of the 412 within-passage transitions. Gaussian bandwidths equal 0.28
-training-prefix standard deviations on each bank-state axis. White in
+<a class="figure-full-size-link" href="assets/figures/semantic.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 4, Panels A–C project every prefix from 16 held-out passages into a chart fitted at the…"><img src="assets/figures/semantic.png" style="width:100.0%" alt="The prefix density and finance-minus-geography fields differ. The scatter shows the two-dimensional decoder estimate against the actual log-odds."><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 4: Panels A–C project every prefix
+from 16 held-out passages into a chart fitted at the training bank
+token. Each of 428 prefixes has equal probability mass. Arrows show
+signed current over 412 within-passage transitions. Bandwidths equal
+0.28 training-prefix standard deviations per bank-state axis. White in
 the intensity map masks density below 2% of its maximum or effective
-kernel support below five prefix observations. Panel C integrates out
-the second coordinate. Panel D uses the distinct terminal-cue chart;
-vertical displacement from the diagonal is the signed hidden-fiber
-contribution.</figcaption>
+kernel support below 5 prefix observations. Panel C integrates out the
+second coordinate. Panel D uses a separately fitted training-cue chart.
+Vertical displacement from the diagonal measures the signed fiber
+contribution to the terminal log-odds.</figcaption>
 </figure>
 </main>
 </body>

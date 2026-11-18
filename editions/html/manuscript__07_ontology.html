@@ -618,15 +618,15 @@ mjx-container[display="true"] {
 
 </style>
 <script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
-</head>
+<style id="semweft-edition-layout">body{font-size:15px;max-width:52em;padding:1.4rem 22px;line-height:1.43}nav[data-edition-navigation]{display:flex;align-items:baseline;gap:.75em;flex-wrap:wrap}figure img{max-width:100%;height:auto} table{font-variant-numeric:tabular-nums}@media(max-width:600px){body{padding:1rem .8rem} table{display:block;overflow-x:auto} span.math.display{display:block;overflow-x:auto}}</style></head>
 <body>
-<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__06zz_readout_plate.html">Previous section</a>  <a href="manuscript__99_references.html">Next section</a>  <a href="atlas/index.html">Explore the measurements</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
+<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__06zz_readout_plate.html">Previous section</a>  <a href="manuscript__08_depth.html">Next section</a>  <a href="atlas/index.html">Explore the measurements</a><a href="atlas/depth.html">Explore layers and training seeds</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
 <h1 data-number="8" id="sec:ontology"><span class="header-section-number">8</span> Ontology and units</h1>
 <p>Every point has an observation identity. The symbols below specify
 which quantities share a coordinate system or a clock.</p>
-<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 3: Objects, display coordinates, and measurements used throughout the paper."><table id="tbl:ontology" data-responsive-table="true">
-<caption>Table 3: Objects, display coordinates, and measurements used
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 5: Objects, display coordinates, and measurements used throughout the paper."><table id="tbl:ontology" data-responsive-table="true">
+<caption>Table 5: Objects, display coordinates, and measurements used
 throughout the paper.</caption>
 <colgroup>
 <col style="width: 25%">
@@ -772,6 +772,55 @@ seed, family or fixture</td>
 <td style="text-align: left;">Effective number of prompt families</td>
 <td style="text-align: left;">Inverse concentration of the normalized
 kernel mass across families at a chart location</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">h_{itk}</annotation></semantics></math></span></td>
+<td style="text-align: left;">Residual state</td>
+<td style="text-align: left;">Prompt × prefix × completed block</td>
+<td style="text-align: left;">Embedding at depth zero, residual output
+after subsequent blocks</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>,</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">N,
+x_{itk}</annotation></semantics></math></span></td>
+<td style="text-align: left;">Final normalization and lens state</td>
+<td style="text-align: left;">Original normalized decoder
+coordinates</td>
+<td style="text-align: left;">Apply the same learned final normalization
+at every observed residual cut</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">A,
+F</annotation></semantics></math></span></td>
+<td style="text-align: left;">Chart score and fiber term</td>
+<td style="text-align: left;">Pairwise log-odds in nats</td>
+<td style="text-align: left;">Signed displayed estimate including the
+intercept, and its complementary contribution</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mo>*</mo></msub><mo>,</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P_*,
+M(P_*)</annotation></semantics></math></span></td>
+<td style="text-align: left;">Fixed frame and visible motion</td>
+<td style="text-align: left;">Orthogonal projector and dimensionless
+fraction</td>
+<td style="text-align: left;">Compare successive normalized states in
+one terminal training frame</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>k</mi><mo>,</mo><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S_{k,c}(h)</annotation></semantics></math></span></td>
+<td style="text-align: left;">Peak survival</td>
+<td style="text-align: left;">Binary decision for a layer, contrast and
+bandwidth</td>
+<td style="text-align: left;">Require two sense-matched prominent maxima
+before and after every family deletion</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>,</mo><mi>s</mi><mo>,</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">G, s,
+a</annotation></semantics></math></span></td>
+<td style="text-align: left;">Training cohort, seed and arm</td>
+<td style="text-align: left;">Paired intervention roster</td>
+<td style="text-align: left;">Keep each initialization and minibatch
+schedule together when comparing objectives</td>
 </tr>
 </tbody>
 </table></div>

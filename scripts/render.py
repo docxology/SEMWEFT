@@ -50,6 +50,8 @@ def mathml(expressions):
 def portable_html(web: Path, target: Path, figures: Path, manuscripts):
     from lxml import etree, html
 
+    from edition_layout import html_style, profile
+    layout = profile(ROOT)
     target.mkdir(); files=["index.html"]+[f"manuscript__{p.stem}.html" for p in manuscripts]
     pages={name:html.document_fromstring((web/name).read_bytes()) for name in files}
     expressions={}
@@ -71,6 +73,7 @@ def portable_html(web: Path, target: Path, figures: Path, manuscripts):
     shutil.copyfile(web/"favicon.ico",target/"favicon.ico")
     shutil.copyfile(web/"assets"/"source-web-fonts.js",assets/"source-web-fonts.js")
     for name,page in pages.items():
+        html_style(page, layout)
         for node in page.xpath('//script[@data-template-mathjax-config or contains(@src,"mathjax@")]'):
             node.drop_tree()
         for node in page.xpath('//*[@src or @href or @srcset]'):
@@ -107,6 +110,7 @@ def portable_html(web: Path, target: Path, figures: Path, manuscripts):
             for label,dest in choices:
                 a=etree.SubElement(nav,"a",href=dest);a.text=label;a.tail="  "
         etree.SubElement(nav, "a", href="atlas/index.html").text = "Explore the measurements"
+        etree.SubElement(nav, "a", href="atlas/depth.html").text = "Explore layers and training seeds"
         body.insert(0,nav)
         (target/name).write_bytes(html.tostring(page,encoding="utf-8",method="html",doctype="<!DOCTYPE html>"))
 
@@ -114,6 +118,8 @@ def portable_html(web: Path, target: Path, figures: Path, manuscripts):
 def portable_docx(source, target):
     """Keep individual table rows together when paginated in Word or LibreOffice."""
     from lxml import etree
+    from edition_layout import apply_word_geometry, profile, word_font
+    layout = profile(ROOT)
     word="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
     tag=lambda name:f"{{{word}}}{name}"
     later={tag(n) for n in ("trHeight","tblHeader","tblCellSpacing","jc","hidden","ins","del","trPrChange")}
@@ -122,6 +128,7 @@ def portable_docx(source, target):
             data=original.read(entry)
             if entry.filename=="word/document.xml":
                 doc=etree.fromstring(data)
+                apply_word_geometry(doc, layout)
                 for row in doc.iter(tag("tr")):
                     prop=row.find(tag("trPr"))
                     if prop is None:
@@ -134,6 +141,10 @@ def portable_docx(source, target):
                         prop.insert(idx,item)
                     item.set(tag("val"),"1")
                 data=etree.tostring(doc,encoding="UTF-8",xml_declaration=True,standalone=True)
+            elif entry.filename == "word/styles.xml":
+                styles = etree.fromstring(data)
+                word_font(styles, layout)
+                data = etree.tostring(styles, encoding="UTF-8", xml_declaration=True, standalone=True)
             result.writestr(entry,data)
 
 
@@ -146,7 +157,8 @@ def export(staged, slug):
     shutil.copyfile(figures/"figure_registry.json",staged/"figure_registry.json")
     portable_html(web,staged/"html",figures,manuscript)
     (staged / "html" / "atlas").mkdir()
-    shutil.copyfile(ROOT / "atlas/index.html", staged / "html/atlas/index.html")
+    for page in ("index.html", "depth.html"):
+        shutil.copyfile(ROOT / "atlas" / page, staged / "html/atlas" / page)
     sums=[]
     for artifact in sorted(staged.rglob("*")):
         if artifact.is_file():
@@ -183,8 +195,11 @@ def main():
     run([science,ROOT/"scripts/process_checks.py"],env=env)
     run([science,ROOT/"scripts/readout_audit.py","--check"],env=env)
     run([science,ROOT/"scripts/analyze_uncertainty.py"],env=env)
+    run([science,ROOT/"scripts/field_decisions.py","--check"],env=env)
     run([science,ROOT/"scripts/build_atlas.py"],env=env)
     run([science,ROOT/"scripts/build_explorer.py"],env=env)
+    run([science,ROOT/"scripts/build_depth_explorer.py"],env=env)
+    run([renderer,ROOT/"scripts/paper_bindings.py","--template",template],env=env)
     run([renderer,template/"scripts/pipeline/stage_03_render.py","--project",ROUTE],directory=template,env=env,timeout=1200)
     with tempfile.TemporaryDirectory(dir=ROOT/"output",prefix="editions-build-") as temp:
         staged=Path(temp)/"editions";staged.mkdir()

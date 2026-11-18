@@ -7,7 +7,7 @@ SEMWEFT takes ordered vectors and a scalar score. A language-model example is a 
 The wheel includes a three-dimensional synthetic dataset with three training and three test trajectories. Two trajectories run through similar displayed regions with different hidden readout contributions. In Python 3.12, install the wheel from this checkout and copy its example into a new directory.
 
 ```sh
-python -m pip install './distribution/semweft-0.2.0-py3-none-any.whl[plot]'
+python -m pip install './distribution/semweft-0.3.0-py3-none-any.whl[plot]'
 semweft example demo
 semweft analyze demo/trajectories.json --config demo/analysis.toml --output demo/fields.json
 semweft plot demo/fields.json --output demo/fields.png
@@ -139,3 +139,7 @@ for scale in (0.5, 1.0, 2.0):
 ```
 
 The synthetic example illustrates the data contract. For the trained-language-model interpretation, consult the measured frozen-decoder analysis and the separate training-intervention experiment. [Frozen contexts](../manuscript/03_context.md) · [Training intervention](../manuscript/04_training.md)
+
+## Reuse the layer and decision methods
+
+The lightweight `semweft.decision_margin.compare_preferences(chart, full, positive_label)` accepts aligned vectors of signed scores and Boolean labels. An exact tie selects the first token in the declared pair. The result includes strict sign crossings, ties, corrected and overturned decisions, and the count for which the observed fiber magnitude is less than the chart margin. Install the research extra for the per-layer PCA, density and peak routines used in the frozen experiment. These modules can consume saved arrays independently of a live decoder; the capture and training drivers run from a full source checkout with the pinned environments. [Layer observation contract](DEPTH.md) · [Paired seed contracts](SEED_REPLICATION.md)

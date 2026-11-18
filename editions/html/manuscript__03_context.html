@@ -618,15 +618,15 @@ mjx-container[display="true"] {
 
 </style>
 <script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
-</head>
+<style id="semweft-edition-layout">body{font-size:15px;max-width:52em;padding:1.4rem 22px;line-height:1.43}nav[data-edition-navigation]{display:flex;align-items:baseline;gap:.75em;flex-wrap:wrap}figure img{max-width:100%;height:auto} table{font-variant-numeric:tabular-nums}@media(max-width:600px){body{padding:1rem .8rem} table{display:block;overflow-x:auto} span.math.display{display:block;overflow-x:auto}}</style></head>
 <body>
-<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__02zz_frames.html">Previous section</a>  <a href="manuscript__03z_context.html">Next section</a>  <a href="atlas/index.html">Explore the measurements</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
+<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__02zz_frames.html">Previous section</a>  <a href="manuscript__03z_context.html">Next section</a>  <a href="atlas/index.html">Explore the measurements</a><a href="atlas/depth.html">Explore layers and training seeds</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
 <h1 data-number="4" id="sec:context"><span class="header-section-number">4</span> A single token in two semantic
 neighborhoods</h1>
 <p>A teller counts currency at the bank. A willow bends over the bank.
 At the end of either phrase, the tokenizer supplies the same integer,
-6073, for the five-character string consisting of a space followed by
+6073, for the 5-character string consisting of a space followed by
 <em>bank</em>. The causal transformer has already read different
 prefixes. Its final state at that token can therefore carry information
 about financial institutions or river margins. Studies of contextual
@@ -647,16 +647,16 @@ input token IDs and character spans, then verified that the anchored
 occurrence corresponded to exactly one token. The input embedding row of
 token 6073 is constant across passages. The recorded hidden states
 change through attention to preceding positions.</p>
-<p>The corpus contains 32 authored contexts grouped into eight families.
-Each family supplies two paired examples per sense. Four prose families
-supplied the 16 training passages. The 16 held-out passages comprise
-eight examples from two further prose families and eight from two Python
-families. The Python pairs use the same function or comment structure
-with different domain terms. For example, one docstring asks for
-reconciliation of customer deposits and its twin asks for measurement of
-sediment deposits. Whole-family holdout limits the reuse of a frame with
-a different noun. The controlled pairing also narrows the scope of any
-generalization to these deliberately separable senses.</p>
+<p>The corpus contains 32 authored contexts grouped into 8 families.
+Each family supplies 2 examples of each sense. The 4 training families
+supplied 16 prose passages. The 16 held-out passages comprise 8 examples
+from 2 further prose families and 8 from 2 Python families. The Python
+pairs use the same function or comment structure with different domain
+terms. For example, one docstring asks for reconciliation of customer
+deposits and its twin asks for measurement of sediment deposits.
+Whole-family holdout limits the reuse of a frame with a different noun.
+The controlled pairing also narrows the scope of any generalization to
+these deliberately separable senses.</p>
 <p>Each passage ends in the same decision cue asking for the topic. We
 specified the alternative single-token continuations <em>finance</em>
 and <em>geography</em>, including their leading spaces, before measuring
@@ -702,12 +702,12 @@ identical hidden states and chart coordinates. Relating a linear
 direction to a causal intervention on a concept requires additional
 assumptions <span class="citation" data-cites="park2024">(<a href="index.html#ref-park2024" role="doc-biblioref">Park et al.
 2024</a>)</span>.</p>
-<p>The 2D nearest-training-centroid rule identified all 16 held-out
-<em>bank</em> senses. The model preferred the designated topic token on
-nine of 16 held-out terminal cues, including five of eight prose and
-four of eight code cases. The two candidates together received a mean of
-0.0010 of the probability mass over the full vocabulary. These outcomes
-answer different operational questions. The first measures
+<p>The 2D nearest-training-centroid rule identified the annotated sense
+in 16 of 16 held-out <em>bank</em> occurrences. The model preferred the
+designated topic token on 9 of 16 held-out terminal cues, including 5 of
+8 prose and 4 of 8 code cases. The two candidates together received a
+mean of 0.0010 of the probability mass over the full vocabulary. These
+outcomes answer different operational questions. The first measures
 recoverability by a trained chart reader. The second measures a
 constrained comparison in a vocabulary where other continuations
 collectively receive almost all the mass.</p>
@@ -727,29 +727,29 @@ training intercept and chart contribution. The held-out coefficient
 training-state variance. Out-of-sample prediction of a particular
 readout can worsen when an additional component changes the displayed
 contribution. At two dimensions the absolute residual contribution
-averaged 0.837 nats. Restoring its sign reproduced the actual
-full-vocabulary-head contrast to within <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.5\times10^{-6}</annotation></semantics></math></span> nats over all 32
-passages and both chart dimensions. The numerator and denominator
-tokens, measurement position, split, and retained dimension are
-necessary parts of this result.</p>
+averaged 0.837 nats. Adding the signed residual back gave a maximum
+absolute discrepancy of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.00000147</mn><annotation encoding="application/x-tex">0.00000147</annotation></semantics></math></span>
+nats from the actual full-vocabulary-head contrast over all 32 passages
+and both chart dimensions. The numerator and denominator tokens,
+measurement position, split, and retained dimension are necessary parts
+of this result.</p>
 <p>A distance-ranked check gives the scale of a near-collision. Among
 the 120 unordered held-out cue pairs, the median displayed distance was
 15.22. The closest pair differed by only 0.07 nats in full log-odds. The
 second-closest pair, the prose ATM-repair prompt and a cash-reserve
 Python docstring, lay 1.97 display units apart but differed by 1.49
-nats. Their signed fiber contributions differed by 1.69 nats in
-magnitude, partly offset by the displayed component. Proximity can
+nats. The absolute difference between their signed fiber contributions
+was 1.69 nats, partly offset by the displayed component. Proximity can
 coincide with predictive agreement or obscure a substantial change in
 the same named contrast.</p>
 <p>Across the 16 held-out passages there were 412 adjacent prefix
 transitions. At the zero of the first training bank-state coordinate, 28
 crossed from negative to nonnegative and 34 crossed back. Their net
-count was <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">-6</annotation></semantics></math></span>. Reversing the order
-within every passage exchanged those counts. Each passage starts a fresh
-path, so a boundary between prompts contributes zero transitions. The
-arrows in fig. <a href="manuscript__03z_context.html#fig:semantic">4</a> show the corresponding
-two-dimensional kernel current; white space in the conditional intensity
-map indicates insufficient support.</p>
+count was -6. Reversing the order within every passage exchanged those
+counts. Each passage starts a fresh path, so a boundary between prompts
+contributes zero transitions. The arrows in fig. <a href="manuscript__03z_context.html#fig:semantic">4</a> show the corresponding two-dimensional kernel
+current; white space in the conditional intensity map indicates
+insufficient support.</p>
 </main>
 </body>
 </html>

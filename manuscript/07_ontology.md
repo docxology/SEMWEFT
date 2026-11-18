@@ -22,5 +22,11 @@ Every point has an observation identity. The symbols below specify which quantit
 | $R_d^2$ | Held-out coefficient of determination | Dimensionless, at most one | Evaluate the fixed chart prediction against measured decoder contrasts on held-out cues |
 | $d_g$ | Paired block difference | Natural units of the endpoint | Subtract the reference arm within the same seed, family or fixture |
 | $N_{\mathrm{eff},F}(u)$ | Local family support | Effective number of prompt families | Inverse concentration of the normalized kernel mass across families at a chart location |
+| $h_{itk}$ | Residual state | Prompt × prefix × completed block | Embedding at depth zero, residual output after subsequent blocks |
+| $N, x_{itk}$ | Final normalization and lens state | Original normalized decoder coordinates | Apply the same learned final normalization at every observed residual cut |
+| $A, F$ | Chart score and fiber term | Pairwise log-odds in nats | Signed displayed estimate including the intercept, and its complementary contribution |
+| $P_*, M(P_*)$ | Fixed frame and visible motion | Orthogonal projector and dimensionless fraction | Compare successive normalized states in one terminal training frame |
+| $S_{k,c}(h)$ | Peak survival | Binary decision for a layer, contrast and bandwidth | Require two sense-matched prominent maxima before and after every family deletion |
+| $G, s, a$ | Training cohort, seed and arm | Paired intervention roster | Keep each initialization and minibatch schedule together when comparing objectives |
 
 : Objects, display coordinates, and measurements used throughout the paper. {#tbl:ontology}

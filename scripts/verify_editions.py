@@ -53,8 +53,11 @@ def verify_checksums(directory):
 
 
 def read_contract(root,editions):
+    from paper_bindings import BINDINGS, build_catalog, expanded
+    catalog=build_catalog(root)
+    require(catalog==json.loads((root/BINDINGS).read_text()),"Manuscript source or computed bindings differ")
     m=root/"manuscript"
-    paths=sorted(m.glob("[0-9]*.md"));source="\n".join(p.read_text() for p in paths)
+    paths=sorted(m.glob("[0-9]*.md"));source="\n".join(expanded(p.read_text(),catalog) for p in paths)
     require(paths and paths[0].name=="00_abstract.md" and paths[-1].name=="99_references.md","Missing manuscript endpoints")
     require(not re.search(r"\{\{[A-Z][A-Z0-9_]*\}\}|\[\[(?:MISSING|TODO|VAR):|\b(?:TODO|TBD|FIXME)\b",source),"Unresolved source marker")
     cfg=yaml.safe_load((m/"config.yaml").read_text())
@@ -77,9 +80,10 @@ def read_contract(root,editions):
     bib={r["id"]:re.sub(r"<[^>]*>","",r["title"]) for r in refs}
     for occurrence in re.findall(r"(?<!\w)@([\w:-]+)",source):
         require(occurrence in labels or occurrence in bib,f"Unresolved source reference {occurrence}")
+    tables=re.findall(r"\{#(tbl:[\w-]+)\}",source)
     plate_headings={}
     for path in paths:
-        section=path.read_text()
+        section=expanded(path.read_text(),catalog)
         ids=re.findall(r"\{#(fig:[\w-]+)\s",section)
         if ids:
             headings_here=re.findall(r"^## (.+)$",section,re.M)
@@ -113,7 +117,7 @@ def read_contract(root,editions):
                     f'{100 * reference["supported_cell_fraction"]:.1f}',
                     f'{100 * reference["supported_mass_fraction"]:.1f}',
                     f'{abs(prefix["by_split"]["test"]["chart_r2"]):.3f}'])
-    return dict(paths=paths,headings=headings,eqs=eqs,forms=forms,fig_ids=fig_ids,registry=registry,
+    return dict(paths=paths,headings=headings,eqs=eqs,forms=forms,fig_ids=fig_ids,registry=registry,tables=tables,
                 bib=bib,numbers=numbers,title=title,subtitle=subtitle,plate_headings=plate_headings)
 
 
@@ -136,10 +140,12 @@ def verify_html(directory,c):
     require(sorted(p.name for p in directory.glob("*.html"))==sorted(files),"Split HTML page inventory differs")
     explorer = directory / "atlas/index.html"
     require(explorer.read_bytes() == (ROOT / "atlas/index.html").read_bytes(), "Portable explorer differs from registered source")
+    require((directory/"atlas/depth.html").read_bytes()==(ROOT/"atlas/depth.html").read_bytes(), "Layer atlas differs")
     pages={name:html.parse(str(directory/name)) for name in files}
     for name,page in pages.items():
         require(page.xpath('count(//nav[@data-edition-navigation])')==1,f"{name}: missing reader navigation")
         require(page.xpath('//nav/a[@href="atlas/index.html"]'), f"{name}: missing explorer link")
+        require(page.xpath('//nav/a[@href="atlas/depth.html"]') and page.xpath('//*[@id="semweft-edition-layout"]'), f"{name}: missing layer atlas or typography")
         for node in page.xpath('//*[@src or @href or @srcset]'):
             for field in ("href","src","srcset"):
                 if field not in node.attrib:continue
@@ -163,6 +169,10 @@ def verify_html(directory,c):
        page.xpath('//main//*[self::h1 or self::h2 or self::h3] | //body//*[self::h1 or self::h2 or self::h3][not(ancestor::main)]') if "title" not in n.get("class","").split()]
     require([(k,normalized(v)) for k,v in h]==[(k,normalized(v)) for k,v in c["headings"]],"HTML heading sequence differs")
     require([e.get("id") for e in page.xpath('//figure[@id]')]==c["fig_ids"],"HTML plate order differs")
+    tables = page.xpath('//table[starts-with(@id,"tbl:")]')
+    require([t.get("id") for t in tables] == c["tables"], "HTML table identities or order differ")
+    for i,t in enumerate(tables,1):
+        require(normalized(t.xpath('.//caption')[0].text_content()).startswith(f"table {i} "), "HTML table numbering")
     for i,label in enumerate(c["fig_ids"],1):
         fig=page.xpath('//figure[@id=$i]',i=label)[0];rec=c["registry"][label]
         img=fig.xpath('.//img')[0]
@@ -182,6 +192,13 @@ def verify_html(directory,c):
 def verify_docx(path,c):
     with ZipFile(path) as archive:
         doc=etree.fromstring(archive.read("word/document.xml")); ns=doc.nsmap
+        from edition_layout import profile
+        layout=profile(ROOT)
+        sides=doc.xpath("//w:sectPr/w:pgMar/@w:left | //w:sectPr/w:pgMar/@w:top | //w:sectPr/w:pgMar/@w:right | //w:sectPr/w:pgMar/@w:bottom",namespaces=ns)
+        require(sides and all(int(s)==round(1440*layout["inches"]) for s in sides),"Word margin profile")
+        styles=etree.fromstring(archive.read("word/styles.xml"))
+        size=styles.xpath("//w:docDefaults/w:rPrDefault/w:rPr/w:sz/@w:val",namespaces=ns)
+        require(size==[str(round(2*layout["points"]))],"Word font profile")
         table_rows=doc.xpath('//w:tbl/w:tr',namespaces=ns)
         require(table_rows and all(r.xpath('w:trPr/w:cantSplit[@w:val="1"]',namespaces=ns) for r in table_rows),
                 "DOCX table rows may split across pages")
@@ -193,6 +210,8 @@ def verify_docx(path,c):
             rows.append((style[0] if style else "",run))
         headings=[(int(s[-1]),normalized(v)) for s,v in rows if re.fullmatch(r"Heading[1-6]",s)]
         require(headings==[(k,normalized(v)) for k,v in c["headings"]],"DOCX heading sequence differs")
+        table_captions=[v for style,v in rows if style=="TableCaption"]
+        require(len(table_captions)==len(c["tables"]) and all(v.startswith(f"Table {i}:") for i,v in enumerate(table_captions,1)), "Word table numbering")
         captions=[v for s,v in rows if s=="ImageCaption"]
         require(len(captions)==len(c["fig_ids"]),"DOCX figure caption count")
         for i,label in enumerate(c["fig_ids"],1):
@@ -234,6 +253,7 @@ def verify_pdf(path,c,editions):
         require(" ".join(normalized(title).split()[:5]) in normalized(bibliography[-1]),
                 f"PDF bibliography is missing {key} after the References heading")
     textual(text,c,"PDF")
+    require([int(x) for x in re.findall(r"^\s*Table (\d+)\s*:",text,re.M)]==list(range(1,len(c["tables"])+1)), "PDF table numbering")
     eqnums=[int(x) for x in re.findall(r"\((\d+)\)[ \t]*$",text,re.M)]
     require(eqnums==list(range(1,len(c["eqs"])+1)),f"PDF equation numbers {eqnums}")
     imgs=[pixels(image.image) for pg in reader.pages for image in pg.images]
@@ -255,7 +275,7 @@ def verify_pdf(path,c,editions):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--editions",type=Path,default=ROOT/"editions")
     a=p.parse_args();d=a.editions.resolve(strict=True);c=read_contract(ROOT,d)
-    print(json.dumps(dict(sha256_files=verify_checksums(d),equations=len(c["eqs"]),formalisms=len(c["forms"]),references=len(c["bib"]),
+    print(json.dumps(dict(sha256_files=verify_checksums(d),equations=len(c["eqs"]),tables=len(c["tables"]),formalisms=len(c["forms"]),references=len(c["bib"]),
                           html=verify_html(d/"html",c),docx=verify_docx(d/"SEMWEFT.docx",c),
                           pdf=verify_pdf(d/"SEMWEFT.pdf",c,d)),indent=2))
 

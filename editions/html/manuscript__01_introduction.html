@@ -618,9 +618,9 @@ mjx-container[display="true"] {
 
 </style>
 <script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
-</head>
+<style id="semweft-edition-layout">body{font-size:15px;max-width:52em;padding:1.4rem 22px;line-height:1.43}nav[data-edition-navigation]{display:flex;align-items:baseline;gap:.75em;flex-wrap:wrap}figure img{max-width:100%;height:auto} table{font-variant-numeric:tabular-nums}@media(max-width:600px){body{padding:1rem .8rem} table{display:block;overflow-x:auto} span.math.display{display:block;overflow-x:auto}}</style></head>
 <body>
-<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__00_abstract.html">Previous section</a>  <a href="manuscript__01z_direction.html">Next section</a>  <a href="atlas/index.html">Explore the measurements</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
+<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__00_abstract.html">Previous section</a>  <a href="manuscript__01z_direction.html">Next section</a>  <a href="atlas/index.html">Explore the measurements</a><a href="atlas/depth.html">Explore layers and training seeds</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
 <h1 data-number="2" id="sec:intro"><span class="header-section-number">2</span> What a semantic map can
 recover</h1>
@@ -645,21 +645,24 @@ anisotropy and contextual variation across language-model layers <span class="ci
 concept directions admit a causal interpretation <span class="citation" data-cites="park2024">(<a href="index.html#ref-park2024" role="doc-biblioref">Park
 et al. 2024</a>)</span>. Here the semantics of a plotted contrast come
 from a named pair of model outputs and a controlled corpus.</p>
-<p>The process has several clocks. Within one inference call, a prefix
-changes with token position. Across training, the weights change while a
-probe can stay fixed. Across prospective edits, a model changes an
-artifact that it then rereads with frozen weights. A sequence of public
-source revisions supplies a fourth, historical ordering. Each clock has
-observations that can be compared directly and others that require
-alignment. Taking an average across clocks would erase the distinction
-between learning to read a file and reading a changed file.</p>
+<p>The process has several clocks. Token position orders prefixes within
+a passage. At a fixed position, block depth orders hidden states under
+one set of weights. Across training, the weights change while a probe
+can stay fixed. Across prospective edits, a model changes an artifact
+that it then rereads with frozen weights. A sequence of public source
+revisions supplies a historical ordering. Each clock has observations
+that can be compared directly and others that require alignment. Taking
+an average across clocks would erase the distinction between learning to
+read a file and reading a changed file.</p>
 <p>Our experimental order follows what can be checked. First recover
 known mixture modes, then recover exactly known changes of frame and
 order. Next measure the discarded component of a real language model’s
 predictions. Finally intervene on model training and on the environment
 that supplies a later prompt. The historical case illustrates how to
-apply the same measurements when alternate histories are
-unavailable.</p>
+apply the same measurements when alternate histories are unavailable.
+The layer experiment then follows matched token contrasts through the
+frozen decoder and the seed replication revisits the intervention under
+fresh initializations secs. <a href="manuscript__08_depth.html#sec:depth-study">9</a>, <a href="manuscript__08c_training_replication.html#sec:seed-replication">9.6</a>.</p>
 <div id="def:experimentstate" class="definition" title="Observation identity">
 <p><strong>Definition 1 (Observation identity).</strong> An observation
 specifies the model and weights, input prefix, positional index, layer,
@@ -676,7 +679,7 @@ displayed fields.</p>
 <p>The two claims in <a href="#prop:orientation">Proposition 1</a> have
 different witnesses in fig. <a href="manuscript__01z_direction.html#fig:direction">1</a>. Opposite
 arrows expose reversal. Even those arrows cannot distinguish the two
-fiber lifts. The constructions and their hypotheses appear in eq. <a href="manuscript__02_theory.html#eq:occupation">1</a>, eq. <a href="manuscript__02_theory.html#eq:current">2</a>, and eq. <a href="manuscript__02_theory.html#eq:lift">6</a>. The ontology in tbl. <a href="manuscript__07_ontology.html#tbl:ontology">3</a> fixes the identity of the quantities
+fiber lifts. The constructions and their hypotheses appear in eq. <a href="manuscript__02_theory.html#eq:occupation">1</a>, eq. <a href="manuscript__02_theory.html#eq:current">2</a>, and eq. <a href="manuscript__02_theory.html#eq:lift">6</a>. The ontology in tbl. <a href="manuscript__07_ontology.html#tbl:ontology">5</a> fixes the identity of the quantities
 compared.</p>
 </main>
 </body>

@@ -618,9 +618,9 @@ mjx-container[display="true"] {
 
 </style>
 <script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
-</head>
+<style id="semweft-edition-layout">body{font-size:15px;max-width:52em;padding:1.4rem 22px;line-height:1.43}nav[data-edition-navigation]{display:flex;align-items:baseline;gap:.75em;flex-wrap:wrap}figure img{max-width:100%;height:auto} table{font-variant-numeric:tabular-nums}@media(max-width:600px){body{padding:1rem .8rem} table{display:block;overflow-x:auto} span.math.display{display:block;overflow-x:auto}}</style></head>
 <body>
-<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__06a_uncertainty.html">Previous section</a>  <a href="manuscript__06z_uncertainty_plate.html">Next section</a>  <a href="atlas/index.html">Explore the measurements</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
+<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__06a_uncertainty.html">Previous section</a>  <a href="manuscript__06z_uncertainty_plate.html">Next section</a>  <a href="atlas/index.html">Explore the measurements</a><a href="atlas/depth.html">Explore layers and training seeds</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
 <h2 data-number="7.2" id="a-chart-for-one-named-decision"><span class="header-section-number">7.2</span> A chart for one named
 decision</h2>
@@ -646,9 +646,10 @@ states and <span class="math inline"><math display="inline" xmlns="http://www.w3
 token logit difference. For prediction, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>s</mi><mo accent="true">̂</mo></mover><mrow><mi>i</mi><mo>,</mo><mi>d</mi></mrow></msub><annotation encoding="application/x-tex">\hat
 s_{i,d}</annotation></semantics></math></span> uses the training intercept from the frozen head and
 the chart term from <a href="manuscript__03_context.html#prop:qwenreadout">Proposition 2</a>. The
-slope and intercept stay fixed throughout the sweep in fig. <a href="manuscript__06zz_readout_plate.html#fig:readout-sweep">8</a>. The first two fractions in eq. <a href="#eq:alignment">14</a> increase as a PCA basis grows. Signed
-readout errors can cancel across discarded coordinates, so the same
-monotonicity does not follow for the held-out coefficient.</p>
+slope and intercept stay fixed throughout the sweep in fig. <a href="manuscript__06zz_readout_plate.html#fig:readout-sweep">8</a>. The first two fractions in eq. <a href="#eq:alignment">14</a> are nondecreasing across nested PCA
+subspaces. Signed readout errors can cancel across discarded
+coordinates, so the same monotonicity does not follow for the held-out
+coefficient.</p>
 <div id="prop:readoutaxis" class="proposition" title="A sufficient axis for an affine contrast">
 <p><strong>Proposition 3 (A sufficient axis for an affine
 contrast).</strong> For a nonzero readout vector <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span>, the coordinate along <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">‖</mo><mi>w</mi><mo stretchy="true" form="postfix">‖</mo></mrow></mrow><annotation encoding="application/x-tex">w/\lVert w\rVert</annotation></semantics></math></span> and the training
@@ -666,11 +667,11 @@ norm and reaches held-out <span class="math inline"><math display="inline" xmlns
 0.773. All 15 nonzero training components together account for 4.38% of
 the squared readout norm and reach 0.750 on held-out families. In
 contrast, the decoder-aligned line carries only 0.60% of training-state
-variance yet reproduces the measured held-out contrast within a root
-mean square error below one millionth of a nat. The small discrepancy
-reflects finite-precision evaluation. These are descriptive results for
-16 training and 16 held-out cues with a fixed vocabulary pair. They
-offer no basis for picking the best dimension on future prompts.</p>
+variance yet reproduces the measured held-out contrast with a root mean
+square error of 0.00000064 nats. The small discrepancy reflects
+finite-precision evaluation. These are descriptive results for 16
+training and 16 held-out cues with a fixed vocabulary pair. They offer
+no basis for picking the best dimension on future prompts.</p>
 <p>The reusable trajectory analysis also admits a different observation
 unit. We passed all 831 captured prefix states through its example
 profile, fitted the chart to 403 training prefixes, and evaluated 428

@@ -194,6 +194,11 @@ def frames(z):
     return fig
 
 
+SEMANTIC_BANDWIDTH = 0.28
+SEMANTIC_DENSITY_FLOOR = 0.02
+SEMANTIC_EFFECTIVE_PREFIXES = 5
+
+
 def semantic():
     rows = load("qwen_fields.json")["rows"]
     train = np.concatenate([r["prefix_xy"] for r in rows if r["split"] == "train"])
@@ -202,7 +207,7 @@ def semantic():
     values = np.concatenate([r["prefix_logodds"] for r in held])
     # Only reference families choose coordinates, plotting limits and bandwidth.
     lo, hi = np.min(train, axis=0), np.max(train, axis=0)
-    width = np.maximum(np.std(train, axis=0) * 0.28, 1e-8)
+    width = np.maximum(np.std(train, axis=0) * SEMANTIC_BANDWIDTH, 1e-8)
     x, y = [np.linspace(lo[j] - width[j], hi[j] + width[j], 100) for j in range(2)]
     kx = normal_kernel(x[:, None] - pts[:, 0], width[0])
     ky = normal_kernel(y[:, None] - pts[:, 1], width[1])
@@ -210,10 +215,12 @@ def semantic():
     weighted = np.einsum("is,s,js->ij", ky, values, kx) / len(pts)
     denom2 = np.einsum("is,js->ij", ky**2, kx**2)
     eff = (density * len(pts)) ** 2 / np.maximum(denom2, 1e-300)
-    mask = (density < 0.02 * density.max()) | (eff < 5)
+    mask = (density < SEMANTIC_DENSITY_FLOOR * density.max()) | (eff < SEMANTIC_EFFECTIVE_PREFIXES)
     score = np.ma.array(weighted / np.maximum(density, 1e-300), mask=mask)
     fig, ax = panels()
-    extent = (x.min(), x.max(), y.min(), y.max())
+    dx, dy = (x[1] - x[0]) / 2, (y[1] - y[0]) / 2
+    # imshow expects outside edges whereas the KDE and current use cell centers.
+    extent = (x[0] - dx, x[-1] + dx, y[0] - dy, y[-1] + dy)
     for i, data in enumerate((density, score)):
         opts = (
             {"cmap": "viridis"}
@@ -227,7 +234,7 @@ def semantic():
         fig.colorbar(
             im,
             ax=ax[i],
-            label=["Visits / area", "Mean log-odds (nats)"][i],
+            label=["Probability / chart area", "Mean log-odds (nats)"][i],
             shrink=0.82,
         )
         ax[i].set(xlabel="Bank-state PC1", ylabel="Bank-state PC2")
@@ -250,8 +257,8 @@ def semantic():
     curve = np.einsum("is,s->i", kx, values) / np.maximum(kx.sum(axis=1), 1e-300)
     right = ax[2].twinx()
     ax[2].fill_between(x, mass, color=TEAL, alpha=0.23)
-    ax[2].set_ylabel("Visits / length", color=TEAL)
-    line(right, x, np.where(mass > 0.02 * mass.max(), curve, np.nan), PLUM)
+    ax[2].set_ylabel("Probability / chart length", color=TEAL)
+    line(right, x, np.where(mass > SEMANTIC_DENSITY_FLOOR * mass.max(), curve, np.nan), PLUM)
     right.set_ylabel("Mean log-odds (nats)", color=PLUM)
     ax[2].set_xlabel("Bank-state PC1")
     title(ax[2], "C", "One-dimensional fields")

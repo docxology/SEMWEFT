@@ -12,7 +12,7 @@ import time
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULES = {"training", "training_summary", "qwen_fields", "synthetic", "qwen", "history", "niche", "atlas", "qualify"}
+MODULES = {"training", "training_summary", "depth_capture", "qwen_fields", "synthetic", "qwen", "history", "niche", "atlas", "qualify"}
 
 
 def digest(path):

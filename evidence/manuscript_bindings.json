@@ -1,0 +1,2131 @@
+{
+  "inputs": {
+    "data/depth_design.json": "98736656aad3a596ace581a7b3fc3c889642a64a2280fa56e11528442337c156",
+    "data/history.json": "a3c1d77eb94c06d63a728a950b60520063d0ec10a4f42fe6b60bb287f4ebd739",
+    "data/notation.json": "46d93cca971a682b9409b89fa3e32c58b9472a6d2267138b9a772d750999fcaf",
+    "data/seed_replication.toml": "eae094dc4e2dfd69f8aef04f9919c36227764ab119cbaf6f2ea8ee9a1d8ac882",
+    "data/seed_trace.toml": "6ed520552c733dcc368a838963a412dc8937a28d230000b61bb438b3a34f030b",
+    "data/uncertainty.toml": "f7223d735809ddd66d6416eec1e3fb50d9d1e60657d7799acff2be6a3248f4cb",
+    "evidence/depth_capture.json": "1d6b29de76b51db154104347bf1845f297d67546e4dfc8a7f021666ee71bc3fc",
+    "evidence/depth_observations.npz": "e2d182c069debacb0bb062fe4852fcd8734dc7553ceac22f4031d594183e0a5e",
+    "evidence/depth_results.json": "b14b6a9bc02d06c318530435e7aa365dda163a654c98b1658d4ae24f484c159e",
+    "evidence/field_decisions.json": "f744b14ad001c475cf3de9571a154201f60776f18b0a212f0b140fc44c70ec15",
+    "evidence/history_trajectory.json": "685840901992b0f1383cff41e7a180a716189fc84d4910fb515568f48be01de1",
+    "evidence/niche_files.json": "325bd0ef8ae8ea02965aef65b62b2b98f6bc1c5ae50849c93582b6e5f258ae31",
+    "evidence/niche_pairs.json": "c94dac0a947aeb1aee4b3d3c1d35cf5d66cbffb5fe32a1f9367c0d2574f142f2",
+    "evidence/prefix_profile.json": "66d48720955c47d750ed130ab9bef4e41752fbe7780cca4d85092ef6953bb59c",
+    "evidence/process_checks.json": "47eb8396fbc86ced54bbdba6e0be7e7d1eb0128bdd2aaa3d818bfd8af8252097",
+    "evidence/qwen_fields.json": "dc6ed9a5b1768f404f4cb4154f031644546c7084889435a957e4a1bb1a97d325",
+    "evidence/readout_audit.json": "3a0a1355e48a96b7d06a7ea4807ce2988c8dc774fdc8014af2a0a6747fa7c779",
+    "evidence/seed_depth.json": "7619079ebcc0e0f61f9114a3916248f5c1c56cbaf75945d24cce8fb3d1b1c5e5",
+    "evidence/seed_replication.json": "1f3bedffdf6c187695fd6e142c9002fbd3cf4b10f795fd09a1812efbfd3dea9e",
+    "evidence/synthetic_summary.json": "99ceac6503de032fbb557c7e20a2a2e19f53d760bb8a73a5c4364853d194de0a",
+    "evidence/training/ordinary-11.json": "761c3e2e4ecae8c6e66d47c95e936a20ef585a38aa1372e4e27f3dd499abe48a",
+    "evidence/training/summary.json": "fa764d38e1d38fc4f75b3f8604e65a5207575e819cbdbb90af49a909a7bf8cae",
+    "evidence/uncertainty.json": "10a060d33d185c647fc2adc69c15e4920764c9dd3e7eceeabc6613b6838b1b37"
+  },
+  "schema": 1,
+  "sources": {
+    "00_abstract.md": {
+      "source_sha256": "7c9e345ef0693c5c36f7f23654b9f2586a92ab8624365320c40e1a0f5690a181",
+      "uses": {
+        "DEPTH_CHART_N": 1,
+        "DEPTH_CONTRASTS": 1,
+        "DEPTH_CORRECTED": 1,
+        "DEPTH_FAMILIES": 1,
+        "DEPTH_FULL_N": 1,
+        "DEPTH_HARMED": 1,
+        "DEPTH_HELD_N": 1,
+        "DEPTH_N": 1,
+        "DEPTH_PRIMARY_H": 1,
+        "DEPTH_VECTORS": 1,
+        "DEPTH_WIDEST_H": 1,
+        "SEED_CHECKPOINTS": 1,
+        "SEED_FRESH_FITS": 1
+      }
+    },
+    "01_introduction.md": {
+      "source_sha256": "7d6a1ae03b29320fb164160cf5a0ee6a711fe191c400c6981d31d9b93876b0ab",
+      "uses": {}
+    },
+    "01z_direction.md": {
+      "source_sha256": "52b1f6776a06a2d19d82f2af65793ed52ad7578fe26957232414e5ae1dfbd1ed",
+      "uses": {}
+    },
+    "02_theory.md": {
+      "source_sha256": "f34239c7221b9e40d3ba4c76c549647ec4b6501e1657a6c94588c41d4dfdb50a",
+      "uses": {
+        "SYN_DIM": 1,
+        "SYN_H": 1,
+        "SYN_PROM": 1,
+        "SYN_RECON": 1,
+        "SYN_REPS": 1,
+        "SYN_ROWS": 1,
+        "SYN_SCALAR": 1,
+        "SYN_SEP": 1,
+        "SYN_TOL": 1,
+        "SYN_VERT": 1,
+        "SYN_W": 1
+      }
+    },
+    "02z_modes.md": {
+      "source_sha256": "778323748dfceefe51c972aec801e43e6161306d7f82bf81305790a9dbcd067b",
+      "uses": {}
+    },
+    "02zz_frames.md": {
+      "source_sha256": "1477d628f43fff583dee2045ff55ea06cf903f42802e9d30885f17b97b287844",
+      "uses": {}
+    },
+    "03_context.md": {
+      "source_sha256": "b11061a3bfdc6e544938e4548c0a58301b090ef0eb422ce4022b233fecf97acf",
+      "uses": {
+        "Q_ABS": 1,
+        "Q_BASE": 1,
+        "Q_BLOCKS": 1,
+        "Q_CHART": 1,
+        "Q_CODE_FAM": 1,
+        "Q_CODE_N": 2,
+        "Q_CODE_WINS": 1,
+        "Q_DIST": 1,
+        "Q_DOWN": 1,
+        "Q_ERROR": 1,
+        "Q_EXAMPLES_PER_SENSE": 1,
+        "Q_FAMILIES": 1,
+        "Q_FIBER": 1,
+        "Q_FINANCE": 1,
+        "Q_GEOGRAPHY": 1,
+        "Q_MASS": 1,
+        "Q_MODEL": 1,
+        "Q_NEAREST": 1,
+        "Q_NET": 1,
+        "Q_PAIRS": 1,
+        "Q_PROBE_WINS": 1,
+        "Q_PROSE_FAM": 1,
+        "Q_PROSE_N": 2,
+        "Q_PROSE_WINS": 1,
+        "Q_REV": 1,
+        "Q_R_ONE": 1,
+        "Q_R_TWO": 1,
+        "Q_SECOND_DIFF": 1,
+        "Q_SECOND_DIST": 1,
+        "Q_SECOND_FIBER": 1,
+        "Q_STEPS": 1,
+        "Q_TEST": 4,
+        "Q_TOKEN": 2,
+        "Q_TOKEN_CHARS": 1,
+        "Q_TOTAL": 2,
+        "Q_TRAIN": 1,
+        "Q_TRAIN_FAM": 1,
+        "Q_UP": 1,
+        "Q_WIDTH": 1,
+        "Q_WINS": 1
+      }
+    },
+    "03z_context.md": {
+      "source_sha256": "8f61d082469f897e66ef556c2967176573c7861fb8f555c0cba73d00add566b5",
+      "uses": {}
+    },
+    "04_training.md": {
+      "source_sha256": "09a5ebfc6ce1b2100a4320679437883ee1ac30d5a8942cbc89a5e50b90aee861",
+      "uses": {
+        "TR_ACC_CLASSIFIER": 1,
+        "TR_ACC_ORDINARY": 1,
+        "TR_ACC_SHUFFLED": 1,
+        "TR_ARMS": 2,
+        "TR_BATCH": 1,
+        "TR_BLOCKS": 1,
+        "TR_C": 3,
+        "TR_CAP": 1,
+        "TR_CI_CLASSIFIER": 1,
+        "TR_CI_SHUFFLED": 1,
+        "TR_CKPT": 1,
+        "TR_CL_MID": 1,
+        "TR_CPU_THREADS": 1,
+        "TR_CUE_N": 1,
+        "TR_DTYPE": 1,
+        "TR_EARLY": 1,
+        "TR_END": 2,
+        "TR_EVAL": 1,
+        "TR_FAM_TEST": 1,
+        "TR_FAM_TRAIN": 1,
+        "TR_FF": 1,
+        "TR_FIELD_EARLY": 1,
+        "TR_FIELD_END": 1,
+        "TR_F_MID": 1,
+        "TR_HEADS": 1,
+        "TR_KERNEL": 1,
+        "TR_LR": 1,
+        "TR_MID": 1,
+        "TR_M_CURVE": 1,
+        "TR_M_ORD": 1,
+        "TR_M_SHUF": 1,
+        "TR_M_TRAIN": 1,
+        "TR_N": 4,
+        "TR_OPT": 1,
+        "TR_PAIR_N": 1,
+        "TR_PARAMS": 1,
+        "TR_PER_CLASS": 1,
+        "TR_RESAMPLES": 1,
+        "TR_RUNS": 1,
+        "TR_SD": 1,
+        "TR_SEEDS": 1,
+        "TR_SHUF_MMD_IMPROVE": 1,
+        "TR_STEPS": 1,
+        "TR_TABLE": 1,
+        "TR_TARGETS": 1,
+        "TR_TEST": 1,
+        "TR_TRAIN": 1,
+        "TR_WD": 1,
+        "TR_WEIGHT": 2,
+        "TR_WIDTH": 2
+      }
+    },
+    "04z_intervention.md": {
+      "source_sha256": "e323ce83fbc49ebbb92a038025e2aaa0bb676a3e051b4174b8186ae317f21306",
+      "uses": {}
+    },
+    "05_code.md": {
+      "source_sha256": "3f0599332438a942bf1a3bba634d31a656b57d84820934718c782f618d854e72",
+      "uses": {
+        "EDIT_APPLY_DELTA": 1,
+        "EDIT_APPLY_FINAL": 1,
+        "EDIT_BOOT_DRAWS": 1,
+        "EDIT_CHANGED": 1,
+        "EDIT_CI": 1,
+        "EDIT_COUNT": 4,
+        "EDIT_FILES": 1,
+        "EDIT_HIGH": 1,
+        "EDIT_INITIAL": 1,
+        "EDIT_INPUTS": 1,
+        "EDIT_LOW": 1,
+        "EDIT_MEAN": 1,
+        "EDIT_MENU": 1,
+        "EDIT_REPLAY_MAX": 1,
+        "EDIT_ROWS": 1,
+        "EDIT_SUPPRESS_DELTA": 1,
+        "EDIT_SUPPRESS_FINAL": 1,
+        "EDIT_TARGET": 1,
+        "EDIT_TEST_N": 1,
+        "HIST_ANCHORS": 2,
+        "HIST_CAND": 1,
+        "HIST_CHANGE_DATE": 1,
+        "HIST_COMMON": 1,
+        "HIST_DEF": 1,
+        "HIST_EARLY_MAX": 1,
+        "HIST_END": 1,
+        "HIST_END_DATE": 1,
+        "HIST_EVENTS": 2,
+        "HIST_F": 1,
+        "HIST_FIRST": 1,
+        "HIST_INDEPENDENT_MAX": 1,
+        "HIST_K": 1,
+        "HIST_LAST": 1,
+        "HIST_LOOP": 1,
+        "HIST_MAX": 1,
+        "HIST_MIN": 1,
+        "HIST_P": 1,
+        "HIST_REPEAT": 1,
+        "HIST_START_DATE": 1,
+        "HIST_TOKEN": 1,
+        "HIST_UNIQUE": 1,
+        "Q_WIDTH": 1
+      }
+    },
+    "05z_codepaths.md": {
+      "source_sha256": "fb2682c7b2829c4ef02481557c3d83f4a099d57b043da966a5bdca10b7f340bc",
+      "uses": {}
+    },
+    "06_discussion.md": {
+      "source_sha256": "682d1dfc1a3640a0a76964b80a1683f3fa32d1b38a146548535581f34b9b750c",
+      "uses": {
+        "Q_MASS": 1,
+        "Q_PROBE_WINS": 1,
+        "Q_TEST": 1
+      }
+    },
+    "06a_uncertainty.md": {
+      "source_sha256": "d682ee528d8a9118c091276b8fe3683b57e558c35e3b458330f69fe0cef87cd7",
+      "uses": {
+        "EDIT_COUNT": 2,
+        "Q_FAMILY_TEST": 2,
+        "Q_TEST": 1,
+        "TR_ACC_ORDINARY": 1,
+        "TR_ACC_SHUFFLED": 1,
+        "TR_END": 1,
+        "TR_M_SHUF": 1,
+        "TR_N": 2,
+        "U_AREA1": 1,
+        "U_AREA2": 1,
+        "U_COARSE": 1,
+        "U_COMPS": 1,
+        "U_DOC1": 1,
+        "U_DOC2": 1,
+        "U_EDEL": 1,
+        "U_EDIT": 1,
+        "U_EEXT": 1,
+        "U_ESIGNS": 1,
+        "U_FAM_PROBE": 1,
+        "U_FAM_SIZE": 3,
+        "U_FDEL": 1,
+        "U_FGAP": 1,
+        "U_FIX_DIFF_N": 1,
+        "U_FLOOR": 1,
+        "U_GAIN": 1,
+        "U_GRID": 2,
+        "U_GRID_DEL": 1,
+        "U_GRID_N": 1,
+        "U_H": 1,
+        "U_LOSS": 1,
+        "U_MASS1": 1,
+        "U_MASS2": 1,
+        "U_NF": 1,
+        "U_NLL": 1,
+        "U_NP": 1,
+        "U_ODEL": 1,
+        "U_OP": 1,
+        "U_OTHERS": 1,
+        "U_PADDING": 1,
+        "U_PREFIX": 1,
+        "U_REPAIR": 1,
+        "U_RMS1": 1,
+        "U_RMS2": 1,
+        "U_SDEL": 1,
+        "U_SIGNS": 3,
+        "U_SMOOTH_TABLE": 1,
+        "U_SP": 1,
+        "U_WIDTHS": 1
+      }
+    },
+    "06b_readout.md": {
+      "source_sha256": "467d4235312a9e3eec71b63b2d829cb3fda9209d1d5951bca20143c988b2e882",
+      "uses": {
+        "Q_R_ONE": 1,
+        "Q_R_TWO": 1,
+        "Q_TEST": 2,
+        "Q_TRAIN": 1,
+        "R_ALIGN1": 1,
+        "R_ALIGN_ALL": 1,
+        "R_ERR": 1,
+        "R_FULL": 1,
+        "R_ORACLE": 1,
+        "R_PREFIX": 1,
+        "R_PREF_R2": 1,
+        "R_PT": 1,
+        "R_RANK": 1,
+        "R_RMSE": 1,
+        "R_VAR1": 1,
+        "R_VAR2": 1,
+        "U_PREFIX": 1
+      }
+    },
+    "06z_uncertainty_plate.md": {
+      "source_sha256": "2fdda0de2824fda810cdf073537a6baab7ccedf2bc27d0e72e6c0b0fd7f9db0f",
+      "uses": {}
+    },
+    "06zz_readout_plate.md": {
+      "source_sha256": "e6ccb9dde9fb850018eb405aa687fd58e7706e6151d67451b207c7071bb563b3",
+      "uses": {}
+    },
+    "07_ontology.md": {
+      "source_sha256": "c10bdb1271ca5516c6922b7537431d9a998e654f71101c553016d3a7fa7b122d",
+      "uses": {}
+    },
+    "08_depth.md": {
+      "source_sha256": "03d7ee544b33211c7e341f677e3f6d106025d7079c3f9306732c9279f08133cb",
+      "uses": {
+        "DEPTH_BOUND": 1,
+        "DEPTH_FAMILIES": 1,
+        "DEPTH_GRID": 1,
+        "DEPTH_MATCH_SD": 1,
+        "DEPTH_PRIMARY_H": 1,
+        "DEPTH_PROMINENCE_PC": 1,
+        "DEPTH_SEPARATION_SD": 1,
+        "DEPTH_TEST_FAMILIES": 1,
+        "DEPTH_TRAIN_FAMILIES": 1,
+        "DEPTH_VARIANTS": 1,
+        "JOINT_BELOW": 1,
+        "JOINT_CROSS": 1,
+        "JOINT_HIGH": 1,
+        "JOINT_LOW": 1,
+        "JOINT_N": 1,
+        "JOINT_OTHER_CELLS": 2,
+        "JOINT_OTHER_FLIPS": 1,
+        "JOINT_OTHER_N": 1,
+        "JOINT_STABLE_CELLS": 1,
+        "JOINT_STABLE_FLIPS": 1,
+        "JOINT_STABLE_N": 1,
+        "JOINT_TIES": 1
+      }
+    },
+    "08b_depth_results.md": {
+      "source_sha256": "8c676746cf44f85703bbd280d322b17e315524b8440af23baaa518deff12baa9",
+      "uses": {
+        "DEPTH_BANK_CHART_N": 1,
+        "DEPTH_BANK_FULL_N": 1,
+        "DEPTH_BANK_MID_DEL": 1,
+        "DEPTH_BANK_N": 2,
+        "DEPTH_BANK_PAIR": 1,
+        "DEPTH_BANK_R2": 1,
+        "DEPTH_BANK_RMSE": 1,
+        "DEPTH_BAT_CHART_N": 1,
+        "DEPTH_BAT_EXAMPLE_CHART": 1,
+        "DEPTH_BAT_EXAMPLE_FIBER": 1,
+        "DEPTH_BAT_EXAMPLE_FULL": 1,
+        "DEPTH_BAT_FULL_N": 1,
+        "DEPTH_BAT_N": 2,
+        "DEPTH_BAT_PAIR": 1,
+        "DEPTH_BAT_R2": 1,
+        "DEPTH_BAT_RMSE": 1,
+        "DEPTH_CHART_N": 1,
+        "DEPTH_CORRECTED": 1,
+        "DEPTH_CRANE_CHART_N": 1,
+        "DEPTH_CRANE_EXAMPLE_CHART": 1,
+        "DEPTH_CRANE_EXAMPLE_FIBER": 1,
+        "DEPTH_CRANE_EXAMPLE_FULL": 1,
+        "DEPTH_CRANE_FULL_N": 1,
+        "DEPTH_CRANE_N": 2,
+        "DEPTH_CRANE_PAIR": 1,
+        "DEPTH_CRANE_R2": 1,
+        "DEPTH_CRANE_RMSE": 1,
+        "DEPTH_CUE_ENERGY_HIGH": 1,
+        "DEPTH_CUE_ENERGY_LOW": 1,
+        "DEPTH_D14_PC": 1,
+        "DEPTH_D21_PC": 1,
+        "DEPTH_D28_PC": 1,
+        "DEPTH_DELETIONS_PASSED": 1,
+        "DEPTH_DELTA_PP": 1,
+        "DEPTH_EXTREME": 1,
+        "DEPTH_FINAL_GAP": 1,
+        "DEPTH_FLIPS": 1,
+        "DEPTH_FULL_N": 1,
+        "DEPTH_HARMED": 1,
+        "DEPTH_HELD_N": 1,
+        "DEPTH_LOO_HIGH": 1,
+        "DEPTH_LOO_LOW": 1,
+        "DEPTH_MID_H": 1,
+        "DEPTH_N_DELETIONS": 1,
+        "DEPTH_P": 1,
+        "DEPTH_PAIRMASS_PC": 1,
+        "DEPTH_PASSED_PRIMARY": 1,
+        "DEPTH_PERMS": 1,
+        "DEPTH_PITCH_CHART_N": 1,
+        "DEPTH_PITCH_FULL_N": 1,
+        "DEPTH_PITCH_N": 2,
+        "DEPTH_PITCH_PAIR": 1,
+        "DEPTH_PITCH_R2": 1,
+        "DEPTH_PITCH_RMSE": 1,
+        "DEPTH_PRIMARY": 1,
+        "DEPTH_PRIMARY_H": 1,
+        "DEPTH_TEST_FAMILIES": 1,
+        "DEPTH_WIDEST_H": 1,
+        "DEPTH_WIDEST_SINGLE": 1
+      }
+    },
+    "08c_training_replication.md": {
+      "source_sha256": "711ec0ea7cd2d4dcf63e0fc8f5799d81eb9749501fe21eb45b9f449f2c3e1950",
+      "uses": {
+        "SEED_ARMS": 1,
+        "SEED_BOOT_DRAWS": 1,
+        "SEED_CHART_WIDTH": 1,
+        "SEED_CHECKPOINTS": 2,
+        "SEED_CI_LEVEL": 1,
+        "SEED_DEPTH_LEVELS": 1,
+        "SEED_DEPTH_SLICES": 1,
+        "SEED_ENDPOINT": 1,
+        "SEED_FRESH_FITS": 1,
+        "SEED_FRESH_N": 2,
+        "SEED_FRESH_ORDINARY_CI_HI": 1,
+        "SEED_FRESH_ORDINARY_CI_LO": 1,
+        "SEED_FRESH_ORDINARY_HOLM": 1,
+        "SEED_FRESH_ORDINARY_MMD": 1,
+        "SEED_FRESH_ORDINARY_MMD_NEG": 1,
+        "SEED_FRESH_ORDINARY_NEG": 1,
+        "SEED_FRESH_ORDINARY_POS": 1,
+        "SEED_FRESH_ORDINARY_PP": 1,
+        "SEED_FRESH_ORDINARY_SIGN_DEN": 1,
+        "SEED_FRESH_ORDINARY_SIGN_NUM": 1,
+        "SEED_FRESH_ORDINARY_ZERO": 1,
+        "SEED_FRESH_SHUFFLED_CI_HI": 1,
+        "SEED_FRESH_SHUFFLED_CI_LO": 1,
+        "SEED_FRESH_SHUFFLED_HOLM": 1,
+        "SEED_FRESH_SHUFFLED_MMD": 1,
+        "SEED_FRESH_SHUFFLED_MMD_NEG": 1,
+        "SEED_FRESH_SHUFFLED_PP": 1,
+        "SEED_FRESH_SHUFFLED_SIGN_DEN": 1,
+        "SEED_FRESH_SHUFFLED_SIGN_NUM": 1,
+        "SEED_ORIGINAL_N": 1,
+        "SEED_ORIGINAL_ORDINARY_PP": 1,
+        "SEED_ORIGINAL_SHUFFLED_PP": 1,
+        "SEED_POOLED_N": 1,
+        "SEED_POOLED_ORDINARY_PP": 1,
+        "SEED_POOLED_SHUFFLED_PP": 1,
+        "SEED_PRIMARY_ALPHA": 1,
+        "SEED_PRIMARY_N": 1,
+        "SEED_SPLIT_CHECKS": 1,
+        "SEED_TRACE_EMBED_MMD": 1,
+        "SEED_TRACE_EMBED_REVERSE": 1,
+        "SEED_TRACE_EMBED_RMS": 1,
+        "SEED_TRACE_FINAL_MMD": 1,
+        "SEED_TRACE_FINAL_REVERSE": 2,
+        "SEED_TRACE_FINAL_RMS": 1,
+        "SEED_TRACE_FIRST_MMD": 1,
+        "SEED_TRACE_FIRST_REVERSE": 1,
+        "SEED_TRACE_FIRST_RMS": 1,
+        "SEED_TRACE_TEST": 1,
+        "SEED_TRACE_TRAIN": 1
+      }
+    },
+    "08z_depth.md": {
+      "source_sha256": "fe3bec9ff67b10121635fc7e946a384635d84ac9ae9a0f99bb5f8084c71f746b",
+      "uses": {}
+    },
+    "08zz_modes.md": {
+      "source_sha256": "c405e6777a7ce010d200222b75cf2ca3f5e1724a6ac04e2053b32b4db9465eda",
+      "uses": {}
+    },
+    "08zzz_seeds.md": {
+      "source_sha256": "dc8d321d9c063c577a60c4b2727a2e6555a039b21009b105542023cf2761dbdf",
+      "uses": {}
+    },
+    "99_references.md": {
+      "source_sha256": "20f4a91ee979db68b8c62777d4518e3a6bd40994562308aa12f827ba621567a0",
+      "uses": {}
+    },
+    "preamble.md": {
+      "source_sha256": "5dc19ddd3682d2737b5d8dc8e825a3ddd3092a7bf5390b6a609561ef51355a49",
+      "uses": {}
+    }
+  },
+  "values": {
+    "DEPTH_BANK_CHART_N": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "32"
+    },
+    "DEPTH_BANK_FULL_N": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "29"
+    },
+    "DEPTH_BANK_MID_DEL": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "5"
+    },
+    "DEPTH_BANK_N": {
+      "provider": "depth",
+      "uses": 2,
+      "value": "32"
+    },
+    "DEPTH_BANK_PAIR": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "finance / geography"
+    },
+    "DEPTH_BANK_R2": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "0.882"
+    },
+    "DEPTH_BANK_RMSE": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "1.13"
+    },
+    "DEPTH_BAT_CHART_N": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "28"
+    },
+    "DEPTH_BAT_EXAMPLE_CHART": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "+0.21"
+    },
+    "DEPTH_BAT_EXAMPLE_FIBER": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "-2.57"
+    },
+    "DEPTH_BAT_EXAMPLE_FULL": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "-2.36"
+    },
+    "DEPTH_BAT_FULL_N": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "31"
+    },
+    "DEPTH_BAT_N": {
+      "provider": "depth",
+      "uses": 2,
+      "value": "32"
+    },
+    "DEPTH_BAT_PAIR": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "animal / sport"
+    },
+    "DEPTH_BAT_R2": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "0.820"
+    },
+    "DEPTH_BAT_RMSE": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "1.09"
+    },
+    "DEPTH_BOUND": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "5"
+    },
+    "DEPTH_CHART_N": {
+      "provider": "depth",
+      "uses": 2,
+      "value": "122"
+    },
+    "DEPTH_CONTRASTS": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "4"
+    },
+    "DEPTH_CORRECTED": {
+      "provider": "depth",
+      "uses": 2,
+      "value": "4"
+    },
+    "DEPTH_CRANE_CHART_N": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "31"
+    },
+    "DEPTH_CRANE_EXAMPLE_CHART": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "-0.31"
+    },
+    "DEPTH_CRANE_EXAMPLE_FIBER": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "+2.12"
+    },
+    "DEPTH_CRANE_EXAMPLE_FULL": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "+1.81"
+    },
+    "DEPTH_CRANE_FULL_N": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "27"
+    },
+    "DEPTH_CRANE_N": {
+      "provider": "depth",
+      "uses": 2,
+      "value": "32"
+    },
+    "DEPTH_CRANE_PAIR": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "bird / machine"
+    },
+    "DEPTH_CRANE_R2": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "0.871"
+    },
+    "DEPTH_CRANE_RMSE": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "1.05"
+    },
+    "DEPTH_CUE_ENERGY_HIGH": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "1.35"
+    },
+    "DEPTH_CUE_ENERGY_LOW": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "0.38"
+    },
+    "DEPTH_D14_PC": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "46.1"
+    },
+    "DEPTH_D21_PC": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "65.6"
+    },
+    "DEPTH_D28_PC": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "93.0"
+    },
+    "DEPTH_DELETIONS_PASSED": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "32"
+    },
+    "DEPTH_DELTA_PP": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "-2.34"
+    },
+    "DEPTH_EXTREME": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "116"
+    },
+    "DEPTH_FAMILIES": {
+      "provider": "depth",
+      "uses": 2,
+      "value": "16"
+    },
+    "DEPTH_FINAL_GAP": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "0.00000307"
+    },
+    "DEPTH_FLIPS": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "11"
+    },
+    "DEPTH_FULL_N": {
+      "provider": "depth",
+      "uses": 2,
+      "value": "119"
+    },
+    "DEPTH_GRID": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "401"
+    },
+    "DEPTH_HARMED": {
+      "provider": "depth",
+      "uses": 2,
+      "value": "7"
+    },
+    "DEPTH_HELD_N": {
+      "provider": "depth",
+      "uses": 2,
+      "value": "128"
+    },
+    "DEPTH_LOO_HIGH": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "-1.79"
+    },
+    "DEPTH_LOO_LOW": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "-3.57"
+    },
+    "DEPTH_MATCH_SD": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "0.65"
+    },
+    "DEPTH_MID_H": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "0.70"
+    },
+    "DEPTH_N": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "256"
+    },
+    "DEPTH_N_DELETIONS": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "32"
+    },
+    "DEPTH_P": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "0.453"
+    },
+    "DEPTH_PAIRMASS_PC": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "5.08"
+    },
+    "DEPTH_PASSED_PRIMARY": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "4"
+    },
+    "DEPTH_PERMS": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "256"
+    },
+    "DEPTH_PITCH_CHART_N": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "31"
+    },
+    "DEPTH_PITCH_FULL_N": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "32"
+    },
+    "DEPTH_PITCH_N": {
+      "provider": "depth",
+      "uses": 2,
+      "value": "32"
+    },
+    "DEPTH_PITCH_PAIR": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "music / baseball"
+    },
+    "DEPTH_PITCH_R2": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "0.874"
+    },
+    "DEPTH_PITCH_RMSE": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "1.25"
+    },
+    "DEPTH_PRIMARY": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "28"
+    },
+    "DEPTH_PRIMARY_H": {
+      "provider": "depth",
+      "uses": 3,
+      "value": "0.35"
+    },
+    "DEPTH_PROMINENCE_PC": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "6"
+    },
+    "DEPTH_SEPARATION_SD": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "0.50"
+    },
+    "DEPTH_TEST_FAMILIES": {
+      "provider": "depth",
+      "uses": 2,
+      "value": "8"
+    },
+    "DEPTH_TRAIN_FAMILIES": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "8"
+    },
+    "DEPTH_VARIANTS": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "2"
+    },
+    "DEPTH_VECTORS": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "181,656"
+    },
+    "DEPTH_WIDEST_H": {
+      "provider": "depth",
+      "uses": 2,
+      "value": "1.10"
+    },
+    "DEPTH_WIDEST_SINGLE": {
+      "provider": "depth",
+      "uses": 1,
+      "value": "4"
+    },
+    "EDIT_APPLY_DELTA": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0"
+    },
+    "EDIT_APPLY_FINAL": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "3n+5"
+    },
+    "EDIT_BOOT_DRAWS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "5,000"
+    },
+    "EDIT_CHANGED": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "1"
+    },
+    "EDIT_CI": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "-0.026, 0.126"
+    },
+    "EDIT_COUNT": {
+      "provider": "historical",
+      "uses": 6,
+      "value": "12"
+    },
+    "EDIT_FILES": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "60"
+    },
+    "EDIT_HIGH": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "2"
+    },
+    "EDIT_INITIAL": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "3n+4"
+    },
+    "EDIT_INPUTS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "-4, 1, 3, 7"
+    },
+    "EDIT_LOW": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "-2"
+    },
+    "EDIT_MEAN": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "+0.044"
+    },
+    "EDIT_MENU": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "5"
+    },
+    "EDIT_REPLAY_MAX": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0"
+    },
+    "EDIT_ROWS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "| Apply the selected edit | 2 | 12 |\n| Suppress the selected edit | 3 | 12 |\n| Scripted increment | 1 | 12 |\n| Scripted decrement | 3 | 12 |\n| Independent replay of apply | 2 | 12 |"
+    },
+    "EDIT_SUPPRESS_DELTA": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "+1"
+    },
+    "EDIT_SUPPRESS_FINAL": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "3n+5"
+    },
+    "EDIT_TARGET": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "3n+3"
+    },
+    "EDIT_TEST_N": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "4"
+    },
+    "HIST_ANCHORS": {
+      "provider": "historical",
+      "uses": 2,
+      "value": "29"
+    },
+    "HIST_CAND": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "221"
+    },
+    "HIST_CHANGE_DATE": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "May 28"
+    },
+    "HIST_COMMON": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "163"
+    },
+    "HIST_DEF": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "13.76"
+    },
+    "HIST_EARLY_MAX": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0"
+    },
+    "HIST_END": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "41.17"
+    },
+    "HIST_END_DATE": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "November 10, 2026"
+    },
+    "HIST_EVENTS": {
+      "provider": "historical",
+      "uses": 2,
+      "value": "12"
+    },
+    "HIST_F": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "41.00"
+    },
+    "HIST_FIRST": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "444e607e"
+    },
+    "HIST_INDEPENDENT_MAX": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0"
+    },
+    "HIST_K": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "8"
+    },
+    "HIST_LAST": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "ad0157b9"
+    },
+    "HIST_LOOP": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "12.94"
+    },
+    "HIST_MAX": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "859"
+    },
+    "HIST_MIN": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "523"
+    },
+    "HIST_P": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "3.68"
+    },
+    "HIST_REPEAT": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "5"
+    },
+    "HIST_START_DATE": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "April 13, 2026"
+    },
+    "HIST_TOKEN": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "2390"
+    },
+    "HIST_UNIQUE": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "7"
+    },
+    "JOINT_BELOW": {
+      "provider": "joint",
+      "uses": 1,
+      "value": "101"
+    },
+    "JOINT_CROSS": {
+      "provider": "joint",
+      "uses": 1,
+      "value": "11"
+    },
+    "JOINT_HIGH": {
+      "provider": "joint",
+      "uses": 1,
+      "value": "3"
+    },
+    "JOINT_LOW": {
+      "provider": "joint",
+      "uses": 1,
+      "value": "1"
+    },
+    "JOINT_N": {
+      "provider": "joint",
+      "uses": 1,
+      "value": "128"
+    },
+    "JOINT_OTHER_CELLS": {
+      "provider": "joint",
+      "uses": 2,
+      "value": "8"
+    },
+    "JOINT_OTHER_FLIPS": {
+      "provider": "joint",
+      "uses": 1,
+      "value": "3"
+    },
+    "JOINT_OTHER_N": {
+      "provider": "joint",
+      "uses": 1,
+      "value": "256"
+    },
+    "JOINT_STABLE_CELLS": {
+      "provider": "joint",
+      "uses": 1,
+      "value": "104"
+    },
+    "JOINT_STABLE_FLIPS": {
+      "provider": "joint",
+      "uses": 1,
+      "value": "363"
+    },
+    "JOINT_STABLE_N": {
+      "provider": "joint",
+      "uses": 1,
+      "value": "3328"
+    },
+    "JOINT_TIES": {
+      "provider": "joint",
+      "uses": 1,
+      "value": "0"
+    },
+    "Q_ABS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0.837"
+    },
+    "Q_BASE": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "+3.22"
+    },
+    "Q_BLOCKS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "28"
+    },
+    "Q_CHART": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "-1.57"
+    },
+    "Q_CODE_FAM": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "2"
+    },
+    "Q_CODE_N": {
+      "provider": "historical",
+      "uses": 2,
+      "value": "8"
+    },
+    "Q_CODE_WINS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "4"
+    },
+    "Q_DIST": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "15.22"
+    },
+    "Q_DOWN": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "34"
+    },
+    "Q_ERROR": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0.00000147"
+    },
+    "Q_EXAMPLES_PER_SENSE": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "2"
+    },
+    "Q_FAMILIES": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "8"
+    },
+    "Q_FAMILY_TEST": {
+      "provider": "historical",
+      "uses": 2,
+      "value": "4"
+    },
+    "Q_FIBER": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "+2.54"
+    },
+    "Q_FINANCE": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "+6.62"
+    },
+    "Q_GEOGRAPHY": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "+4.19"
+    },
+    "Q_MASS": {
+      "provider": "historical",
+      "uses": 2,
+      "value": "0.0010"
+    },
+    "Q_MODEL": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "Qwen/Qwen3-0.6B"
+    },
+    "Q_NEAREST": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0.07"
+    },
+    "Q_NET": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "-6"
+    },
+    "Q_PAIRS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "120"
+    },
+    "Q_PROBE_WINS": {
+      "provider": "historical",
+      "uses": 2,
+      "value": "16"
+    },
+    "Q_PROSE_FAM": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "2"
+    },
+    "Q_PROSE_N": {
+      "provider": "historical",
+      "uses": 2,
+      "value": "8"
+    },
+    "Q_PROSE_WINS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "5"
+    },
+    "Q_REV": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "c1899de"
+    },
+    "Q_R_ONE": {
+      "provider": "historical",
+      "uses": 2,
+      "value": "0.821"
+    },
+    "Q_R_TWO": {
+      "provider": "historical",
+      "uses": 2,
+      "value": "0.773"
+    },
+    "Q_SECOND_DIFF": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "1.49"
+    },
+    "Q_SECOND_DIST": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "1.97"
+    },
+    "Q_SECOND_FIBER": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "1.69"
+    },
+    "Q_STEPS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "412"
+    },
+    "Q_TEST": {
+      "provider": "historical",
+      "uses": 8,
+      "value": "16"
+    },
+    "Q_TOKEN": {
+      "provider": "historical",
+      "uses": 2,
+      "value": "6073"
+    },
+    "Q_TOKEN_CHARS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "5"
+    },
+    "Q_TOTAL": {
+      "provider": "historical",
+      "uses": 2,
+      "value": "32"
+    },
+    "Q_TRAIN": {
+      "provider": "historical",
+      "uses": 2,
+      "value": "16"
+    },
+    "Q_TRAIN_FAM": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "4"
+    },
+    "Q_UP": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "28"
+    },
+    "Q_WIDTH": {
+      "provider": "historical",
+      "uses": 2,
+      "value": "1,024"
+    },
+    "Q_WINS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "9"
+    },
+    "R_ALIGN1": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "2.29"
+    },
+    "R_ALIGN_ALL": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "4.38"
+    },
+    "R_ERR": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0.000023"
+    },
+    "R_FULL": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0.750"
+    },
+    "R_ORACLE": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0.60"
+    },
+    "R_PREFIX": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "831"
+    },
+    "R_PREF_R2": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "-0.039"
+    },
+    "R_PT": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "403"
+    },
+    "R_RANK": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "15"
+    },
+    "R_RMSE": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0.00000064"
+    },
+    "R_VAR1": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "20.19"
+    },
+    "R_VAR2": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "34.79"
+    },
+    "SEED_ARMS": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "4"
+    },
+    "SEED_BOOT_DRAWS": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "20,000"
+    },
+    "SEED_CHART_WIDTH": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "2"
+    },
+    "SEED_CHECKPOINTS": {
+      "provider": "replication",
+      "uses": 3,
+      "value": "140"
+    },
+    "SEED_CI_LEVEL": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "95"
+    },
+    "SEED_DEPTH_LEVELS": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "3"
+    },
+    "SEED_DEPTH_SLICES": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "420"
+    },
+    "SEED_ENDPOINT": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "1,024"
+    },
+    "SEED_FRESH_FITS": {
+      "provider": "replication",
+      "uses": 2,
+      "value": "28"
+    },
+    "SEED_FRESH_N": {
+      "provider": "replication",
+      "uses": 2,
+      "value": "7"
+    },
+    "SEED_FRESH_ORDINARY_CI_HI": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "+18.75"
+    },
+    "SEED_FRESH_ORDINARY_CI_LO": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "-10.94"
+    },
+    "SEED_FRESH_ORDINARY_HOLM": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "1.00"
+    },
+    "SEED_FRESH_ORDINARY_MMD": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "-0.808"
+    },
+    "SEED_FRESH_ORDINARY_MMD_NEG": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "7"
+    },
+    "SEED_FRESH_ORDINARY_NEG": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "1"
+    },
+    "SEED_FRESH_ORDINARY_POS": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "5"
+    },
+    "SEED_FRESH_ORDINARY_PP": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "+4.91"
+    },
+    "SEED_FRESH_ORDINARY_SIGN_DEN": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "128"
+    },
+    "SEED_FRESH_ORDINARY_SIGN_NUM": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "72"
+    },
+    "SEED_FRESH_ORDINARY_ZERO": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "1"
+    },
+    "SEED_FRESH_SHUFFLED_CI_HI": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "+12.28"
+    },
+    "SEED_FRESH_SHUFFLED_CI_LO": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "-6.92"
+    },
+    "SEED_FRESH_SHUFFLED_HOLM": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "1.00"
+    },
+    "SEED_FRESH_SHUFFLED_MMD": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "-0.626"
+    },
+    "SEED_FRESH_SHUFFLED_MMD_NEG": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "7"
+    },
+    "SEED_FRESH_SHUFFLED_PP": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "+3.35"
+    },
+    "SEED_FRESH_SHUFFLED_SIGN_DEN": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "128"
+    },
+    "SEED_FRESH_SHUFFLED_SIGN_NUM": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "74"
+    },
+    "SEED_ORIGINAL_N": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "5"
+    },
+    "SEED_ORIGINAL_ORDINARY_PP": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "+16.25"
+    },
+    "SEED_ORIGINAL_SHUFFLED_PP": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "+2.50"
+    },
+    "SEED_POOLED_N": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "12"
+    },
+    "SEED_POOLED_ORDINARY_PP": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "+9.64"
+    },
+    "SEED_POOLED_SHUFFLED_PP": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "+2.99"
+    },
+    "SEED_PRIMARY_ALPHA": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "0.05"
+    },
+    "SEED_PRIMARY_N": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "2"
+    },
+    "SEED_SPLIT_CHECKS": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "280"
+    },
+    "SEED_TRACE_EMBED_MMD": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "1.045"
+    },
+    "SEED_TRACE_EMBED_REVERSE": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "28.6"
+    },
+    "SEED_TRACE_EMBED_RMS": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "0.971"
+    },
+    "SEED_TRACE_FINAL_MMD": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "0.354"
+    },
+    "SEED_TRACE_FINAL_REVERSE": {
+      "provider": "replication",
+      "uses": 2,
+      "value": "40.4"
+    },
+    "SEED_TRACE_FINAL_RMS": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "5.227"
+    },
+    "SEED_TRACE_FIRST_MMD": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "1.009"
+    },
+    "SEED_TRACE_FIRST_REVERSE": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "22.1"
+    },
+    "SEED_TRACE_FIRST_RMS": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "1.142"
+    },
+    "SEED_TRACE_TEST": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "64"
+    },
+    "SEED_TRACE_TRAIN": {
+      "provider": "replication",
+      "uses": 1,
+      "value": "96"
+    },
+    "SYN_DIM": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "4"
+    },
+    "SYN_H": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0.5"
+    },
+    "SYN_PROM": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0.005"
+    },
+    "SYN_RECON": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "2.22\\times10^{-16}"
+    },
+    "SYN_REPS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "64"
+    },
+    "SYN_ROWS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "| 64 | 29/64 | 0.34–0.57 | 46 | 0.40 |\n| 128 | 45/64 | 0.58–0.80 | 59 | 0.38 |\n| 256 | 44/64 | 0.57–0.79 | 58 | 0.35 |\n| 512 | 56/64 | 0.77–0.94 | 59 | 0.22 |\n| 1024 | 61/64 | 0.87–0.98 | 63 | 0.16 |"
+    },
+    "SYN_SCALAR": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "2.22\\times10^{-16}"
+    },
+    "SYN_SEP": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "5"
+    },
+    "SYN_TOL": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0.6"
+    },
+    "SYN_VERT": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "361"
+    },
+    "SYN_W": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0.06"
+    },
+    "TR_ACC_CLASSIFIER": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "8.44"
+    },
+    "TR_ACC_ORDINARY": {
+      "provider": "historical",
+      "uses": 2,
+      "value": "16.25"
+    },
+    "TR_ACC_SHUFFLED": {
+      "provider": "historical",
+      "uses": 2,
+      "value": "2.50"
+    },
+    "TR_ARMS": {
+      "provider": "historical",
+      "uses": 2,
+      "value": "4"
+    },
+    "TR_BATCH": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "16"
+    },
+    "TR_BLOCKS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "2"
+    },
+    "TR_C": {
+      "provider": "historical",
+      "uses": 3,
+      "value": "4"
+    },
+    "TR_CAP": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "1"
+    },
+    "TR_CI_CLASSIFIER": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "-7.81, 26.56"
+    },
+    "TR_CI_SHUFFLED": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "-11.88, 12.19"
+    },
+    "TR_CKPT": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "100"
+    },
+    "TR_CL_MID": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "73.8"
+    },
+    "TR_CPU_THREADS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "1"
+    },
+    "TR_CUE_N": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "4"
+    },
+    "TR_DTYPE": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "float32"
+    },
+    "TR_EARLY": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "32"
+    },
+    "TR_END": {
+      "provider": "historical",
+      "uses": 3,
+      "value": "1,024"
+    },
+    "TR_EVAL": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "200"
+    },
+    "TR_FAM_TEST": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "4"
+    },
+    "TR_FAM_TRAIN": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "6"
+    },
+    "TR_FF": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "256"
+    },
+    "TR_FIELD_EARLY": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "1.814"
+    },
+    "TR_FIELD_END": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "2.455"
+    },
+    "TR_F_MID": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "64.4"
+    },
+    "TR_HEADS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "4"
+    },
+    "TR_KERNEL": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "1"
+    },
+    "TR_LR": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0.0008"
+    },
+    "TR_MID": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "128"
+    },
+    "TR_M_CURVE": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "1.1563, 0.8162, 0.7216, 0.4869, 0.4644"
+    },
+    "TR_M_ORD": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0.661"
+    },
+    "TR_M_SHUF": {
+      "provider": "historical",
+      "uses": 2,
+      "value": "0.316"
+    },
+    "TR_M_TRAIN": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0.0200"
+    },
+    "TR_N": {
+      "provider": "historical",
+      "uses": 6,
+      "value": "5"
+    },
+    "TR_OPT": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "AdamW"
+    },
+    "TR_PAIR_N": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "16"
+    },
+    "TR_PARAMS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "281,656"
+    },
+    "TR_PER_CLASS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "4"
+    },
+    "TR_RESAMPLES": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "3,125"
+    },
+    "TR_RUNS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "20"
+    },
+    "TR_SD": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0.35"
+    },
+    "TR_SEEDS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "11, 23, 37, 53, 71"
+    },
+    "TR_SHUF_MMD_IMPROVE": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "4"
+    },
+    "TR_STEPS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0, 32, 128, 512, 1024"
+    },
+    "TR_TABLE": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "| Ordinary next-token | 1.1250 | 65.6% | 2.4380 |\n| Classifier auxiliary | 1.1114 | 73.4% | 2.3936 |\n| Shuffled field | 0.7803 | 79.4% | 2.3815 |\n| Class-aligned field | 0.4644 | 81.9% | 2.4549 |"
+    },
+    "TR_TARGETS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "(-1.5, -1.5), (-1.5, 1.5), (1.5, -1.5), (1.5, 1.5)"
+    },
+    "TR_TEST": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "64"
+    },
+    "TR_TRAIN": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "96"
+    },
+    "TR_WD": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0.01"
+    },
+    "TR_WEIGHT": {
+      "provider": "historical",
+      "uses": 2,
+      "value": "0.5"
+    },
+    "TR_WIDTH": {
+      "provider": "historical",
+      "uses": 2,
+      "value": "128"
+    },
+    "U_AREA1": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "67.9"
+    },
+    "U_AREA2": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "13.0"
+    },
+    "U_COARSE": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "41"
+    },
+    "U_COMPS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "12"
+    },
+    "U_DOC1": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "1.048"
+    },
+    "U_DOC2": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "1.462"
+    },
+    "U_EDEL": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "+0.0165 to +0.0585"
+    },
+    "U_EDIT": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "+0.0442"
+    },
+    "U_EEXT": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "1,282"
+    },
+    "U_ESIGNS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "4,096"
+    },
+    "U_FAM_PROBE": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "4"
+    },
+    "U_FAM_SIZE": {
+      "provider": "historical",
+      "uses": 3,
+      "value": "4"
+    },
+    "U_FDEL": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "41.67 to 50.00"
+    },
+    "U_FGAP": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "43.75"
+    },
+    "U_FIX_DIFF_N": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "-1"
+    },
+    "U_FLOOR": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "2"
+    },
+    "U_GAIN": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "2"
+    },
+    "U_GRID": {
+      "provider": "historical",
+      "uses": 2,
+      "value": "81"
+    },
+    "U_GRID_DEL": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0.27"
+    },
+    "U_GRID_N": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "2"
+    },
+    "U_H": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0.28"
+    },
+    "U_LOSS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "3"
+    },
+    "U_MASS1": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "98.9"
+    },
+    "U_MASS2": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "89.5"
+    },
+    "U_NF": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "2"
+    },
+    "U_NLL": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0.073"
+    },
+    "U_NP": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "5"
+    },
+    "U_ODEL": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "13.67 to 22.27"
+    },
+    "U_OP": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "4"
+    },
+    "U_OTHERS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "2"
+    },
+    "U_PADDING": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0.28"
+    },
+    "U_PREFIX": {
+      "provider": "historical",
+      "uses": 2,
+      "value": "428"
+    },
+    "U_REPAIR": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "3"
+    },
+    "U_RMS1": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0.291"
+    },
+    "U_RMS2": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0.401"
+    },
+    "U_SDEL": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "-0.78 to 9.38"
+    },
+    "U_SIGNS": {
+      "provider": "historical",
+      "uses": 3,
+      "value": "32"
+    },
+    "U_SMOOTH_TABLE": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "| 0.14 | 6.1% | 75.3% | 0.468 |\n| 0.28 | 13.0% | 89.5% | 0.401 |\n| 0.56 | 24.5% | 95.4% | 0.323 |"
+    },
+    "U_SP": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "24"
+    },
+    "U_WIDTHS": {
+      "provider": "historical",
+      "uses": 1,
+      "value": "0.14, 0.28, 0.56"
+    }
+  }
+}

@@ -618,9 +618,9 @@ mjx-container[display="true"] {
 
 </style>
 <script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
-</head>
+<style id="semweft-edition-layout">body{font-size:15px;max-width:52em;padding:1.4rem 22px;line-height:1.43}nav[data-edition-navigation]{display:flex;align-items:baseline;gap:.75em;flex-wrap:wrap}figure img{max-width:100%;height:auto} table{font-variant-numeric:tabular-nums}@media(max-width:600px){body{padding:1rem .8rem} table{display:block;overflow-x:auto} span.math.display{display:block;overflow-x:auto}}</style></head>
 <body>
-<nav aria-label="Edition navigation" data-edition-navigation="true"><details><summary>Read by section</summary><ol><li><a href="manuscript__00_abstract.html">1 Abstract</a></li><li><a href="manuscript__01_introduction.html">2 What a semantic map can recover</a></li><li><a href="manuscript__01z_direction.html">2.1 Reading a trajectory in both directions</a></li><li><a href="manuscript__02_theory.html">3 From an ordered process to a semantic field</a></li><li><a href="manuscript__02z_modes.html">3.4 When a rare mode survives</a></li><li><a href="manuscript__02zz_frames.html">3.5 Which geometric measurements survive a frame change</a></li><li><a href="manuscript__03_context.html">4 A single token in two semantic neighborhoods</a></li><li><a href="manuscript__03z_context.html">4.3 Occupation and semantic intensity in real prefixes</a></li><li><a href="manuscript__04_training.html">5 Teaching a decoder a fixed semantic chart</a></li><li><a href="manuscript__04z_intervention.html">5.3 Field shaping across training</a></li><li><a href="manuscript__05_code.html">6 Changing the code that a model subsequently reads</a></li><li><a href="manuscript__05z_codepaths.html">6.3 Edited environments and historical code</a></li><li><a href="manuscript__06_discussion.html">7 What the experiments identify</a></li><li><a href="manuscript__06a_uncertainty.html">7.1 How many observations support a comparison?</a></li><li><a href="manuscript__06b_readout.html">7.2 A chart for one named decision</a></li><li><a href="manuscript__06z_uncertainty_plate.html">7.3 Sampling units and field sensitivity</a></li><li><a href="manuscript__06zz_readout_plate.html">7.4 Which variance preserves the decoder?</a></li><li><a href="manuscript__07_ontology.html">8 Ontology and units</a></li><li><a href="manuscript__99_references.html">9 References</a></li></ol></details><a href="atlas/index.html">Explore the measurements</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
+<nav aria-label="Edition navigation" data-edition-navigation="true"><details><summary>Read by section</summary><ol><li><a href="manuscript__00_abstract.html">1 Abstract</a></li><li><a href="manuscript__01_introduction.html">2 What a semantic map can recover</a></li><li><a href="manuscript__01z_direction.html">2.1 Reading a trajectory in both directions</a></li><li><a href="manuscript__02_theory.html">3 From an ordered process to a semantic field</a></li><li><a href="manuscript__02z_modes.html">3.4 When a rare mode survives</a></li><li><a href="manuscript__02zz_frames.html">3.5 Which geometric measurements survive a frame change</a></li><li><a href="manuscript__03_context.html">4 A single token in two semantic neighborhoods</a></li><li><a href="manuscript__03z_context.html">4.3 Occupation and semantic intensity in real prefixes</a></li><li><a href="manuscript__04_training.html">5 Teaching a decoder a fixed semantic chart</a></li><li><a href="manuscript__04z_intervention.html">5.3 Field shaping across training</a></li><li><a href="manuscript__05_code.html">6 Changing the code that a model subsequently reads</a></li><li><a href="manuscript__05z_codepaths.html">6.3 Edited environments and historical code</a></li><li><a href="manuscript__06_discussion.html">7 What the experiments identify</a></li><li><a href="manuscript__06a_uncertainty.html">7.1 How many observations support a comparison?</a></li><li><a href="manuscript__06b_readout.html">7.2 A chart for one named decision</a></li><li><a href="manuscript__06z_uncertainty_plate.html">7.3 Sampling units and field sensitivity</a></li><li><a href="manuscript__06zz_readout_plate.html">7.4 Which variance preserves the decoder?</a></li><li><a href="manuscript__07_ontology.html">8 Ontology and units</a></li><li><a href="manuscript__08_depth.html">9 Following a semantic decision through depth</a></li><li><a href="manuscript__08b_depth_results.html">9.4 Peak survival across blocks and scales</a></li><li><a href="manuscript__08c_training_replication.html">9.6 Replicating the training intervention across seeds</a></li><li><a href="manuscript__08z_depth.html">9.7 Following a preference through the decoder</a></li><li><a href="manuscript__08zz_modes.html">9.8 Which semantic peaks survive a family deletion?</a></li><li><a href="manuscript__08zzz_seeds.html">9.9 Replicating field training across seeds</a></li><li><a href="manuscript__99_references.html">10 References</a></li></ol></details><a href="atlas/index.html">Explore the measurements</a><a href="atlas/depth.html">Explore layers and training seeds</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
 <header id="title-block-header">
 <h1 class="title">SEMWEFT</h1>
 <p class="subtitle">Semantic Embedding Maps With Explicit Fiber
@@ -694,32 +694,56 @@ sensitivity</a></li>
 decoder?</a></li>
 </ul></li>
 <li><a href="#sec:ontology" id="toc-sec:ontology"><span class="toc-section-number">8</span> Ontology and units</a></li>
-<li><a href="#sec:references" id="toc-sec:references"><span class="toc-section-number">9</span> References</a></li>
+<li><a href="#sec:depth-study" id="toc-sec:depth-study"><span class="toc-section-number">9</span> Following a semantic decision
+through depth</a>
+<ul>
+<li><a href="#observations-and-common-coordinates" id="toc-observations-and-common-coordinates"><span class="toc-section-number">9.1</span> Observations and common
+coordinates</a></li>
+<li><a href="#a-decision-criterion-for-the-fiber" id="toc-a-decision-criterion-for-the-fiber"><span class="toc-section-number">9.2</span> A decision criterion for the
+fiber</a></li>
+<li><a href="#do-robust-peaks-imply-a-reliable-chart-decision" id="toc-do-robust-peaks-imply-a-reliable-chart-decision"><span class="toc-section-number">9.3</span> Do robust peaks imply a reliable
+chart decision?</a></li>
+<li><a href="#peak-survival-across-blocks-and-scales" id="toc-peak-survival-across-blocks-and-scales"><span class="toc-section-number">9.4</span> Peak survival across blocks and
+scales</a></li>
+<li><a href="#when-the-hidden-fiber-changes-a-decision" id="toc-when-the-hidden-fiber-changes-a-decision"><span class="toc-section-number">9.5</span> When the hidden fiber changes a
+decision</a></li>
+<li><a href="#sec:seed-replication" id="toc-sec:seed-replication"><span class="toc-section-number">9.6</span> Replicating the training
+intervention across seeds</a>
+<ul>
+<li><a href="#where-the-trained-chart-meets-the-readout" id="toc-where-the-trained-chart-meets-the-readout"><span class="toc-section-number">9.6.1</span> Where the trained chart meets
+the readout</a></li>
+</ul></li>
+<li><a href="#following-a-preference-through-the-decoder" id="toc-following-a-preference-through-the-decoder"><span class="toc-section-number">9.7</span> Following a preference through the
+decoder</a></li>
+<li><a href="#which-semantic-peaks-survive-a-family-deletion" id="toc-which-semantic-peaks-survive-a-family-deletion"><span class="toc-section-number">9.8</span> Which semantic peaks survive a
+family deletion?</a></li>
+<li><a href="#replicating-field-training-across-seeds" id="toc-replicating-field-training-across-seeds"><span class="toc-section-number">9.9</span> Replicating field training across
+seeds</a></li>
+</ul></li>
+<li><a href="#sec:references" id="toc-sec:references"><span class="toc-section-number">10</span> References</a></li>
 </ul>
 </nav>
 <main id="main-content" tabindex="-1">
 
 <h1 data-number="1" id="abstract"><span class="header-section-number">1</span> Abstract</h1>
-<p>Two traversals can visit identical semantic coordinates and leave
-opposite directed currents. SEMWEFT (Semantic Embedding Maps With
-Explicit Fiber Terms) studies which information survives a one- or
-two-dimensional projection of a language model’s states. In a calibrated
-two-mode mixture with 6% rare-component mass, increasing the smoothing
-bandwidth from 0.5 to 1.35 component standard deviations lowered
-recovery from 24 of 32 samples to zero. On 16 held-out passages, a
-two-dimensional chart of Qwen3-0.6B states classified every occurrence
-of <em>bank</em> by sense. The decoder preferred the expected one of two
-chosen next tokens on nine passages. Adding a signed fiber term
-reconstructed the actual log-odds to within 0.000002 nats. In five
-paired training seeds, an explicit target-field objective reduced
-held-out field discrepancy; its continuation-accuracy advantage over
-shuffled targets remained uncertain. Applying a model-chosen code edit
-changed the next greedy action in one of twelve paired fixtures. Across
-twelve public code revisions, an invariant prefix remained stationary
-while a terminal readout moved substantially outside its display chart.
-Together these experiments specify what a map measures, what its
-projection discards, and which changes warrant a causal
-interpretation.</p>
+<p>A semantic heatmap gives the probability of visiting a displayed
+coordinate. A token decision also depends on coordinates the display
+discards. We distinguish occupation, directed current and a signed
+decoder contribution along the fiber. In a fresh local experiment we
+recorded 181,656 token-by-depth vectors from 256 prompts crossing 4
+single-token contrasts and 16 prompt families. At the deployed terminal
+cue the model preferred the designated sense in 119 of 128 held-out
+cases. Retaining the training intercept and two displayed coordinates
+gave 122 correct. Restoring the fiber corrected 4 chart decisions and
+overturned 7 correct choices. At bandwidth 0.35 training standard
+deviations, both sense-associated anchor peaks survived deletion of each
+held-out family for every contrast at the final layer. At 1.10 each pair
+produced a single detectable peak. We also trained 28 small decoders
+under matched objectives and reloaded 140 fresh checkpoints. An explicit
+chart loss improved agreement with its target geometry across the new
+seed cohort. Its advantage in held-out continuation accuracy was more
+sensitive to initialization. The accompanying atlas exposes each layer,
+bandwidth, contrast and seed observation behind these comparisons.</p>
 
 <hr>
 
@@ -746,21 +770,24 @@ anisotropy and contextual variation across language-model layers <span class="ci
 concept directions admit a causal interpretation <span class="citation" data-cites="park2024">(<a href="#ref-park2024" role="doc-biblioref">Park
 et al. 2024</a>)</span>. Here the semantics of a plotted contrast come
 from a named pair of model outputs and a controlled corpus.</p>
-<p>The process has several clocks. Within one inference call, a prefix
-changes with token position. Across training, the weights change while a
-probe can stay fixed. Across prospective edits, a model changes an
-artifact that it then rereads with frozen weights. A sequence of public
-source revisions supplies a fourth, historical ordering. Each clock has
-observations that can be compared directly and others that require
-alignment. Taking an average across clocks would erase the distinction
-between learning to read a file and reading a changed file.</p>
+<p>The process has several clocks. Token position orders prefixes within
+a passage. At a fixed position, block depth orders hidden states under
+one set of weights. Across training, the weights change while a probe
+can stay fixed. Across prospective edits, a model changes an artifact
+that it then rereads with frozen weights. A sequence of public source
+revisions supplies a historical ordering. Each clock has observations
+that can be compared directly and others that require alignment. Taking
+an average across clocks would erase the distinction between learning to
+read a file and reading a changed file.</p>
 <p>Our experimental order follows what can be checked. First recover
 known mixture modes, then recover exactly known changes of frame and
 order. Next measure the discarded component of a real language model’s
 predictions. Finally intervene on model training and on the environment
 that supplies a later prompt. The historical case illustrates how to
-apply the same measurements when alternate histories are
-unavailable.</p>
+apply the same measurements when alternate histories are unavailable.
+The layer experiment then follows matched token contrasts through the
+frozen decoder and the seed replication revisits the intervention under
+fresh initializations secs. <a href="#sec:depth-study">9</a>, <a href="#sec:seed-replication">9.6</a>.</p>
 <div id="def:experimentstate" class="definition" title="Observation identity">
 <p><strong>Definition 1 (Observation identity).</strong> An observation
 specifies the model and weights, input prefix, positional index, layer,
@@ -777,7 +804,7 @@ displayed fields.</p>
 <p>The two claims in <a href="#prop:orientation">Proposition 1</a> have
 different witnesses in fig. <a href="#fig:direction">1</a>. Opposite
 arrows expose reversal. Even those arrows cannot distinguish the two
-fiber lifts. The constructions and their hypotheses appear in eq. <a href="#eq:occupation">1</a>, eq. <a href="#eq:current">2</a>, and eq. <a href="#eq:lift">6</a>. The ontology in tbl. <a href="#tbl:ontology">3</a> fixes the identity of the quantities
+fiber lifts. The constructions and their hypotheses appear in eq. <a href="#eq:occupation">1</a>, eq. <a href="#eq:current">2</a>, and eq. <a href="#eq:lift">6</a>. The ontology in tbl. <a href="#tbl:ontology">5</a> fixes the identity of the quantities
 compared.</p>
 
 <hr>
@@ -907,18 +934,68 @@ boundary applies to the symmetric population slice. Other slices use
 numerical maxima of the exact unequal-weight density. Pointwise binomial
 intervals describe replicate uncertainty in a fixed cell; bandwidths
 share the same sampled observations.</p>
-<p>With right-component mass <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.06</mn><annotation encoding="application/x-tex">0.06</annotation></semantics></math></span>,
-separation <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>σ</mi></mrow><annotation encoding="application/x-tex">5\sigma</annotation></semantics></math></span> and bandwidth
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mi>σ</mi></mrow><annotation encoding="application/x-tex">0.5\sigma</annotation></semantics></math></span>, an independent size
-sweep used 64 samples per size. Recovery increased from 29/64 at <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">n=64</annotation></semantics></math></span> (pointwise Wilson 95% interval
-0.34–0.57) to 61/64 at <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">n=1024</annotation></semantics></math></span>
-(0.87–0.98). The intermediate counts at <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>128</mn><mo>,</mo><mn>256</mn><mo>,</mo><mn>512</mn></mrow><annotation encoding="application/x-tex">n=128,256,512</annotation></semantics></math></span> were 45, 44 and 56. Among
-replicates with exactly two detected peaks, the median of the larger of
-the two absolute location errors was respectively <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.40</mn><mo>,</mo><mn>0.38</mn><mo>,</mo><mn>0.35</mn><mo>,</mo><mn>0.22</mn><mo>,</mo><mn>0.16</mn></mrow><annotation encoding="application/x-tex">0.40,0.38,0.35,0.22,0.16</annotation></semantics></math></span> in units of
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span>. Those conditional
-denominators were 46, 59, 58, 59 and 63; dividing each recovery count by
-all 64 replicates retains missing and extra peaks in the failure
-rate.</p>
+<p>At right-component mass 0.06, separation 5 standard deviations and
+kernel bandwidth 0.5 standard deviations, we generated 64 independent
+samples per size. The recovery denominator includes missing and extra
+modes. The location diagnostic conditions on the subset with the correct
+count tbl. <a href="#tbl:sample_sweep">1</a>.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 1: Peak recovery, uncertainty and conditional location error."><table id="tbl:sample_sweep" data-responsive-table="true">
+<caption>Table 1: Peak recovery, uncertainty and conditional location
+error.</caption>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">Sample size</th>
+<th style="text-align: right;">Both modes recovered</th>
+<th style="text-align: right;">Pointwise Wilson interval</th>
+<th style="text-align: right;">Correct count</th>
+<th style="text-align: right;">Median larger location error (SD)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">29/64</td>
+<td style="text-align: right;">0.34–0.57</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">0.40</td>
+</tr>
+<tr>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">45/64</td>
+<td style="text-align: right;">0.58–0.80</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">0.38</td>
+</tr>
+<tr>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">44/64</td>
+<td style="text-align: right;">0.57–0.79</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">0.35</td>
+</tr>
+<tr>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">56/64</td>
+<td style="text-align: right;">0.77–0.94</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">0.22</td>
+</tr>
+<tr>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">61/64</td>
+<td style="text-align: right;">0.87–0.98</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">0.16</td>
+</tr>
+</tbody>
+</table></div>
 <h2 data-number="3.3" id="a-lift-a-frame-and-a-compatibility-test"><span class="header-section-number">3.3</span> A lift, a frame and a
 compatibility test</h2>
 <p>Take a linear chart with orthonormal columns <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mrow><mi>D</mi><mo>×</mo><mi>d</mi></mrow></msup></mrow><annotation encoding="application/x-tex">P\in\mathbb R^{D\times d}</annotation></semantics></math></span> and an
@@ -933,7 +1010,7 @@ the hidden process while preserving <span class="math inline"><math display="inl
 eq. <a href="#eq:occupation">1</a> and eq. <a href="#eq:current">2</a>.
 This is a constructive non-identifiability result. For PCA, large
 explained variance quantifies preserved second moment; its ordering
-contains no label-recovery objective. Our four-coordinate control puts
+contains no label-recovery objective. Our 4-coordinate control puts
 label dependence into a low-variance axis, fits the chart on training
 observations, and evaluates recognition on new draws.</p>
 <p>For a two-coordinate fiber use <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>i</mi></msub><annotation encoding="application/x-tex">z_i</annotation></semantics></math></span> at vertex <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span> and an orthogonal transport <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">U_{ij}</annotation></semantics></math></span> from vertex <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span> to vertex <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></span>. Changing frames by independent
@@ -971,10 +1048,11 @@ independently justified overlapping observations and mappings between
 them.</p>
 <p>For the synthetic lift we also reconstructed each physical fiber
 coordinate from its rotated representation and co-rotated a unit linear
-readout. Across all 361 states, both reconstruction and
-scalar-prediction discrepancies were below <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><annotation encoding="application/x-tex">10^{-12}</annotation></semantics></math></span>. A frame-dependent change in the
-plotted coordinate can therefore coexist with agreement in a specified
-prediction.</p>
+readout. Across all 361 states, the largest reconstruction error was
+<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.22</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.22\times10^{-16}</annotation></semantics></math></span> and the largest
+scalar-readout error was <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.22</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.22\times10^{-16}</annotation></semantics></math></span>. A frame-dependent
+change in the plotted coordinate can therefore coexist with agreement in
+a specified prediction.</p>
 
 <hr>
 
@@ -1008,7 +1086,7 @@ held-out examples on the first and third axes.</figcaption>
 neighborhoods</h1>
 <p>A teller counts currency at the bank. A willow bends over the bank.
 At the end of either phrase, the tokenizer supplies the same integer,
-6073, for the five-character string consisting of a space followed by
+6073, for the 5-character string consisting of a space followed by
 <em>bank</em>. The causal transformer has already read different
 prefixes. Its final state at that token can therefore carry information
 about financial institutions or river margins. Studies of contextual
@@ -1029,16 +1107,16 @@ input token IDs and character spans, then verified that the anchored
 occurrence corresponded to exactly one token. The input embedding row of
 token 6073 is constant across passages. The recorded hidden states
 change through attention to preceding positions.</p>
-<p>The corpus contains 32 authored contexts grouped into eight families.
-Each family supplies two paired examples per sense. Four prose families
-supplied the 16 training passages. The 16 held-out passages comprise
-eight examples from two further prose families and eight from two Python
-families. The Python pairs use the same function or comment structure
-with different domain terms. For example, one docstring asks for
-reconciliation of customer deposits and its twin asks for measurement of
-sediment deposits. Whole-family holdout limits the reuse of a frame with
-a different noun. The controlled pairing also narrows the scope of any
-generalization to these deliberately separable senses.</p>
+<p>The corpus contains 32 authored contexts grouped into 8 families.
+Each family supplies 2 examples of each sense. The 4 training families
+supplied 16 prose passages. The 16 held-out passages comprise 8 examples
+from 2 further prose families and 8 from 2 Python families. The Python
+pairs use the same function or comment structure with different domain
+terms. For example, one docstring asks for reconciliation of customer
+deposits and its twin asks for measurement of sediment deposits.
+Whole-family holdout limits the reuse of a frame with a different noun.
+The controlled pairing also narrows the scope of any generalization to
+these deliberately separable senses.</p>
 <p>Each passage ends in the same decision cue asking for the topic. We
 specified the alternative single-token continuations <em>finance</em>
 and <em>geography</em>, including their leading spaces, before measuring
@@ -1084,12 +1162,12 @@ identical hidden states and chart coordinates. Relating a linear
 direction to a causal intervention on a concept requires additional
 assumptions <span class="citation" data-cites="park2024">(<a href="#ref-park2024" role="doc-biblioref">Park et al.
 2024</a>)</span>.</p>
-<p>The 2D nearest-training-centroid rule identified all 16 held-out
-<em>bank</em> senses. The model preferred the designated topic token on
-nine of 16 held-out terminal cues, including five of eight prose and
-four of eight code cases. The two candidates together received a mean of
-0.0010 of the probability mass over the full vocabulary. These outcomes
-answer different operational questions. The first measures
+<p>The 2D nearest-training-centroid rule identified the annotated sense
+in 16 of 16 held-out <em>bank</em> occurrences. The model preferred the
+designated topic token on 9 of 16 held-out terminal cues, including 5 of
+8 prose and 4 of 8 code cases. The two candidates together received a
+mean of 0.0010 of the probability mass over the full vocabulary. These
+outcomes answer different operational questions. The first measures
 recoverability by a trained chart reader. The second measures a
 constrained comparison in a vocabulary where other continuations
 collectively receive almost all the mass.</p>
@@ -1109,45 +1187,46 @@ training intercept and chart contribution. The held-out coefficient
 training-state variance. Out-of-sample prediction of a particular
 readout can worsen when an additional component changes the displayed
 contribution. At two dimensions the absolute residual contribution
-averaged 0.837 nats. Restoring its sign reproduced the actual
-full-vocabulary-head contrast to within <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.5\times10^{-6}</annotation></semantics></math></span> nats over all 32
-passages and both chart dimensions. The numerator and denominator
-tokens, measurement position, split, and retained dimension are
-necessary parts of this result.</p>
+averaged 0.837 nats. Adding the signed residual back gave a maximum
+absolute discrepancy of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.00000147</mn><annotation encoding="application/x-tex">0.00000147</annotation></semantics></math></span>
+nats from the actual full-vocabulary-head contrast over all 32 passages
+and both chart dimensions. The numerator and denominator tokens,
+measurement position, split, and retained dimension are necessary parts
+of this result.</p>
 <p>A distance-ranked check gives the scale of a near-collision. Among
 the 120 unordered held-out cue pairs, the median displayed distance was
 15.22. The closest pair differed by only 0.07 nats in full log-odds. The
 second-closest pair, the prose ATM-repair prompt and a cash-reserve
 Python docstring, lay 1.97 display units apart but differed by 1.49
-nats. Their signed fiber contributions differed by 1.69 nats in
-magnitude, partly offset by the displayed component. Proximity can
+nats. The absolute difference between their signed fiber contributions
+was 1.69 nats, partly offset by the displayed component. Proximity can
 coincide with predictive agreement or obscure a substantial change in
 the same named contrast.</p>
 <p>Across the 16 held-out passages there were 412 adjacent prefix
 transitions. At the zero of the first training bank-state coordinate, 28
 crossed from negative to nonnegative and 34 crossed back. Their net
-count was <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">-6</annotation></semantics></math></span>. Reversing the order
-within every passage exchanged those counts. Each passage starts a fresh
-path, so a boundary between prompts contributes zero transitions. The
-arrows in fig. <a href="#fig:semantic">4</a> show the corresponding
-two-dimensional kernel current; white space in the conditional intensity
-map indicates insufficient support.</p>
+count was -6. Reversing the order within every passage exchanged those
+counts. Each passage starts a fresh path, so a boundary between prompts
+contributes zero transitions. The arrows in fig. <a href="#fig:semantic">4</a> show the corresponding two-dimensional kernel
+current; white space in the conditional intensity map indicates
+insufficient support.</p>
 
 <hr>
 
 <h2 data-number="4.3" id="occupation-and-semantic-intensity-in-real-prefixes"><span class="header-section-number">4.3</span> Occupation and semantic
 intensity in real prefixes</h2>
 <figure id="fig:semantic">
-<a class="figure-full-size-link" href="assets/figures/semantic.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 4, Each observed prefix in 16 held-out passages contributes one visit."><img src="assets/figures/semantic.png" style="width:100.0%" alt="The prefix density and finance-minus-geography fields differ. The scatter shows the two-dimensional decoder estimate against the actual log-odds."><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 4: Each observed prefix in 16
-held-out passages contributes one visit. Arrows give the signed current
-of the 412 within-passage transitions. Gaussian bandwidths equal 0.28
-training-prefix standard deviations on each bank-state axis. White in
+<a class="figure-full-size-link" href="assets/figures/semantic.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 4, Panels A–C project every prefix from 16 held-out passages into a chart fitted at the…"><img src="assets/figures/semantic.png" style="width:100.0%" alt="The prefix density and finance-minus-geography fields differ. The scatter shows the two-dimensional decoder estimate against the actual log-odds."><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 4: Panels A–C project every prefix
+from 16 held-out passages into a chart fitted at the training bank
+token. Each of 428 prefixes has equal probability mass. Arrows show
+signed current over 412 within-passage transitions. Bandwidths equal
+0.28 training-prefix standard deviations per bank-state axis. White in
 the intensity map masks density below 2% of its maximum or effective
-kernel support below five prefix observations. Panel C integrates out
-the second coordinate. Panel D uses the distinct terminal-cue chart;
-vertical displacement from the diagonal is the signed hidden-fiber
-contribution.</figcaption>
+kernel support below 5 prefix observations. Panel C integrates out the
+second coordinate. Panel D uses a separately fitted training-cue chart.
+Vertical displacement from the diagonal measures the signed fiber
+contribution to the terminal log-odds.</figcaption>
 </figure>
 
 <hr>
@@ -1158,81 +1237,81 @@ semantic chart</h1>
 coordinates, and does that placement transfer to new ways of asking the
 same question? A controlled decoder lets us change the objective while
 holding its initialization, token stream, update count, and evaluation
-prompts fixed. The clock here counts optimizer updates. At step 512, for
-example, we score every probe against the model after its 512th
-parameter update.</p>
+prompts fixed. The clock here counts optimizer updates. At each saved
+step we score every probe against the weights produced by that many
+parameter updates.</p>
 <h2 data-number="5.1" id="corpus-and-paired-intervention"><span class="header-section-number">5.1</span> Corpus and paired
 intervention</h2>
-<p>The four target continuations are <em>shore</em> and <em>lender</em>
-for <strong>bank</strong>, and <em>bird</em> and <em>hoist</em> for
-<strong>crane</strong>. Each sense has four cues. A river, stream,
-flood, or water cue selects the shore sense. Loan, mortgage, credit, or
-cash selects the lender sense. English prompts ask for an
-interpretation. Python snippets express the same choice as a dictionary
-value, a function return, or an assignment inside a conditional. For
-example, reversing the order of the two keys in the dictionary-record
-format tests whether the learned cue survives a change in source
-layout.</p>
-<p>The training set crosses 16 cue–sense pairs with six families (three
-English and three Python), giving 96 sequences. The test set crosses the
-same pairs with four held-out families (two per genre), giving 64.
-Family holdout assesses transfer to new constructions over this
-vocabulary. It gives no independent sample of new words, new domains, or
-native speakers’ judgments. Tokenization separates words, punctuation
-and line breaks. The readout is the final prefix position immediately
-before the sense word. Every earlier token is available to that position
-under causal masking.</p>
-<p>The decoder has two pre-normalized Transformer blocks, four attention
+<p>The 4 target continuations are <em>shore</em> and <em>lender</em> for
+<strong>bank</strong>, and <em>bird</em> and <em>hoist</em> for
+<strong>crane</strong>. Each sense has 4 cues. A river, stream, flood,
+or water cue selects the shore sense. Loan, mortgage, credit, or cash
+selects the lender sense. English prompts ask for an interpretation.
+Python snippets express the same choice as a dictionary value, a
+function return, or an assignment inside a conditional. For example,
+reversing the order of the two keys in the dictionary-record format
+tests whether the learned cue survives a change in source layout.</p>
+<p>The training set crosses 16 cue–sense pairs with 6 English and Python
+families, giving 96 sequences. The test set crosses the same pairs with
+4 held-out English and Python families, giving 64. Family holdout
+assesses transfer to new constructions over this vocabulary. It gives no
+independent sample of new words, new domains, or native speakers’
+judgments. Tokenization separates words, punctuation and line breaks.
+The readout is the final prefix position immediately before the sense
+word. Every earlier token is available to that position under causal
+masking.</p>
+<p>The decoder has 2 pre-normalized Transformer blocks, 4 attention
 heads, width 128 and a 256-unit GELU feed-forward layer <span class="citation" data-cites="vaswani2017">(<a href="#ref-vaswani2017" role="doc-biblioref">Vaswani et al. 2017</a>)</span>. The model contains
 281,656 parameters including the auxiliary head. After the last
-normalization, the first two hidden coordinates give the chart <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mn>1</mn></msub><mo>,</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">z=(h_1,h_2)</annotation></semantics></math></span>. These axes are fixed across
-updates and seeds. We put the target distributions for shore, lender,
-bird and hoist at the corners <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1.5</mn><mo>,</mo><mi>−</mi><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1.5</mn><mo>,</mo><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>1.5</mn><mo>,</mo><mi>−</mi><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>1.5</mn><mo>,</mo><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1.5,-1.5),(-1.5,1.5),(1.5,-1.5),(1.5,1.5)</annotation></semantics></math></span>,
-respectively. Each target <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mi>c</mi></msub><annotation encoding="application/x-tex">Q_c</annotation></semantics></math></span> is a
-bivariate Gaussian with standard deviation 0.35 on each axis. These
-locations prescribe an arrangement for the decoder to learn.</p>
+normalization, the first two hidden coordinates give the chart <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mn>1</mn></msub><mo>,</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">z=(h_1,h_2)</annotation></semantics></math></span>. The coordinate indices
+remain fixed across updates and seeds. Their learned representations can
+differ between independently trained models. We put the target
+distributions for shore, lender, bird and hoist at the corners <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1.5</mn><mo>,</mo><mi>−</mi><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1.5</mn><mo>,</mo><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>1.5</mn><mo>,</mo><mi>−</mi><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>1.5</mn><mo>,</mo><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1.5, -1.5), (-1.5, 1.5), (1.5, -1.5), (1.5,
+1.5)</annotation></semantics></math></span>, respectively. Each target <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mi>c</mi></msub><annotation encoding="application/x-tex">Q_c</annotation></semantics></math></span> is a bivariate Gaussian with standard
+deviation 0.35 on each axis. These locations prescribe an arrangement
+for the decoder to learn.</p>
 <p>Let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>c</mi></msub><annotation encoding="application/x-tex">P_c</annotation></semantics></math></span> be the empirical chart
-distribution for class <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math></span>, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></span> the unit-bandwidth Gaussian kernel and
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">C=4</annotation></semantics></math></span>. We use squared maximum mean
-discrepancy (MMD) to measure agreement with the specified field <span class="citation" data-cites="gretton2012">(<a href="#ref-gretton2012" role="doc-biblioref">Gretton et al. 2012</a>)</span>. With independent
-draws denoted by primed variables, the loss is</p>
+distribution for class <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math></span>, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></span> the Gaussian kernel with bandwidth 1
+and <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">C=4</annotation></semantics></math></span>. We use squared maximum
+mean discrepancy (MMD) to measure agreement with the specified field
+<span class="citation" data-cites="gretton2012">(<a href="#ref-gretton2012" role="doc-biblioref">Gretton et al.
+2012</a>)</span>. With independent draws denoted by primed variables,
+the loss is</p>
 <p><span id="eq:training_mmd"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒟</mi><mo>=</mo><mfrac><mn>1</mn><mi>C</mi></mfrac><munderover><mo>∑</mo><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><mi>C</mi></munderover><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi mathvariant="double-struck">𝔼</mi><mrow><msub><mi>P</mi><mi>c</mi></msub><msub><mi>P</mi><mi>c</mi></msub></mrow></msub><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>,</mo><msup><mi>Z</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>2</mn><msub><mi mathvariant="double-struck">𝔼</mi><mrow><msub><mi>P</mi><mi>c</mi></msub><msub><mi>Q</mi><mi>c</mi></msub></mrow></msub><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi mathvariant="double-struck">𝔼</mi><mrow><msub><mi>Q</mi><mi>c</mi></msub><msub><mi>Q</mi><mi>c</mi></msub></mrow></msub><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>,</mo><msup><mi>Y</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal D =
 \frac{1}{C}\sum_{c=1}^{C}\left[
 \mathbb E_{P_c P_c} k(Z,Z') - 2\mathbb E_{P_c Q_c} k(Z,Y) +
 \mathbb E_{Q_c Q_c} k(Y,Y')\right].\qquad{(10)}</annotation></semantics></math></span></span></p>
 <p>The empirical within-class expectation in eq. <a href="#eq:training_mmd">10</a> includes diagonal pairs. We evaluate both
 target expectations by Gaussian integration. This gives a differentiable
-target with no random target draws. Each step samples four examples from
+target with no random target draws. Each step samples 4 examples from
 each class with replacement. The <strong>ordinary</strong> arm minimizes
 mean next-token cross-entropy over all non-padding targets. The
 <strong>field</strong> arm adds <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mi mathvariant="script">𝒟</mi></mrow><annotation encoding="application/x-tex">0.5\mathcal
 D</annotation></semantics></math></span>. The <strong>classifier</strong> arm instead adds 0.5 times
-the cross-entropy of a learned four-class linear readout of the full
+the cross-entropy of a learned 4-class linear readout of the full
 128-dimensional state at the same position. The
 <strong>shuffled</strong> arm uses the field loss with a fresh
 permutation of the 16 class assignments each step. Each shuffle retains
-the four class counts while disrupting their relationship to the
-examples. During evaluation all arms use the original labels. The equal
-numerical loss weights compare these four specified recipes. Each
-auxiliary objective produces its own gradient scale.</p>
-<p>The five seeds are 11, 23, 37, 53 and 71, with four arms per seed.
-All 20 runs use CPU float32, no dropout, AdamW with learning rate 0.0008
-and weight decay 0.01, and a gradient norm cap of 1. We save weights and
-evaluate both splits at updates 0, 32, 128, 512 and 1,024. The 100
-stored checkpoints reproduce all 200 split-level evaluations, including
-family accuracies and class coordinates. The paired initial weights and
-batch-order hashes agree for every seed.</p>
+the class counts while disrupting their relationship to the examples.
+During evaluation all arms use the original labels. The equal numerical
+loss weights compare these 4 specified recipes. Each auxiliary objective
+produces its own gradient scale.</p>
+<p>The original 5 seeds are 11, 23, 37, 53, 71, with 4 arms per seed.
+All 20 runs use 1 CPU thread, float32 arithmetic, no dropout, AdamW with
+learning rate 0.0008 and weight decay 0.01, and a gradient norm cap of
+1. We save weights and evaluate both splits at updates 0, 32, 128, 512,
+1024. The 100 stored checkpoints reproduce all 200 split-level
+evaluations, including family accuracies and class coordinates. The
+paired initial weights and batch-order hashes agree for every seed.</p>
 <h2 data-number="5.2" id="what-transferred-to-held-out-constructions"><span class="header-section-number">5.2</span> What transferred to held-out
 constructions</h2>
-<p>Terminal training continuation accuracy reached 100% in all arms. The
-requested arrangement transferred only partly. The field arm’s mean
-squared MMD was 0.0200 on training families and 0.4644 on held-out
-families. Its held-out error improved from 1.1563 at initialization to
-0.8162, 0.7216, 0.4868 and 0.4644 across the four later checkpoints. The
-whole-vocabulary decision at the sense position and the loss over every
-token rank the training arms differently tbl. <a href="#tbl:training_outcomes">1</a>.</p>
-<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 1: Mean outcomes over five paired seeds at update 1,024. Field error is class-averaged squared MMD. Next-token…"><table id="tbl:training_outcomes" data-responsive-table="true">
-<caption>Table 1: Mean outcomes over five paired seeds at update 1,024.
+<p>The field arm’s mean squared MMD was 0.0200 on training families at
+the endpoint. Its mean held-out discrepancies at successive checkpoints
+were 1.1563, 0.8162, 0.7216, 0.4869, 0.4644. The whole-vocabulary
+decision at the sense position and the loss over every token rank the
+arms differently tbl. <a href="#tbl:training_outcomes">2</a>.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 2: Mean outcomes over 5 paired seeds at update 1,024. Field error is class-averaged squared MMD. Next-token neg…"><table id="tbl:training_outcomes" data-responsive-table="true">
+<caption>Table 2: Mean outcomes over 5 paired seeds at update 1,024.
 Field error is class-averaged squared MMD. Next-token negative log
 likelihood is in nats per non-padding token.</caption>
 <colgroup>
@@ -1279,12 +1358,13 @@ likelihood is in nats per non-padding token.</caption>
 <p>Against ordinary training the aligned field lowered held-out field
 error by 0.661 and raised continuation accuracy by 16.25 percentage
 points on average. Relative to the shuffled control it lowered field
-error by 0.316, with four of five paired seeds improving. The mean
-accuracy difference against shuffled targets was 2.50 points, with a
-paired seed-bootstrap interval of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>11.88</mn><mo>,</mo><mn>12.19</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-11.88,12.19]</annotation></semantics></math></span> points. Against the
-classifier it was 8.44 points, with an interval of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>7.81</mn><mo>,</mo><mn>26.56</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-7.81,26.56]</annotation></semantics></math></span>. The intervals enumerate
-the <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>5</mn><mn>5</mn></msup><annotation encoding="application/x-tex">5^5</annotation></semantics></math></span> possible with-replacement
-resamples of the five seed blocks. They describe initialization and
+error by 0.316, with 4 of 5 paired seeds improving. The mean accuracy
+difference against shuffled targets was 2.50 points, with a paired
+seed-bootstrap interval of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>11.88</mn><mo>,</mo><mn>12.19</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-11.88,
+12.19]</annotation></semantics></math></span> points. Against the classifier it was 8.44 points, with
+an interval of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>7.81</mn><mo>,</mo><mn>26.56</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-7.81, 26.56]</annotation></semantics></math></span>. The
+intervals enumerate the 3,125 possible ordered with-replacement
+resamples of the 5 seed blocks. They describe initialization and
 minibatch variability conditional on this one corpus. In particular, the
 shuffled control supplies little evidence for an accuracy benefit unique
 to class-aligned targets.</p>
@@ -1303,8 +1383,8 @@ depends materially on the comparator and checkpoint.</p>
 <h2 data-number="5.3" id="field-shaping-across-training"><span class="header-section-number">5.3</span> Field shaping across
 training</h2>
 <figure id="fig:learning">
-<a class="figure-full-size-link" href="assets/figures/learning.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 5, Lines give the mean across five paired seeds at each recorded checkpoint."><img src="assets/figures/learning.png" style="width:100.0%" alt="Field matching has the lowest endpoint discrepancy. Per-seed continuation accuracy overlaps across objectives."><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 5: Lines give the mean across five
+<a class="figure-full-size-link" href="assets/figures/learning.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 5, Lines give the mean across 5 paired seeds at each recorded checkpoint."><img src="assets/figures/learning.png" style="width:100.0%" alt="Field matching has the lowest endpoint discrepancy. Per-seed continuation accuracy overlaps across objectives."><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 5: Lines give the mean across 5
 paired seeds at each recorded checkpoint. Shading spans one seed
 standard deviation. The horizontal spacing separates saved updates
 categorically. Each point in panel D is one seed evaluated on the same
@@ -1329,7 +1409,7 @@ holds one model and one decision policy fixed while changing the file
 delivered to it.</p>
 <h2 data-number="6.1" id="a-two-decision-intervention"><span class="header-section-number">6.1</span> A two-decision
 intervention</h2>
-<p>Twelve short Python functions compute <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><mi>n</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">f(n)=a n+b</annotation></semantics></math></span>. Two visible input/output
+<p>The 12 short Python functions compute <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><mi>n</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">f(n)=a n+b</annotation></semantics></math></span>. Two visible input/output
 examples specify a target bias <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>b</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">b^\star</annotation></semantics></math></span>. At the first decision the model
 chooses one of two authored source patches, increment or decrement the
 current bias by one, using greedy next-token scores for a bounded letter
@@ -1344,13 +1424,13 @@ independently edit their copies, the suppress arm keeps the original
 bytes, and the scripted arms write their assigned changes. We reread
 each file, check its exact authored form, and include those bytes in the
 second prompt. The second decision receives fresh context containing the
-current file, the same examples, and the same ordered five-action menu
+current file, the same examples, and the same ordered 5-action menu
 within a case. Every arm has exactly the same token count for that case.
 Each action changes <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></span> by an integer
-between <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math></span> and <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">+2</annotation></semantics></math></span>, so every arm has exactly one
+from <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math></span> through <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math></span>, so every arm has exactly one
 successful second action. Menu order rotates across cases. We write the
 second edit, reread the terminal file, verify its bytes, and execute the
-resulting authored function on four withheld inputs, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">-4,1,3,7</annotation></semantics></math></span>, and count success only when
+resulting authored function on 4 withheld inputs, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">-4, 1, 3, 7</annotation></semantics></math></span>, and count success only when
 every output matches the same target across arms. The model selects a
 prewritten action. Its raw text never enters the interpreter.</p>
 <div id="def:pairedcontrast" class="definition" title="Paired action contrast">
@@ -1369,12 +1449,12 @@ changing the outcome definition between the two terms of eq. <a href="#eq:paire
 measures success against its own current file. The mean contrast was
 <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.044</mn></mrow><annotation encoding="application/x-tex">+0.044</annotation></semantics></math></span> nats. Resampling the 12
 paired fixtures 5,000 times gave a descriptive percentile interval of
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>0.026</mn><mo>,</mo><mn>0.126</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-0.026,0.126]</annotation></semantics></math></span>. These fixtures
+<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>0.026</mn><mo>,</mo><mn>0.126</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-0.026, 0.126]</annotation></semantics></math></span>. These fixtures
 share an arithmetic form. That interval summarizes sensitivity to their
 composition and carries no population calibration for software
 projects.</p>
-<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 2: Two-decision outcomes with fixed weights, fresh follow-up prompts, and one common held-out executable contra…"><table id="tbl:pairedsuccess" data-responsive-table="true">
-<caption>Table 2: Two-decision outcomes with fixed weights, fresh
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 3: Two-decision outcomes with fixed weights, fresh follow-up prompts, and one common held-out executable contra…"><table id="tbl:pairedsuccess" data-responsive-table="true">
+<caption>Table 3: Two-decision outcomes with fixed weights, fresh
 follow-up prompts, and one common held-out executable contract per
 fixture.</caption>
 <colgroup>
@@ -1417,18 +1497,19 @@ fixture.</caption>
 </tr>
 </tbody>
 </table></div>
-<p>Only one of 12 greedy follow-up actions changed between apply and
-suppress. For the function named <em>update</em>, the target was <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3n+3</annotation></semantics></math></span> and the initial file computed <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">3n+4</annotation></semantics></math></span>. The first choice increased the
-bias. At the next decision the suppress arm chose another increment and
-the apply arm chose a zero change. Both final programs computed <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">3n+5</annotation></semantics></math></span> and failed the withheld contract.
-Replay reproduced all terminal option logits exactly. Across 12 initial
-files and 60 branch files, the disk-backed confirmation reproduced every
-recorded prompt, model score, decision and executable outcome of the
-initial in-memory implementation. The retained intermediate and terminal
-files have individual SHA-256 identities. The paired design thus exposes
-an effect on a later choice without establishing an improvement in task
-success. The counts in tbl. <a href="#tbl:pairedsuccess">2</a> quantify
-the latter separately.</p>
+<p>1 of 12 greedy follow-up actions changed between apply and suppress.
+For the function named <em>update</em>, the target was <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3n+3</annotation></semantics></math></span> and the initial file computed <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">3n+4</annotation></semantics></math></span>. The first choice increased the
+bias. At the next decision the suppress arm selected a bias change of
+<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math></span> and the apply arm selected <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></span>. The final programs computed <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">3n+5</annotation></semantics></math></span> and <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">3n+5</annotation></semantics></math></span>, respectively, and both failed the
+withheld contract. The maximum difference in replayed terminal option
+logits was 0. Across 12 initial files and 60 branch files, the
+disk-backed confirmation reproduced every recorded prompt, model score,
+decision and executable outcome of the initial in-memory implementation.
+The retained intermediate and terminal files have individual SHA-256
+identities. The paired design thus exposes an effect on a later choice
+without establishing an improvement in task success. The counts in
+tbl. <a href="#tbl:pairedsuccess">3</a> quantify the latter
+separately.</p>
 <h2 data-number="6.2" id="a-history-with-actual-code-revisions"><span class="header-section-number">6.2</span> A history with actual code
 revisions</h2>
 <p>We next followed the public <code>discover_projects</code> function
@@ -1437,8 +1518,8 @@ in <code>docxology/template</code>. The immutable endpoints are commits
 first-parent integration between them that changed
 <code>infrastructure/project/discovery.py</code>, in integration order,
 and extracted the exact top-level function without importing it. From
-April 13 through November 10, 2026 (Pacific time), 12 module changes
-contained seven distinct function texts. Five transitions repeated the
+April 13, 2026 through November 10, 2026 (Pacific time), 12 module
+changes contained 7 distinct function texts. 5 transitions repeated the
 previous function exactly. The private research bundle records each full
 commit and parent, path blob ID, function SHA-256, and deduplicated text
 with upstream attribution. <a href="https://github.com/docxology/template/blob/444e607ecd9eb6144c707c1c6d8d6acb322793f9/infrastructure/project/discovery.py">Starting
@@ -1447,8 +1528,8 @@ source</a></p>
 <p>The complete function used 523 to 859 Qwen tokens. All 12 snapshots
 shared 163 vocabulary IDs. A vocabulary intersection cannot distinguish
 repeated occurrences of the same word. We therefore located contiguous
-eight-ID sequences that occurred exactly once in <em>each</em> snapshot.
-Of 221 candidate sequences, a greedy pass in the first snapshot’s order
+8-ID sequences that occurred exactly once in <em>each</em> snapshot. Of
+221 candidate sequences, a greedy pass in the first snapshot’s order
 selected 29 non-overlapping contexts that preserved their order
 throughout. We fit a single 2D PCA chart to the 29 final-token states
 from the first snapshot and then held it fixed. Anchor existence was
@@ -1464,9 +1545,9 @@ preceding integration, their 1,024-dimensional hidden states moved by
 13.76 and 12.94 in Euclidean distance. The common terminal readout moved
 41.17, including a displayed displacement of 3.68 and an orthogonal
 displacement of 41.00. These are perpendicular components, so their
-squares add. The early fixed-prefix readout remained identical
-throughout. Independently rerunning an identical source also produced
-zero maximum coordinate error. <a href="https://github.com/docxology/template/commit/db613f8fd0d03b5a22bcc7b520f5b8ae30bd8634">Public
+squares add. The early fixed-prefix readout had a maximum step distance
+of 0. Reprocessing an identical function independently gave a maximum
+absolute state-coordinate error of 0. <a href="https://github.com/docxology/template/commit/db613f8fd0d03b5a22bcc7b520f5b8ae30bd8634">Public
 change introducing lifecycle directories</a></p>
 <p>A commit orders observations. Establishing improvement requires an
 external criterion, and attributing a patch requires independent
@@ -1485,11 +1566,10 @@ historical code</h2>
 <a class="figure-full-size-link" href="assets/figures/code.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 6, Each line on the left joins the same two-edit fixture with its first patch suppressed or…"><img src="assets/figures/code.png" style="width:100.0%" alt="Paired choices show small changes under code edits. Historical revisions produce uneven displacement across shared tokens and the terminal readout."><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
 <figcaption>Figure 6: Each line on the left joins the
 same two-edit fixture with its first patch suppressed or applied. Bars
-count successes over 12 fixtures, including two scripted arms and a
-patch replay. The history panels show Euclidean hidden-state
-displacement from the preceding observed revision, using four named
-readouts and 29 stable context anchors across 12 integration
-events.</figcaption>
+count successes over 12 fixtures, including 2 scripted arms and a patch
+replay. The history panels show Euclidean hidden-state displacement from
+the preceding observed revision, using 4 named readouts and 29 stable
+context anchors across 12 integration events.</figcaption>
 </figure>
 
 <hr>
@@ -1499,23 +1579,23 @@ identify</h1>
 <p>For the synthetic path, all parameters of the observation are
 available. The density is invariant to reversing time; the signed
 current distinguishes the direction of this path. In the Qwen
-experiment, the model gives access to a more stringent check. The sum of
-the two displayed-coordinate contributions, the hidden residual, and the
-intercept can be compared to the actual decoder log-odds. This equality
+experiment, the model gives access to a more stringent check. We
+compared the sum of the chart contribution, the signed fiber residual,
+and the training intercept with the decoder log-odds. This equality
 tests an observation model. Choosing a different token pair changes the
 direction being measured, even with the same hidden states and the same
 two axes.</p>
 <p>The <em>bank</em> experiment demonstrates the difference between a
 decodable feature and a prediction the decoder favors. A
-nearest-centroid classifier fitted on held-out-family-independent
-training points correctly labels every held-out target occurrence. The
-measured decoder options, taken at the later decision cue, jointly
-attract about one thousandth of the vocabulary probability. A reader who
-knew only the two heatmaps could infer that the selected contexts
-separate in this chart. Deploying that finding as evidence that the
-model usually answers the question correctly would require measuring the
-full set of acceptable responses. The choice of reading position matters
-as much as the choice of projection.</p>
+nearest-centroid classifier fitted on the training families correctly
+labels 16 of 16 held-out target occurrences. The measured decoder
+options, taken at the later decision cue, jointly receive an average
+probability mass of 0.0010. A reader who knew only the two heatmaps
+could infer that the selected contexts separate in this chart. Deploying
+that finding as evidence that the model usually answers the question
+correctly would require measuring the full set of acceptable responses.
+The choice of reading position matters as much as the choice of
+projection.</p>
 <p>The training intervention asks a different question. Fixing target
 densities and adding a differentiable field loss gives the optimizer a
 direct way to arrange displayed states. The reduction in held-out
@@ -1555,8 +1635,8 @@ that could disagree with it.</p>
 <h2 data-number="7.1" id="sec:uncertainty"><span class="header-section-number">7.1</span> How many observations support a
 comparison?</h2>
 <p>The semantic map records 428 held-out prefixes. They belong to 16
-passages in four authored families. Adjacent prefixes share most of
-their input, and two passages built from one template share its syntax.
+passages in 4 authored families. Adjacent prefixes share most of their
+input, and two passages built from one template share its syntax.
 Counting prefixes measures occupation with each observed visit weighted
 equally. Generalizing to a new template requires replication across
 templates. The unit changes again for the training intervention, where
@@ -1566,12 +1646,12 @@ experimental replication also arises in the design of field experiments
 <span class="citation" data-cites="hurlbert1984">(<a href="#ref-hurlbert1984" role="doc-biblioref">Hurlbert 1984</a>)</span>.
 We retain each family, seed and edit fixture as a block in the
 comparisons below.</p>
-<p>For the <em>bank</em> probe, each held-out family supplied four
-passages. The probe identified all four senses in each family. At the
-later decision cue the decoder identified three of four senses for the
-prose repair family and two of four in each remaining family. The mean
-within-family accuracy gap was 43.75 percentage points. Dropping one
-entire family gives gaps from 41.67 to 50.00 points. These values
+<p>For the <em>bank</em> probe, each held-out family supplied 4
+passages. The probe recognized the annotated sense on 4 passages per
+family. At the later decision cue the decoder preferred the designated
+token in 3 of 4 repair passages and 2 of 4 in each remaining family. The
+mean within-family accuracy gap was 43.75 percentage points. Dropping
+one entire family gives gaps from 41.67 to 50.00 points. These values
 compare two readouts at their specified token positions on the authored
 task. The Python docstring family also shows why adding an axis can have
 a local cost. Its mean absolute hidden contribution to the cue log-odds
@@ -1600,24 +1680,25 @@ measures dependence on the included blocks and has no nominal confidence
 level.</p>
 <p>At step 1,024, field training increased mean held-out continuation
 accuracy by 16.25 percentage points over ordinary training. Each
-leave-one-seed-out mean remained positive (13.67 to 22.27 points). Four
-of the 32 possible sign assignments gave an absolute contrast at least
-as large. Against shuffled training, the mean gain was 2.50 points, with
-a deletion range of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.78</mn></mrow><annotation encoding="application/x-tex">-0.78</annotation></semantics></math></span> to <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>9.38</mn><annotation encoding="application/x-tex">9.38</annotation></semantics></math></span> and a reference fraction of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>24</mn><mi>/</mi><mn>32</mn></mrow><annotation encoding="application/x-tex">24/32</annotation></semantics></math></span>. The same field–shuffled comparison
-decreased field MMD<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>2</mn></msup><annotation encoding="application/x-tex">^2</annotation></semantics></math></span> by 0.316,
-while increasing all-token negative log likelihood by 0.073 nats.
-Directional agreement between target geometry, continuation accuracy and
-overall predictive loss therefore depends on the endpoint. Five seeds
-give a smallest possible nonzero two-sided fraction of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>32</mn></mrow><annotation encoding="application/x-tex">2/32</annotation></semantics></math></span>. The twelve recorded comparisons
-share runs and endpoints. We report all of them descriptively, with no
-multiplicity-adjusted discovery claim. The source records’
-seed-bootstrap intervals resample the same five whole pairs and also
-condition on this corpus.</p>
-<p>For the twelve edit fixtures, the apply-minus-suppress contrast used
-the same correct and foil letter within each pair. Its mean was <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.0442</mn></mrow><annotation encoding="application/x-tex">+0.0442</annotation></semantics></math></span> nats, with <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>282</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>096</mn></mrow><annotation encoding="application/x-tex">1{,}282/4{,}096</annotation></semantics></math></span> sign assignments at least
-as extreme and a leave-one-fixture-out range of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.0165</mn></mrow><annotation encoding="application/x-tex">+0.0165</annotation></semantics></math></span> to <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.0585</mn></mrow><annotation encoding="application/x-tex">+0.0585</annotation></semantics></math></span> nats. Applying the first edit
-changed final contract failure to success in two fixtures and success to
-failure in three. The paired difference in success was thus <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">-1/12</annotation></semantics></math></span>, even though the mean log-odds
+leave-one-seed-out mean remained positive (13.67 to 22.27 points). 4 of
+the 32 possible sign assignments gave an absolute contrast at least as
+large. Against shuffled training, the mean gain was 2.50 points, with a
+deletion range of -0.78 to 9.38 and a reference fraction of 24/32. The
+same field–shuffled comparison decreased field MMD<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>2</mn></msup><annotation encoding="application/x-tex">^2</annotation></semantics></math></span> by 0.316, while increasing all-token
+negative log likelihood by 0.073 nats. Directional agreement between
+target geometry, continuation accuracy and overall predictive loss
+therefore depends on the endpoint. With 5 seeds, the two-sided reference
+has a minimum attainable fraction of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>32</mn></mrow><annotation encoding="application/x-tex">2/32</annotation></semantics></math></span> in the absence of ties. The 12
+recorded comparisons share runs and endpoints. We report all of them
+descriptively, with no multiplicity-adjusted discovery claim. The source
+records’ seed-bootstrap intervals resample the same 5 whole pairs and
+also condition on this corpus.</p>
+<p>For the 12 edit fixtures, the apply-minus-suppress contrast used the
+same correct and foil letter within each pair. Its mean was <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.0442</mn></mrow><annotation encoding="application/x-tex">+0.0442</annotation></semantics></math></span> nats, with 1,282/4,096 sign
+assignments at least as extreme and a leave-one-fixture-out range of
++0.0165 to +0.0585 nats. Applying the first edit changed final contract
+failure to success in 2 fixtures and success to failure in 3. The paired
+difference in success was thus <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">-1/12</annotation></semantics></math></span>, even though the mean log-odds
 shift was positive. The finite fixture effects can be observed directly
 because both counterfactual files were evaluated. A population statement
 about new repositories would need a sampling design covering those
@@ -1633,33 +1714,67 @@ concentration measure,</p>
 N_{\mathrm{eff,P}}(u)=\frac{1}{\sum_i w_i(u)^2},\qquad
 N_{\mathrm{eff,F}}(u)=\frac{1}{\sum_g
 W_g(u)^2}.\qquad{(13)}</annotation></semantics></math></span></span></p>
-<p>With four equally weighted families, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">F</mi></mrow></msub><annotation encoding="application/x-tex">N_{\mathrm{eff,F}}</annotation></semantics></math></span> equals four. It
+<p>With equally weighted families, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">F</mi></mrow></msub><annotation encoding="application/x-tex">N_{\mathrm{eff,F}}</annotation></semantics></math></span> equals their count. It
 approaches one when one family dominates. Equation eq. <a href="#eq:family-support">13</a> describes the composition of kernel
 weights. Serial dependence remains within each prefix path. We retain
-cells with at least five effective prefixes, two effective families and
-at least 2% of the peak grid density. The smoothing bandwidth is 0.14,
-0.28 or 0.56 times the training-prefix standard deviation on each
-retained axis. All widths share the same training-derived domain, padded
-by 0.28 standard deviations at each end. Both grid resolutions use cell
-centers on that domain. We average squared changes in local intensity
-over four whole-family deletions and over the originally supported
-cells, weighting cells by original density, then take the square root.
-This reports instability in nats on the part of the map being
-interpreted.</p>
-<p>At 81 cells per axis, the reference bandwidth of 0.28 supported 67.9%
-of the 1D interval and 98.9% of its in-domain mass. On the 2D chart the
-same criterion supported 13.0% of its area and 89.5% of the mass. The
-respective family-deletion RMS changes were 0.291 and 0.401 nats. Across
-the three 2D bandwidths, supported area increased from 6.1% to 24.5%,
-supported mass from 75.3% to 95.4%, and deletion RMS fell from 0.468 to
-0.323 nats. Grid refinement from 41 to 81 cells per axis changed the
-reference 2D area fraction by 0.27 percentage points. The midpoint
-estimates of total in-domain probability at the finer resolution ranged
-from 0.998 to 1.000 across all six width and dimension combinations.
-Smoothing spreads the influence of observed visits across more of the
-domain. Locally smooth color can therefore coexist with little evidence
-for extrapolation. The contrasts and coverage measures appear together
-in fig. <a href="#fig:uncertainty">7</a>.</p>
+cells with at least 5 effective prefixes, 2 effective families and at
+least 2% of the peak grid density. We used bandwidth multipliers of
+0.14, 0.28, 0.56 relative to the training-prefix standard deviation on
+each retained axis. All widths share the same training-derived domain,
+padded by 0.28 standard deviations at each end. All 2 grid resolutions
+use cell centers on that domain. We average squared changes in local
+intensity over 4 whole-family deletions and over the originally
+supported cells, weighting cells by original density, then take the
+square root. This reports instability in nats on the part of the map
+being interpreted.</p>
+<p>At 81 cells per axis, bandwidth 0.28 supported 67.9% of the
+one-dimensional interval and 98.9% of its in-domain mass. On the planar
+chart it supported 13.0% of the area and 89.5% of the mass.
+Corresponding family-deletion RMS changes were 0.291 and 0.401 nats.
+Refining the grid from 41 to 81 cells per axis changed the reference
+planar area fraction by 0.27 percentage points.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 4: Bandwidth sensitivity on the finer planar grid."><table id="tbl:family_support" data-responsive-table="true">
+<caption>Table 4: Bandwidth sensitivity on the finer planar
+grid.</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">Bandwidth (training SD)</th>
+<th style="text-align: right;">Supported area</th>
+<th style="text-align: right;">Supported in-domain mass</th>
+<th style="text-align: right;">Family-deletion RMS (nats)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.14</td>
+<td style="text-align: right;">6.1%</td>
+<td style="text-align: right;">75.3%</td>
+<td style="text-align: right;">0.468</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">13.0%</td>
+<td style="text-align: right;">89.5%</td>
+<td style="text-align: right;">0.401</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.56</td>
+<td style="text-align: right;">24.5%</td>
+<td style="text-align: right;">95.4%</td>
+<td style="text-align: right;">0.323</td>
+</tr>
+</tbody>
+</table></div>
+<p>Smoothing extends the influence of observed visits across more of the
+domain. A smooth color can coexist with little evidence for
+extrapolation. The contrasts and coverage measures appear together in
+fig. <a href="#fig:uncertainty">7</a>.</p>
 
 <hr>
 
@@ -1687,9 +1802,10 @@ states and <span class="math inline"><math display="inline" xmlns="http://www.w3
 token logit difference. For prediction, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>s</mi><mo accent="true">̂</mo></mover><mrow><mi>i</mi><mo>,</mo><mi>d</mi></mrow></msub><annotation encoding="application/x-tex">\hat
 s_{i,d}</annotation></semantics></math></span> uses the training intercept from the frozen head and
 the chart term from <a href="#prop:qwenreadout">Proposition 2</a>. The
-slope and intercept stay fixed throughout the sweep in fig. <a href="#fig:readout-sweep">8</a>. The first two fractions in eq. <a href="#eq:alignment">14</a> increase as a PCA basis grows. Signed
-readout errors can cancel across discarded coordinates, so the same
-monotonicity does not follow for the held-out coefficient.</p>
+slope and intercept stay fixed throughout the sweep in fig. <a href="#fig:readout-sweep">8</a>. The first two fractions in eq. <a href="#eq:alignment">14</a> are nondecreasing across nested PCA
+subspaces. Signed readout errors can cancel across discarded
+coordinates, so the same monotonicity does not follow for the held-out
+coefficient.</p>
 <div id="prop:readoutaxis" class="proposition" title="A sufficient axis for an affine contrast">
 <p><strong>Proposition 3 (A sufficient axis for an affine
 contrast).</strong> For a nonzero readout vector <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span>, the coordinate along <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">‖</mo><mi>w</mi><mo stretchy="true" form="postfix">‖</mo></mrow></mrow><annotation encoding="application/x-tex">w/\lVert w\rVert</annotation></semantics></math></span> and the training
@@ -1707,11 +1823,11 @@ norm and reaches held-out <span class="math inline"><math display="inline" xmlns
 0.773. All 15 nonzero training components together account for 4.38% of
 the squared readout norm and reach 0.750 on held-out families. In
 contrast, the decoder-aligned line carries only 0.60% of training-state
-variance yet reproduces the measured held-out contrast within a root
-mean square error below one millionth of a nat. The small discrepancy
-reflects finite-precision evaluation. These are descriptive results for
-16 training and 16 held-out cues with a fixed vocabulary pair. They
-offer no basis for picking the best dimension on future prompts.</p>
+variance yet reproduces the measured held-out contrast with a root mean
+square error of 0.00000064 nats. The small discrepancy reflects
+finite-precision evaluation. These are descriptive results for 16
+training and 16 held-out cues with a fixed vocabulary pair. They offer
+no basis for picking the best dimension on future prompts.</p>
 <p>The reusable trajectory analysis also admits a different observation
 unit. We passed all 831 captured prefix states through its example
 profile, fitted the chart to 403 training prefixes, and evaluated 428
@@ -1745,15 +1861,15 @@ downstream consequences.</p>
 <h2 data-number="7.3" id="sampling-units-and-field-sensitivity"><span class="header-section-number">7.3</span> Sampling units and field
 sensitivity</h2>
 <figure id="fig:uncertainty">
-<a class="figure-full-size-link" href="assets/figures/uncertainty.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 7, Panel A pairs terminal decoder and centroid-probe accuracy in each held-out prompt family."><img src="assets/figures/uncertainty.png" style="width:100.0%" alt="The probe exceeds the decoder in all four families. Seed contrasts and fixture changes vary in sign. More grid cells pass the family-aware support rule as smoothing increases."><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<a class="figure-full-size-link" href="assets/figures/uncertainty.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 7, Panel A pairs terminal decoder and centroid-probe accuracy in each held-out prompt family."><img src="assets/figures/uncertainty.png" style="width:100.0%" alt="The probe exceeds the decoder in all 4 families. Seed contrasts and fixture changes vary in sign. More grid cells pass the family-aware support rule as smoothing increases."><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
 <figcaption>Figure 7: Panel A pairs terminal decoder
 and centroid-probe accuracy in each held-out prompt family. Panel B
-shows five paired endpoint continuation-accuracy differences per
-training comparator. Diamonds give means. Panel C ranks the paired
-target log-odds changes from applying the first edit across twelve
-fixtures. Panel D plots the fraction of grid cells and occupation mass
-passing the family-aware support rule at three bandwidths on the
-81-node-per-axis grid.</figcaption>
+shows 5 paired endpoint continuation-accuracy differences per training
+comparator. Diamonds give means. Panel C ranks the paired target
+log-odds changes from applying the first edit across 12 fixtures. Panel
+D plots the fraction of grid cells and occupation mass passing the
+family-aware support rule at 3 bandwidths on the 81-node-per-axis
+grid.</figcaption>
 </figure>
 
 <hr>
@@ -1774,8 +1890,8 @@ intercept.</figcaption>
 <h1 data-number="8" id="sec:ontology"><span class="header-section-number">8</span> Ontology and units</h1>
 <p>Every point has an observation identity. The symbols below specify
 which quantities share a coordinate system or a clock.</p>
-<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 3: Objects, display coordinates, and measurements used throughout the paper."><table id="tbl:ontology" data-responsive-table="true">
-<caption>Table 3: Objects, display coordinates, and measurements used
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 5: Objects, display coordinates, and measurements used throughout the paper."><table id="tbl:ontology" data-responsive-table="true">
+<caption>Table 5: Objects, display coordinates, and measurements used
 throughout the paper.</caption>
 <colgroup>
 <col style="width: 25%">
@@ -1922,20 +2038,529 @@ seed, family or fixture</td>
 <td style="text-align: left;">Inverse concentration of the normalized
 kernel mass across families at a chart location</td>
 </tr>
+<tr>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">h_{itk}</annotation></semantics></math></span></td>
+<td style="text-align: left;">Residual state</td>
+<td style="text-align: left;">Prompt × prefix × completed block</td>
+<td style="text-align: left;">Embedding at depth zero, residual output
+after subsequent blocks</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>,</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">N,
+x_{itk}</annotation></semantics></math></span></td>
+<td style="text-align: left;">Final normalization and lens state</td>
+<td style="text-align: left;">Original normalized decoder
+coordinates</td>
+<td style="text-align: left;">Apply the same learned final normalization
+at every observed residual cut</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">A,
+F</annotation></semantics></math></span></td>
+<td style="text-align: left;">Chart score and fiber term</td>
+<td style="text-align: left;">Pairwise log-odds in nats</td>
+<td style="text-align: left;">Signed displayed estimate including the
+intercept, and its complementary contribution</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mo>*</mo></msub><mo>,</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P_*,
+M(P_*)</annotation></semantics></math></span></td>
+<td style="text-align: left;">Fixed frame and visible motion</td>
+<td style="text-align: left;">Orthogonal projector and dimensionless
+fraction</td>
+<td style="text-align: left;">Compare successive normalized states in
+one terminal training frame</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>k</mi><mo>,</mo><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S_{k,c}(h)</annotation></semantics></math></span></td>
+<td style="text-align: left;">Peak survival</td>
+<td style="text-align: left;">Binary decision for a layer, contrast and
+bandwidth</td>
+<td style="text-align: left;">Require two sense-matched prominent maxima
+before and after every family deletion</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>,</mo><mi>s</mi><mo>,</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">G, s,
+a</annotation></semantics></math></span></td>
+<td style="text-align: left;">Training cohort, seed and arm</td>
+<td style="text-align: left;">Paired intervention roster</td>
+<td style="text-align: left;">Keep each initialization and minibatch
+schedule together when comparing objectives</td>
+</tr>
 </tbody>
 </table></div>
 
 <hr>
 
-<h1 data-number="9" id="sec:references"><span class="header-section-number">9</span> References</h1>
+<h1 data-number="9" id="sec:depth-study"><span class="header-section-number">9</span> Following a semantic decision
+through depth</h1>
+<p>The terminal analysis of <em>bank</em> fixes a layer and asks what a
+chart preserves. Here we fix a prompt and follow the representation
+through the decoder. Each of 16 authored prompt families contains every
+contrast, both senses and 2 wording variants. The 8 training families
+determine the display coordinates. The other 8 families supply the
+evaluation prompts. A family includes all its paired senses, variants
+and token contrasts when it is held out or deleted. The observation
+units in the new experiment are therefore prompts within matched
+families, with repeated measurements along depth.</p>
+<h2 data-number="9.1" id="observations-and-common-coordinates"><span class="header-section-number">9.1</span> Observations and common
+coordinates</h2>
+<div id="def:depth-trace" class="definition" title="Token-by-depth trajectory">
+<p><strong>Definition 3 (Token-by-depth trajectory).</strong> For a
+fixed input tokenization, a trace assigns a residual state to each pair
+of prefix position and completed decoder block. A token path fixes the
+block and varies the position. A depth path fixes the position and
+varies the block.</p>
+</div>
+<p>Write <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">h_{itk}</annotation></semantics></math></span> for the residual
+state of prompt <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span> at token <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math></span> after <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></span> completed blocks. At <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k=0</annotation></semantics></math></span> it is the embedding. For a token pair
+<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b)</annotation></semantics></math></span>, apply the frozen model’s
+final normalization <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math></span> and its
+original vocabulary weights to each recorded state. The resulting depth
+score is</p>
+<p><span id="eq:depth-lens"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub><mo>=</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>s</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow><mrow><mi>a</mi><mi>b</mi></mrow></msubsup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>w</mi><mi>a</mi></msub><mo>−</mo><msub><mi>w</mi><mi>b</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup><msub><mi>x</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub><mo>+</mo><msub><mi>b</mi><mi>a</mi></msub><mo>−</mo><msub><mi>b</mi><mi>b</mi></msub><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>15</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x_{itk}=N(h_{itk}),\qquad
+s_{itk}^{ab}=(w_a-w_b)^\top x_{itk}+b_a-b_b
+.\qquad{(15)}</annotation></semantics></math></span></span></p>
+<p>At the last block eq. <a href="#eq:depth-lens">15</a> is the deployed
+logit difference, checked separately against the complete vocabulary
+head. At earlier blocks it is a diagnostic readout applied before the
+network’s remaining computation. Belrose and colleagues showed that a
+translator fitted for each layer can improve intermediate predictions
+<span class="citation" data-cites="belrose2023">(<a href="#ref-belrose2023" role="doc-biblioref">Belrose et al.
+2023</a>)</span>. Our frozen readout asks how the <em>same</em> decision
+direction behaves along the path. Patchscopes uses a different
+operation, transplanting a representation into a new computation to
+inspect what it encodes <span class="citation" data-cites="ghandeharioun2024">(<a href="#ref-ghandeharioun2024" role="doc-biblioref">Ghandeharioun et al. 2024</a>)</span>. Our
+early-layer scores measure a projection and do not perform a
+transplant.</p>
+<p>We examine the state at the ambiguous anchor word and the state at
+the terminal decision cue separately. Lens scores always use the
+corresponding normalized state. A layer-specific, training-only PCA
+reveals the local organization of the prompt cloud. Its axes can rotate
+from one layer to another. For measuring actual motion we additionally
+use one terminal training frame <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mo>*</mo></msub><annotation encoding="application/x-tex">P_*</annotation></semantics></math></span>
+per anchor or cue and contrast. For a given path the fraction of squared
+step length visible in that fixed display is</p>
+<p><span id="eq:depth-motion"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>L</mi></munderover><msup><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>P</mi><mo>*</mo></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>t</mi><mo>,</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup></mrow><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>L</mi></munderover><msup><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>t</mi><mo>,</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>16</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M(P_*)=\frac{\sum_{k=1}^{L}\lVert
+P_*(x_{itk}-x_{it,k-1})\rVert^2}
+{\sum_{k=1}^{L}\lVert
+x_{itk}-x_{it,k-1}\rVert^2}.\qquad{(16)}</annotation></semantics></math></span></span></p>
+<p>In eq. <a href="#eq:depth-motion">16</a>, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mo>*</mo></msub><annotation encoding="application/x-tex">P_*</annotation></semantics></math></span> denotes the orthogonal projector, and
+paths with zero total displacement have no defined fraction. Distances
+between coordinates in successive independently fitted charts would
+include frame motion in the numerator. The fixed frame removes that
+ambiguity. The token and depth views in the atlas implement the two
+slices in <a href="#def:depth-trace">Definition 3</a>.</p>
+<h2 data-number="9.2" id="a-decision-criterion-for-the-fiber"><span class="header-section-number">9.2</span> A decision criterion for the
+fiber</h2>
+<div id="def:chart-margin" class="definition" title="Chart margin and signed fiber">
+<p><strong>Definition 4 (Chart margin and signed fiber).</strong> Let
+<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math></span> denote the training intercept
+plus the contribution retained by the chart, and let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math></span> be the signed contribution of the
+complementary coordinates. The chart margin for the named pair is <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>A</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert A\rvert</annotation></semantics></math></span> in nats.</p>
+</div>
+<div id="prop:strict-reversal" class="lemma" title="Strict preference reversal">
+<p><strong>Lemma 1 (Strict preference reversal).</strong> For a pair
+with nonzero chart and full margins, adding the fiber reverses the
+preferred token exactly when the fiber opposes the chart and exceeds its
+margin in magnitude.</p>
+</div>
+<p>For such a pair, multiplication of the signed scores gives</p>
+<p><span id="eq:reversal"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>F</mi><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mn>0</mn><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><mrow><mi mathvariant="normal">sgn</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>F</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mrow><mi mathvariant="normal">sgn</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.222em"></mspace><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> and </mtext><mspace width="0.333em"></mspace></mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">|</mo><mi>F</mi><mo stretchy="false" form="postfix">|</mo><mo>&gt;</mo><mo stretchy="false" form="prefix">|</mo><mi>A</mi><mo stretchy="false" form="postfix">|</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>17</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A(A+F)&lt;0\quad\Longleftrightarrow\quad
+\operatorname{sgn}(F)=-\operatorname{sgn}(A)\ \text{ and }\ \lvert
+F\rvert&gt;\lvert A\rvert.\qquad{(17)}</annotation></semantics></math></span></span></p>
+<p>Indeed, divide the left inequality by <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>2</mn></msup><annotation encoding="application/x-tex">A^2</annotation></semantics></math></span> to obtain <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>/</mi><mi>A</mi><mo>&lt;</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">F/A&lt;-1</annotation></semantics></math></span>. This also proves the
+sufficient stability condition <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>F</mi><mo stretchy="false" form="postfix">|</mo><mo>&lt;</mo><mo stretchy="false" form="prefix">|</mo><mi>A</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert
+F\rvert&lt;\lvert A\rvert</annotation></semantics></math></span>. A large reinforcing fiber can change
+the log-odds substantially without changing the preferred token. Exact
+ties are counted separately. The implemented binary rule selects the
+first token for a nonnegative score, matching the ordered menu’s argmax.
+Exhaustively summing the corrected and overturned predictions gives a
+second check on <a href="#prop:strict-reversal">Lemma 1</a>.</p>
+<div id="prop:accuracy-balance" class="corollary" title="Accuracy balance">
+<p><strong>Corollary 1 (Accuracy balance).</strong> On any fixed labeled
+roster, the change in the number of correct binary preferences is the
+number of initially wrong decisions corrected by the fiber minus the
+number of initially correct decisions it overturns.</p>
+</div>
+<p>At the deployed endpoint 101/128 chart margins exceeded the absolute
+measured fiber. There were 0 ties. All 11 strict crossings agree with
+eq. <a href="#eq:reversal">17</a>, and the held-out accuracy difference
+equals the observed correction balance in <a href="#prop:accuracy-balance">Corollary 1</a>. This is a diagnostic
+computed after observing the full state. It does not provide an error
+certificate for an unobserved fiber.</p>
+<h2 data-number="9.3" id="do-robust-peaks-imply-a-reliable-chart-decision"><span class="header-section-number">9.3</span> Do robust peaks imply a
+reliable chart decision?</h2>
+<p>We pair an anchor map with its own terminal-cue readout at the same
+layer and contrast. The Gaussian density is evaluated along the first
+training anchor principal component on 401 nodes within ±5 training
+standard deviations. We require exactly two interior maxima with
+prominence at least 6% of the peak density. The two held-out sense
+medians must be at least 0.50 training standard deviations apart. Each
+sorted peak must lie within 0.65 standard deviations of its matched
+median. Let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I(D)</annotation></semantics></math></span> denote this
+indicator for the full evaluation roster <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math></span>. Robust survival requires the original
+indicator and the indicator from each whole-family deletion,</p>
+<p><span id="eq:peak-stability"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>k</mi><mo>,</mo><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><munder><mo>∏</mo><mrow><mi>g</mi><mo>∈</mo><mi mathvariant="script">𝒢</mi></mrow></munder><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo>\</mo><msub><mi>D</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>18</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S_{k,c}(h)=I(D)\prod_{g\in\mathcal G}
+I(D\setminus D_g).\qquad{(18)}</annotation></semantics></math></span></span></p>
+<p>All deletions reuse the training frame, bandwidth and grid. A
+constant training chart has no scale for this test and is ineligible.
+The matching rule excludes small oscillations unrelated to the sense
+medians. Chaudhuri and Marron studied the significance of derivative
+signs over location and smoothing scale <span class="citation" data-cites="chaudhuri1999">(<a href="#ref-chaudhuri1999" role="doc-biblioref">Chaudhuri and Marron 1999</a>)</span>. Here
+prominence and whole-family deletion measure descriptive stability,
+without simultaneous confidence bands for the modes. A surviving pair of
+modes describes the density at the <em>anchor</em>. The decision
+criterion in eq. <a href="#eq:reversal">17</a> measures the <em>cue</em>
+on the same prompts. The two criteria need not coincide.</p>
+<p>At the prespecified bandwidth of 0.35 training standard deviations,
+104 eligible contrast-by-depth cells passed every deletion in eq. <a href="#eq:peak-stability">18</a>. Within these cells, 363 of 3328 cue
+measurements changed preference after the signed fiber was restored. In
+the remaining 8 cells the corresponding count was 3 of 256. All 8 cells
+that failed the reference stability criterion occurred between blocks 1
+and 3. Depth is consequently confounded with that comparison. The same
+held-out prompt contributes at several depths. These counts describe
+observed coexistence across the roster. The family-paired endpoint
+comparison below supplies the sampling-unit sensitivity analysis. A
+density plot alone provides neither the output direction nor the sign of
+the residual required to predict a reversal.</p>
+
+<hr>
+
+<h2 data-number="9.4" id="peak-survival-across-blocks-and-scales"><span class="header-section-number">9.4</span> Peak survival across blocks and
+scales</h2>
+<p>At the reference bandwidth of 0.35 training standard deviations, all
+4 contrasts had two sense-associated peaks in the held-out anchor
+projection after block 28. The peaks survived 32 of 32 single-family
+deletions across those contrasts. Increasing bandwidth to 0.70 retained
+the two peaks for <em>bank</em> with all families present, but only 5 of
+8 deletions retained the association. At bandwidth 1.10, 4 endpoint
+profiles had a single detected maximum. The underlying activations,
+sensing position and held-out passages are identical across these
+comparisons. At the input embedding, each matched anchor token has one
+fixed vector, so its within-contrast training variance is zero and a
+bandwidth measured in its standard deviations is undefined. fig. <a href="#fig:layer-modes">10</a> follows the emergence and loss of the
+peak criterion through the observed depths.</p>
+<p>The anchor-specific frame and the terminal-cue frame also read
+different parts of the process. Although the anchor can exhibit two
+sense-associated modes, early cue states can still assign the higher
+logit to the other continuation. Applying the endpoint head at the
+middle block yields 46.1% agreement with the intended sense, rising to
+65.6% at three quarters of the network and 93.0% at the deployed
+endpoint. These intermediate values describe the fixed early-exit
+diagnostic. Downstream blocks still change the selected token.</p>
+<p>For an entire cue trajectory, we also measured how much movement the
+endpoint chart can show. We projected every normalized cue state into
+the same final-block training frame, summed squared Euclidean step
+lengths along each prompt’s depth path, and divided by the corresponding
+sum in the full state space. The mean fraction across held-out cues
+ranged from 0.38% to 1.35% across contrasts. This fixed-frame
+measurement describes motion across blocks. A chart fitted separately at
+every block answers a different question about the distribution of
+prompts within that block.</p>
+<h2 data-number="9.5" id="when-the-hidden-fiber-changes-a-decision"><span class="header-section-number">9.5</span> When the hidden fiber changes a
+decision</h2>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 6: Terminal cue decisions on held-out families. The chart retains two training principal directions. All logits…"><table id="tbl:depth-fiber" style="width:99%;" data-responsive-table="true">
+<caption>Table 6: Terminal cue decisions on held-out families. The chart
+retains two training principal directions. All logits use the first
+continuation minus the second.</caption>
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Anchor</th>
+<th style="text-align: left;">Two continuation tokens</th>
+<th style="text-align: right;">Full correct</th>
+<th style="text-align: right;">Chart correct</th>
+<th style="text-align: right;">Held-out <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math></span></th>
+<th style="text-align: right;">Fiber RMS (nats)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><em>bank</em></td>
+<td style="text-align: left;">finance / geography</td>
+<td style="text-align: right;">29/32</td>
+<td style="text-align: right;">32/32</td>
+<td style="text-align: right;">0.882</td>
+<td style="text-align: right;">1.13</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">animal / sport</td>
+<td style="text-align: right;">31/32</td>
+<td style="text-align: right;">28/32</td>
+<td style="text-align: right;">0.820</td>
+<td style="text-align: right;">1.09</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>crane</em></td>
+<td style="text-align: left;">bird / machine</td>
+<td style="text-align: right;">27/32</td>
+<td style="text-align: right;">31/32</td>
+<td style="text-align: right;">0.871</td>
+<td style="text-align: right;">1.05</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>pitch</em></td>
+<td style="text-align: left;">music / baseball</td>
+<td style="text-align: right;">32/32</td>
+<td style="text-align: right;">31/32</td>
+<td style="text-align: right;">0.874</td>
+<td style="text-align: right;">1.25</td>
+</tr>
+</tbody>
+</table></div>
+<p>Across 128 held-out cues, the full decoder favored the intended
+continuation 119 times and the projected head favored it 122 times. The
+fiber changed 11 signs, correcting 4 chart decisions and reversing 7
+correct ones. The mean paired accuracy change was -2.34 percentage
+points. Omitting one entire family moved the estimate from -3.57 to
+-1.79 points. Under independent family sign reversals, 116 of 256
+assignments were at least as extreme in absolute value (<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.453</mn></mrow><annotation encoding="application/x-tex">p=0.453</annotation></semantics></math></span>). These controlled frames give
+limited evidence about a population-wide accuracy advantage. Together
+the two candidate tokens received a mean 5.08% of vocabulary
+probability. The task measures preference within this named pair.</p>
+<p>Two decision cues illustrate the signed error in tbl. <a href="#tbl:depth-fiber">6</a>. After a dispatch about a slugger
+preparing for a home run, the <em>bat</em> chart score was +0.21 nats in
+favor of <em>animal</em>. Its fiber contributed -2.57 nats, bringing the
+full score to -2.36 and favoring <em>sport</em>. After a dispatch about
+a cable lifting a shipping container, the <em>crane</em> chart favored
+<em>machine</em> with a signed score of -0.31. The fiber added +2.12
+nats, moving the observed preference to <em>bird</em> at +1.81. The
+final lens differed from the independently evaluated full vocabulary
+head by at most 0.00000307 nats across all prompts. fig. <a href="#fig:layer-fibers">9</a> traces the relative contributions through
+depth.</p>
+
+<hr>
+
+<h2 data-number="9.6" id="sec:seed-replication"><span class="header-section-number">9.6</span> Replicating the training
+intervention across seeds</h2>
+<p>The original 5 initializations suggested that field training could
+improve continuation accuracy against ordinary training. We froze 7
+additional seed IDs and the 2 primary comparisons before training. Each
+new seed generated a matched set of 4 interventions on the same corpus
+with identical starting tensors and minibatch sequences. We held the
+architecture, vocabulary, data splits, target field, loss weights,
+optimizer, stopping rule and checkpoint schedule fixed. The 28 fresh
+fits yielded 140 checkpoints. Reloading them reproduced all 280 stored
+train and held-out evaluations exactly.</p>
+<div id="def:replication-unit" class="definition" title="Paired seed replication">
+<p><strong>Definition 5 (Paired seed replication).</strong> A
+replication unit is one initialization together with its minibatch
+schedule and all assigned training objectives. Its outcome is the
+difference in a prespecified held-out score between two objectives at
+the same optimizer step.</p>
+</div>
+<p>Let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math></span> denote a seed cohort,
+<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math></span> the fixed evaluation corpus and
+<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>s</mi><mo>,</mo><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A_{s,a}(C,k)</annotation></semantics></math></span> the continuation
+accuracy for seed <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math></span> under objective
+<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></span> at optimizer step <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></span>. We estimate the average paired
+contrast and its difference between cohorts as</p>
+<p><span id="eq:seed-replication"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi mathvariant="normal">Δ</mi><mo accent="true">̂</mo></mover><mi>G</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>;</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mo stretchy="false" form="prefix">|</mo><mi>G</mi><mo stretchy="false" form="postfix">|</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>s</mi><mo>∈</mo><mi>G</mi></mrow></munder><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><msub><mi>A</mi><mrow><mi>s</mi><mo>,</mo><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>A</mi><mrow><mi>s</mi><mo>,</mo><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>D</mi><mrow><mi>F</mi><mo>,</mo><mi>O</mi></mrow></msub><mo>=</mo><msub><mover><mi mathvariant="normal">Δ</mi><mo accent="true">̂</mo></mover><mi>F</mi></msub><mo>−</mo><msub><mover><mi mathvariant="normal">Δ</mi><mo accent="true">̂</mo></mover><mi>O</mi></msub><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>19</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\widehat\Delta_G(a,b;k)=\frac{1}{\lvert
+G\rvert}\sum_{s\in G}\big[A_{s,a}(C,k)-A_{s,b}(C,k)\big],\qquad
+D_{F,O}=\widehat\Delta_F-\widehat\Delta_O
+.\qquad{(19)}</annotation></semantics></math></span></span></p>
+<p>Here <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math></span> and <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>O</mi><annotation encoding="application/x-tex">O</annotation></semantics></math></span> denote the fresh and original seed
+sets. In eq. <a href="#eq:seed-replication">19</a>, conditioning on
+<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math></span> gives each seed one vote
+regardless of how many tokens, prompts or checkpoints were scored. At
+the fixed endpoint of 1,024 updates we compared field training with
+ordinary training and with shuffled targets. We evaluated each primary
+contrast against all within-seed sign assignments and applied Holm’s
+step-down adjustment across the primary tests at familywise level 0.05
+<span class="citation" data-cites="holm1979">(<a href="#ref-holm1979" role="doc-biblioref">Holm 1979</a>)</span>. The sign reference assumes
+joint invariance to independent sign changes under its null <span class="citation" data-cites="winkler2014">(<a href="#ref-winkler2014" role="doc-biblioref">Winkler et al. 2014</a>)</span>. The deterministic
+seed list and fixed corpus delimit that inference. The 95% percentile
+intervals use 20,000 resamples of whole seed blocks.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 7: Seed-block mean percentage-point differences. The pooled column describes all 12 seeds. The fresh cohort sup…"><table id="tbl:seed-replication" data-responsive-table="true">
+<caption>Table 7: Seed-block mean percentage-point differences. The
+pooled column describes all 12 seeds. The fresh cohort supplies the
+primary replication tests.</caption>
+<colgroup>
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 23%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Accuracy contrast at the endpoint</th>
+<th style="text-align: right;">Original mean (pp)</th>
+<th style="text-align: right;">Fresh mean (pp)</th>
+<th style="text-align: center;">Fresh paired interval (pp)</th>
+<th style="text-align: right;">Pooled mean (pp)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Field minus ordinary</td>
+<td style="text-align: right;">+16.25</td>
+<td style="text-align: right;">+4.91</td>
+<td style="text-align: center;">[-10.94, +18.75]</td>
+<td style="text-align: right;">+9.64</td>
+</tr>
+<tr>
+<td style="text-align: left;">Field minus shuffled</td>
+<td style="text-align: right;">+2.50</td>
+<td style="text-align: right;">+3.35</td>
+<td style="text-align: center;">[-6.92, +12.28]</td>
+<td style="text-align: right;">+2.99</td>
+</tr>
+</tbody>
+</table></div>
+<p>The fresh observations attenuated the apparent accuracy gain over
+ordinary training. For the field-minus-ordinary comparison 5 seeds
+improved, 1 tied and 1 worsened. The two primary sign references counted
+72/128 and 74/128 assignments at least as extreme as observed. The
+adjusted probabilities were 1.00 and 1.00. The field discrepancy was
+more consistent. Field training reduced held-out squared MMD relative to
+ordinary and shuffled training in 7 and 7 fresh seeds respectively, with
+mean differences -0.808 and -0.626. These secondary outcomes measure the
+geometric objective explicitly imposed during training. The original and
+replication estimates appear in tbl. <a href="#tbl:seed-replication">7</a> and fig. <a href="#fig:seed-replication">11</a>.</p>
+<h3 data-number="9.6.1" id="where-the-trained-chart-meets-the-readout"><span class="header-section-number">9.6.1</span> Where the trained chart meets
+the readout</h3>
+<p>Each of the 140 newly trained checkpoints supplies 3 residual-stream
+cuts at the decision position, giving 420 checkpoint-depth observations.
+We followed the embedding, the output of the first block and the output
+of the final block. At each cut we applied that checkpoint’s final
+normalization and vocabulary head. On intermediate states this is a
+diagnostic lens. At the last cut it is the decoder’s actual computation,
+and its held-out mean margin and field discrepancy were checked against
+the independent checkpoint reload. The comparison uses the signed margin
+of the annotated continuation over the alternative sense of the same
+noun, such as <em>shore</em> versus <em>lender</em>.</p>
+<p>At each checkpoint and depth we centered states on its 96 training
+decision positions and split the logit margin into an intercept, the
+contribution of the first 2 coordinate channels and the contribution of
+the complementary channels. Field training explicitly constrains those
+fixed coordinate indices at the final block. The realized features and
+decoder weights still evolve with training. We measured each model in
+its own frame and averaged scalar summaries over matched seeds.
+Comparing coordinate vectors directly between independently initialized
+models would require a separate alignment assumption.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 8: Endpoint means over 7 new field-trained models, each evaluated on 64 held-out decisions. Removing the fiber…"><table id="tbl:seed-depth" data-responsive-table="true">
+<caption>Table 8: Endpoint means over 7 new field-trained models, each
+evaluated on 64 held-out decisions. Removing the fiber retains the
+training intercept and the native chart term.</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Residual-stream cut</th>
+<th style="text-align: right;">Held-out field discrepancy</th>
+<th style="text-align: right;">Fiber RMS (nats)</th>
+<th style="text-align: right;">Pair preferences reversed by dropping the
+fiber (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Embedding</td>
+<td style="text-align: right;">1.045</td>
+<td style="text-align: right;">0.971</td>
+<td style="text-align: right;">28.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">First block</td>
+<td style="text-align: right;">1.009</td>
+<td style="text-align: right;">1.142</td>
+<td style="text-align: right;">22.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Final block</td>
+<td style="text-align: right;">0.354</td>
+<td style="text-align: right;">5.227</td>
+<td style="text-align: right;">40.4</td>
+</tr>
+</tbody>
+</table></div>
+<p>The final block achieves the smallest discrepancy to the
+class-specific field targets, yet the complementary coordinates reverse
+the chart-only pair preference in 40.4% of its decisions. Thus
+successfully shaping the projected class field leaves substantial
+output-relevant information in its fiber. The binary contrast uses a
+matched alternative for each noun. The earlier replication accuracy
+compares the correct continuation against the entire vocabulary.</p>
+
+<hr>
+
+<h2 data-number="9.7" id="following-a-preference-through-the-decoder"><span class="header-section-number">9.7</span> Following a preference through
+the decoder</h2>
+<figure id="fig:layer-fibers">
+<a class="figure-full-size-link" href="assets/figures/layer_fibers.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 9, Each curve follows 29 depth cuts in a frozen decoder across held-out families."><img src="assets/figures/layer_fibers.png" style="width:100.0%" alt="Four panels relate layerwise token preferences, fiber magnitude, one pair of sense trajectories, and endpoint chart reversals."><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 9: Each curve follows 29 depth
+cuts in a frozen decoder across held-out families. Panel A averages the
+intended-token margin for each contrast. Panel B gives the RMS error of
+the train-fitted two-coordinate cue chart. Panel C follows both senses
+of bank in one fixed final-cue frame. Small dots mark every fourth
+depth, open circles mark the embedding and diamonds mark the final
+state. Panel D counts changes in token preference at the final cue.
+Earlier layers use the normalized vocabulary lens.</figcaption>
+</figure>
+
+<hr>
+
+<h2 data-number="9.8" id="which-semantic-peaks-survive-a-family-deletion"><span class="header-section-number">9.8</span> Which semantic peaks survive a
+family deletion?</h2>
+<figure id="fig:layer-modes">
+<a class="figure-full-size-link" href="assets/figures/layer_modes.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 10, Each row holds bandwidth fixed in training-anchor standard deviations"><img src="assets/figures/layer_modes.png" style="width:100.0%" alt="For each token contrast a bandwidth-by-depth matrix displays the family-deletion stability of sense-associated modes."><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 10: Each row holds bandwidth fixed
+in training-anchor standard deviations, and each column holds depth
+fixed. Color gives the share of 8 single-family deletions that retained
+two sense-associated maxima. Rings mark the combined held-out sample
+meeting the same rule. Gray indicates an unresolved training
+axis.</figcaption>
+</figure>
+
+<hr>
+
+<h2 data-number="9.9" id="replicating-field-training-across-seeds"><span class="header-section-number">9.9</span> Replicating field training
+across seeds</h2>
+<figure id="fig:seed-replication">
+<a class="figure-full-size-link" href="assets/figures/seed_replication.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 11, Panels A and B average 7 fresh paired seeds at 5 saved training updates."><img src="assets/figures/seed_replication.png" style="width:100.0%" alt="Fresh training curves, paired endpoint differences, and bootstrap intervals show how the result depends on the training objective and seed cohort."><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 11: Panels A and B average 7 fresh
+paired seeds at 5 saved training updates. At the last update, panel C
+shows one accuracy difference per seed. Gold circles identify 5 original
+seeds, and green squares identify the fresh seeds. Panel D compares
+original, fresh and pooled means across 12 total seeds. Horizontal bars
+are percentile seed-bootstrap intervals.</figcaption>
+</figure>
+
+<hr>
+
+<h1 data-number="10" id="sec:references"><span class="header-section-number">10</span> References</h1>
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-belrose2023" class="csl-entry" role="listitem">
+Belrose, Nora, Zach Furman, Logan Smith, et al. 2023. <span>“Eliciting
+Latent Predictions from Transformers with the Tuned Lens.”</span>
+<em>arXiv Preprint arXiv:2303.08112</em>, ahead of print. <a href="https://doi.org/10.48550/arXiv.2303.08112">https://doi.org/10.48550/arXiv.2303.08112</a>.
+</div>
 <div id="ref-biderman2023" class="csl-entry" role="listitem">
 <span class="nocase">Biderman, Stella, Hailey Schoelkopf, Quentin
 Anthony, Herbie Bradley, et al.</span> 2023. <span>“Pythia: A Suite for
 Analyzing Large Language Models across Training and Scaling.”</span>
 <em>Proceedings of the 40th International Conference on Machine
 Learning</em>, 2397–430. <a href="https://proceedings.mlr.press/v202/biderman23a.html">https://proceedings.mlr.press/v202/biderman23a.html</a>.
+</div>
+<div id="ref-chaudhuri1999" class="csl-entry" role="listitem">
+Chaudhuri, Probal, and J. S. Marron. 1999. <span>“<span>SiZer</span> for
+Exploration of Structures in Curves.”</span> <em>Journal of the American
+Statistical Association</em> 94 (447): 807–23. <a href="https://doi.org/10.1080/01621459.1999.10474186">https://doi.org/10.1080/01621459.1999.10474186</a>.
 </div>
 <div id="ref-cohen2019" class="csl-entry" role="listitem">
 Cohen, Taco, Maurice Weiler, Berkay Kicanaoglu, and Max Welling. 2019.
@@ -1959,6 +2584,13 @@ Representations? Comparing the Geometry of <span>BERT</span>,
 <span>ELMo</span>, and <span>GPT-2</span> Embeddings.”</span>
 <em>Proceedings of EMNLP-IJCNLP</em>, 55–65. <a href="https://doi.org/10.18653/v1/D19-1006">https://doi.org/10.18653/v1/D19-1006</a>.
 </div>
+<div id="ref-ghandeharioun2024" class="csl-entry" role="listitem">
+Ghandeharioun, Asma, Avi Caciularu, Adam Pearce, Lucas Dixon, and Mor
+Geva. 2024. <span>“Patchscopes: A Unifying Framework for Inspecting
+Hidden Representations of Language Models.”</span> <em>Proceedings of
+the 41st International Conference on Machine Learning</em> 235:
+15466–90. <a href="https://proceedings.mlr.press/v235/ghandeharioun24a.html">https://proceedings.mlr.press/v235/ghandeharioun24a.html</a>.
+</div>
 <div id="ref-gretton2012" class="csl-entry" role="listitem">
 Gretton, Arthur, Karsten M. Borgwardt, Malte J. Rasch, Bernhard
 Schölkopf, and Alexander Smola. 2012. <span>“A Kernel Two-Sample
@@ -1974,6 +2606,11 @@ Topology</em> 3: 315–58. <a href="https://doi.org/10.1007/s41468-019-00038-7">
 Hewitt, John, and Percy Liang. 2019. <span>“Designing and Interpreting
 Probes with Control Tasks.”</span> <em>Proceedings of EMNLP-IJCNLP</em>,
 2733–43. <a href="https://doi.org/10.18653/v1/D19-1275">https://doi.org/10.18653/v1/D19-1275</a>.
+</div>
+<div id="ref-holm1979" class="csl-entry" role="listitem">
+Holm, Sture. 1979. <span>“A Simple Sequentially Rejective Multiple Test
+Procedure.”</span> <em>Scandinavian Journal of Statistics</em> 6 (2):
+65–70. <a href="https://www.jstor.org/stable/4615733">https://www.jstor.org/stable/4615733</a>.
 </div>
 <div id="ref-hurlbert1984" class="csl-entry" role="listitem">
 Hurlbert, Stuart H. 1984. <span>“Pseudoreplication and the Design of

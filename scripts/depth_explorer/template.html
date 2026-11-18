@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEMWEFT · Depth and replication atlas</title>
+<style>__STYLE__</style></head>
+<body>
+<header><a href="index.html" aria-label="Return to the prefix field atlas"><span class="mark" aria-hidden="true">↗</span> SEMWEFT</a><span>Semantic Embedding Maps With Explicit Fiber Terms</span></header>
+<main>
+<div class="heading"><div><h1>Depth and replication atlas</h1><p>Follow a fixed prompt through the decoder, test its semantic peaks, and compare paired training runs.</p></div><a class="back" href="index.html">Prefix field atlas ↗</a></div>
+<nav aria-label="Experiment"><button data-tab="depth" aria-pressed="true">Depth &amp; fiber</button><button data-tab="peaks" aria-pressed="false">Peak survival</button><button data-tab="seeds" aria-pressed="false">Training seeds</button></nav>
+<section id="depth" class="view">
+<div class="bar">
+<label>Token contrast<select id="pair"></select></label>
+<label>Held-out family<select id="family"></select></label>
+<label>Displayed cue chart<select id="dimension"><option value="2">Two coordinates</option><option value="1">One coordinate</option></select></label>
+<label>Inspection depth <output id="block-value"></output><input id="block" type="range" min="0" step="1"></label>
+</div>
+<div class="cards" id="layer-counters" aria-live="polite"></div>
+<div class="plots">
+<figure><figcaption><h2>Depth in one fixed cue frame</h2><p>Each path averages one intended sense. Circles mark the selected depth.</p></figcaption><canvas id="trajectory" aria-label="Mean cue trajectories across all layers in the fixed final cue frame"></canvas><div class="legend" id="sense-legend"></div></figure>
+<figure><figcaption><h2>Which part carries the preference?</h2><p>At each depth, positive values favor the intended token. The dashed line uses the displayed coordinates.</p></figcaption><canvas id="lens" aria-label="Average intended minus foil margin, full lens and chart"></canvas><div class="legend"><i></i>Full lens <i class="purple"></i>Chart with intercept</div></figure>
+</div>
+<div class="plots">
+<figure><figcaption><h2>Measured cue and displayed estimate</h2><p>One point per held-out prompt. The diagonal marks exact agreement.</p></figcaption><canvas id="agreement" aria-label="Cue lens against chart estimate at the selected layer"></canvas></figure>
+<figure><figcaption><h2>One passage, token by token</h2><p>Each point is a prefix at the selected layer, projected into that layer’s anchor frame.</p></figcaption>
+<div class="inline"><label>Recorded trace<select id="trace" aria-label="Recorded token trajectory for the selected contrast"></select></label></div>
+<canvas id="tokens" aria-label="Selected actual token trajectory"></canvas>
+<label class="token-label">Prefix position <output id="prefix-value"></output><input id="prefix" type="range" min="0"></label><div id="token-text" class="sample"></div></figure>
+</div><p class="note" id="lens-note"></p></section>
+<section id="peaks" class="view" hidden>
+<div class="bar"><label>Token contrast<select id="peak-pair"></select></label><label>Gaussian bandwidth<select id="width"></select></label><label>Inspection depth <output id="peak-block-value"></output><input id="peak-block" type="range" min="0" step="1"></label></div>
+<div class="cards" id="peak-counters" aria-live="polite"></div><div class="plots">
+<figure><figcaption><h2>Anchor occupation along PC1</h2><p>Dots mark detected maxima. Dashed lines mark the two held-out sense medians.</p></figcaption><canvas id="kde" aria-label="Held-out anchor kernel density and modes, standardized by training states"></canvas></figure>
+<figure><figcaption><h2>Survival under family deletion</h2><p>Select a cell or focus the map and use the arrow keys. Outlined dots mark the two-peak criterion on the full held-out set.</p></figcaption><canvas id="heat" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End" aria-describedby="heat-status" aria-label="Fraction of omitted-family analyses satisfying the two-peak rule over layers and bandwidths"></canvas><div class="legend"><span class="ramp"></span>0 to 100% of family deletions <span class="gray"></span>Unavailable</div></figure>
+</div><p id="heat-status" role="status" class="note"></p>
+<details id="peak-table-panel"><summary>Values by depth and bandwidth</summary><div class="table-window" id="peak-table"></div></details>
+<p class="note" id="rule"></p></section>
+<section id="seeds" class="view" hidden>
+<div class="bar"><label>Training cohort<select id="cohort"><option value="fresh">Fresh seeds</option><option value="original">Original seeds</option><option value="pooled">All seeds</option></select></label>
+<label>Held-out measurement<select id="metric"></select></label>
+<label>Paired comparator<select id="reference"></select></label>
+<label>Saved training update<select id="step"></select></label></div>
+<div class="cards" id="seed-counters" aria-live="polite"></div><div class="plots">
+<figure><figcaption><h2>Objective by saved update</h2><p>Each point averages the selected seed cohort. The vertical line marks the selected checkpoint.</p></figcaption><canvas id="learning" aria-label="Mean held-out metric across selected seeds and training objectives"></canvas><div class="legend" id="arm-legend"></div></figure>
+<figure><figcaption><h2>Within-seed contrasts</h2><p>Each mark subtracts the comparator from the field-trained run with the same seed.</p></figcaption><canvas id="paired" aria-label="Seed-level paired differences at selected checkpoint"></canvas></figure>
+</div><p class="note" id="seed-note"></p>
+<section id="native"><h2>Inside the fresh training checkpoints</h2>
+<div class="bar"><label>Trained objective<select id="native-arm"></select></label><label>Layer measurement<select id="native-metric"></select></label></div>
+<div class="plots"><figure><figcaption><h2>Layer profiles through training</h2><p>Each line follows one representation depth across the same fresh seeds.</p></figcaption><canvas id="native-curves" aria-label="Fresh trained model internal measurements at each layer and saved checkpoint"></canvas><div class="legend" id="native-legend"></div></figure>
+<figure><figcaption><h2>Native coordinates at the selected update</h2><p>Values average held-out measurements across seeds. The field comparison uses the model’s designated two coordinates.</p></figcaption><div id="native-table"></div></figure></div></section></section>
+<footer><details><summary>Source records</summary><div id="sources"></div></details></footer>
+</main><script type="application/json" id="measurements">__DATA__</script><script>__SCRIPT__</script></body></html>
