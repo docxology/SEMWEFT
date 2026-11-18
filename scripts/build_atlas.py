@@ -1,15 +1,18 @@
 """Build all manuscript figures and bind their captions to the consumed evidence."""
 
-from pathlib import Path
 import hashlib
 import json
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from semweft import atlas
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
+
+from semweft import atlas
+from semweft.readout_figure import plot_readout
+from semweft.uncertainty_plot import uncertainty
 
 SYNTH = ["synthetic_arrays.npz", "synthetic_summary.json"]
 PLATES = [
@@ -61,6 +64,22 @@ PLATES = [
         "Each line on the left joins the same two-edit fixture with its first patch suppressed or applied. Bars count successes over 12 fixtures, including two scripted arms and a patch replay. The history panels show Euclidean hidden-state displacement from the preceding observed revision, using four named readouts and 29 stable context anchors across 12 integration events.",
         "Paired choices show small changes under code edits. Historical revisions produce uneven displacement across shared tokens and the terminal readout.",
     ),
+    (
+        "uncertainty",
+        "06z_uncertainty_plate",
+        "Sampling units and field sensitivity",
+        ["uncertainty.json"],
+        "Panel A pairs terminal decoder and centroid-probe accuracy in each held-out prompt family. Panel B shows five paired endpoint continuation-accuracy differences per training comparator. Diamonds give means. Panel C ranks the paired target log-odds changes from applying the first edit across twelve fixtures. Panel D plots the fraction of grid cells and occupation mass passing the family-aware support rule at three bandwidths on the 81-node-per-axis grid.",
+        "The probe exceeds the decoder in all four families. Seed contrasts and fixture changes vary in sign. More grid cells pass the family-aware support rule as smoothing increases.",
+    ),
+    (
+        "readout_sweep",
+        "06zz_readout_plate",
+        "Which variance preserves the decoder?",
+        ["readout_audit.json"],
+        "Training-state variance, readout alignment and held-out reconstruction across all identifiable principal-component cuts. The one-dimensional decoder-aligned chart uses the known output weights. The mean-only reference uses the training intercept.",
+        "The principal directions capture different fractions of state variance and decoder weight. The decoder-aligned axis reproduces the two-token preference to numerical precision.",
+    ),
 ]
 
 
@@ -75,10 +94,15 @@ def main():
     registry = {}
     with np.load(ROOT / "evidence" / SYNTH[0]) as z:
         for i, (name, section, heading, inputs, caption, alt) in enumerate(PLATES):
-            draw = getattr(atlas, name)
-            fig = draw(z) if inputs == SYNTH else draw()
+            audit_plots = {"uncertainty": uncertainty, "readout_sweep": plot_readout}
+            if name in audit_plots:
+                draw = audit_plots[name]
+                fig = draw(atlas.load(inputs[0]))
+            else:
+                draw = getattr(atlas, name)
+                fig = draw(z) if inputs == SYNTH else draw()
             filename = name + ".png"
-            label = "fig:" + name
+            label = "fig:" + name.replace("_", "-")
             fig.savefig(output / filename, facecolor="white")
             plt.close(fig)
             used = list(inputs)
@@ -92,7 +116,7 @@ def main():
                 "label": label,
                 "filename": filename,
                 "caption": caption,
-                "generated_by": "semweft.atlas." + name,
+                "generated_by": f"{draw.__module__}.{draw.__name__}",
                 "metadata": {
                     "alt_text": alt,
                     "inputs": {p: sha(ROOT / "evidence" / p) for p in used},

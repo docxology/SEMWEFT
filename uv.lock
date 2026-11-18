@@ -658,11 +658,18 @@ wheels = [
 
 [[package]]
 name = "semweft"
-version = "0.1.0"
+version = "0.2.0"
 source = { editable = "." }
 dependencies = [
-    { name = "matplotlib" },
     { name = "numpy" },
+]
+
+[package.optional-dependencies]
+plot = [
+    { name = "matplotlib" },
+]
+research = [
+    { name = "matplotlib" },
     { name = "pytest" },
     { name = "safetensors" },
     { name = "scikit-learn" },
@@ -672,18 +679,28 @@ dependencies = [
     { name = "transformers" },
 ]
 
+[package.dev-dependencies]
+dev = [
+    { name = "semweft", extra = ["research"] },
+]
+
 [package.metadata]
 requires-dist = [
-    { name = "matplotlib", specifier = "==3.10.7" },
+    { name = "matplotlib", marker = "extra == 'plot'", specifier = "==3.10.7" },
+    { name = "matplotlib", marker = "extra == 'research'", specifier = "==3.10.7" },
     { name = "numpy", specifier = "==2.2.6" },
-    { name = "pytest", specifier = "==8.4.2" },
-    { name = "safetensors", specifier = "==0.6.2" },
-    { name = "scikit-learn", specifier = "==1.7.2" },
-    { name = "scipy", specifier = "==1.17.1" },
-    { name = "threadpoolctl", specifier = "==3.6.0" },
-    { name = "torch", specifier = "==2.8.0" },
-    { name = "transformers", specifier = "==4.57.1" },
+    { name = "pytest", marker = "extra == 'research'", specifier = "==8.4.2" },
+    { name = "safetensors", marker = "extra == 'research'", specifier = "==0.6.2" },
+    { name = "scikit-learn", marker = "extra == 'research'", specifier = "==1.7.2" },
+    { name = "scipy", marker = "extra == 'research'", specifier = "==1.17.1" },
+    { name = "threadpoolctl", marker = "extra == 'research'", specifier = "==3.6.0" },
+    { name = "torch", marker = "extra == 'research'", specifier = "==2.8.0" },
+    { name = "transformers", marker = "extra == 'research'", specifier = "==4.57.1" },
 ]
+provides-extras = ["plot", "research"]
+
+[package.metadata.requires-dev]
+dev = [{ name = "semweft", extras = ["research"] }]
 
 [[package]]
 name = "setuptools"

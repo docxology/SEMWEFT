@@ -106,6 +106,7 @@ def portable_html(web: Path, target: Path, figures: Path, manuscripts):
             if idx+1<len(files): choices.append(("Next section",files[idx+1]))
             for label,dest in choices:
                 a=etree.SubElement(nav,"a",href=dest);a.text=label;a.tail="  "
+        etree.SubElement(nav, "a", href="atlas/index.html").text = "Explore the measurements"
         body.insert(0,nav)
         (target/name).write_bytes(html.tostring(page,encoding="utf-8",method="html",doctype="<!DOCTYPE html>"))
 
@@ -144,6 +145,8 @@ def export(staged, slug):
     figures=ROOT/"output"/"figures"
     shutil.copyfile(figures/"figure_registry.json",staged/"figure_registry.json")
     portable_html(web,staged/"html",figures,manuscript)
+    (staged / "html" / "atlas").mkdir()
+    shutil.copyfile(ROOT / "atlas/index.html", staged / "html/atlas/index.html")
     sums=[]
     for artifact in sorted(staged.rglob("*")):
         if artifact.is_file():
@@ -178,7 +181,10 @@ def main():
     science=a.science_python.absolute(); renderer=a.template_python.absolute()
     run([science,ROOT/"scripts/notation.py"],env=env)
     run([science,ROOT/"scripts/process_checks.py"],env=env)
+    run([science,ROOT/"scripts/readout_audit.py","--check"],env=env)
+    run([science,ROOT/"scripts/analyze_uncertainty.py"],env=env)
     run([science,ROOT/"scripts/build_atlas.py"],env=env)
+    run([science,ROOT/"scripts/build_explorer.py"],env=env)
     run([renderer,template/"scripts/pipeline/stage_03_render.py","--project",ROUTE],directory=template,env=env,timeout=1200)
     with tempfile.TemporaryDirectory(dir=ROOT/"output",prefix="editions-build-") as temp:
         staged=Path(temp)/"editions";staged.mkdir()

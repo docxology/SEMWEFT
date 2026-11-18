@@ -38,7 +38,8 @@ def interpreter(path, lock_project):
     python = absolute(path)
     if not python.is_file():
         raise ValueError(f"Missing interpreter {python}. Provision the environment in docs/EXPERIMENTS.md.")
-    direct = tomllib.loads((lock_project / "pyproject.toml").read_text())["project"]["dependencies"]
+    project = tomllib.loads((lock_project / "pyproject.toml").read_text())["project"]
+    direct = project["dependencies"] + project.get("optional-dependencies", {}).get("research", [])
     expected = dict(item.split("==", 1) for item in direct)
     script = (
         "import importlib.metadata as m,json,sys;"

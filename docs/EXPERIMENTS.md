@@ -56,3 +56,30 @@ Ordinary `history` runs use the exact function strings, commit metadata and sour
 The extractor checks that revision `ad0157b9020b1b0df15087e3388f3f96e72ca88a` is an ancestor of pinned public head `f89c4cf959d42854e09dfb46c2fdf3340b4dcdfd`. It extracts `discover_projects` from `infrastructure/project/discovery.py` starting at `444e607ecd9eb6144c707c1c6d8d6acb322793f9`. Twelve path-changing commits yield seven distinct function strings. Preparation needs local Git subprocesses, so it uses a separate 240-second network-denied, scratch-write-only stage. It compares both regenerated files byte for byte against the published bundle before retaining them under `bulk/prepared-history/`.
 
 Historical chart fitting uses the earliest revision's hidden states. Selection of the 29 common, nonoverlapping eight-token anchors uses their presence throughout the full retrospective sample. Their plotted paths can describe the evolution of this particular function. Any forecast would require anchor selection frozen before the forecast interval.
+
+## Replay the projection and uncertainty audits
+
+The projection sweep uses the centered cue-state Gram matrix, each state's inner product with the unembedding contrast, the intercept and squared contrast norm. These sufficient statistics fit in a small archive. Training rows define the eigensystem. The independently recorded terminal logits on the other rows define the residuals. The following commands reproduce the published sweep and compare all 12 field specifications and all endpoint contrasts with the retained evidence.
+
+```sh
+python scripts/readout_audit.py --check
+python scripts/analyze_uncertainty.py --check
+python scripts/readout_audit.py --check --states /path/to/bulk/qwen_states.npz
+```
+
+To change the family support threshold, bandwidths, dimensions, grid sizes, or training contrasts, copy `data/uncertainty.toml`, edit it and pass `--config study.toml --output results.json` to the uncertainty script. Each result binds its input hashes and effective configuration. [Uncertainty settings](../data/uncertainty.toml) · [Frozen results](../evidence/uncertainty.json)
+
+## Use the generic analyzer on the Qwen capture
+
+Export the original normalized vector and measured token contrast at every prefix. This retains whole prompt boundaries and the original training and held-out families. The export checks the capture against the study manifest. Supply a new output path with available disk space. The adapter sets an absolute readout-agreement tolerance of 0.000025 nats for the float32 prefix head and float64 decomposition.
+
+```sh
+python scripts/export_qwen_trajectories.py --states /path/to/bulk/qwen_states.npz --output /tmp/qwen-prefixes.json
+semweft example /tmp/semweft-profile
+semweft analyze /tmp/qwen-prefixes.json --config /tmp/semweft-profile/analysis.toml --output /tmp/qwen-fields.json
+semweft plot /tmp/qwen-fields.json --output /tmp/qwen-fields.png
+```
+
+This profile fits its display to all training prefixes and weights each trajectory equally. The original paper's semantic plate projects prefixes into an anchored *bank*-token frame and gives each visit equal weight. The two analyses answer different sampling questions. The offline explorer retains the paper's anchored frame. [Analysis contract](ANALYSIS.md)
+
+The bundled profile was also run end to end on the recorded 831 prefix states. Its held-out field contains 428 states, 412 within-prompt transitions and 1,587 supported cells out of 3,721. All held-out observations fit inside its plotting domain. The training-prefix PCA prediction of the held-out prefix contrasts has $R^2=-0.0394$. The maximum absolute reconstruction discrepancy after adding back the fiber is 0.00002255 nats. Reproduce this independent check with `python scripts/export_qwen_trajectories.py --states /path/to/bulk/qwen_states.npz --check-profile`. [Prefix reference measurements](../evidence/prefix_profile.json)

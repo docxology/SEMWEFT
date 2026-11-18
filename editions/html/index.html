@@ -620,7 +620,7 @@ mjx-container[display="true"] {
 <script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
 </head>
 <body>
-<nav aria-label="Edition navigation" data-edition-navigation="true"><details><summary>Read by section</summary><ol><li><a href="manuscript__00_abstract.html">1 Abstract</a></li><li><a href="manuscript__01_introduction.html">2 What a semantic map can recover</a></li><li><a href="manuscript__01z_direction.html">2.1 Reading a trajectory in both directions</a></li><li><a href="manuscript__02_theory.html">3 From an ordered process to a semantic field</a></li><li><a href="manuscript__02z_modes.html">3.4 When a rare mode survives</a></li><li><a href="manuscript__02zz_frames.html">3.5 Which geometric measurements survive a frame change</a></li><li><a href="manuscript__03_context.html">4 A single token in two semantic neighborhoods</a></li><li><a href="manuscript__03z_context.html">4.3 Occupation and semantic intensity in real prefixes</a></li><li><a href="manuscript__04_training.html">5 Teaching a decoder a fixed semantic chart</a></li><li><a href="manuscript__04z_intervention.html">5.3 Field shaping across training</a></li><li><a href="manuscript__05_code.html">6 Changing the code that a model subsequently reads</a></li><li><a href="manuscript__05z_codepaths.html">6.3 Edited environments and historical code</a></li><li><a href="manuscript__06_discussion.html">7 What the experiments identify</a></li><li><a href="manuscript__07_ontology.html">8 Ontology and units</a></li><li><a href="manuscript__99_references.html">9 References</a></li></ol></details></nav><a class="skip-link" href="#main-content">Skip to main content</a>
+<nav aria-label="Edition navigation" data-edition-navigation="true"><details><summary>Read by section</summary><ol><li><a href="manuscript__00_abstract.html">1 Abstract</a></li><li><a href="manuscript__01_introduction.html">2 What a semantic map can recover</a></li><li><a href="manuscript__01z_direction.html">2.1 Reading a trajectory in both directions</a></li><li><a href="manuscript__02_theory.html">3 From an ordered process to a semantic field</a></li><li><a href="manuscript__02z_modes.html">3.4 When a rare mode survives</a></li><li><a href="manuscript__02zz_frames.html">3.5 Which geometric measurements survive a frame change</a></li><li><a href="manuscript__03_context.html">4 A single token in two semantic neighborhoods</a></li><li><a href="manuscript__03z_context.html">4.3 Occupation and semantic intensity in real prefixes</a></li><li><a href="manuscript__04_training.html">5 Teaching a decoder a fixed semantic chart</a></li><li><a href="manuscript__04z_intervention.html">5.3 Field shaping across training</a></li><li><a href="manuscript__05_code.html">6 Changing the code that a model subsequently reads</a></li><li><a href="manuscript__05z_codepaths.html">6.3 Edited environments and historical code</a></li><li><a href="manuscript__06_discussion.html">7 What the experiments identify</a></li><li><a href="manuscript__06a_uncertainty.html">7.1 How many observations support a comparison?</a></li><li><a href="manuscript__06b_readout.html">7.2 A chart for one named decision</a></li><li><a href="manuscript__06z_uncertainty_plate.html">7.3 Sampling units and field sensitivity</a></li><li><a href="manuscript__06zz_readout_plate.html">7.4 Which variance preserves the decoder?</a></li><li><a href="manuscript__07_ontology.html">8 Ontology and units</a></li><li><a href="manuscript__99_references.html">9 References</a></li></ol></details><a href="atlas/index.html">Explore the measurements</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
 <header id="title-block-header">
 <h1 class="title">SEMWEFT</h1>
 <p class="subtitle">Semantic Embedding Maps With Explicit Fiber
@@ -676,8 +676,23 @@ revisions</a></li>
 <li><a href="#edited-environments-and-historical-code" id="toc-edited-environments-and-historical-code"><span class="toc-section-number">6.3</span> Edited environments and historical
 code</a></li>
 </ul></li>
-<li><a href="#sec:discussion" id="toc-sec:discussion"><span class="toc-section-number">7</span> What the experiments
-identify</a></li>
+<li><a href="#sec:discussion" id="toc-sec:discussion"><span class="toc-section-number">7</span> What the experiments identify</a>
+<ul>
+<li><a href="#sec:uncertainty" id="toc-sec:uncertainty"><span class="toc-section-number">7.1</span> How many observations support a
+comparison?</a>
+<ul>
+<li><a href="#matched-training-runs-and-deterministic-edit-fixtures" id="toc-matched-training-runs-and-deterministic-edit-fixtures"><span class="toc-section-number">7.1.1</span> Matched training runs and
+deterministic edit fixtures</a></li>
+<li><a href="#which-portion-of-a-heatmap-has-support-from-multiple-families" id="toc-which-portion-of-a-heatmap-has-support-from-multiple-families"><span class="toc-section-number">7.1.2</span> Which portion of a heatmap has
+support from multiple families?</a></li>
+</ul></li>
+<li><a href="#a-chart-for-one-named-decision" id="toc-a-chart-for-one-named-decision"><span class="toc-section-number">7.2</span> A chart for one named
+decision</a></li>
+<li><a href="#sampling-units-and-field-sensitivity" id="toc-sampling-units-and-field-sensitivity"><span class="toc-section-number">7.3</span> Sampling units and field
+sensitivity</a></li>
+<li><a href="#which-variance-preserves-the-decoder" id="toc-which-variance-preserves-the-decoder"><span class="toc-section-number">7.4</span> Which variance preserves the
+decoder?</a></li>
+</ul></li>
 <li><a href="#sec:ontology" id="toc-sec:ontology"><span class="toc-section-number">8</span> Ontology and units</a></li>
 <li><a href="#sec:references" id="toc-sec:references"><span class="toc-section-number">9</span> References</a></li>
 </ul>
@@ -1537,6 +1552,225 @@ that could disagree with it.</p>
 
 <hr>
 
+<h2 data-number="7.1" id="sec:uncertainty"><span class="header-section-number">7.1</span> How many observations support a
+comparison?</h2>
+<p>The semantic map records 428 held-out prefixes. They belong to 16
+passages in four authored families. Adjacent prefixes share most of
+their input, and two passages built from one template share its syntax.
+Counting prefixes measures occupation with each observed visit weighted
+equally. Generalizing to a new template requires replication across
+templates. The unit changes again for the training intervention, where
+every checkpoint along a seed’s trajectory inherits its initialization
+and training data. This distinction between observations and
+experimental replication also arises in the design of field experiments
+<span class="citation" data-cites="hurlbert1984">(<a href="#ref-hurlbert1984" role="doc-biblioref">Hurlbert 1984</a>)</span>.
+We retain each family, seed and edit fixture as a block in the
+comparisons below.</p>
+<p>For the <em>bank</em> probe, each held-out family supplied four
+passages. The probe identified all four senses in each family. At the
+later decision cue the decoder identified three of four senses for the
+prose repair family and two of four in each remaining family. The mean
+within-family accuracy gap was 43.75 percentage points. Dropping one
+entire family gives gaps from 41.67 to 50.00 points. These values
+compare two readouts at their specified token positions on the authored
+task. The Python docstring family also shows why adding an axis can have
+a local cost. Its mean absolute hidden contribution to the cue log-odds
+rose from 1.048 to 1.462 nats in the two-axis chart. The
+finance-minus-geography readout has signed contributions, so loss of
+cancellation can increase an individual residual.</p>
+<h3 data-number="7.1.1" id="matched-training-runs-and-deterministic-edit-fixtures"><span class="header-section-number">7.1.1</span> Matched training runs and
+deterministic edit fixtures</h3>
+<p>For each comparison let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>g</mi></msub><annotation encoding="application/x-tex">d_g</annotation></semantics></math></span>
+denote the candidate outcome minus the reference outcome on block <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math></span>. The two-sided sign-flip reference
+counts every assignment of signs to the observed magnitudes, including
+ties at the observed statistic,</p>
+<p><span id="eq:paired-sign"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mo>±</mo></msub><mo>=</mo><msup><mn>2</mn><mrow><mi>−</mi><mi>G</mi></mrow></msup><munder><mo>∑</mo><mrow><mi>s</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">}</mo><mi>G</mi></msup></mrow></munder><mn mathvariant="bold">𝟏</mn><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">{</mo><mrow><mo stretchy="true" form="prefix">|</mo><munderover><mo>∑</mo><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><mi>G</mi></munderover><msub><mi>s</mi><mi>g</mi></msub><msub><mi>d</mi><mi>g</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mrow><mo stretchy="true" form="prefix">|</mo><munderover><mo>∑</mo><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><mi>G</mi></munderover><msub><mi>d</mi><mi>g</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">}</mo></mrow><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>12</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_{\pm}=2^{-G}\sum_{s\in\{-1,1\}^{G}}
+\mathbf{1}\!\left\{\left|\sum_{g=1}^{G}s_g d_g\right|
+\geq
+\left|\sum_{g=1}^{G}d_g\right|\right\}.\qquad{(12)}</annotation></semantics></math></span></span></p>
+<p>Equation eq. <a href="#eq:paired-sign">12</a> gives a null
+probability when the paired differences have a joint null distribution
+invariant to independent sign changes, as under independent, symmetric,
+zero-centered differences <span class="citation" data-cites="winkler2014">(<a href="#ref-winkler2014" role="doc-biblioref">Winkler et al. 2014</a>)</span>. The experiments
+used fixed arm definitions and evaluated both arms within each block. We
+report this fraction as a sensitivity reference conditional on the
+observed magnitudes. A deletion range answers a separate question by
+recomputing the arithmetic mean after dropping each block in turn. It
+measures dependence on the included blocks and has no nominal confidence
+level.</p>
+<p>At step 1,024, field training increased mean held-out continuation
+accuracy by 16.25 percentage points over ordinary training. Each
+leave-one-seed-out mean remained positive (13.67 to 22.27 points). Four
+of the 32 possible sign assignments gave an absolute contrast at least
+as large. Against shuffled training, the mean gain was 2.50 points, with
+a deletion range of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.78</mn></mrow><annotation encoding="application/x-tex">-0.78</annotation></semantics></math></span> to <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>9.38</mn><annotation encoding="application/x-tex">9.38</annotation></semantics></math></span> and a reference fraction of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>24</mn><mi>/</mi><mn>32</mn></mrow><annotation encoding="application/x-tex">24/32</annotation></semantics></math></span>. The same field–shuffled comparison
+decreased field MMD<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>2</mn></msup><annotation encoding="application/x-tex">^2</annotation></semantics></math></span> by 0.316,
+while increasing all-token negative log likelihood by 0.073 nats.
+Directional agreement between target geometry, continuation accuracy and
+overall predictive loss therefore depends on the endpoint. Five seeds
+give a smallest possible nonzero two-sided fraction of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>32</mn></mrow><annotation encoding="application/x-tex">2/32</annotation></semantics></math></span>. The twelve recorded comparisons
+share runs and endpoints. We report all of them descriptively, with no
+multiplicity-adjusted discovery claim. The source records’
+seed-bootstrap intervals resample the same five whole pairs and also
+condition on this corpus.</p>
+<p>For the twelve edit fixtures, the apply-minus-suppress contrast used
+the same correct and foil letter within each pair. Its mean was <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.0442</mn></mrow><annotation encoding="application/x-tex">+0.0442</annotation></semantics></math></span> nats, with <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>282</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>096</mn></mrow><annotation encoding="application/x-tex">1{,}282/4{,}096</annotation></semantics></math></span> sign assignments at least
+as extreme and a leave-one-fixture-out range of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.0165</mn></mrow><annotation encoding="application/x-tex">+0.0165</annotation></semantics></math></span> to <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.0585</mn></mrow><annotation encoding="application/x-tex">+0.0585</annotation></semantics></math></span> nats. Applying the first edit
+changed final contract failure to success in two fixtures and success to
+failure in three. The paired difference in success was thus <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">-1/12</annotation></semantics></math></span>, even though the mean log-odds
+shift was positive. The finite fixture effects can be observed directly
+because both counterfactual files were evaluated. A population statement
+about new repositories would need a sampling design covering those
+repositories.</p>
+<h3 data-number="7.1.2" id="which-portion-of-a-heatmap-has-support-from-multiple-families"><span class="header-section-number">7.1.2</span> Which portion of a heatmap
+has support from multiple families?</h3>
+<p>At location <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math></span> normalize each
+held-out prefix’s Gaussian weight to <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w_i(u)</annotation></semantics></math></span>. A family with many visits near
+<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math></span> can contribute most of the local
+mass. Summing weights within families gives a second, coarser
+concentration measure,</p>
+<p><span id="eq:family-support"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>g</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>g</mi></mrow></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>N</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">P</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>N</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">F</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><munder><mo>∑</mo><mi>g</mi></munder><msub><mi>W</mi><mi>g</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>13</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W_g(u)=\sum_{i\in g}w_i(u),\qquad
+N_{\mathrm{eff,P}}(u)=\frac{1}{\sum_i w_i(u)^2},\qquad
+N_{\mathrm{eff,F}}(u)=\frac{1}{\sum_g
+W_g(u)^2}.\qquad{(13)}</annotation></semantics></math></span></span></p>
+<p>With four equally weighted families, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">F</mi></mrow></msub><annotation encoding="application/x-tex">N_{\mathrm{eff,F}}</annotation></semantics></math></span> equals four. It
+approaches one when one family dominates. Equation eq. <a href="#eq:family-support">13</a> describes the composition of kernel
+weights. Serial dependence remains within each prefix path. We retain
+cells with at least five effective prefixes, two effective families and
+at least 2% of the peak grid density. The smoothing bandwidth is 0.14,
+0.28 or 0.56 times the training-prefix standard deviation on each
+retained axis. All widths share the same training-derived domain, padded
+by 0.28 standard deviations at each end. Both grid resolutions use cell
+centers on that domain. We average squared changes in local intensity
+over four whole-family deletions and over the originally supported
+cells, weighting cells by original density, then take the square root.
+This reports instability in nats on the part of the map being
+interpreted.</p>
+<p>At 81 cells per axis, the reference bandwidth of 0.28 supported 67.9%
+of the 1D interval and 98.9% of its in-domain mass. On the 2D chart the
+same criterion supported 13.0% of its area and 89.5% of the mass. The
+respective family-deletion RMS changes were 0.291 and 0.401 nats. Across
+the three 2D bandwidths, supported area increased from 6.1% to 24.5%,
+supported mass from 75.3% to 95.4%, and deletion RMS fell from 0.468 to
+0.323 nats. Grid refinement from 41 to 81 cells per axis changed the
+reference 2D area fraction by 0.27 percentage points. The midpoint
+estimates of total in-domain probability at the finer resolution ranged
+from 0.998 to 1.000 across all six width and dimension combinations.
+Smoothing spreads the influence of observed visits across more of the
+domain. Locally smooth color can therefore coexist with little evidence
+for extrapolation. The contrasts and coverage measures appear together
+in fig. <a href="#fig:uncertainty">7</a>.</p>
+
+<hr>
+
+<h2 data-number="7.2" id="a-chart-for-one-named-decision"><span class="header-section-number">7.2</span> A chart for one named
+decision</h2>
+<p>The two leading principal components of the terminal cue retain
+34.79% of training variance. Whether they preserve the decoder’s
+distinction between <em>finance</em> and <em>geography</em> depends on
+where the contrast vector points. We measured three quantities for each
+identifiable training-PCA cut. Let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math></span> hold the training states centered on
+their training mean, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>d</mi></msub><annotation encoding="application/x-tex">P_d</annotation></semantics></math></span> be the
+rank-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math></span> orthogonal projector, and
+<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span> be the difference of the two
+output-weight vectors. The first fraction measures variation among
+states. The second measures the orientation of this particular readout.
+The third measures prediction error relative to variation among the
+held-out logits.</p>
+<p><span id="eq:alignment"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>d</mi></msub><mo>=</mo><mfrac><msubsup><mrow><mo stretchy="true" form="prefix">‖</mo><mi>X</mi><msub><mi>P</mi><mi>d</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mi>F</mi><mn>2</mn></msubsup><msubsup><mrow><mo stretchy="true" form="prefix">‖</mo><mi>X</mi><mo stretchy="true" form="postfix">‖</mo></mrow><mi>F</mi><mn>2</mn></msubsup></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>A</mi><mi>d</mi></msub><mo>=</mo><mfrac><msup><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>P</mi><mi>d</mi></msub><mi>w</mi><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup><msup><mrow><mo stretchy="true" form="prefix">‖</mo><mi>w</mi><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>R</mi><mi>d</mi><mn>2</mn></msubsup><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>H</mi></mrow></munder><mo stretchy="false" form="prefix">(</mo><msub><mi>s</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>s</mi><mo accent="true">̂</mo></mover><mrow><mi>i</mi><mo>,</mo><mi>d</mi></mrow></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>H</mi></mrow></munder><mo stretchy="false" form="prefix">(</mo><msub><mi>s</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>s</mi><mo accent="true">‾</mo></mover><mi>H</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>14</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V_d=\frac{\lVert
+X P_d\rVert_F^2}{\lVert X\rVert_F^2},\qquad
+A_d=\frac{\lVert P_d w\rVert^2}{\lVert w\rVert^2},\qquad
+R_d^2=1-\frac{\sum_{i\in H}(s_i-\hat s_{i,d})^2}{\sum_{i\in H}(s_i-\bar
+s_H)^2}.\qquad{(14)}</annotation></semantics></math></span></span></p>
+<p>Here <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math></span> indexes the held-out cue
+states and <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>i</mi></msub><annotation encoding="application/x-tex">s_i</annotation></semantics></math></span> is the measured
+token logit difference. For prediction, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>s</mi><mo accent="true">̂</mo></mover><mrow><mi>i</mi><mo>,</mo><mi>d</mi></mrow></msub><annotation encoding="application/x-tex">\hat
+s_{i,d}</annotation></semantics></math></span> uses the training intercept from the frozen head and
+the chart term from <a href="#prop:qwenreadout">Proposition 2</a>. The
+slope and intercept stay fixed throughout the sweep in fig. <a href="#fig:readout-sweep">8</a>. The first two fractions in eq. <a href="#eq:alignment">14</a> increase as a PCA basis grows. Signed
+readout errors can cancel across discarded coordinates, so the same
+monotonicity does not follow for the held-out coefficient.</p>
+<div id="prop:readoutaxis" class="proposition" title="A sufficient axis for an affine contrast">
+<p><strong>Proposition 3 (A sufficient axis for an affine
+contrast).</strong> For a nonzero readout vector <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span>, the coordinate along <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">‖</mo><mi>w</mi><mo stretchy="true" form="postfix">‖</mo></mrow></mrow><annotation encoding="application/x-tex">w/\lVert w\rVert</annotation></semantics></math></span> and the training
+intercept determine the entire affine contrast of any final-normalized
+state.</p>
+</div>
+<p>Indeed, projecting a centered state onto that line preserves its
+inner product with <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span>. This provides
+a positive control for the algebra of <a href="#prop:qwenreadout">Proposition 2</a>. Its axis is chosen with the
+output weights in hand. It measures how economically this one decision
+can be displayed.</p>
+<p>On the frozen Qwen capture, the first principal component explains
+20.19% of training-state variance, contains 2.29% of the squared readout
+norm and reaches held-out <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>0.821</mn></mrow><annotation encoding="application/x-tex">R^2=0.821</annotation></semantics></math></span>. The two-component score is
+0.773. All 15 nonzero training components together account for 4.38% of
+the squared readout norm and reach 0.750 on held-out families. In
+contrast, the decoder-aligned line carries only 0.60% of training-state
+variance yet reproduces the measured held-out contrast within a root
+mean square error below one millionth of a nat. The small discrepancy
+reflects finite-precision evaluation. These are descriptive results for
+16 training and 16 held-out cues with a fixed vocabulary pair. They
+offer no basis for picking the best dimension on future prompts.</p>
+<p>The reusable trajectory analysis also admits a different observation
+unit. We passed all 831 captured prefix states through its example
+profile, fitted the chart to 403 training prefixes, and evaluated 428
+held-out prefixes across 16 separate paths. Its two-axis prediction of
+the prefix contrast had held-out <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mi>−</mi><mn>0.039</mn></mrow><annotation encoding="application/x-tex">R^2=-0.039</annotation></semantics></math></span>, below the held-out mean
+baseline implicit in eq. <a href="#eq:alignment">14</a>. Restoring the
+signed fiber gave a maximum absolute discrepancy of 0.000023 nats from
+the stored float32 prefix readouts. The terminal-cue result and this
+prefix result use different training observations and evaluation
+positions. They quantify the consequence of declaring what a point on
+the heatmap represents.</p>
+<p>The distinction has a precedent in representation comparison.
+Kornblith and colleagues show how a similarity measure’s invariances
+constrain what can be learned from wide activations and few examples
+<span class="citation" data-cites="kornblith2019">(<a href="#ref-kornblith2019" role="doc-biblioref">Kornblith et al.
+2019</a>)</span>. A single high-variance chart can conflate the overall
+organization of a representation with an individual output function.
+Hewitt and Liang’s control tasks test how much a trained probe can
+memorize <span class="citation" data-cites="hewitt2019">(<a href="#ref-hewitt2019" role="doc-biblioref">Hewitt and Liang
+2019</a>)</span>. Ravichander and colleagues exhibit features that
+probes can extract even when a task does not require them <span class="citation" data-cites="ravichander2021">(<a href="#ref-ravichander2021" role="doc-biblioref">Ravichander et al.
+2021</a>)</span>. Here the centroid probe reads the anchored word, while
+the fixed vocabulary head acts later at the cue. The aligned line
+answers a question about that head. A causal claim about the coordinates
+driving sense resolution earlier in the network would require
+interventions at those earlier positions and measurements of their
+downstream consequences.</p>
+
+<hr>
+
+<h2 data-number="7.3" id="sampling-units-and-field-sensitivity"><span class="header-section-number">7.3</span> Sampling units and field
+sensitivity</h2>
+<figure id="fig:uncertainty">
+<a class="figure-full-size-link" href="assets/figures/uncertainty.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 7, Panel A pairs terminal decoder and centroid-probe accuracy in each held-out prompt family."><img src="assets/figures/uncertainty.png" style="width:100.0%" alt="The probe exceeds the decoder in all four families. Seed contrasts and fixture changes vary in sign. More grid cells pass the family-aware support rule as smoothing increases."><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 7: Panel A pairs terminal decoder
+and centroid-probe accuracy in each held-out prompt family. Panel B
+shows five paired endpoint continuation-accuracy differences per
+training comparator. Diamonds give means. Panel C ranks the paired
+target log-odds changes from applying the first edit across twelve
+fixtures. Panel D plots the fraction of grid cells and occupation mass
+passing the family-aware support rule at three bandwidths on the
+81-node-per-axis grid.</figcaption>
+</figure>
+
+<hr>
+
+<h2 data-number="7.4" id="which-variance-preserves-the-decoder"><span class="header-section-number">7.4</span> Which variance preserves the
+decoder?</h2>
+<figure id="fig:readout-sweep">
+<a class="figure-full-size-link" href="assets/figures/readout_sweep.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 8, Training-state variance, readout alignment"><img src="assets/figures/readout_sweep.png" style="width:100.0%" alt="The principal directions capture different fractions of state variance and decoder weight. The decoder-aligned axis reproduces the two-token preference to numerical precision."><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 8: Training-state variance,
+readout alignment and held-out reconstruction across all identifiable
+principal-component cuts. The one-dimensional decoder-aligned chart uses
+the known output weights. The mean-only reference uses the training
+intercept.</figcaption>
+</figure>
+
+<hr>
+
 <h1 data-number="8" id="sec:ontology"><span class="header-section-number">8</span> Ontology and units</h1>
 <p>Every point has an observation identity. The symbols below specify
 which quantities share a coordinate system or a clock.</p>
@@ -1659,6 +1893,35 @@ file</td>
 <td style="text-align: left;">Frozen function source and persistent
 token spans</td>
 </tr>
+<tr>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>d</mi></msub><mo>,</mo><msub><mi>A</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">V_d,
+A_d</annotation></semantics></math></span></td>
+<td style="text-align: left;">State variance and readout alignment</td>
+<td style="text-align: left;">Dimensionless fractions</td>
+<td style="text-align: left;">Training-state energy and squared readout
+norm preserved by the same projector</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>R</mi><mi>d</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">R_d^2</annotation></semantics></math></span></td>
+<td style="text-align: left;">Held-out coefficient of determination</td>
+<td style="text-align: left;">Dimensionless, at most one</td>
+<td style="text-align: left;">Evaluate the fixed chart prediction
+against measured decoder contrasts on held-out cues</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>g</mi></msub><annotation encoding="application/x-tex">d_g</annotation></semantics></math></span></td>
+<td style="text-align: left;">Paired block difference</td>
+<td style="text-align: left;">Natural units of the endpoint</td>
+<td style="text-align: left;">Subtract the reference arm within the same
+seed, family or fixture</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow><mo>,</mo><mi>F</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N_{\mathrm{eff},F}(u)</annotation></semantics></math></span></td>
+<td style="text-align: left;">Local family support</td>
+<td style="text-align: left;">Effective number of prompt families</td>
+<td style="text-align: left;">Inverse concentration of the normalized
+kernel mass across families at a chart location</td>
+</tr>
 </tbody>
 </table></div>
 
@@ -1707,11 +1970,28 @@ Hansen, Jakob, and Robert Ghrist. 2019. <span>“Toward a Spectral Theory
 of Cellular Sheaves.”</span> <em>Journal of Applied and Computational
 Topology</em> 3: 315–58. <a href="https://doi.org/10.1007/s41468-019-00038-7">https://doi.org/10.1007/s41468-019-00038-7</a>.
 </div>
+<div id="ref-hewitt2019" class="csl-entry" role="listitem">
+Hewitt, John, and Percy Liang. 2019. <span>“Designing and Interpreting
+Probes with Control Tasks.”</span> <em>Proceedings of EMNLP-IJCNLP</em>,
+2733–43. <a href="https://doi.org/10.18653/v1/D19-1275">https://doi.org/10.18653/v1/D19-1275</a>.
+</div>
+<div id="ref-hurlbert1984" class="csl-entry" role="listitem">
+Hurlbert, Stuart H. 1984. <span>“Pseudoreplication and the Design of
+Ecological Field Experiments.”</span> <em>Ecological Monographs</em> 54
+(2): 187–211. <a href="https://doi.org/10.2307/1942661">https://doi.org/10.2307/1942661</a>.
+</div>
 <div id="ref-jin2016" class="csl-entry" role="listitem">
 Jin, Chi, Yuchen Zhang, Sivaraman Balakrishnan, Martin J. Wainwright,
 and Michael I. Jordan. 2016. <span>“Local Maxima in the Likelihood of
 Gaussian Mixture Models.”</span> <em>Advances in Neural Information
 Processing Systems</em>. <a href="https://papers.nips.cc/paper/2016/hash/3875115bacc48cca24ac51ee4b0e7975-Abstract.html">https://papers.nips.cc/paper/2016/hash/3875115bacc48cca24ac51ee4b0e7975-Abstract.html</a>.
+</div>
+<div id="ref-kornblith2019" class="csl-entry" role="listitem">
+Kornblith, Simon, Mohammad Norouzi, Honglak Lee, and Geoffrey Hinton.
+2019. <span>“Similarity of Neural Network Representations
+Revisited.”</span> <em>Proceedings of the 36th International Conference
+on Machine Learning</em>, Proceedings of machine learning research, vol.
+97: 3519–29. <a href="https://proceedings.mlr.press/v97/kornblith19a.html">https://proceedings.mlr.press/v97/kornblith19a.html</a>.
 </div>
 <div id="ref-laland1999" class="csl-entry" role="listitem">
 Laland, Kevin N., F. John Odling-Smee, and Marcus W. Feldman. 1999.
@@ -1734,6 +2014,13 @@ Perdomo, Juan, Tijana Zrnic, Celestine Mendler-Dünner, and Moritz Hardt.
 Qwen Team. 2025. <span>“<span>Qwen3</span> Technical Report.”</span>
 <em>arXiv</em>, ahead of print. <a href="https://doi.org/10.48550/arXiv.2505.09388">https://doi.org/10.48550/arXiv.2505.09388</a>.
 </div>
+<div id="ref-ravichander2021" class="csl-entry" role="listitem">
+Ravichander, Abhilasha, Yonatan Belinkov, and Eduard Hovy. 2021.
+<span>“Probing the Probing Paradigm: Does Probing Accuracy Entail Task
+Relevance?”</span> <em>Proceedings of the 16th Conference of the
+European Chapter of the Association for Computational Linguistics</em>,
+3363–77. <a href="https://doi.org/10.18653/v1/2021.eacl-main.295">https://doi.org/10.18653/v1/2021.eacl-main.295</a>.
+</div>
 <div id="ref-raylindsay2005" class="csl-entry" role="listitem">
 Ray, Surajit, and Bruce G. Lindsay. 2005. <span>“The Topography of
 Multivariate Normal Mixtures.”</span> <em>The Annals of Statistics</em>
@@ -1748,6 +2035,11 @@ Society, Series B</em> 43 (1): 97–99. <a href="https://doi.org/10.1111/j.2517-
 Vaswani, Ashish, Noam Shazeer, Niki Parmar, et al. 2017.
 <span>“Attention Is All You Need.”</span> <em>Advances in Neural
 Information Processing Systems</em> 30. <a href="https://arxiv.org/abs/1706.03762">https://arxiv.org/abs/1706.03762</a>.
+</div>
+<div id="ref-winkler2014" class="csl-entry" role="listitem">
+Winkler, Anderson M., Gerard R. Ridgway, Matthew A. Webster, Stephen M.
+Smith, and Thomas E. Nichols. 2014. <span>“Permutation Inference for the
+General Linear Model.”</span> <em>NeuroImage</em> 92: 381–97. <a href="https://doi.org/10.1016/j.neuroimage.2014.01.060">https://doi.org/10.1016/j.neuroimage.2014.01.060</a>.
 </div>
 </div>
 </main>

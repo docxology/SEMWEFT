@@ -72,7 +72,7 @@ def read_contract(root,editions):
         forms.append((label,f"{kind.title()} {counters[kind]} ({desc})"))
     labels=re.findall(r"(?:\{#|\{\.\w+ #)([\w-]+:[\w-]+)",source)
     require(len(labels)==len(set(labels)),"Duplicate source cross-reference target")
-    require(len(fig_ids)==6 and len(eqs)>0 and forms,"Manuscript lacks the atlas or formalism")
+    require(fig_ids and eqs and forms,"Manuscript lacks the atlas or formalism")
     refs=json.loads(subprocess.check_output(["pandoc","-f","bibtex","-t","csljson",str(m/"references.bib")],timeout=30))
     bib={r["id"]:re.sub(r"<[^>]*>","",r["title"]) for r in refs}
     for occurrence in re.findall(r"(?<!\w)@([\w:-]+)",source):
@@ -103,6 +103,16 @@ def read_contract(root,editions):
     numbers.extend([f'{q["performance"]["mean_abs_fiber_2d"]:.3f}',f'{abs(n["primary_mean_logodds_difference"]):.3f}',
                     f'{two["readouts"][1]["distance"]:.2f}',f'{two["readouts"][3]["distance"]:.2f}',
                     f'{field["field_mmd2"]["mean"]:.4f}'])
+    sweep = json.loads((root / "evidence/readout_audit.json").read_text())
+    uncertainty = json.loads((root / "evidence/uncertainty.json").read_text())
+    reference = next(row for row in uncertainty["smoothing"]["rows"]
+                     if (row["dimension"], row["grid_size"], row["bandwidth_scale"]) == (2, 81, 0.28))
+    prefix = json.loads((root / "evidence/prefix_profile.json").read_text())
+    numbers.extend([f'{100 * sweep["readout_axis"]["train_variance_fraction"]:.2f}',
+                    f'{sweep["pca"][-1]["heldout_r2"]:.3f}',
+                    f'{100 * reference["supported_cell_fraction"]:.1f}',
+                    f'{100 * reference["supported_mass_fraction"]:.1f}',
+                    f'{abs(prefix["by_split"]["test"]["chart_r2"]):.3f}'])
     return dict(paths=paths,headings=headings,eqs=eqs,forms=forms,fig_ids=fig_ids,registry=registry,
                 bib=bib,numbers=numbers,title=title,subtitle=subtitle,plate_headings=plate_headings)
 
@@ -124,9 +134,12 @@ def textual(text,contract,edition):
 def verify_html(directory,c):
     files=["index.html"]+[f"manuscript__{p.stem}.html" for p in c["paths"]]
     require(sorted(p.name for p in directory.glob("*.html"))==sorted(files),"Split HTML page inventory differs")
+    explorer = directory / "atlas/index.html"
+    require(explorer.read_bytes() == (ROOT / "atlas/index.html").read_bytes(), "Portable explorer differs from registered source")
     pages={name:html.parse(str(directory/name)) for name in files}
     for name,page in pages.items():
         require(page.xpath('count(//nav[@data-edition-navigation])')==1,f"{name}: missing reader navigation")
+        require(page.xpath('//nav/a[@href="atlas/index.html"]'), f"{name}: missing explorer link")
         for node in page.xpath('//*[@src or @href or @srcset]'):
             for field in ("href","src","srcset"):
                 if field not in node.attrib:continue
@@ -226,7 +239,7 @@ def verify_pdf(path,c,editions):
     imgs=[pixels(image.image) for pg in reader.pages for image in pg.images]
     source=[pixels(Image.open(editions/"html"/"assets"/"figures"/c["registry"][k]["filename"])) for k in c["fig_ids"]]
     require(imgs==source,"PDF page image pixels or order differ from the registered atlas")
-    require([int(x) for x in re.findall(r"^\s*Figure (\d+)\s*:",text,re.M)]==list(range(1,7)),"PDF figure numbering")
+    require([int(x) for x in re.findall(r"^\s*Figure (\d+)\s*:",text,re.M)]==list(range(1,len(c["fig_ids"])+1)),"PDF figure numbering")
     image_listing=subprocess.check_output(["pdfimages","-list",str(path)],text=True,timeout=60)
     image_pages=[int(x) for x in re.findall(r"(?m)^\s*(\d+)\s+\d+\s+image\s",image_listing)]
     require(len(image_pages)==len(c["fig_ids"]),"PDF image page inventory differs")

@@ -18,5 +18,9 @@ Every point has an observation identity. The symbols below specify which quantit
 | $k$ | Training time | Completed optimizer updates | Same held-out probes at each checkpoint |
 | $j$ | Edit decision | Step in a prospective fixture | Current file, chosen patch, updated file |
 | $c$ | Historical revision | First-parent integration event | Frozen function source and persistent token spans |
+| $V_d, A_d$ | State variance and readout alignment | Dimensionless fractions | Training-state energy and squared readout norm preserved by the same projector |
+| $R_d^2$ | Held-out coefficient of determination | Dimensionless, at most one | Evaluate the fixed chart prediction against measured decoder contrasts on held-out cues |
+| $d_g$ | Paired block difference | Natural units of the endpoint | Subtract the reference arm within the same seed, family or fixture |
+| $N_{\mathrm{eff},F}(u)$ | Local family support | Effective number of prompt families | Inverse concentration of the normalized kernel mass across families at a chart location |
 
 : Objects, display coordinates, and measurements used throughout the paper. {#tbl:ontology}

@@ -397,7 +397,16 @@ def verify(root=ROOT, bulk=None, template=None, snapshot=None, source_ref=None):
             nq = verify_qwen(reports[0], arrays)
     else:
         nq = verify_qwen(reports[0])
-    return {"qwen_prompts":nq, "public_history_revisions":verify_history(reports[1],load(root / "data/history.json"),template),
+    readout_check = [sys.executable, root / "scripts/readout_audit.py", "--check"]
+    if bulk:
+        readout_check.extend(["--states", bulk / "qwen_states.npz"])
+    commands = [readout_check, [sys.executable, root / "scripts/analyze_uncertainty.py", "--check"]]
+    if bulk:
+        commands.append([sys.executable, root / "scripts/export_qwen_trajectories.py",
+                         "--states", bulk / "qwen_states.npz", "--check-profile"])
+    for command in commands:
+        subprocess.run(command, cwd=root, check=True, capture_output=True, timeout=180)
+    return {"generic_qwen_profile_checked": bulk is not None, "readout_sweep_checked": True, "block_sensitivity_checked": True, "qwen_prompts":nq, "public_history_revisions":verify_history(reports[1],load(root / "data/history.json"),template),
             "paired_edit_fixtures":verify_niche(reports[2]), "file_backed_branches":verify_niche_files(root,reports[2],bulk), "training_checkpoints":verify_training(root,bulk),
             "sample_sizes":verify_synthetic(root), "external_bytes_checked":bulk is not None,
             "public_git_objects_checked":template is not None, "frozen_model_bytes_checked":snapshot is not None}

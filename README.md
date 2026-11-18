@@ -4,7 +4,7 @@
 
 SEMWEFT is a private research package and methods paper about what a one- or two-dimensional map can recover from a language model. It measures where hidden states occur, the next-token preference at each location, and the direction in which the states travel. For a named pair of continuations, the decoder log-odds split into an intercept, a displayed contribution, and a hidden-fiber contribution. The experiment checks their sum against the actual logits.
 
-[Read the PDF](editions/SEMWEFT.pdf) · [Open the HTML edition](editions/html/index.html) · [Download the editable Word edition](editions/SEMWEFT.docx)
+[Explore the interactive atlas](editions/html/atlas/index.html) · [Read the PDF](editions/SEMWEFT.pdf) · [Open the HTML edition](editions/html/index.html) · [Download the editable Word edition](editions/SEMWEFT.docx)
 
 ![Time reversal preserves the two-lobed density while reversing the signed currents. Two different hidden lifts lie above the same displayed path.](output/figures/direction.png)
 
@@ -18,9 +18,27 @@ SEMWEFT is a private research package and methods paper about what a one- or two
 | Codebase feedback | Twelve two-decision paired fixtures | Applying the first model-selected edit changed one next greedy action. Two apply cases and three no-op cases passed the final task contract. |
 | Historical code | Twelve first-parent integration events, seven function texts, 29 matched token spans | Across the May 28 change to project discovery, the terminal hidden state moved 41.17 units. Its two-dimensional projected displacement was 3.68. The invariant prefix had zero measured movement. |
 
-The six figure plates have separate color scales for density and signed intensity, tracked source manifests, units, captions, and text alternatives. The manuscript supplies numbered definitions, propositions, equations, and an ontology table generated from a single registry. [Figure registry](output/figures/figure_registry.json) · [Notation registry](data/notation.json)
+The eight figure plates have separate color scales for density and signed intensity, tracked source manifests, units, captions, and text alternatives. The manuscript supplies numbered definitions, propositions, equations, and an ontology table generated from a single registry. [Figure registry](output/figures/figure_registry.json) · [Notation registry](data/notation.json)
+
+## What changes when you change the chart?
+
+At the terminal cue, the first two training principal components explain 34.79% of training variance and retain a held-out decoder $R^2$ of 0.773. The single axis aligned with the frozen *finance* minus *geography* readout explains just 0.60% of training variance and recovers that token contrast to a held-out RMSE of 0.00000064 nats. The 15-component sweep and its compact inner products can be replayed without downloading the decoder. [Projection audit](evidence/readout_audit.json) · [Mathematical derivation](manuscript/06b_readout.md)
+
+At the reference two-dimensional bandwidth, 13.0% of grid cells pass the prefix, family and density support thresholds. Those cells contain 89.5% of the mass inside the plotting window. The interactive atlas lets readers follow a token, change bandwidth, compare cohorts and examine the hidden-fiber contribution. The sensitivity study reports how field coverage and the paired endpoints vary with the sampling unit. [Uncertainty study](manuscript/06a_uncertainty.md)
 
 ## Use the package
+
+The 0.2.0 wheel analyzes your own ordered hidden states and scalar contrasts in Python 3.12. The analysis command requires NumPy. The plot extra adds Matplotlib. Start with a bundled example, then substitute your trajectories or edit its TOML profile.
+
+```sh
+python -m pip install './distribution/semweft-0.2.0-py3-none-any.whl[plot]'
+semweft example demo
+semweft analyze demo/trajectories.json --config demo/analysis.toml --output demo/fields.json
+semweft plot demo/fields.json --output demo/fields.png
+```
+
+The profile sets the chart, dimension, bandwidth, sampling weights, support thresholds and grid. A supplied affine decoder enables exact chart/fiber accounting. Include timestamps for irregular observations. APIs expose the chart, projected trajectories, field estimator and readout sweep independently for use in other pipelines. [Analysis guide](docs/ANALYSIS.md) · [Installable wheel](distribution/semweft-0.2.0-py3-none-any.whl)
+
 
 From a full checkout, the supported scientific environment uses Python 3.12 and the checked-in lock. The reconstruction driver also accepts existing qualified environments.
 
@@ -67,4 +85,4 @@ The manuscript renderer is pinned to public `docxology/template` commit `f89c4cf
 
 For independent full evidence verification, supply the external training and inference arrays, the public Git history, and the pinned weight directory using the verifier's `--bulk`, `--template`, and `--snapshot` options. The initial scientific source revision is kept in this repository's Git history. Two historical provenance files retain the original source-path spelling used when the experiments were first run.
 
-The installable [SEMWEFT 0.1.0 wheel](distribution/semweft-0.1.0-py3-none-any.whl) includes the historical function corpus and its license. The complete renamed reproduction matched all 100 checkpoint hashes and the 26 original result files. [Independent reproduction record](evidence/renamed_reproduction.json) · [Edition checksums](editions/SHA256SUMS)
+Both wheel versions include the historical function corpus and its license. The original 0.1.0 reproduction matched all 100 checkpoint hashes and the 26 original result files. [Independent reproduction record](evidence/renamed_reproduction.json) · [Edition checksums](editions/SHA256SUMS) · [0.2.0 verification record](evidence/methods_validation.json)

@@ -1,13 +1,24 @@
 [project]
 name = "semweft"
-version = "0.1.0"
+version = "0.2.0"
 description = "Semantic Embedding Maps With Explicit Fiber Terms"
 requires-python = ">=3.12,<3.13"
-dependencies = [
-  "numpy==2.2.6", "scipy==1.17.1", "scikit-learn==1.7.2",
+dependencies = ["numpy==2.2.6"]
+
+[project.scripts]
+semweft = "semweft.cli:main"
+
+[project.optional-dependencies]
+plot = ["matplotlib==3.10.7"]
+research = [
+  "scipy==1.17.1", "scikit-learn==1.7.2",
   "matplotlib==3.10.7", "torch==2.8.0", "transformers==4.57.1",
   "safetensors==0.6.2", "pytest==8.4.2", "threadpoolctl==3.6.0",
 ]
+
+# A checkout reproduces the published studies; a wheel installs the lean analysis API.
+[dependency-groups]
+dev = ["semweft[research]"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

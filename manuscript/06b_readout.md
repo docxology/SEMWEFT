@@ -1,0 +1,23 @@
+## A chart for one named decision
+
+The two leading principal components of the terminal cue retain 34.79% of training variance. Whether they preserve the decoder's distinction between *finance* and *geography* depends on where the contrast vector points. We measured three quantities for each identifiable training-PCA cut. Let $X$ hold the training states centered on their training mean, $P_d$ be the rank-$d$ orthogonal projector, and $w$ be the difference of the two output-weight vectors. The first fraction measures variation among states. The second measures the orientation of this particular readout. The third measures prediction error relative to variation among the held-out logits.
+
+$$
+V_d=\frac{\lVert X P_d\rVert_F^2}{\lVert X\rVert_F^2},\qquad
+A_d=\frac{\lVert P_d w\rVert^2}{\lVert w\rVert^2},\qquad
+R_d^2=1-\frac{\sum_{i\in H}(s_i-\hat s_{i,d})^2}{\sum_{i\in H}(s_i-\bar s_H)^2}.
+$$ {#eq:alignment}
+
+Here $H$ indexes the held-out cue states and $s_i$ is the measured token logit difference. For prediction, $\hat s_{i,d}$ uses the training intercept from the frozen head and the chart term from [@prop:qwenreadout]. The slope and intercept stay fixed throughout the sweep in [@fig:readout-sweep]. The first two fractions in [@eq:alignment] increase as a PCA basis grows. Signed readout errors can cancel across discarded coordinates, so the same monotonicity does not follow for the held-out coefficient.
+
+::: {.proposition #prop:readoutaxis title="A sufficient axis for an affine contrast"}
+For a nonzero readout vector $w$, the coordinate along $w/\lVert w\rVert$ and the training intercept determine the entire affine contrast of any final-normalized state.
+:::
+
+Indeed, projecting a centered state onto that line preserves its inner product with $w$. This provides a positive control for the algebra of [@prop:qwenreadout]. Its axis is chosen with the output weights in hand. It measures how economically this one decision can be displayed.
+
+On the frozen Qwen capture, the first principal component explains 20.19% of training-state variance, contains 2.29% of the squared readout norm and reaches held-out $R^2=0.821$. The two-component score is 0.773. All 15 nonzero training components together account for 4.38% of the squared readout norm and reach 0.750 on held-out families. In contrast, the decoder-aligned line carries only 0.60% of training-state variance yet reproduces the measured held-out contrast within a root mean square error below one millionth of a nat. The small discrepancy reflects finite-precision evaluation. These are descriptive results for 16 training and 16 held-out cues with a fixed vocabulary pair. They offer no basis for picking the best dimension on future prompts.
+
+The reusable trajectory analysis also admits a different observation unit. We passed all 831 captured prefix states through its example profile, fitted the chart to 403 training prefixes, and evaluated 428 held-out prefixes across 16 separate paths. Its two-axis prediction of the prefix contrast had held-out $R^2=-0.039$, below the held-out mean baseline implicit in [@eq:alignment]. Restoring the signed fiber gave a maximum absolute discrepancy of 0.000023 nats from the stored float32 prefix readouts. The terminal-cue result and this prefix result use different training observations and evaluation positions. They quantify the consequence of declaring what a point on the heatmap represents.
+
+The distinction has a precedent in representation comparison. Kornblith and colleagues show how a similarity measure's invariances constrain what can be learned from wide activations and few examples [@kornblith2019]. A single high-variance chart can conflate the overall organization of a representation with an individual output function. Hewitt and Liang's control tasks test how much a trained probe can memorize [@hewitt2019]. Ravichander and colleagues exhibit features that probes can extract even when a task does not require them [@ravichander2021]. Here the centroid probe reads the anchored word, while the fixed vocabulary head acts later at the cue. The aligned line answers a question about that head. A causal claim about the coordinates driving sense resolution earlier in the network would require interventions at those earlier positions and measurements of their downstream consequences.
