@@ -121,6 +121,24 @@ def _analyze_command(args):
     )
 
 
+def _transport_command(args):
+    from .transport import summarize_transport
+
+    if args.input.resolve() == args.output.resolve():
+        raise ValueError("Choose an output distinct from the measured input")
+    raw = args.input.read_bytes()
+    study = json.loads(raw, object_pairs_hook=_unique_object)
+    if not isinstance(study, dict) or not isinstance(study.get("models"), dict):
+        raise ValueError("Expected a JSON object with model-keyed intervention profiles")
+    try:
+        report = summarize_transport(study["models"], args.candidate, args.compare)
+    except KeyError as exc:
+        raise ValueError(f"Missing intervention field {exc}") from exc
+    report["input_sha256"] = _sha(raw)
+    _write_report(args.output, report)
+    print(f"{len(report['model_summaries'])} model profiles written to {args.output}")
+
+
 def _example_command(args):
     dest = args.directory
     if dest.exists() or dest.is_symlink():
@@ -198,6 +216,15 @@ def main(argv=None):
         help="Destination fields JSON; reruns atomically replace this file.",
     )
     analysis.set_defaults(run=_analyze_command)
+    transport = commands.add_parser(
+        "transport", help="Integrate measured final-logit effects across native depth, paired by family."
+    )
+    transport.add_argument("input", type=Path, help="Model-keyed measured intervention JSON.")
+    transport.add_argument("--output", type=Path, required=True)
+    transport.add_argument("--candidate", default="fiber", help="Candidate edit role.")
+    transport.add_argument("--compare", nargs="+", default=["chart", "random", "sham"],
+                           help="One or more comparison roles in the measured JSON.")
+    transport.set_defaults(run=_transport_command)
     plot = commands.add_parser(
         "plot", help="Render a four-panel scientific figure from a fields artifact."
     )

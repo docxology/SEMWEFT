@@ -28,5 +28,10 @@ Every point has an observation identity. The symbols below specify which quantit
 | $P_*, M(P_*)$ | Fixed frame and visible motion | Orthogonal projector and dimensionless fraction | Compare successive normalized states in one terminal training frame |
 | $S_{k,c}(h)$ | Peak survival | Binary decision for a layer, contrast and bandwidth | Require two sense-matched prominent maxima before and after every family deletion |
 | $G, s, a$ | Training cohort, seed and arm | Paired intervention roster | Keep each initialization and minibatch schedule together when comparing objectives |
+| $H_{mc}(B,h), R_c(h)$ | Single-model and joint peak criteria | Binary outcome on matched family sets | Test each map within its own frame and preserve the pairing of model observations |
+| $H_k[h\leftarrow r]$ | Residual-row replacement | Sequence state at a completed block | Change the cue row while retaining the other positions |
+| $L_{m,k},\delta^F_{imk}$ | Downstream score and intervention effect | Final logit difference in nats | Run the remaining decoder from the intact and edited states |
+| $A_{mg}$ | Integrated absolute effect | Nats per normalized depth span | Trapezoidal depth average for one model and one prompt family |
+| $T_F, T_C$ | Matched donor operators | Edited raw cue residual | Exchange the fiber or the chart between a donor and a recipient |
 
 : Objects, display coordinates, and measurements used throughout the paper. {#tbl:ontology}

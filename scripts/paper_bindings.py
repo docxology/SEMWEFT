@@ -14,6 +14,8 @@ import tempfile
 from paper_legacy_values import values as historical_values
 from paper_depth_values import values as depth_values
 from paper_seed_values import values as seed_values
+from paper_causal_seed_values import values as swap_values, INPUTS as SWAP_INPUTS
+from paper_transfer_values import values as transfer_values, INPUTS as TRANSFER_INPUTS
 
 ROOT = Path(__file__).resolve().parents[1]
 TOKEN = re.compile(r"\{\{([A-Z][A-Z0-9_]*)\}\}")
@@ -39,7 +41,7 @@ def sha(path):
 
 
 def build_catalog(root=ROOT):
-    providers = {"historical": historical_values, "depth": depth_values, "replication": seed_values, "joint":joint_values}
+    providers = {"historical": historical_values, "depth": depth_values, "replication": seed_values, "joint":joint_values, "transfer":transfer_values, "interchange":swap_values}
     values, owners = {}, {}
     for owner, function in providers.items():
         for key, value in function(root).items():
@@ -63,6 +65,7 @@ def build_catalog(root=ROOT):
               "evidence/training/summary.json","evidence/uncertainty.json","evidence/readout_audit.json","evidence/prefix_profile.json",
               "evidence/depth_capture.json","evidence/depth_results.json","evidence/depth_observations.npz",
               "evidence/seed_replication.json","evidence/seed_depth.json","evidence/field_decisions.json"]
+    inputs.extend(TRANSFER_INPUTS + SWAP_INPUTS)
     return {"schema":1,"inputs":{k:sha(root/k) for k in inputs}, "sources":pages,
             "values":{key:{"value":values[key], "provider":owners[key], "uses":counts[key]} for key in sorted(counts)}}
 

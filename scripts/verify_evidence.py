@@ -406,11 +406,15 @@ def verify(root=ROOT, bulk=None, template=None, snapshot=None, source_ref=None):
                          "--states", bulk / "qwen_states.npz", "--check-profile"])
     for script, extra in (("depth_analyze.py", ["--check"]), ("seed_analyze.py", ["--check"]),
                           ("seed_depth_result.py", []), ("field_decisions.py", ["--check"]),
+                          ("cross_peaks.py", ["--check"]), ("causal_analyze.py", []),
+                          ("causal_seed_result.py", ["--check"]), ("transport_report.py", ["--check"]),
                           ("paper_bindings.py", ["--check"])):
         commands.append([sys.executable, root / "scripts" / script, *extra])
     for command in commands:
         subprocess.run(command, cwd=root, check=True, capture_output=True, timeout=180)
-    return {"layer_results_recomputed":True, "seed_contrasts_recomputed":True, "checkpoint_depth_summary_checked":True,
+    return {"cross_model_peaks_and_family_resampling": True, "propagated_logit_effects": True,
+            "donor_interchange_and_training_seed_effects": True, "integrated_family_contrasts": True,
+            "layer_results_recomputed":True, "seed_contrasts_recomputed":True, "checkpoint_depth_summary_checked":True,
             "joint_peak_fiber_counts_checked":True, "manuscript_variables_checked":True, "generic_qwen_profile_checked": bulk is not None, "readout_sweep_checked": True, "block_sensitivity_checked": True, "qwen_prompts":nq, "public_history_revisions":verify_history(reports[1],load(root / "data/history.json"),template),
             "paired_edit_fixtures":verify_niche(reports[2]), "file_backed_branches":verify_niche_files(root,reports[2],bulk), "training_checkpoints":verify_training(root,bulk),
             "sample_sizes":verify_synthetic(root), "external_bytes_checked":bulk is not None,

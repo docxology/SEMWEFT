@@ -4,7 +4,22 @@
 
 SEMWEFT is a private research package and methods paper about what a one- or two-dimensional map can recover from a language model. It measures where hidden states occur, the next-token preference at each location, and the direction in which the states travel. For a named pair of continuations, the decoder log-odds split into an intercept, a displayed contribution, and a hidden-fiber contribution. The experiment checks their sum against the actual logits.
 
-[Explore layers, peaks and training seeds](editions/html/atlas/depth.html) · [Explore individual prefixes](editions/html/atlas/index.html) · [Read the PDF](editions/SEMWEFT.pdf) · [Open the HTML edition](editions/html/index.html) · [Download the editable Word edition](editions/SEMWEFT.docx)
+[Compare two decoders and their interventions](editions/html/atlas/transfer.html) · [Inspect individual edited logits](editions/html/atlas/prompts.html) · [Explore layers, peaks and training seeds](editions/html/atlas/depth.html) · [Explore individual prefixes](editions/html/atlas/index.html) · [Read the PDF](editions/SEMWEFT.pdf) · [Open the HTML edition](editions/html/index.html) · [Download the editable Word edition](editions/SEMWEFT.docx)
+
+## Cross-model experiments in 0.4.0
+
+Qwen3-0.6B and the original SmolLM2-135M base checkpoint processed the same 288 fresh texts on CPU. Six complete prompt families fitted each chart and six new families provided the 144 held-out rows. The design repeated *bank*, *bat*, *crane* and *pitch*, and added *bass* and *mouse*. Each model was measured at the embedding and every completed decoder block. Every intervention retained the previous tokens and propagated the edited cue through the remaining network to its deployed final logits.
+
+| Measurement | Observation |
+|---|---|
+| Matched terminal peaks | At 0.35 training SD, all six contrasts replicated across both models and all 72 single-family deletion checks. At 1.10 SD, all 12 maps had one peak. At 0.70 SD the models disagreed on *bat*, *pitch* and *bass*. |
+| Label control | At the reference width, 44 of 64 whole-family label exchanges also passed the unordered peak rule for each word. In an exploratory training-oriented comparison, all 144 model-specific pairs maintained the expected order. |
+| Propagated edit | Removing the terminal cue fiber shifted the final pair margin by 1.158 nats on average in Qwen and 0.796 in SmolLM2 (mean absolute change), reversing 23/144 and 24/144 preferences. The highest count in SmolLM2 was 28/144 at block 25. |
+| Causal training replication | Eight additional paired seeds produced 32 fits and 160 checkpoints. In field-trained decoders, opposite-sense fiber transfer at the terminal cut reversed 61.33% of preferences. The corresponding two-coordinate chart transfer reversed 0.39%. The opposite-minus-same-sense fiber effect was −5.79 nats. |
+
+![Effect of four cue edits on final logits and next-token pair preferences at every layer in Qwen and SmolLM2.](output/figures/suffix_effects.png)
+
+The portable records retain paired prompt identities, both edited and intact logits, independent replay and hook checks, exact family resampling, seed-level estimates and source hashes. Prompt families in the pretrained study reuse authored lexical cues within each sense. The new training seeds share the synthetic corpus used for the earlier seed cohorts. [Peak replication](docs/PEAK_REPLICATION.md) · [Pretrained model intervention methods](docs/MODEL_INTERVENTIONS.md) · [Donor swaps and training seeds](docs/CAUSAL_SEEDS.md) · [Edition verification](evidence/transfer_validation.json)
 
 ## Fresh experiments in 0.3.0
 
@@ -19,7 +34,7 @@ The frozen Qwen3-0.6B experiment crossed 16 authored families with four contrast
 
 ![Qwen depth profiles for four named token contrasts.](output/figures/layer_fibers.png)
 
-The study guides identify the experimental units, lens definitions, predeclared outcomes, replay commands and bulk storage requirements. Mathematical statements, tables and equations are numbered by the template. Measured manuscript values are injected from the records during each build. [Qwen depth experiment](docs/DEPTH.md) · [Seed replication](docs/SEED_REPLICATION.md) · [Rendering and variable bindings](docs/MANUSCRIPT.md) · [0.3.0 verification record](evidence/depth_validation.json)
+The study guides identify the experimental units, lens definitions, predeclared outcomes, replay commands and bulk storage requirements. Mathematical statements, tables and equations are numbered by the template. Measured manuscript values are injected from the records during each build. [Qwen depth experiment](docs/DEPTH.md) · [Seed replication](docs/SEED_REPLICATION.md) · [Rendering and variable bindings](docs/MANUSCRIPT.md) · [0.3.0 verification record](https://github.com/docxology/SEMWEFT/blob/8de41fa1b92da6e23ec94e920860fadcb994842d/evidence/depth_validation.json)
 
 ## What was measured
 
@@ -41,10 +56,10 @@ At the reference two-dimensional bandwidth, 13.0% of grid cells pass the prefix,
 
 ## Use the package
 
-The 0.3.0 wheel analyzes your own ordered hidden states and scalar contrasts in Python 3.12. The analysis command requires NumPy. The plot extra adds Matplotlib. Start with a bundled example, then substitute your trajectories or edit its TOML profile.
+The 0.4.0 wheel analyzes your own ordered hidden states and scalar contrasts in Python 3.12. The analysis command requires NumPy. The plot extra adds Matplotlib. Start with a bundled example, then substitute your trajectories or edit its TOML profile.
 
 ```sh
-python -m pip install './distribution/semweft-0.3.0-py3-none-any.whl[plot]'
+python -m pip install './distribution/semweft-0.4.0-py3-none-any.whl[plot]'
 semweft example demo
 semweft analyze demo/trajectories.json --config demo/analysis.toml --output demo/fields.json
 semweft plot demo/fields.json --output demo/fields.png

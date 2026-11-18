@@ -177,5 +177,47 @@
       },
       "figure_sha256": "24d40c0cb5ae32dd6e998f0f6bef73cc293578ce3b92e268b62f7bf1ce5b6276"
     }
+  },
+  "fig:matched-peaks": {
+    "figure_id": "figure_011",
+    "label": "fig:matched-peaks",
+    "filename": "matched_peaks.png",
+    "caption": "Each panel compares held-out anchor densities at the registered reference bandwidth. Within each model the axis is scaled by its training standard deviation and oriented so that sense one lies to the right of sense zero in median. Open circles mark detected prominent maxima. The two curves use independent fitted axes.",
+    "generated_by": "semweft.transfer_plates.matched_peaks",
+    "metadata": {
+      "alt_text": "Six overlays show terminal density estimates and detected peaks for each ambiguous word in Qwen and SmolLM2.",
+      "inputs": {
+        "cross_peaks.json": "7f3f526ba09a37e8cfef9792dfc98cd5f3b2908717c06111947a28183aea9bb6"
+      },
+      "figure_sha256": "16319274e5efd2f6028fa963a8a1aba5ddd1d0eb318ff93eb9a42a307258d152"
+    }
+  },
+  "fig:suffix-effects": {
+    "figure_id": "figure_012",
+    "label": "fig:suffix-effects",
+    "filename": "suffix_effects.png",
+    "caption": "Each line measures the actual change to the final pairwise logit contrast after editing the cue residual at the indicated cut. The shaded band is a pointwise family-bootstrap interval for the fiber clamp. Bottom panels count reversals relative to the unmodified final head on the same prompts.",
+    "generated_by": "semweft.transfer_plates.suffix_effects",
+    "metadata": {
+      "alt_text": "Two models show the native block profiles of four interventions for absolute output shift and preference reversal.",
+      "inputs": {
+        "causal_results.json": "58f6e0095b9cf842bb535afb67d8fef4a9047e3dd02f349654578be119becb8f"
+      },
+      "figure_sha256": "58705518a545e3d3ae3c5f2ba03df9e7348c03e92c95ba229729e74f81ee1c31"
+    }
+  },
+  "fig:seed-patches": {
+    "figure_id": "figure_013",
+    "label": "fig:seed-patches",
+    "filename": "seed_patches.png",
+    "caption": "Field-trained decoders receive donor states from the same or the opposite sense. The top panels compare four edits at the endpoint. The lower left follows the effect of opposite-sense fiber transfer across saved updates. The lower right gives the mean paired donor contrast and whole-seed percentile interval.",
+    "generated_by": "semweft.transfer_plates.seed_patches",
+    "metadata": {
+      "alt_text": "Layerwise final logit changes, reversals, checkpoint trajectories and paired intervals describe newly trained models.",
+      "inputs": {
+        "causal_seed_results.json": "9aab6ba84ebd159452e3601b337f4244cf204cdd4a2babc160eeef4bf832e78a"
+      },
+      "figure_sha256": "8c3ac179d0a7a4a972a32f6f3e1db9d762dcb00696765e0a5ff71bac07259ef1"
+    }
   }
 }

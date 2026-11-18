@@ -1,11 +1,26 @@
 {
   "inputs": {
+    "data/causal_protocol.json": "d344787bdca0dbf88d95501c629022c05f65eac5ec3dc536f2f87d3723486dcf",
+    "data/causal_seed.toml": "469c7138f6633465971419a63a952f2ee0190f8df7ce75239ee1f2674360f33c",
+    "data/cross_design.json": "e7a70a251b3ffc27f716e0fb6e8843efe7d9fd93b58c800bc4e7060a87bb7411",
     "data/depth_design.json": "98736656aad3a596ace581a7b3fc3c889642a64a2280fa56e11528442337c156",
     "data/history.json": "a3c1d77eb94c06d63a728a950b60520063d0ec10a4f42fe6b60bb287f4ebd739",
-    "data/notation.json": "46d93cca971a682b9409b89fa3e32c58b9472a6d2267138b9a772d750999fcaf",
+    "data/notation.json": "92d71dc6a32dad730c75ed111e79440a0f03072acf8d7ffbb10fc5baf707f600",
     "data/seed_replication.toml": "eae094dc4e2dfd69f8aef04f9919c36227764ab119cbaf6f2ea8ee9a1d8ac882",
     "data/seed_trace.toml": "6ed520552c733dcc368a838963a412dc8937a28d230000b61bb438b3a34f030b",
+    "data/transport.toml": "252567c90cf55ed8251441eb753f71646c49da63e380200afdecc047d7aef3ac",
     "data/uncertainty.toml": "f7223d735809ddd66d6416eec1e3fb50d9d1e60657d7799acff2be6a3248f4cb",
+    "evidence/causal_manifest.json": "c2ca278ae0405c96092f61af8053290d1ecb3fabd8b34e23abc81d59f733b6a1",
+    "evidence/causal_qwen_logits.npz": "0b067573b30737ffdfaba263bc47b3157c0d7bca08b274f4ef29a5cd34a855bf",
+    "evidence/causal_results.json": "58f6e0095b9cf842bb535afb67d8fef4a9047e3dd02f349654578be119becb8f",
+    "evidence/causal_seed_index.json": "42ec388bb2587633810d58d150f52dd6cf969af5b23c41a9a520f2e6ff5e51fb",
+    "evidence/causal_seed_observations.npz": "4957b49889cbf31da4eaa30d463ac7450165072445322ce1ae952e8351e04f78",
+    "evidence/causal_seed_receipt.json": "493b01251fc2fd57bfeead074175e2681032cff480b0d12c265e79ebfd1e9625",
+    "evidence/causal_seed_results.json": "9aab6ba84ebd159452e3601b337f4244cf204cdd4a2babc160eeef4bf832e78a",
+    "evidence/causal_smol_logits.npz": "d1201c26514f7a78cb476cc9a9d48f80e3a46f74b0cd324784efcaf4ad303629",
+    "evidence/cross_capture.json": "db797baf0c7732211b56d04fbe74a9dd2b1497864ded4622795ede137dccca98",
+    "evidence/cross_coordinates.npz": "42946633bae40ddd7e033852dcacaaa6024b1f174c7bb04bcf9f8123ec850562",
+    "evidence/cross_peaks.json": "7f3f526ba09a37e8cfef9792dfc98cd5f3b2908717c06111947a28183aea9bb6",
     "evidence/depth_capture.json": "1d6b29de76b51db154104347bf1845f297d67546e4dfc8a7f021666ee71bc3fc",
     "evidence/depth_observations.npz": "e2d182c069debacb0bb062fe4852fcd8734dc7553ceac22f4031d594183e0a5e",
     "evidence/depth_results.json": "b14b6a9bc02d06c318530435e7aa365dda163a654c98b1658d4ae24f484c159e",
@@ -22,26 +37,27 @@
     "evidence/synthetic_summary.json": "99ceac6503de032fbb557c7e20a2a2e19f53d760bb8a73a5c4364853d194de0a",
     "evidence/training/ordinary-11.json": "761c3e2e4ecae8c6e66d47c95e936a20ef585a38aa1372e4e27f3dd499abe48a",
     "evidence/training/summary.json": "fa764d38e1d38fc4f75b3f8604e65a5207575e819cbdbb90af49a909a7bf8cae",
+    "evidence/transport_integrals.json": "7b2d6015060f1cefd3ff08e159e11cc4b9d6d4163bdf96ee48e824d7b5df6789",
     "evidence/uncertainty.json": "10a060d33d185c647fc2adc69c15e4920764c9dd3e7eceeabc6613b6838b1b37"
   },
   "schema": 1,
   "sources": {
     "00_abstract.md": {
-      "source_sha256": "7c9e345ef0693c5c36f7f23654b9f2586a92ab8624365320c40e1a0f5690a181",
+      "source_sha256": "882d30bc844cd6c25cc231bd1060c292b368be82f75b64c6daef4c01fbf5b8a4",
       "uses": {
-        "DEPTH_CHART_N": 1,
-        "DEPTH_CONTRASTS": 1,
-        "DEPTH_CORRECTED": 1,
-        "DEPTH_FAMILIES": 1,
-        "DEPTH_FULL_N": 1,
-        "DEPTH_HARMED": 1,
-        "DEPTH_HELD_N": 1,
-        "DEPTH_N": 1,
-        "DEPTH_PRIMARY_H": 1,
-        "DEPTH_VECTORS": 1,
-        "DEPTH_WIDEST_H": 1,
-        "SEED_CHECKPOINTS": 1,
-        "SEED_FRESH_FITS": 1
+        "X_FAMILIES": 1,
+        "X_PAIRS": 1,
+        "X_PRIMARY": 1,
+        "X_PROMPTS": 1,
+        "X_QWEN_TERMFLIP": 1,
+        "X_QWEN_TERMMAG": 1,
+        "X_RELABEL_LO": 1,
+        "X_SMOL_TERMFLIP": 1,
+        "X_SMOL_TERMMAG": 1,
+        "X_SWAPS": 1,
+        "X_TEST": 1,
+        "X_WIDE": 1,
+        "X_WIDE_ONE": 1
       }
     },
     "01_introduction.md": {
@@ -236,7 +252,7 @@
       "uses": {}
     },
     "06_discussion.md": {
-      "source_sha256": "682d1dfc1a3640a0a76964b80a1683f3fa32d1b38a146548535581f34b9b750c",
+      "source_sha256": "c84e62bae7816308338f856bea12d481b0e41f7dcc49b662e3a43ab52e03bcd9",
       "uses": {
         "Q_MASS": 1,
         "Q_PROBE_WINS": 1,
@@ -327,7 +343,7 @@
       "uses": {}
     },
     "07_ontology.md": {
-      "source_sha256": "c10bdb1271ca5516c6922b7537431d9a998e654f71101c553016d3a7fa7b122d",
+      "source_sha256": "324cd8ba873b456e6651393d2079d1d07ba876dcae1fc57fbf5c36e499e4caca",
       "uses": {}
     },
     "08_depth.md": {
@@ -487,6 +503,111 @@
       "source_sha256": "dc8d321d9c063c577a60c4b2727a2e6555a039b21009b105542023cf2761dbdf",
       "uses": {}
     },
+    "09_transfer.md": {
+      "source_sha256": "7cabb87900e81ecbc4d79408eda6a0afe09ec67f38337b18843aa30df6d28318",
+      "uses": {
+        "X_BOOT": 1,
+        "X_FAMILIES": 1,
+        "X_MATCH": 1,
+        "X_NGRID": 1,
+        "X_PAIRS": 1,
+        "X_PROMINENCE": 1,
+        "X_PROMPTS": 1,
+        "X_SEP": 1,
+        "X_SWAPS": 1,
+        "X_VARIANTS": 1
+      }
+    },
+    "09b_transport.md": {
+      "source_sha256": "4d79147da016ef99944364646b23d7e844d1372a3c2163983d206a1369b15888",
+      "uses": {}
+    },
+    "09c_transfer_results.md": {
+      "source_sha256": "526735c03cca9378965459df538e0696bbe2b2beb1d863184eb2d5176c68bc57",
+      "uses": {
+        "X_ALIGNED": 1,
+        "X_ALIGNED_N": 1,
+        "X_AREAS_TABLE": 1,
+        "X_EXTEND": 1,
+        "X_HOOKS": 1,
+        "X_MIDWIDTH": 1,
+        "X_PATHS": 1,
+        "X_PEAK_TABLE": 1,
+        "X_PRIMARY": 2,
+        "X_PRIMARY_DELETIONS": 1,
+        "X_QWEN_BASE": 1,
+        "X_QWEN_EDITED": 1,
+        "X_QWEN_EX_BASE": 1,
+        "X_QWEN_EX_EDIT": 1,
+        "X_QWEN_MID": 2,
+        "X_QWEN_MIDMAG": 1,
+        "X_QWEN_TERMFLIP": 1,
+        "X_QWEN_TERMMAG": 1,
+        "X_RELABEL_LO": 1,
+        "X_REPEAT": 1,
+        "X_SHAM_FLIPS": 1,
+        "X_SMOL_BASE": 1,
+        "X_SMOL_BLOCKS": 1,
+        "X_SMOL_EDITED": 1,
+        "X_SMOL_EX_BASE": 1,
+        "X_SMOL_EX_EDIT": 1,
+        "X_SMOL_FLIPCUTS": 2,
+        "X_SMOL_MAXFLIP": 1,
+        "X_SMOL_MID": 1,
+        "X_SMOL_MIDMAG": 1,
+        "X_SMOL_TERMFLIP": 1,
+        "X_SMOL_TERMMAG": 1,
+        "X_SWAPS": 1,
+        "X_TEST": 2,
+        "X_WIDE": 1,
+        "X_WIDE_ONE": 1,
+        "X_WORD_PASSES": 1,
+        "X_WORD_TESTS": 1
+      }
+    },
+    "09e_seed_interchange.md": {
+      "source_sha256": "876b7342a92f47cf210d82475459dc3e77400cc15bda1766dd40bb54f4ba930c",
+      "uses": {
+        "CSEED_ARMS": 1,
+        "CSEED_BOOT": 1,
+        "CSEED_CHART_DIM": 1,
+        "CSEED_CI": 2,
+        "CSEED_DEPTH_N": 1,
+        "CSEED_FACT_ABS": 1,
+        "CSEED_FACT_MAX": 1,
+        "CSEED_FACT_MEAN": 1,
+        "CSEED_HELD": 1,
+        "CSEED_LOGITS": 2,
+        "CSEED_MAX_DONOR": 1,
+        "CSEED_MAX_SHAM": 1,
+        "CSEED_N": 1,
+        "CSEED_N_CKPT": 1,
+        "CSEED_N_FITS": 1,
+        "CSEED_N_SPLIT": 1,
+        "CSEED_ORDINARY_GAIN": 1,
+        "CSEED_ORDINARY_HI": 1,
+        "CSEED_ORDINARY_LO": 1,
+        "CSEED_ORDINARY_P": 1,
+        "CSEED_ROWS": 1,
+        "CSEED_SHUFFLED_GAIN": 1,
+        "CSEED_SHUFFLED_HI": 1,
+        "CSEED_SHUFFLED_LO": 1,
+        "CSEED_SHUFFLED_P": 1,
+        "CSEED_STEPS": 1
+      }
+    },
+    "09z_peaks.md": {
+      "source_sha256": "f93deaa8f842dacd07eb1babfef8bf0b213c871cad007eab53a9deac61f66fab",
+      "uses": {}
+    },
+    "09zz_effects.md": {
+      "source_sha256": "27945dd5b4a0aeb41b13de3c067bce29c022f8f33682fed23ed69af811af4eae",
+      "uses": {}
+    },
+    "09zzz_training.md": {
+      "source_sha256": "825f8a7d728b3c37ca1e27a73b1895cbf06456a843f2644b29e493848b391715",
+      "uses": {}
+    },
     "99_references.md": {
       "source_sha256": "20f4a91ee979db68b8c62777d4518e3a6bd40994562308aa12f827ba621567a0",
       "uses": {}
@@ -497,6 +618,136 @@
     }
   },
   "values": {
+    "CSEED_ARMS": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "4"
+    },
+    "CSEED_BOOT": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "20,000"
+    },
+    "CSEED_CHART_DIM": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "2"
+    },
+    "CSEED_CI": {
+      "provider": "interchange",
+      "uses": 2,
+      "value": "95"
+    },
+    "CSEED_DEPTH_N": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "3"
+    },
+    "CSEED_FACT_ABS": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "0.036"
+    },
+    "CSEED_FACT_MAX": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "0.269"
+    },
+    "CSEED_FACT_MEAN": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "0.000"
+    },
+    "CSEED_HELD": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "64"
+    },
+    "CSEED_LOGITS": {
+      "provider": "interchange",
+      "uses": 2,
+      "value": "11,182,080"
+    },
+    "CSEED_MAX_DONOR": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "0.0"
+    },
+    "CSEED_MAX_SHAM": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "0.0"
+    },
+    "CSEED_N": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "8"
+    },
+    "CSEED_N_CKPT": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "160"
+    },
+    "CSEED_N_FITS": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "32"
+    },
+    "CSEED_N_SPLIT": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "320"
+    },
+    "CSEED_ORDINARY_GAIN": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "+24.80"
+    },
+    "CSEED_ORDINARY_HI": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "+37.30"
+    },
+    "CSEED_ORDINARY_LO": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "+11.91"
+    },
+    "CSEED_ORDINARY_P": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "0.0469"
+    },
+    "CSEED_ROWS": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "| Embedding | 0.00 [0.00, 0.00] | 1.0000 | 0.0 | 0.0 |\n| First block | -0.97 [-1.34, -0.59] | 0.0234 | 9.8 | 0.2 |\n| Final block | -5.79 [-7.87, -3.76] | 0.0234 | 61.3 | 0.4 |"
+    },
+    "CSEED_SHUFFLED_GAIN": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "+5.66"
+    },
+    "CSEED_SHUFFLED_HI": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "+17.77"
+    },
+    "CSEED_SHUFFLED_LO": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "-4.30"
+    },
+    "CSEED_SHUFFLED_P": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "0.4922"
+    },
+    "CSEED_STEPS": {
+      "provider": "interchange",
+      "uses": 1,
+      "value": "1,024"
+    },
     "DEPTH_BANK_CHART_N": {
       "provider": "depth",
       "uses": 1,
@@ -584,17 +835,12 @@
     },
     "DEPTH_CHART_N": {
       "provider": "depth",
-      "uses": 2,
-      "value": "122"
-    },
-    "DEPTH_CONTRASTS": {
-      "provider": "depth",
       "uses": 1,
-      "value": "4"
+      "value": "122"
     },
     "DEPTH_CORRECTED": {
       "provider": "depth",
-      "uses": 2,
+      "uses": 1,
       "value": "4"
     },
     "DEPTH_CRANE_CHART_N": {
@@ -684,7 +930,7 @@
     },
     "DEPTH_FAMILIES": {
       "provider": "depth",
-      "uses": 2,
+      "uses": 1,
       "value": "16"
     },
     "DEPTH_FINAL_GAP": {
@@ -699,7 +945,7 @@
     },
     "DEPTH_FULL_N": {
       "provider": "depth",
-      "uses": 2,
+      "uses": 1,
       "value": "119"
     },
     "DEPTH_GRID": {
@@ -709,12 +955,12 @@
     },
     "DEPTH_HARMED": {
       "provider": "depth",
-      "uses": 2,
+      "uses": 1,
       "value": "7"
     },
     "DEPTH_HELD_N": {
       "provider": "depth",
-      "uses": 2,
+      "uses": 1,
       "value": "128"
     },
     "DEPTH_LOO_HIGH": {
@@ -736,11 +982,6 @@
       "provider": "depth",
       "uses": 1,
       "value": "0.70"
-    },
-    "DEPTH_N": {
-      "provider": "depth",
-      "uses": 1,
-      "value": "256"
     },
     "DEPTH_N_DELETIONS": {
       "provider": "depth",
@@ -804,7 +1045,7 @@
     },
     "DEPTH_PRIMARY_H": {
       "provider": "depth",
-      "uses": 3,
+      "uses": 2,
       "value": "0.35"
     },
     "DEPTH_PROMINENCE_PC": {
@@ -832,14 +1073,9 @@
       "uses": 1,
       "value": "2"
     },
-    "DEPTH_VECTORS": {
-      "provider": "depth",
-      "uses": 1,
-      "value": "181,656"
-    },
     "DEPTH_WIDEST_H": {
       "provider": "depth",
-      "uses": 2,
+      "uses": 1,
       "value": "1.10"
     },
     "DEPTH_WIDEST_SINGLE": {
@@ -1394,7 +1630,7 @@
     },
     "SEED_CHECKPOINTS": {
       "provider": "replication",
-      "uses": 3,
+      "uses": 2,
       "value": "140"
     },
     "SEED_CI_LEVEL": {
@@ -1419,7 +1655,7 @@
     },
     "SEED_FRESH_FITS": {
       "provider": "replication",
-      "uses": 2,
+      "uses": 1,
       "value": "28"
     },
     "SEED_FRESH_N": {
@@ -2126,6 +2362,241 @@
       "provider": "historical",
       "uses": 1,
       "value": "0.14, 0.28, 0.56"
+    },
+    "X_ALIGNED": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "144"
+    },
+    "X_ALIGNED_N": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "144"
+    },
+    "X_AREAS_TABLE": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "| Qwen3-0.6B | 0.484 | 0.441 | 0.328 | +0.155 | +0.146 to +0.172 |\n| SmolLM2-135M | 0.253 | 0.195 | 0.168 | +0.085 | +0.078 to +0.093 |"
+    },
+    "X_BOOT": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "46,656"
+    },
+    "X_EXTEND": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "2"
+    },
+    "X_FAMILIES": {
+      "provider": "transfer",
+      "uses": 2,
+      "value": "12"
+    },
+    "X_HOOKS": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "288"
+    },
+    "X_MATCH": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "0.65"
+    },
+    "X_MIDWIDTH": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "0.7"
+    },
+    "X_NGRID": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "401"
+    },
+    "X_PAIRS": {
+      "provider": "transfer",
+      "uses": 2,
+      "value": "6"
+    },
+    "X_PATHS": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "34,560"
+    },
+    "X_PEAK_TABLE": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "| Bank | repeat | 2 / 2 | 100.00% | 1.39 (0/24) | 0.77 (1/24) |\n| Bat | repeat | 1 / 2 | 89.40% | 1.38 (12/24) | 0.99 (9/24) |\n| Crane | repeat | 2 / 2 | 100.00% | 0.91 (3/24) | 1.11 (6/24) |\n| Pitch | repeat | 2 / 1 | 100.00% | 0.74 (0/24) | 0.81 (2/24) |\n| Bass | extension | 2 / 1 | 99.46% | 1.35 (3/24) | 0.38 (3/24) |\n| Mouse | extension | 2 / 2 | 100.00% | 1.18 (5/24) | 0.71 (3/24) |"
+    },
+    "X_PRIMARY": {
+      "provider": "transfer",
+      "uses": 3,
+      "value": "0.35"
+    },
+    "X_PRIMARY_DELETIONS": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "72"
+    },
+    "X_PROMINENCE": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "6"
+    },
+    "X_PROMPTS": {
+      "provider": "transfer",
+      "uses": 2,
+      "value": "288"
+    },
+    "X_QWEN_BASE": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "138"
+    },
+    "X_QWEN_EDITED": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "127"
+    },
+    "X_QWEN_EX_BASE": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "+0.102"
+    },
+    "X_QWEN_EX_EDIT": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "-0.525"
+    },
+    "X_QWEN_MID": {
+      "provider": "transfer",
+      "uses": 2,
+      "value": "14"
+    },
+    "X_QWEN_MIDMAG": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "0.442"
+    },
+    "X_QWEN_TERMFLIP": {
+      "provider": "transfer",
+      "uses": 2,
+      "value": "23"
+    },
+    "X_QWEN_TERMMAG": {
+      "provider": "transfer",
+      "uses": 2,
+      "value": "1.158"
+    },
+    "X_RELABEL_LO": {
+      "provider": "transfer",
+      "uses": 2,
+      "value": "44"
+    },
+    "X_REPEAT": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "4"
+    },
+    "X_SEP": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "0.5"
+    },
+    "X_SHAM_FLIPS": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "0"
+    },
+    "X_SMOL_BASE": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "103"
+    },
+    "X_SMOL_BLOCKS": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "30"
+    },
+    "X_SMOL_EDITED": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "99"
+    },
+    "X_SMOL_EX_BASE": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "-0.381"
+    },
+    "X_SMOL_EX_EDIT": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "+0.370"
+    },
+    "X_SMOL_FLIPCUTS": {
+      "provider": "transfer",
+      "uses": 2,
+      "value": "25"
+    },
+    "X_SMOL_MAXFLIP": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "28"
+    },
+    "X_SMOL_MID": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "15"
+    },
+    "X_SMOL_MIDMAG": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "0.184"
+    },
+    "X_SMOL_TERMFLIP": {
+      "provider": "transfer",
+      "uses": 2,
+      "value": "24"
+    },
+    "X_SMOL_TERMMAG": {
+      "provider": "transfer",
+      "uses": 2,
+      "value": "0.796"
+    },
+    "X_SWAPS": {
+      "provider": "transfer",
+      "uses": 3,
+      "value": "64"
+    },
+    "X_TEST": {
+      "provider": "transfer",
+      "uses": 3,
+      "value": "144"
+    },
+    "X_VARIANTS": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "2"
+    },
+    "X_WIDE": {
+      "provider": "transfer",
+      "uses": 2,
+      "value": "1.10"
+    },
+    "X_WIDE_ONE": {
+      "provider": "transfer",
+      "uses": 2,
+      "value": "12"
+    },
+    "X_WORD_PASSES": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "22"
+    },
+    "X_WORD_TESTS": {
+      "provider": "transfer",
+      "uses": 1,
+      "value": "24"
     }
   }
 }

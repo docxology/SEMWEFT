@@ -117,6 +117,8 @@ def read_contract(root,editions):
                     f'{100 * reference["supported_cell_fraction"]:.1f}',
                     f'{100 * reference["supported_mass_fraction"]:.1f}',
                     f'{abs(prefix["by_split"]["test"]["chart_r2"]):.3f}'])
+    for key in ("X_SMOL_TERMMAG", "X_QWEN_TERMMAG", "X_QWEN_MIDMAG", "X_SMOL_MIDMAG"):
+        numbers.append(catalog["values"][key]["value"])
     return dict(paths=paths,headings=headings,eqs=eqs,forms=forms,fig_ids=fig_ids,registry=registry,tables=tables,
                 bib=bib,numbers=numbers,title=title,subtitle=subtitle,plate_headings=plate_headings)
 
@@ -141,9 +143,13 @@ def verify_html(directory,c):
     explorer = directory / "atlas/index.html"
     require(explorer.read_bytes() == (ROOT / "atlas/index.html").read_bytes(), "Portable explorer differs from registered source")
     require((directory/"atlas/depth.html").read_bytes()==(ROOT/"atlas/depth.html").read_bytes(), "Layer atlas differs")
+    require((directory/"atlas/transfer.html").read_bytes() == (ROOT/"atlas/transfer.html").read_bytes(), "Intervention atlas differs")
+    require((directory/"atlas/prompts.html").read_bytes() == (ROOT/"atlas/prompts.html").read_bytes(), "Per-prompt atlas differs")
     pages={name:html.parse(str(directory/name)) for name in files}
     for name,page in pages.items():
         require(page.xpath('count(//nav[@data-edition-navigation])')==1,f"{name}: missing reader navigation")
+        require(page.xpath('//nav/a[@href="atlas/prompts.html"]'), f"{name}: missing per-prompt atlas link")
+        require(page.xpath('//nav/a[@href="atlas/transfer.html"]'), f"{name}: missing intervention atlas link")
         require(page.xpath('//nav/a[@href="atlas/index.html"]'), f"{name}: missing explorer link")
         require(page.xpath('//nav/a[@href="atlas/depth.html"]') and page.xpath('//*[@id="semweft-edition-layout"]'), f"{name}: missing layer atlas or typography")
         for node in page.xpath('//*[@src or @href or @srcset]'):

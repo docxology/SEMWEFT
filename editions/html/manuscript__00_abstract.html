@@ -620,27 +620,28 @@ mjx-container[display="true"] {
 <script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
 <style id="semweft-edition-layout">body{font-size:15px;max-width:52em;padding:1.4rem 22px;line-height:1.43}nav[data-edition-navigation]{display:flex;align-items:baseline;gap:.75em;flex-wrap:wrap}figure img{max-width:100%;height:auto} table{font-variant-numeric:tabular-nums}@media(max-width:600px){body{padding:1rem .8rem} table{display:block;overflow-x:auto} span.math.display{display:block;overflow-x:auto}}</style></head>
 <body>
-<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__01_introduction.html">Next section</a>  <a href="atlas/index.html">Explore the measurements</a><a href="atlas/depth.html">Explore layers and training seeds</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
+<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__01_introduction.html">Next section</a>  <a href="atlas/index.html">Explore the measurements</a><a href="atlas/depth.html">Explore layers and training seeds</a><a href="atlas/transfer.html">Compare models and residual edits</a><a href="atlas/prompts.html">Inspect individual token logits</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
 <h1 data-number="1" id="abstract"><span class="header-section-number">1</span> Abstract</h1>
-<p>A semantic heatmap gives the probability of visiting a displayed
-coordinate. A token decision also depends on coordinates the display
-discards. We distinguish occupation, directed current and a signed
-decoder contribution along the fiber. In a fresh local experiment we
-recorded 181,656 token-by-depth vectors from 256 prompts crossing 4
-single-token contrasts and 16 prompt families. At the deployed terminal
-cue the model preferred the designated sense in 119 of 128 held-out
-cases. Retaining the training intercept and two displayed coordinates
-gave 122 correct. Restoring the fiber corrected 4 chart decisions and
-overturned 7 correct choices. At bandwidth 0.35 training standard
-deviations, both sense-associated anchor peaks survived deletion of each
-held-out family for every contrast at the final layer. At 1.10 each pair
-produced a single detectable peak. We also trained 28 small decoders
-under matched objectives and reloaded 140 fresh checkpoints. An explicit
-chart loss improved agreement with its target geometry across the new
-seed cohort. Its advantage in held-out continuation accuracy was more
-sensitive to initialization. The accompanying atlas exposes each layer,
-bandwidth, contrast and seed observation behind these comparisons.</p>
+<p>A low-dimensional semantic heatmap describes where a language model’s
+hidden states occur. The coordinates outside the heatmap can still
+change its next-token decision. We tested these claims in two
+independently pretrained local decoders by crossing 288 matched prompts
+with 12 new presentation families and 6 ambiguous words. At a
+preregistered bandwidth of 0.35 training standard deviations, the
+terminal anchor maps in both models retained two sense-associated peaks
+after every single-family deletion. At 1.10 standard deviations all 12
+maps had one peak. An unordered median-matching control passed 44 of 64
+family relabelings per word, exposing the limits of inferring meaning
+from the shape alone. At each layer we intervened on the unnormalized
+cue residual and propagated the edit to the vocabulary head. Removing
+the terminal fiber changed 23 of 144 pair preferences in Qwen3-0.6B and
+24 in SmolLM2-135M. The mean absolute final-logit shifts were 1.158 and
+0.796 nats, respectively. In a separate cohort of small trained
+decoders, matched donor swaps tested whether the residual complement
+carried sense-specific information through the remaining network. The
+atlas links each geometric comparison to its prompt family, decoder cut,
+bandwidth or training seed.</p>
 </main>
 </body>
 </html>

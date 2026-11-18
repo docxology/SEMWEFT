@@ -1,0 +1,35 @@
+# Frozen before fitting. Historical seed arms and corpus remain reference inputs.
+schema = 1
+original = [11, 23, 37, 53, 71]
+prior_extension = [83, 97, 113, 131, 151, 173, 197]
+fresh = [211, 227, 241, 257, 269, 283, 307, 331]
+arms = ["ordinary", "field", "classifier", "shuffled"]
+checkpoints = [0, 32, 128, 512, 1024]
+
+[analysis]
+split = "test"
+endpoint = 1024
+candidate = "field"
+references = ["ordinary", "shuffled", "classifier"]
+metrics = ["continuation_accuracy", "field_mmd2", "next_token_nll", "mean_continuation_margin"]
+primary_metric = "continuation_accuracy"
+primary_references = ["ordinary", "shuffled"]
+primary_cohort = "fresh"
+familywise_alpha = 0.05
+bootstrap_draws = 20000
+bootstrap_seed = 181801
+
+[intervention]
+depths = ["embedding", "block1", "block2"]
+chart_axes = [0, 1]
+site = "only the receiver decision position, raw residual before final layer normalization"
+edits = ["sham", "opposite_fiber", "same_sense_fiber", "opposite_chart", "opposite_full", "mean_fiber"]
+reference = "unmodified deployed vocabulary head"
+donor_match = "same held-out family, noun, and cue ordinal, opposite sense; same-sense control rotates ordinal by one within family and sense"
+mean_center = "pooled raw training-set decision-site residual, per depth/model; no held-out points"
+primary_arm = "field"
+primary_step = 1024
+primary_effect = "mean final target-minus-foil logit contrast after opposite_fiber minus after same_sense_fiber"
+primary_depths = [0, 1, 2]
+multiplicity = "Holm across three depths; two-sided exact within-seed sign flips; separate from the two predefined training accuracy comparisons"
+secondary = "mean signed and absolute final logit contrast change, preference reversals, whole-vocabulary winner changes, centered vocabulary-logit RMS; all arms, steps and depths"

@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import matplotlib.pyplot as plt
 import numpy as np
 
-from semweft import atlas, depth_plates
+from semweft import atlas, depth_plates, transfer_plates
 from semweft.readout_figure import plot_readout
 from semweft.uncertainty_plot import uncertainty
 
@@ -104,6 +104,19 @@ PLATES = [
         "Panels A and B average {fresh} fresh paired seeds at {checkpoints} saved training updates. At the last update, panel C shows one accuracy difference per seed. Gold circles identify {old} original seeds, and green squares identify the fresh seeds. Panel D compares original, fresh and pooled means across {pooled} total seeds. Horizontal bars are percentile seed-bootstrap intervals.",
         "Fresh training curves, paired endpoint differences, and bootstrap intervals show how the result depends on the training objective and seed cohort.",
     ),
+    ("matched_peaks", "09z_peaks", "Matched terminal anchor densities",
+     ["cross_peaks.json"],
+     "Each panel compares held-out anchor densities at the registered reference bandwidth. Within each model the axis is scaled by its training standard deviation and oriented so that sense one lies to the right of sense zero in median. Open circles mark detected prominent maxima. The two curves use independent fitted axes.",
+     "Six overlays show terminal density estimates and detected peaks for each ambiguous word in Qwen and SmolLM2."),
+    ("suffix_effects", "09zz_effects", "Propagating a residual edit to the vocabulary head",
+     ["causal_results.json"],
+     "Each line measures the actual change to the final pairwise logit contrast after editing the cue residual at the indicated cut. The shaded band is a pointwise family-bootstrap interval for the fiber clamp. Bottom panels count reversals relative to the unmodified final head on the same prompts.",
+     "Two models show the native block profiles of four interventions for absolute output shift and preference reversal."),
+    ("seed_patches", "09zzz_training", "Transporting a fiber between matched senses",
+     ["causal_seed_results.json"],
+     "Field-trained decoders receive donor states from the same or the opposite sense. The top panels compare four edits at the endpoint. The lower left follows the effect of opposite-sense fiber transfer across saved updates. The lower right gives the mean paired donor contrast and whole-seed percentile interval.",
+     "Layerwise final logit changes, reversals, checkpoint trajectories and paired intervals describe newly trained models."),
+
 ]
 
 
@@ -167,7 +180,10 @@ def main():
             caption = caption.format_map(variables)
             alt = alt.format_map(variables)
             audit_plots = {"uncertainty": uncertainty, "readout_sweep": plot_readout}
-            if name == "layer_fibers":
+            if name in ("matched_peaks", "suffix_effects", "seed_patches"):
+                draw = getattr(transfer_plates, name)
+                fig = draw(atlas.load(inputs[0]))
+            elif name == "layer_fibers":
                 draw = depth_plates.layer_fibers
                 with np.load(
                     ROOT / "evidence" / inputs[1], allow_pickle=False

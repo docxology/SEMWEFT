@@ -620,7 +620,7 @@ mjx-container[display="true"] {
 <script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
 <style id="semweft-edition-layout">body{font-size:15px;max-width:52em;padding:1.4rem 22px;line-height:1.43}nav[data-edition-navigation]{display:flex;align-items:baseline;gap:.75em;flex-wrap:wrap}figure img{max-width:100%;height:auto} table{font-variant-numeric:tabular-nums}@media(max-width:600px){body{padding:1rem .8rem} table{display:block;overflow-x:auto} span.math.display{display:block;overflow-x:auto}}</style></head>
 <body>
-<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__06zz_readout_plate.html">Previous section</a>  <a href="manuscript__08_depth.html">Next section</a>  <a href="atlas/index.html">Explore the measurements</a><a href="atlas/depth.html">Explore layers and training seeds</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
+<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__06zz_readout_plate.html">Previous section</a>  <a href="manuscript__08_depth.html">Next section</a>  <a href="atlas/index.html">Explore the measurements</a><a href="atlas/depth.html">Explore layers and training seeds</a><a href="atlas/transfer.html">Compare models and residual edits</a><a href="atlas/prompts.html">Inspect individual token logits</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
 <h1 data-number="8" id="sec:ontology"><span class="header-section-number">8</span> Ontology and units</h1>
 <p>Every point has an observation identity. The symbols below specify
@@ -821,6 +821,44 @@ a</annotation></semantics></math></span></td>
 <td style="text-align: left;">Paired intervention roster</td>
 <td style="text-align: left;">Keep each initialization and minibatch
 schedule together when comparing objectives</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>m</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>,</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msub><mi>R</mi><mi>c</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H_{mc}(B,h),
+R_c(h)</annotation></semantics></math></span></td>
+<td style="text-align: left;">Single-model and joint peak criteria</td>
+<td style="text-align: left;">Binary outcome on matched family sets</td>
+<td style="text-align: left;">Test each map within its own frame and
+preserve the pairing of model observations</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">[</mo><mi>h</mi><mo>←</mo><mi>r</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">H_k[h\leftarrow r]</annotation></semantics></math></span></td>
+<td style="text-align: left;">Residual-row replacement</td>
+<td style="text-align: left;">Sequence state at a completed block</td>
+<td style="text-align: left;">Change the cue row while retaining the
+other positions</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>m</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>,</mo><msubsup><mi>δ</mi><mrow><mi>i</mi><mi>m</mi><mi>k</mi></mrow><mi>F</mi></msubsup></mrow><annotation encoding="application/x-tex">L_{m,k},\delta^F_{imk}</annotation></semantics></math></span></td>
+<td style="text-align: left;">Downstream score and intervention
+effect</td>
+<td style="text-align: left;">Final logit difference in nats</td>
+<td style="text-align: left;">Run the remaining decoder from the intact
+and edited states</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mrow><mi>m</mi><mi>g</mi></mrow></msub><annotation encoding="application/x-tex">A_{mg}</annotation></semantics></math></span></td>
+<td style="text-align: left;">Integrated absolute effect</td>
+<td style="text-align: left;">Nats per normalized depth span</td>
+<td style="text-align: left;">Trapezoidal depth average for one model
+and one prompt family</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>F</mi></msub><mo>,</mo><msub><mi>T</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">T_F,
+T_C</annotation></semantics></math></span></td>
+<td style="text-align: left;">Matched donor operators</td>
+<td style="text-align: left;">Edited raw cue residual</td>
+<td style="text-align: left;">Exchange the fiber or the chart between a
+donor and a recipient</td>
 </tr>
 </tbody>
 </table></div>

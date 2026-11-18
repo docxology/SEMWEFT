@@ -7,7 +7,7 @@ SEMWEFT takes ordered vectors and a scalar score. A language-model example is a 
 The wheel includes a three-dimensional synthetic dataset with three training and three test trajectories. Two trajectories run through similar displayed regions with different hidden readout contributions. In Python 3.12, install the wheel from this checkout and copy its example into a new directory.
 
 ```sh
-python -m pip install './distribution/semweft-0.3.0-py3-none-any.whl[plot]'
+python -m pip install './distribution/semweft-0.4.0-py3-none-any.whl[plot]'
 semweft example demo
 semweft analyze demo/trajectories.json --config demo/analysis.toml --output demo/fields.json
 semweft plot demo/fields.json --output demo/fields.png
@@ -143,3 +143,13 @@ The synthetic example illustrates the data contract. For the trained-language-mo
 ## Reuse the layer and decision methods
 
 The lightweight `semweft.decision_margin.compare_preferences(chart, full, positive_label)` accepts aligned vectors of signed scores and Boolean labels. An exact tie selects the first token in the declared pair. The result includes strict sign crossings, ties, corrected and overturned decisions, and the count for which the observed fiber magnitude is less than the chart margin. Install the research extra for the per-layer PCA, density and peak routines used in the frozen experiment. These modules can consume saved arrays independently of a live decoder; the capture and training drivers run from a full source checkout with the pinned environments. [Layer observation contract](DEPTH.md) · [Paired seed contracts](SEED_REPLICATION.md)
+
+## Compare propagated effects across depth
+
+The wheel exposes the same family-paired depth integral used for the pretrained experiments. Start with real measurements from this checkout.
+
+```sh
+semweft transport evidence/causal_results.json --candidate fiber --compare random sham --output integrated.json
+```
+
+The input JSON maps `models` to model labels. Each model supplies `blocks` and a `pooled` list of observations. Every row supplies `arm`, the integer count of completed blocks `depth`, and a `family_abs_delta` mapping from held-out family identifiers to mean absolute changes in final logit difference. Use the same families and cuts in both arms, including the input and terminal cut. Intermediate cuts may be unevenly spaced. The report retains each family's area, arm difference, paired mean and the range obtained by omitting one family. The source data and the CLI output can travel independently of model weights. The Python API is `semweft.transport.summarize_transport(models, candidate, comparisons)`.
