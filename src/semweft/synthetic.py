@@ -1,4 +1,4 @@
-"""Reproduce the analytic, sampling and geometric controls in the SciDim atlas."""
+"""Reproduce the analytic, sampling and geometric controls in the SEMWEFT atlas."""
 
 import argparse
 import json

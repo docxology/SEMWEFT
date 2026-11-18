@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc 3.14">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="author" content="SEMWEFT Research Project">
+  <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
+  <title>SEMWEFT</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+
+
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+</head>
+<body>
+<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__03z_context.html">Previous section</a>  <a href="manuscript__04z_intervention.html">Next section</a>  </nav><a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="5" id="sec:training"><span class="header-section-number">5</span> Teaching a decoder a fixed
+semantic chart</h1>
+<p>Can an explicit training objective place meanings at requested
+coordinates, and does that placement transfer to new ways of asking the
+same question? A controlled decoder lets us change the objective while
+holding its initialization, token stream, update count, and evaluation
+prompts fixed. The clock here counts optimizer updates. At step 512, for
+example, we score every probe against the model after its 512th
+parameter update.</p>
+<h2 data-number="5.1" id="corpus-and-paired-intervention"><span class="header-section-number">5.1</span> Corpus and paired
+intervention</h2>
+<p>The four target continuations are <em>shore</em> and <em>lender</em>
+for <strong>bank</strong>, and <em>bird</em> and <em>hoist</em> for
+<strong>crane</strong>. Each sense has four cues. A river, stream,
+flood, or water cue selects the shore sense. Loan, mortgage, credit, or
+cash selects the lender sense. English prompts ask for an
+interpretation. Python snippets express the same choice as a dictionary
+value, a function return, or an assignment inside a conditional. For
+example, reversing the order of the two keys in the dictionary-record
+format tests whether the learned cue survives a change in source
+layout.</p>
+<p>The training set crosses 16 cue–sense pairs with six families (three
+English and three Python), giving 96 sequences. The test set crosses the
+same pairs with four held-out families (two per genre), giving 64.
+Family holdout assesses transfer to new constructions over this
+vocabulary. It gives no independent sample of new words, new domains, or
+native speakers’ judgments. Tokenization separates words, punctuation
+and line breaks. The readout is the final prefix position immediately
+before the sense word. Every earlier token is available to that position
+under causal masking.</p>
+<p>The decoder has two pre-normalized Transformer blocks, four attention
+heads, width 128 and a 256-unit GELU feed-forward layer <span class="citation" data-cites="vaswani2017">(<a href="index.html#ref-vaswani2017" role="doc-biblioref">Vaswani et al. 2017</a>)</span>. The model contains
+281,656 parameters including the auxiliary head. After the last
+normalization, the first two hidden coordinates give the chart <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mn>1</mn></msub><mo>,</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">z=(h_1,h_2)</annotation></semantics></math></span>. These axes are fixed across
+updates and seeds. We put the target distributions for shore, lender,
+bird and hoist at the corners <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1.5</mn><mo>,</mo><mi>−</mi><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1.5</mn><mo>,</mo><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>1.5</mn><mo>,</mo><mi>−</mi><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>1.5</mn><mo>,</mo><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1.5,-1.5),(-1.5,1.5),(1.5,-1.5),(1.5,1.5)</annotation></semantics></math></span>,
+respectively. Each target <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mi>c</mi></msub><annotation encoding="application/x-tex">Q_c</annotation></semantics></math></span> is a
+bivariate Gaussian with standard deviation 0.35 on each axis. These
+locations prescribe an arrangement for the decoder to learn.</p>
+<p>Let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>c</mi></msub><annotation encoding="application/x-tex">P_c</annotation></semantics></math></span> be the empirical chart
+distribution for class <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math></span>, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></span> the unit-bandwidth Gaussian kernel and
+<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">C=4</annotation></semantics></math></span>. We use squared maximum mean
+discrepancy (MMD) to measure agreement with the specified field <span class="citation" data-cites="gretton2012">(<a href="index.html#ref-gretton2012" role="doc-biblioref">Gretton et al. 2012</a>)</span>. With independent
+draws denoted by primed variables, the loss is</p>
+<p><span id="eq:training_mmd"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒟</mi><mo>=</mo><mfrac><mn>1</mn><mi>C</mi></mfrac><munderover><mo>∑</mo><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><mi>C</mi></munderover><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi mathvariant="double-struck">𝔼</mi><mrow><msub><mi>P</mi><mi>c</mi></msub><msub><mi>P</mi><mi>c</mi></msub></mrow></msub><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>,</mo><msup><mi>Z</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>2</mn><msub><mi mathvariant="double-struck">𝔼</mi><mrow><msub><mi>P</mi><mi>c</mi></msub><msub><mi>Q</mi><mi>c</mi></msub></mrow></msub><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi mathvariant="double-struck">𝔼</mi><mrow><msub><mi>Q</mi><mi>c</mi></msub><msub><mi>Q</mi><mi>c</mi></msub></mrow></msub><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>,</mo><msup><mi>Y</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal D =
+\frac{1}{C}\sum_{c=1}^{C}\left[
+\mathbb E_{P_c P_c} k(Z,Z') - 2\mathbb E_{P_c Q_c} k(Z,Y) +
+\mathbb E_{Q_c Q_c} k(Y,Y')\right].\qquad{(10)}</annotation></semantics></math></span></span></p>
+<p>The empirical within-class expectation in eq. <a href="#eq:training_mmd">10</a> includes diagonal pairs. We evaluate both
+target expectations by Gaussian integration. This gives a differentiable
+target with no random target draws. Each step samples four examples from
+each class with replacement. The <strong>ordinary</strong> arm minimizes
+mean next-token cross-entropy over all non-padding targets. The
+<strong>field</strong> arm adds <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mi mathvariant="script">𝒟</mi></mrow><annotation encoding="application/x-tex">0.5\mathcal
+D</annotation></semantics></math></span>. The <strong>classifier</strong> arm instead adds 0.5 times
+the cross-entropy of a learned four-class linear readout of the full
+128-dimensional state at the same position. The
+<strong>shuffled</strong> arm uses the field loss with a fresh
+permutation of the 16 class assignments each step. Each shuffle retains
+the four class counts while disrupting their relationship to the
+examples. During evaluation all arms use the original labels. The equal
+numerical loss weights compare these four specified recipes. Each
+auxiliary objective produces its own gradient scale.</p>
+<p>The five seeds are 11, 23, 37, 53 and 71, with four arms per seed.
+All 20 runs use CPU float32, no dropout, AdamW with learning rate 0.0008
+and weight decay 0.01, and a gradient norm cap of 1. We save weights and
+evaluate both splits at updates 0, 32, 128, 512 and 1,024. The 100
+stored checkpoints reproduce all 200 split-level evaluations, including
+family accuracies and class coordinates. The paired initial weights and
+batch-order hashes agree for every seed.</p>
+<h2 data-number="5.2" id="what-transferred-to-held-out-constructions"><span class="header-section-number">5.2</span> What transferred to held-out
+constructions</h2>
+<p>Terminal training continuation accuracy reached 100% in all arms. The
+requested arrangement transferred only partly. The field arm’s mean
+squared MMD was 0.0200 on training families and 0.4644 on held-out
+families. Its held-out error improved from 1.1563 at initialization to
+0.8162, 0.7216, 0.4868 and 0.4644 across the four later checkpoints. The
+whole-vocabulary decision at the sense position and the loss over every
+token rank the training arms differently tbl. <a href="#tbl:training_outcomes">1</a>.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 1: Mean outcomes over five paired seeds at update 1,024. Field error is class-averaged squared MMD. Next-token…"><table id="tbl:training_outcomes" data-responsive-table="true">
+<caption>Table 1: Mean outcomes over five paired seeds at update 1,024.
+Field error is class-averaged squared MMD. Next-token negative log
+likelihood is in nats per non-padding token.</caption>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 22%">
+<col style="width: 32%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Training objective</th>
+<th style="text-align: right;">Held-out field error</th>
+<th style="text-align: right;">Held-out continuation accuracy</th>
+<th style="text-align: right;">Held-out next-token NLL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Ordinary next-token</td>
+<td style="text-align: right;">1.1250</td>
+<td style="text-align: right;">65.6%</td>
+<td style="text-align: right;">2.4380</td>
+</tr>
+<tr>
+<td style="text-align: left;">Classifier auxiliary</td>
+<td style="text-align: right;">1.1114</td>
+<td style="text-align: right;">73.4%</td>
+<td style="text-align: right;">2.3936</td>
+</tr>
+<tr>
+<td style="text-align: left;">Shuffled field</td>
+<td style="text-align: right;">0.7803</td>
+<td style="text-align: right;">79.4%</td>
+<td style="text-align: right;">2.3815</td>
+</tr>
+<tr>
+<td style="text-align: left;">Class-aligned field</td>
+<td style="text-align: right;">0.4644</td>
+<td style="text-align: right;">81.9%</td>
+<td style="text-align: right;">2.4549</td>
+</tr>
+</tbody>
+</table></div>
+<p>Against ordinary training the aligned field lowered held-out field
+error by 0.661 and raised continuation accuracy by 16.25 percentage
+points on average. Relative to the shuffled control it lowered field
+error by 0.316, with four of five paired seeds improving. The mean
+accuracy difference against shuffled targets was 2.50 points, with a
+paired seed-bootstrap interval of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>11.88</mn><mo>,</mo><mn>12.19</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-11.88,12.19]</annotation></semantics></math></span> points. Against the
+classifier it was 8.44 points, with an interval of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>7.81</mn><mo>,</mo><mn>26.56</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-7.81,26.56]</annotation></semantics></math></span>. The intervals enumerate
+the <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>5</mn><mn>5</mn></msup><annotation encoding="application/x-tex">5^5</annotation></semantics></math></span> possible with-replacement
+resamples of the five seed blocks. They describe initialization and
+minibatch variability conditional on this one corpus. In particular, the
+shuffled control supplies little evidence for an accuracy benefit unique
+to class-aligned targets.</p>
+<p>At update 128, the classifier attained 73.8% held-out continuation
+accuracy and the aligned field reached 64.4%. By update 1,024 the
+ordering had reversed. The final field arm’s mean all-token loss of
+2.455 exceeded its own step-32 loss of 1.814 despite the improvement in
+sense prediction. On a tiny corpus a decoder can commit increasingly
+strongly to the training syntax while transferring an intended
+continuation to an unfamiliar construction. Here the imposed geometry
+changed in the intended direction and the endpoint accuracy contrast
+depends materially on the comparator and checkpoint.</p>
+</main>
+</body>
+</html>

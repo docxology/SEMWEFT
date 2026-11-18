@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc 3.14">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="author" content="SEMWEFT Research Project">
+  <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
+  <title>SEMWEFT</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+
+
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+</head>
+<body>
+<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__01z_direction.html">Previous section</a>  <a href="manuscript__02z_modes.html">Next section</a>  </nav><a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="3" id="from-an-ordered-process-to-a-semantic-field"><span class="header-section-number">3</span> From an ordered process to a
+semantic field</h1>
+<h2 data-number="3.1" id="what-carries-the-intensity"><span class="header-section-number">3.1</span> What carries the
+intensity?</h2>
+<p>Let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>D</mi></msup></mrow><annotation encoding="application/x-tex">h_i\in\mathbb R^D</annotation></semantics></math></span> denote a
+hidden state extracted at a specified token position, layer, and
+training checkpoint. Fix a chart <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo>:</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>D</mi></msup><mo>→</mo><mi>B</mi><mo>⊆</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">\pi:\mathbb
+R^D\to B\subseteq\mathbb R^d</annotation></semantics></math></span>, with <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">d\in\{1,2\}</annotation></semantics></math></span>. The units of the color bar
+follow from the observation. Counting visits yields mass per unit chart
+length or area. Averaging a separately defined score over visits yields
+units of that score. In a region with sparse visits the second quantity
+can have large sampling uncertainty even when the plotted colors appear
+smooth. We label the two quantities occupation density and semantic
+intensity throughout the figures.</p>
+<p>For an interpolated hidden path <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>:</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">]</mo><mo>→</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>D</mi></msup></mrow><annotation encoding="application/x-tex">h:[0,T]\to\mathbb R^D</annotation></semantics></math></span>, write <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>π</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b(t)=\pi(h(t))</annotation></semantics></math></span>. The probability of
+occupying a measurable region <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math></span> and
+the corresponding smoothed density are</p>
+<p><span id="eq:occupation"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>b</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><msub><mn mathvariant="bold">𝟏</mn><mi>A</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>ρ</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><msub><mi>K</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mu_b(A)=\frac{1}{T}\int_0^T
+\mathbf{1}_{A}(b(t))\,dt,\qquad
+\rho_\ell(u)=\frac{1}{T}\int_0^T K_\ell(u-b(t))\,dt
+.\qquad{(1)}</annotation></semantics></math></span></span></p>
+<p>Here <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>ℓ</mi></msub><annotation encoding="application/x-tex">K_\ell</annotation></semantics></math></span> is a normalized
+isotropic Gaussian of standard deviation <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span> in chart units. Repeated visits and
+slow passages add dwell mass in eq. <a href="#eq:occupation">1</a>. A
+corpus of unrelated prompts defines an empirical distribution over
+prompts; assigning a temporal order to those prompts requires an
+additional sampling model. Token position, layer depth and optimizer
+step are three distinct orderings. A fixed layer observed at successive
+prefixes supplies a token trajectory. Repeated checkpoints evaluated on
+the same probes supply a learning trajectory.</p>
+<p>A directed companion of the heatmap weights each observation by
+velocity. For a differentiable path, its smoothed current and divergence
+satisfy</p>
+<p><span id="eq:current"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mover><mi>b</mi><mo accent="true">̇</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>K</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>∇</mi><mspace width="-0.167em"></mspace><mo>⋅</mo><msub><mi>J</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msub><mi>K</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>K</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><mi>T</mi></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">J_\ell(u)=\frac{1}{T}\int_0^T \dot
+b(t)K_\ell(u-b(t))\,dt,\qquad
+\nabla\!\cdot
+J_\ell(u)=\frac{K_\ell(u-b(0))-K_\ell(u-b(T))}{T}.\qquad{(2)}</annotation></semantics></math></span></span></p>
+<p>The identity follows by differentiating the kernel along the path.
+For observations <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(t_i,b_i)</annotation></semantics></math></span> we
+evaluate the kernel at each segment midpoint. The masses for <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ρ</mi><mi>ℓ</mi></msub><annotation encoding="application/x-tex">\rho_\ell</annotation></semantics></math></span> are <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>t</mi><mi>i</mi></msub><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\Delta t_i/T</annotation></semantics></math></span> and the vector weights for
+<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>J</mi><mi>ℓ</mi></msub><annotation encoding="application/x-tex">J_\ell</annotation></semantics></math></span> are <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>b</mi><mi>i</mi></msub><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\Delta b_i/T</annotation></semantics></math></span>. The endpoint formula holds
+for the continuous definition; midpoint quadrature approximates its
+divergence. Under <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>b</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b^{\mathrm{rev}}(t)=b(T-t)</annotation></semantics></math></span> the occupation
+is identical and the current changes sign. These identities also hold
+for the sampled rule when the reversed path inherits the reversed
+segment durations. For a closed path, the endpoint terms cancel;
+circulation can still be nonzero. If the path retraces itself with the
+same dwell measure, opposite currents can cancel as well. A measured
+current therefore constrains direction while allowing multiple ordered
+histories.</p>
+<h2 data-number="3.2" id="why-a-peak-disappears"><span class="header-section-number">3.2</span> Why a peak disappears</h2>
+<p>Consider two equally weighted univariate Gaussians, both with
+variance <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math></span>, whose centers
+are <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">-a</annotation></semantics></math></span> and <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">+a</annotation></semantics></math></span>. Convolution with a Gaussian of
+bandwidth <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span> gives the same two
+centers and variance <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>+</mo><msup><mi>ℓ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">v^2=\sigma^2+\ell^2</annotation></semantics></math></span>. Writing <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϕ</mi><mi>v</mi></msub><annotation encoding="application/x-tex">\phi_v</annotation></semantics></math></span> for a centered Gaussian density
+gives</p>
+<p><span id="eq:mix"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mi>ϕ</mi><mi>v</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mi>ϕ</mi><mi>v</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msup><mi>v</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><mrow><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt><mi>v</mi></mrow></mfrac><mrow><mi mathvariant="normal">cosh</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>x</mi><mi>/</mi><msup><mi>v</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_\ell(x)=\tfrac12\phi_v(x-a)+\tfrac12\phi_v(x+a)
+=\frac{\exp[-(x^2+a^2)/(2v^2)]}{\sqrt{2\pi}v}\cosh(ax/v^2).\qquad{(3)}</annotation></semantics></math></span></span></p>
+<p>At a stationary point the log derivative vanishes. Its fixed-point
+equation and the center curvature are</p>
+<p><span id="eq:bifurcation"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>a</mi><mrow><mi mathvariant="normal">tanh</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>x</mi><mi>/</mi><msup><mi>v</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>p</mi><mi>ℓ</mi><mo>″</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>p</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mfrac><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>v</mi><mn>2</mn></msup></mrow><msup><mi>v</mi><mn>4</mn></msup></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=a\tanh(ax/v^2),\qquad
+p_\ell''(0)=p_\ell(0)\frac{a^2-v^2}{v^4}.\qquad{(4)}</annotation></semantics></math></span></span></p>
+<p>On the positive half-line the right-hand side of eq. <a href="#eq:bifurcation">4</a> is increasing and strictly concave for
+<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&gt;0</annotation></semantics></math></span>, with initial slope <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mi>/</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">a^2/v^2</annotation></semantics></math></span> and finite asymptote <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></span>. Thus there are two distinct maxima
+exactly when <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mo>&gt;</mo><mn>2</mn><msqrt><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>+</mo><msup><mi>ℓ</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">2a&gt;2\sqrt{\sigma^2+\ell^2}</annotation></semantics></math></span>. At
+equality there is one flat-topped maximum at zero. For Gaussian KDE this
+boundary describes the <strong>expected</strong> estimator under this
+population. Finite samples add fluctuations. Unequal masses move the
+critical separation and the maxima generally move away from the
+component means. Ray and Lindsay characterize critical points of broader
+Gaussian mixtures, and Silverman treats bandwidth as a parameter
+governing empirical modality <span class="citation" data-cites="raylindsay2005 silverman1981">(<a href="index.html#ref-raylindsay2005" role="doc-biblioref">Ray and Lindsay 2005</a>; <a href="index.html#ref-silverman1981" role="doc-biblioref">Silverman
+1981</a>)</span>.</p>
+<p>A fitted density with parameters <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span>, a reported point, and a counted
+mode answer three different questions. For observations <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math></span> and an estimated density <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>p</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat p</annotation></semantics></math></span> they can be written</p>
+<p><span id="eq:objectives"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mo>∈</mo><munder><mi mathvariant="normal">arg max</mi><mi>θ</mi></munder><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo>∈</mo><munder><mi mathvariant="normal">arg max</mi><mi>x</mi></munder><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi mathvariant="script">ℳ</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>:</mo><mspace width="0.222em"></mspace><mi>x</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> is a strict local maximum of </mtext><mspace width="0.333em"></mspace></mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">}</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\hat\theta\in\operatorname*{arg\,max}_{\theta}\sum_{i=1}^{n}\log
+p_\theta(x_i),
+\qquad
+\hat x\in\operatorname*{arg\,max}_{x}\hat p(x),
+\qquad
+\mathcal M(\hat p)=\{x:\ x\text{ is a strict local maximum of }\hat
+p\}.\qquad{(5)}</annotation></semantics></math></span></span></p>
+<p>Reporting one global maximizer in eq. <a href="#eq:objectives">5</a>
+discards the other modes by construction. Estimating a single Gaussian
+can absorb multiple source populations into one wide component. A
+bandwidth can merge modes even with unlimited data, as eq. <a href="#eq:bifurcation">4</a> illustrates. With finite samples a rare
+component of mass <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span> can be absent
+entirely with probability <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>w</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">(1-w)^n</annotation></semantics></math></span>.
+Finally, a two-component likelihood can converge to a stationary
+solution determined by initialization. In fixed-variance Gaussian EM,
+equal means produce equal-shaped conditional densities. Both updated
+means then equal the sample mean at every iteration. This invariant
+subspace provides an exact diagnostic initialization. The synthetic fit
+also runs asymmetric starts and retains the best attained training
+likelihood. Jin and colleagues exhibit poor local optima even for some
+well-separated mixtures with at least three components <span class="citation" data-cites="jin2016">(<a href="index.html#ref-jin2016" role="doc-biblioref">Jin et al. 2016</a>)</span>. Our two-component
+coincident-start control tests a specific invariant initialization. The
+common known variance prevents a component from concentrating on a
+single observation; the fit still carries no proof of global optimality
+<span class="citation" data-cites="dempster1977">(<a href="index.html#ref-dempster1977" role="doc-biblioref">Dempster et al.
+1977</a>)</span>.</p>
+<p>The phase study treats the maxima of the underlying generating
+density as targets. A recovered sample must have the same number of
+interior peaks, each with absolute prominence at least <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.005</mn><annotation encoding="application/x-tex">0.005</annotation></semantics></math></span>, and an order-preserving match
+within <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.6</mn><mi>σ</mi></mrow><annotation encoding="application/x-tex">0.6\sigma</annotation></semantics></math></span>. Both requirements
+matter. An over-rough estimate can place small extra maxima near
+isolated samples; a broad fit can give plausible validation likelihood
+while omitting a real mode. The eq. <a href="#eq:bifurcation">4</a>
+boundary applies to the symmetric population slice. Other slices use
+numerical maxima of the exact unequal-weight density. Pointwise binomial
+intervals describe replicate uncertainty in a fixed cell; bandwidths
+share the same sampled observations.</p>
+<p>With right-component mass <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.06</mn><annotation encoding="application/x-tex">0.06</annotation></semantics></math></span>,
+separation <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>σ</mi></mrow><annotation encoding="application/x-tex">5\sigma</annotation></semantics></math></span> and bandwidth
+<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mi>σ</mi></mrow><annotation encoding="application/x-tex">0.5\sigma</annotation></semantics></math></span>, an independent size
+sweep used 64 samples per size. Recovery increased from 29/64 at <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">n=64</annotation></semantics></math></span> (pointwise Wilson 95% interval
+0.34–0.57) to 61/64 at <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">n=1024</annotation></semantics></math></span>
+(0.87–0.98). The intermediate counts at <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>128</mn><mo>,</mo><mn>256</mn><mo>,</mo><mn>512</mn></mrow><annotation encoding="application/x-tex">n=128,256,512</annotation></semantics></math></span> were 45, 44 and 56. Among
+replicates with exactly two detected peaks, the median of the larger of
+the two absolute location errors was respectively <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.40</mn><mo>,</mo><mn>0.38</mn><mo>,</mo><mn>0.35</mn><mo>,</mo><mn>0.22</mn><mo>,</mo><mn>0.16</mn></mrow><annotation encoding="application/x-tex">0.40,0.38,0.35,0.22,0.16</annotation></semantics></math></span> in units of
+<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span>. Those conditional
+denominators were 46, 59, 58, 59 and 63; dividing each recovery count by
+all 64 replicates retains missing and extra peaks in the failure
+rate.</p>
+<h2 data-number="3.3" id="a-lift-a-frame-and-a-compatibility-test"><span class="header-section-number">3.3</span> A lift, a frame and a
+compatibility test</h2>
+<p>Take a linear chart with orthonormal columns <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mrow><mi>D</mi><mo>×</mo><mi>d</mi></mrow></msup></mrow><annotation encoding="application/x-tex">P\in\mathbb R^{D\times d}</annotation></semantics></math></span> and an
+orthonormal complement <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math></span>. Centering
+at <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math></span> gives</p>
+<p><span id="eq:lift"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><msup><mi>P</mi><mi>⊤</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>−</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>z</mi><mo>=</mo><msup><mi>Q</mi><mi>⊤</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>−</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>h</mi><mo>=</mo><mi>m</mi><mo>+</mo><mi>P</mi><mi>b</mi><mo>+</mo><mi>Q</mi><mi>z</mi><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">b=P^\top(h-m),\qquad
+z=Q^\top(h-m),\qquad h=m+Pb+Qz .\qquad{(6)}</annotation></semantics></math></span></span></p>
+<p>All lifts of one point <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></span> lie on
+the affine fiber <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>+</mo><mi>P</mi><mi>b</mi><mo>+</mo><mrow><mi mathvariant="normal">ker</mi><mo>⁡</mo></mrow><msup><mi>P</mi><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">m+Pb+\ker P^\top</annotation></semantics></math></span>.
+Adding any curve <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi>η</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Q\eta(t)</annotation></semantics></math></span> changes
+the hidden process while preserving <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b(t)</annotation></semantics></math></span> and every base-space quantity in
+eq. <a href="#eq:occupation">1</a> and eq. <a href="#eq:current">2</a>.
+This is a constructive non-identifiability result. For PCA, large
+explained variance quantifies preserved second moment; its ordering
+contains no label-recovery objective. Our four-coordinate control puts
+label dependence into a low-variance axis, fits the chart on training
+observations, and evaluates recognition on new draws.</p>
+<p>For a two-coordinate fiber use <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>i</mi></msub><annotation encoding="application/x-tex">z_i</annotation></semantics></math></span> at vertex <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span> and an orthogonal transport <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">U_{ij}</annotation></semantics></math></span> from vertex <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span> to vertex <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></span>. Changing frames by independent
+rotations <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>i</mi></msub><mo>,</mo><msub><mi>G</mi><mi>j</mi></msub><mo>∈</mo><mi>S</mi><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G_i,G_j\in SO(2)</annotation></semantics></math></span>
+transforms each local fiber and edge residual as</p>
+<p><span id="eq:gauge"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>z</mi><mi>i</mi><mo>′</mo></msubsup><mo>=</mo><msub><mi>G</mi><mi>i</mi></msub><msub><mi>z</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>U</mi><mrow><mi>i</mi><mi>j</mi></mrow><mo>′</mo></msubsup><mo>=</mo><msub><mi>G</mi><mi>j</mi></msub><msub><mi>U</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msubsup><mi>G</mi><mi>i</mi><mi>⊤</mi></msubsup><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>z</mi><mi>j</mi><mo>′</mo></msubsup><mo>−</mo><msubsup><mi>U</mi><mrow><mi>i</mi><mi>j</mi></mrow><mo>′</mo></msubsup><msubsup><mi>z</mi><mi>i</mi><mo>′</mo></msubsup><mo>=</mo><msub><mi>G</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>j</mi></msub><mo>−</mo><msub><mi>U</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>z</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>7</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z_i'=G_i
+z_i,\qquad U_{ij}'=G_j U_{ij}G_i^\top,\qquad
+z_j'-U_{ij}'z_i'=G_j(z_j-U_{ij}z_i).\qquad{(7)}</annotation></semantics></math></span></span></p>
+<p>The Euclidean residual norm survives the change of coordinates.
+Rotating a whole plot once tests only a single shared frame; eq. <a href="#eq:gauge">7</a> permits a different rotation at each vertex. In
+the smooth charted model <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">U_{ij}</annotation></semantics></math></span> may
+discretize a chosen connection. The data pipeline must define or
+estimate those maps before making claims about transport in an empirical
+model. Here the synthetic example supplies the maps and checks
+covariance directly. Gauge-equivariant constructions likewise require an
+explicit group action and transformation law for the observables <span class="citation" data-cites="cohen2019">(<a href="index.html#ref-cohen2019" role="doc-biblioref">Cohen et al. 2019</a>)</span>.</p>
+<p>A cellular sheaf on a graph assigns a vector space to each vertex and
+edge, and a linear restriction map from each incident vertex to its
+edge. A proposed family of local coordinates <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>s</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s=(s_i)</annotation></semantics></math></span> is globally compatible exactly
+when its oriented coboundary vanishes on every edge. The energy below
+collects the squared discrepancies <span class="citation" data-cites="curry2014 hansen2019">(<a href="index.html#ref-curry2014" role="doc-biblioref">Curry 2014</a>; <a href="index.html#ref-hansen2019" role="doc-biblioref">Hansen and Ghrist 2019</a>)</span>.</p>
+<p><span id="eq:sheaf"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>δ</mi><mi>s</mi><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>e</mi><mo>:</mo><mi>i</mi><mo>→</mo><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>R</mi><mrow><mi>j</mi><mi>e</mi></mrow></msub><msub><mi>s</mi><mi>j</mi></msub><mo>−</mo><msub><mi>R</mi><mrow><mi>i</mi><mi>e</mi></mrow></msub><msub><mi>s</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi mathvariant="script">ℰ</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>e</mi></munder><mo stretchy="false" form="postfix">∥</mo><mo stretchy="false" form="prefix">(</mo><mi>δ</mi><mi>s</mi><msub><mo stretchy="false" form="postfix">)</mo><mi>e</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>s</mi><mo>∈</mo><mrow><mi mathvariant="normal">ker</mi><mo>⁡</mo></mrow><mi>δ</mi><mspace width="0.222em"></mspace><mo>⇔</mo><mspace width="0.222em"></mspace><mi mathvariant="script">ℰ</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(\delta s)_{e:i\to
+j}=R_{j e}s_j-R_{i e}s_i,\qquad
+\mathcal E(s)=\sum_{e}\| (\delta s)_e\|^2,\qquad
+s\in\ker\delta\ \Longleftrightarrow\ \mathcal E(s)=0
+.\qquad{(8)}</annotation></semantics></math></span></span></p>
+<p>For a triangle, choose vertex frames <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>i</mi></msub><annotation encoding="application/x-tex">G_i</annotation></semantics></math></span> and edge frames <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>e</mi></msub><annotation encoding="application/x-tex">H_e</annotation></semantics></math></span> with restrictions <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>i</mi><mi>e</mi></mrow></msub><mo>=</mo><msub><mi>H</mi><mi>e</mi></msub><msubsup><mi>G</mi><mi>i</mi><mi>⊤</mi></msubsup></mrow><annotation encoding="application/x-tex">R_{ie}=H_eG_i^\top</annotation></semantics></math></span>. A shared physical
+vector <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math></span> defines local sections
+<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><msub><mi>G</mi><mi>i</mi></msub><mi>v</mi></mrow><annotation encoding="application/x-tex">s_i=G_iv</annotation></semantics></math></span>. Multiplying out eq. <a href="#eq:sheaf">8</a> gives <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>e</mi></msub><mi>v</mi><mo>−</mo><msub><mi>H</mi><mi>e</mi></msub><mi>v</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_ev-H_ev=0</annotation></semantics></math></span> on every edge. A local
+perturbation at one vertex generates equal-norm discrepancies on its two
+incident edges and zero on the opposite edge. Edge-frame rotations
+preserve all discrepancy norms. This example specifies each stalk, map
+and gluing condition. Inferring such objects from an LM would require
+independently justified overlapping observations and mappings between
+them.</p>
+<p>For the synthetic lift we also reconstructed each physical fiber
+coordinate from its rotated representation and co-rotated a unit linear
+readout. Across all 361 states, both reconstruction and
+scalar-prediction discrepancies were below <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><annotation encoding="application/x-tex">10^{-12}</annotation></semantics></math></span>. A frame-dependent change in the
+plotted coordinate can therefore coexist with agreement in a specified
+prediction.</p>
+</main>
+</body>
+</html>

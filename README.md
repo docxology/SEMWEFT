@@ -1,0 +1,70 @@
+# SEMWEFT
+
+**Semantic Embedding Maps With Explicit Fiber Terms**
+
+SEMWEFT is a private research package and methods paper about what a one- or two-dimensional map can recover from a language model. It measures where hidden states occur, the next-token preference at each location, and the direction in which the states travel. For a named pair of continuations, the decoder log-odds split into an intercept, a displayed contribution, and a hidden-fiber contribution. The experiment checks their sum against the actual logits.
+
+[Read the PDF](editions/SEMWEFT.pdf) · [Open the HTML edition](editions/html/index.html) · [Download the editable Word edition](editions/SEMWEFT.docx)
+
+![Time reversal preserves the two-lobed density while reversing the signed currents. Two different hidden lifts lie above the same displayed path.](output/figures/direction.png)
+
+## What was measured
+
+| Experiment | Unit of observation | Result |
+|---|---|---|
+| Peak recovery | Independent draws from known multimodal populations | At 6% rare mass, five standard deviations of separation, and 256 draws, both modes survived in 24/32 samples with bandwidth 0.5 and 0/32 with bandwidth 1.35. The equal-mass population threshold is derived analytically. |
+| Frozen decoder | Held-out matched prose and code contexts for *bank* | The two-dimensional target-token chart classified 16/16 senses. At the later cue, Qwen preferred the expected one of two continuation tokens in 9/16 cases. Their combined probability averaged 0.0010 across those contexts. |
+| Learning through time | Four objectives × five matched seeds × five saved checkpoints | Aligned field matching reduced held-out squared MMD to 0.464 from 1.125 under ordinary training. Its accuracy difference against shuffled targets was +2.5 percentage points, with a paired 95% seed-bootstrap interval of −11.9 to +12.2 points. |
+| Codebase feedback | Twelve two-decision paired fixtures | Applying the first model-selected edit changed one next greedy action. Two apply cases and three no-op cases passed the final task contract. |
+| Historical code | Twelve first-parent integration events, seven function texts, 29 matched token spans | Across the May 28 change to project discovery, the terminal hidden state moved 41.17 units. Its two-dimensional projected displacement was 3.68. The invariant prefix had zero measured movement. |
+
+The six figure plates have separate color scales for density and signed intensity, tracked source manifests, units, captions, and text alternatives. The manuscript supplies numbered definitions, propositions, equations, and an ontology table generated from a single registry. [Figure registry](output/figures/figure_registry.json) · [Notation registry](data/notation.json)
+
+## Use the package
+
+From a full checkout, the supported scientific environment uses Python 3.12 and the checked-in lock. The reconstruction driver also accepts existing qualified environments.
+
+```sh
+uv sync --locked --python 3.12
+uv run --locked python -m pytest -q
+uv run --locked python scripts/verify_evidence.py
+```
+
+The numerical modules can also be imported directly.
+
+```python
+import numpy as np
+from semweft.fields import density_1d
+
+grid = np.linspace(-4, 4, 201)
+curve = density_1d(grid, np.array([-1.1, -1.0, 1.0, 1.1]), bandwidth=0.4)
+```
+
+The frozen-model studies use the original Qwen3-0.6B checkpoint at `c1899de289a04d12100db370d81485cdf75e47ca`. The paper uses post-normalization hidden states and single-token log-odds measured with an unmodified decoder. The training study uses a separate, two-layer, 128-wide model and four supervised senses. Full regeneration instructions cover historical source preparation, the two locked runtimes, individual studies, and checkpoint verification. [Experiment guide](docs/EXPERIMENTS.md) · [Pinned Qwen weights](https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca)
+
+## Locate the work
+
+| Location | Contents |
+|---|---|
+| `src/semweft/` | Kernel fields, modes, geometric controls, frozen inference, training interventions, code experiments, and plots |
+| `evidence/` | Compact measurements, study manifests, per-seed checkpoint identifiers, and aggregate uncertainties |
+| `manuscript/` | Modular paper, bibliography, renderer configuration, and generated figure sections |
+| `editions/` | PDF, Word, and navigable HTML |
+| `data/` | Ontology, fixed public case history, and its upstream license |
+
+The private repository contains source, compact evidence, and the editions. Model weights, raw activation arrays, and training checkpoint binaries are held outside Git. The historical case preserves source from the Apache-2.0-licensed public template project. [Source and license](data/history.LICENSE)
+
+## Rebuild the paper
+
+The manuscript renderer is pinned to public `docxology/template` commit `f89c4cf959d42854e09dfb46c2fdf3340b4dcdfd`. Provide an isolated checkout at that commit, its prepared Python runtime, Pandoc, pandoc-crossref, and TeX. The script connects the private project to the isolated renderer, regenerates figures from compact data, builds the three editions, and verifies them before replacing a previous build. The portable HTML includes its figures, fonts, navigation, and native mathematical markup.
+
+```sh
+.venv/bin/python scripts/render.py \
+  --template /path/to/isolated/template \
+  --template-python /path/to/template/.venv/bin/python \
+  --science-python .venv/bin/python
+```
+
+For independent full evidence verification, supply the external training and inference arrays, the public Git history, and the pinned weight directory using the verifier's `--bulk`, `--template`, and `--snapshot` options. The initial scientific source revision is kept in this repository's Git history. Two historical provenance files retain the original source-path spelling used when the experiments were first run.
+
+The installable [SEMWEFT 0.1.0 wheel](distribution/semweft-0.1.0-py3-none-any.whl) includes the historical function corpus and its license. The complete renamed reproduction matched all 100 checkpoint hashes and the 26 original result files. [Independent reproduction record](evidence/renamed_reproduction.json) · [Edition checksums](editions/SHA256SUMS)

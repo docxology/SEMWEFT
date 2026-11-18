@@ -215,7 +215,7 @@ def main():
     root = Path(__file__).resolve().parents[2]
     args.evidence = (root / args.evidence).resolve()
     args.bulk = (root / args.bulk).resolve()
-    if 'SCIDIM_WORKSPACE' in os.environ:
+    if 'SEMWEFT_WORKSPACE' in os.environ:
         os.chdir(os.environ['TMPDIR'])
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)

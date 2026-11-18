@@ -1,0 +1,58 @@
+# Reproducing the SEMWEFT experiments
+
+The experiment driver runs on macOS with Python 3.12 and the system `/usr/bin/sandbox-exec`. The published Qwen measurements use CPU, float32, eager attention and one compute thread. Each run writes to an independent reproduction workspace. Its `bulk/evidence/` contains compact results to compare with the checkout's `evidence/`. Its `bulk/` also holds generated state arrays and training checkpoints. Receipt filenames are unique per invocation.
+
+## Provision the two environments
+
+From the project root, use the two checked-in uv locks to prepare the software. Package provisioning can access the configured package index. The scientific computations run offline.
+
+```sh
+uv sync --locked --python 3.12 --project .
+uv sync --locked --python 3.12 --project runtimes/training
+```
+
+The root lock supplies synthetic experiments and frozen Qwen inference (SciPy 1.17.1). The training lock reconstructs the environment used for the decoder and checkpoint verification (SciPy 1.15.3). Both pin PyTorch 2.8.0. The driver checks Python and the exact versions of every direct package before it starts. An existing admitted runtime can be selected with `--science-python /path/to/venv/bin/python` and `--training-python /path/to/other/venv/bin/python`. Use the virtual environment interpreter itself. The driver records the Python executable, project manifest and lock digests in an environment receipt and validates isolation for each selected runtime.
+
+The Qwen-dependent commands read a previously acquired local snapshot of [Qwen3-0.6B at the study revision](https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca). The default is the standard Hugging Face cache, with support for `HF_HUB_CACHE`. To use a separate cache, pass `--snapshot /path/to/snapshots/c1899de289a04d12100db370d81485cdf75e47ca`. The driver checks the SHA-256 hashes of the weights, model configuration, tokenizer and tokenizer configuration against the published field evidence. It grants the child read access to the snapshot and its individual cached blob targets.
+
+## Run the studies
+
+Choose an output directory outside the repository. The driver holds an exclusive filesystem lock for this workspace, so independent executions can use separate directories. A repeated study in the same workspace replaces its generated result files. Use a fresh workspace to preserve both runs.
+
+```sh
+run_dir="$PWD/../semweft-reproduction"
+.venv/bin/python scripts/reproduce.py synthetic --workspace "$run_dir"
+.venv/bin/python scripts/reproduce.py qwen --workspace "$run_dir"
+.venv/bin/python scripts/reproduce.py history --workspace "$run_dir"
+.venv/bin/python scripts/reproduce.py niche --workspace "$run_dir"
+.venv/bin/python scripts/reproduce.py training --workspace "$run_dir"
+.venv/bin/python scripts/reproduce.py verify-checkpoints --workspace "$run_dir"
+```
+
+One invocation of `.venv/bin/python scripts/reproduce.py all --workspace "$run_dir"` executes those six commands in order. Each study qualifies its runtime through the offline launcher. The launcher denies network access, process creation and writes to source, grants writes to explicit output and scratch directories, bounds study duration, and emits source-bound receipts in `$run_dir/receipts/`. The driver passes external output paths to each study. The profile also allows writes to the checkout's evidence directory for the lower-level publication workflow.
+
+| Command | Inputs and outputs | Per-invocation deadline |
+| --- | --- | --- |
+| `synthetic` | Seeded peak-recovery, projection and trajectory experiments produce `synthetic_summary.json` and `synthetic_arrays.npz`. | 300 s |
+| `qwen` | Whole-family held-out prompts produce `qwen_fields.json` and `qwen_states.npz`. Both token and terminal PCA charts fit training families. | 1,200 s |
+| `history` | The bundled public case yields `history_trajectory.json` and `history_states.npz`. Revisions follow first-parent order among commits changing the selected path. | 1,200 s |
+| `niche` | Twelve fixed coding fixtures produce `niche_pairs.json` and `niche_states.npz` for the applied, suppressed and independently reconstructed second-step observations. | 1,200 s |
+| `training` | Five seeds crossed with four objectives produce 20 compact metric files and 100 weight checkpoints. The default training run schedules one seed and arm at a time. | 900 s per seed and arm |
+| `verify-checkpoints` | Hash, size, metadata, common initialization and minibatch checks precede an exact recomputation of 200 train/test evaluations and `summary.json`. | 300 s |
+
+To exercise the model loader with one prefix, run `.venv/bin/python scripts/reproduce.py qwen --smoke --workspace "$run_dir"`. For a short training example, run `.venv/bin/python scripts/reproduce.py training --arm field --seed 11 --steps 8 --workspace "$run_dir"`. Short curves are stored under `bulk/short-training-8/`. For a full 1,024-update run, available seeds are 11, 23, 37, 53 and 71, and arms are `ordinary`, `field`, `classifier` and `shuffled`. The training step controls the optimizer clock. Token position, the ordinal of a repository revision and the ordinal of a prospective edit are independent measurement clocks.
+
+To verify retained checkpoints directly, supply `--checkpoints /path/to/training` to `verify-checkpoints`. That directory contains `ordinary-11/step-0000.pt` and the corresponding directories for the other arms and seeds. When this workspace contains a new training series the verifier uses its compact metrics. With a fresh workspace it stages the published measurements in `bulk/published-training-verification/` and compares the supplied weights against those. An incomplete local series produces an error that identifies the missing run. The published bulk tensors total 113,846,300 bytes across all model checkpoints.
+
+## Reconstruct the historical case from Git
+
+Ordinary `history` runs use the exact function strings, commit metadata and source-blob identifiers preserved in `data/history.json`. To reproduce that file and its license independently, point the optional preparation command at a complete local public checkout of `docxology/template` with the pinned objects already present.
+
+```sh
+.venv/bin/python scripts/reproduce.py prepare-history \
+  --template-repo /path/to/local/public/template --workspace "$run_dir"
+```
+
+The extractor checks that revision `ad0157b9020b1b0df15087e3388f3f96e72ca88a` is an ancestor of pinned public head `f89c4cf959d42854e09dfb46c2fdf3340b4dcdfd`. It extracts `discover_projects` from `infrastructure/project/discovery.py` starting at `444e607ecd9eb6144c707c1c6d8d6acb322793f9`. Twelve path-changing commits yield seven distinct function strings. Preparation needs local Git subprocesses, so it uses a separate 240-second network-denied, scratch-write-only stage. It compares both regenerated files byte for byte against the published bundle before retaining them under `bulk/prepared-history/`.
+
+Historical chart fitting uses the earliest revision's hidden states. Selection of the 29 common, nonoverlapping eight-token anchors uses their presence throughout the full retrospective sample. Their plotted paths can describe the evolution of this particular function. Any forecast would require anchor selection frozen before the forecast interval.

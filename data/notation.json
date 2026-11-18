@@ -1,0 +1,86 @@
+[
+  [
+    "$h$",
+    "Hidden state",
+    "Vector in the decoder's final normalized feature space",
+    "One vector per observed prefix"
+  ],
+  [
+    "$P, b$",
+    "Display frame and point",
+    "Orthonormal columns; coordinates in model units",
+    "Center on training data, then project"
+  ],
+  [
+    "$F_b$",
+    "Affine fiber",
+    "Inverse image of a fixed display point",
+    "A residual specifies a particular hidden lift within the fiber"
+  ],
+  [
+    "$\\rho_\\ell(u)$",
+    "Occupation density",
+    "Probability per unit length or area",
+    "Normalized kernel estimate at bandwidth $\\ell$"
+  ],
+  [
+    "$s_\\ell(u)$",
+    "Semantic intensity",
+    "Natural log-odds",
+    "Kernel average of a named continuation contrast"
+  ],
+  [
+    "$J_\\ell(u)$",
+    "Directed current",
+    "Displacement per unit time and chart volume",
+    "Kernel-weighted segment displacement divided by total duration"
+  ],
+  [
+    "$\\Delta,\\sigma,\\ell$",
+    "Mixture scale",
+    "Coordinates of the calibrated field",
+    "Component separation, within-component SD, kernel SD"
+  ],
+  [
+    "$G_i$",
+    "Frame change",
+    "Orthogonal matrix on patch $i$",
+    "Change both coordinates and readout coefficients"
+  ],
+  [
+    "$R_{ie}$",
+    "Restriction",
+    "Linear map into an overlap space",
+    "Compare two incident patches in a common stalk"
+  ],
+  [
+    "$\\delta s$",
+    "Gluing residual",
+    "Difference of restricted measurements",
+    "Zero for a compatible assignment"
+  ],
+  [
+    "$t$",
+    "Prefix position",
+    "Token index in a fixed input",
+    "Teacher-forced prefix with exact token ID"
+  ],
+  [
+    "$k$",
+    "Training time",
+    "Completed optimizer updates",
+    "Same held-out probes at each checkpoint"
+  ],
+  [
+    "$j$",
+    "Edit decision",
+    "Step in a prospective fixture",
+    "Current file, chosen patch, updated file"
+  ],
+  [
+    "$c$",
+    "Historical revision",
+    "First-parent integration event",
+    "Frozen function source and persistent token spans"
+  ]
+]

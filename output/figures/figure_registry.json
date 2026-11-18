@@ -1,0 +1,110 @@
+{
+  "fig:direction": {
+    "figure_id": "figure_000",
+    "label": "fig:direction",
+    "filename": "direction.png",
+    "caption": "Forward and reversed traversals of 360 segments share the same time-weighted occupation. White arrows show local signed current on a common scale. The bottom panels expose time order and two hidden lifts.",
+    "generated_by": "semweft.atlas.direction",
+    "metadata": {
+      "alt_text": "The two maps have matching bright lobes and opposing arrows. The hidden coordinate curves diverge despite identical displayed positions.",
+      "inputs": {
+        "synthetic_arrays.npz": "0de50bf96067b4c900b73c3ecdcd7cd2e56b00136c3a53173e79aab40e48adf5",
+        "synthetic_summary.json": "99ceac6503de032fbb557c7e20a2a2e19f53d760bb8a73a5c4364853d194de0a"
+      },
+      "figure_sha256": "8d3be7d7b172d17b96a92c4c90ba990510ef7018d6727fb8f446d9dd3a517aa9"
+    }
+  },
+  "fig:peaks": {
+    "figure_id": "figure_001",
+    "label": "fig:peaks",
+    "filename": "peaks.png",
+    "caption": "Top row shows the fraction of 32 independent samples per cell recovering the population modes within 0.6 standard deviations and yielding the correct peak count. The dashed curve gives the symmetric population smoothing threshold. The bottom row compares density estimates and planar iso-density contours; crosses mark component centers.",
+    "generated_by": "semweft.atlas.peaks",
+    "metadata": {
+      "alt_text": "Recovery depends on separation, smoothing and component mass. The broad fit loses the small right-hand mode and merges two-dimensional contours.",
+      "inputs": {
+        "synthetic_arrays.npz": "0de50bf96067b4c900b73c3ecdcd7cd2e56b00136c3a53173e79aab40e48adf5",
+        "synthetic_summary.json": "99ceac6503de032fbb557c7e20a2a2e19f53d760bb8a73a5c4364853d194de0a"
+      },
+      "figure_sha256": "d93a8e3077028e9bda7e7467a9afb7ae1d39919867c19f8226825798a175aa25"
+    }
+  },
+  "fig:frames": {
+    "figure_id": "figure_002",
+    "label": "fig:frames",
+    "filename": "frames.png",
+    "caption": "The local frame varies along the same synthetic path. Coordinates change and the fiber norm agrees pointwise. Perturbing one vertex produces disagreements on its two incident overlaps. A separate four-coordinate PCA control displays 600 held-out examples on the first and third axes.",
+    "generated_by": "semweft.atlas.frames",
+    "metadata": {
+      "alt_text": "A rotating coordinate system alters the plotted coordinate but preserves length. The third principal coordinate separates the two classes.",
+      "inputs": {
+        "synthetic_arrays.npz": "0de50bf96067b4c900b73c3ecdcd7cd2e56b00136c3a53173e79aab40e48adf5",
+        "synthetic_summary.json": "99ceac6503de032fbb557c7e20a2a2e19f53d760bb8a73a5c4364853d194de0a"
+      },
+      "figure_sha256": "d94d29ad3ffe912e5f13e6223173f45e0ff4947f82cb255027870bb78f697113"
+    }
+  },
+  "fig:semantic": {
+    "figure_id": "figure_003",
+    "label": "fig:semantic",
+    "filename": "semantic.png",
+    "caption": "Each observed prefix in 16 held-out passages contributes one visit. Arrows give the signed current of the 412 within-passage transitions. Gaussian bandwidths equal 0.28 training-prefix standard deviations on each bank-state axis. White in the intensity map masks density below 2% of its maximum or effective kernel support below five prefix observations. Panel C integrates out the second coordinate. Panel D uses the distinct terminal-cue chart; vertical displacement from the diagonal is the signed hidden-fiber contribution.",
+    "generated_by": "semweft.atlas.semantic",
+    "metadata": {
+      "alt_text": "The prefix density and finance-minus-geography fields differ. The scatter shows the two-dimensional decoder estimate against the actual log-odds.",
+      "inputs": {
+        "qwen_fields.json": "dc6ed9a5b1768f404f4cb4154f031644546c7084889435a957e4a1bb1a97d325"
+      },
+      "figure_sha256": "aa9e41f297bd4caeca9306140883a1cc513fc012b2a7d06a642ccfcc8a135b7f"
+    }
+  },
+  "fig:learning": {
+    "figure_id": "figure_004",
+    "label": "fig:learning",
+    "filename": "learning.png",
+    "caption": "Lines give the mean across five paired seeds at each recorded checkpoint. Shading spans one seed standard deviation. The horizontal spacing separates saved updates categorically. Each point in panel D is one seed evaluated on the same held-out families.",
+    "generated_by": "semweft.atlas.learning",
+    "metadata": {
+      "alt_text": "Field matching has the lowest endpoint discrepancy. Per-seed continuation accuracy overlaps across objectives.",
+      "inputs": {
+        "training/summary.json": "fa764d38e1d38fc4f75b3f8604e65a5207575e819cbdbb90af49a909a7bf8cae",
+        "training/classifier-11.json": "221c9b25830b5ed815af068c245bad0016936d8fba20eb81f658556e24a462e1",
+        "training/classifier-23.json": "101bddcb93efec69c1615c6102dc677ccdf9de4009922c668fab9185c0f5a6c6",
+        "training/classifier-37.json": "a8e72dd5eb442263ad31af1db608ce5ab5540c697b2a065436907e3c7748e8af",
+        "training/classifier-53.json": "2b330863484ab397212f97dcdef2db64159ef6265a31fc991b6a308524139899",
+        "training/classifier-71.json": "3c22350af3055d31477544537d619793817509be3bdb5df4efb00f5b6d24005a",
+        "training/field-11.json": "fed975f838bcdf86f704d5c493a879038319591d73b47c7978f841414270a7cd",
+        "training/field-23.json": "acc7d747d2d7f53bf67685316728c946dbff1a724929c6ca83c879175898ad9f",
+        "training/field-37.json": "aa472fe794ef3772f48fac692a4e1d79194b2838029628ccb98c1a9ccab9ff0b",
+        "training/field-53.json": "7fd38fc9a25b53f944fb4e9901a71599ab7156a3b4d5e844c85f19f1cc9aac72",
+        "training/field-71.json": "d1d5483aa574ce84f7c1d112801e1d50f91dbf05560c7db8ed2e5d2a93ba166b",
+        "training/ordinary-11.json": "761c3e2e4ecae8c6e66d47c95e936a20ef585a38aa1372e4e27f3dd499abe48a",
+        "training/ordinary-23.json": "22a6099c1d8db556f04fd1e4c2400fdc76beacb4f9df7ae0b115f0bf9b4bfe7e",
+        "training/ordinary-37.json": "76fd4d999070349964bec50496830bc99f8647bba9fb86ed885ec2b7630aa671",
+        "training/ordinary-53.json": "056d419f54f9ca51c1d00e88995fa47e9d69f2716084b5e63790da9f43c31b86",
+        "training/ordinary-71.json": "c3056cf6f2e7c02971483772adb428504da660874a5847ec43d7757bc40d3f2c",
+        "training/shuffled-11.json": "e33a94cbbfd3f43408de03d15c4df6ca63e32e4b192f5e505cffb821ca265493",
+        "training/shuffled-23.json": "323fe2e5eeb1699d5248943b676d0b2219a8ebe76c78cb96e51ae9092cb48dd3",
+        "training/shuffled-37.json": "1dc1710f210814a20f081fd7e5010652269f6ecfe2abac650d140f34720beec7",
+        "training/shuffled-53.json": "3461cd570139cca808d0349b44cf9ed6a2538ca5ad67b38c417fed8fc8ecbd4f",
+        "training/shuffled-71.json": "9e1bdfbb988b731ff375dbaaf3eaefa1aa2d79c47dedc2f020c3d9b44a38063d"
+      },
+      "figure_sha256": "608bf6caf9b6d3f8618f80541547b9d5367d7ab2475c0045c1db51854f525e41"
+    }
+  },
+  "fig:code": {
+    "figure_id": "figure_005",
+    "label": "fig:code",
+    "filename": "code.png",
+    "caption": "Each line on the left joins the same two-edit fixture with its first patch suppressed or applied. Bars count successes over 12 fixtures, including two scripted arms and a patch replay. The history panels show Euclidean hidden-state displacement from the preceding observed revision, using four named readouts and 29 stable context anchors across 12 integration events.",
+    "generated_by": "semweft.atlas.code",
+    "metadata": {
+      "alt_text": "Paired choices show small changes under code edits. Historical revisions produce uneven displacement across shared tokens and the terminal readout.",
+      "inputs": {
+        "niche_pairs.json": "c94dac0a947aeb1aee4b3d3c1d35cf5d66cbffb5fe32a1f9367c0d2574f142f2",
+        "history_trajectory.json": "685840901992b0f1383cff41e7a180a716189fc84d4910fb515568f48be01de1"
+      },
+      "figure_sha256": "52dc39d9873bfa6e07a06c766b1c9f0e6d29a229fa3233e43daa4b1d1bf5eb32"
+    }
+  }
+}

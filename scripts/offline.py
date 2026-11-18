@@ -1,4 +1,4 @@
-"""Run a SciDim research module with a finite deadline and read-only inputs on macOS."""
+"""Run a SEMWEFT research module with a finite deadline and read-only inputs on macOS."""
 import argparse
 import hashlib
 import json
@@ -55,14 +55,14 @@ def main():
     if (workspace / "bulk").is_dir():
         inputs.append(workspace / "bulk")
     binds = {p: digest(p) for p in [ROOT / "scripts/offline.py", ROOT / "uv.lock",
-             *sorted((ROOT / "src/scidim").glob("*.py"))]}
+             *sorted((ROOT / "src/semweft").glob("*.py"))]}
     writable = [temp, workspace / "bulk", ROOT / "evidence"]
     sandbox.write_text(profile(Path(sys.executable), writable, inputs))
     env = {"PATH":"/usr/bin:/bin", "HOME":str(temp), "TMPDIR":str(temp),
            "HF_HUB_OFFLINE":"1", "TRANSFORMERS_OFFLINE":"1", "TOKENIZERS_PARALLELISM":"false",
            "HF_HOME":str(temp), "XDG_CACHE_HOME":str(temp), "MPLCONFIGDIR":str(temp),
            "MPLBACKEND":"Agg", "OPENBLAS_NUM_THREADS":"1","VECLIB_MAXIMUM_THREADS":"1",
-           "OMP_NUM_THREADS":"1", "MKL_NUM_THREADS":"1", "SCIDIM_WORKSPACE":str(workspace)}
+           "OMP_NUM_THREADS":"1", "MKL_NUM_THREADS":"1", "SEMWEFT_WORKSPACE":str(workspace)}
     if args.module == "qualify":
         # The test must distinguish permission denial from a missing path.
         code = """import errno,os,socket,sys
@@ -79,7 +79,7 @@ print("network, source writes and fork denied; scratch and tensor arithmetic ver
         argv = [code, str(ROOT / "scripts/offline.py")]
     else:
         code = "import runpy,sys;sys.path.insert(0,sys.argv.pop(1));m=sys.argv.pop(1);runpy.run_module(m,run_name='__main__')"
-        argv = [code, str(ROOT / "src"), "scidim." + args.module, *args.arguments]
+        argv = [code, str(ROOT / "src"), "semweft." + args.module, *args.arguments]
     command = ["/usr/bin/sandbox-exec","-f",str(sandbox),sys.executable,"-I","-B","-c",*argv]
     start = time.monotonic()
     process = subprocess.Popen(command, cwd=ROOT, env=env, stdin=subprocess.DEVNULL, start_new_session=True)

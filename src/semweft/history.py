@@ -20,6 +20,8 @@ MODULE = "infrastructure/project/discovery.py"
 FUNCTION = "discover_projects"
 ROOT = Path(__file__).resolve().parents[2]
 BUNDLE = ROOT / "data" / "history.json"
+if not BUNDLE.is_file():
+    BUNDLE = Path(__file__).parent / "data" / "history.json"
 SUFFIX = " # The selected project lifecycle is"
 CHOICES = (" active", " archive")
 PHRASES = {"early": ("Discover all valid projects"," projects"),
