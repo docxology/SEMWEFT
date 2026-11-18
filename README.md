@@ -4,7 +4,23 @@
 
 SEMWEFT is a private research package and methods paper about what a one- or two-dimensional map can recover from a language model. It measures where hidden states occur, the next-token preference at each location, and the direction in which the states travel. For a named pair of continuations, the decoder log-odds split into an intercept, a displayed contribution, and a hidden-fiber contribution. The experiment checks their sum against the actual logits.
 
-[Compare two decoders and their interventions](editions/html/atlas/transfer.html) · [Inspect individual edited logits](editions/html/atlas/prompts.html) · [Explore layers, peaks and training seeds](editions/html/atlas/depth.html) · [Explore individual prefixes](editions/html/atlas/index.html) · [Read the PDF](editions/SEMWEFT.pdf) · [Open the HTML edition](editions/html/index.html) · [Download the editable Word edition](editions/SEMWEFT.docx)
+[Explore unseen clues, matched donors and new seeds](editions/html/atlas/generalization.html) · [Compare two decoders and their interventions](editions/html/atlas/transfer.html) · [Inspect individual edited logits](editions/html/atlas/prompts.html) · [Explore layers, peaks and training seeds](editions/html/atlas/depth.html) · [Explore individual prefixes](editions/html/atlas/index.html) · [Read the PDF](editions/SEMWEFT.pdf) · [Open the HTML edition](editions/html/index.html) · [Download the editable Word edition](editions/SEMWEFT.docx)
+
+## New experiments in 0.5.0
+
+The same two local base models processed 1,536 prompts each. Eight formats and eight clue pairs per anchor separate new phrasing from new semantic clues. We fitted the projection on the joint training cell, recorded each model block, and compared both option orders. A separate 512-prompt panel added the anchors *seal* (wildlife/document) and *spring* (season/hardware), eight different formats and 32 fresh clues. Another experiment exchanged measured residual components between donors sharing the same alternative clue index. Ten new matched training seeds extend the separate small-decoder study to 30.
+
+| Question | Result |
+|---|---|
+| Which held-out peaks replicate? | At 0.35 training SD, both models retained two sense-associated peaks under whole-family and clue deletions for bank, crane, pitch, bass and mouse. Qwen’s *bat* had one mode despite correct paired direction on 16/16 held-out pairs. |
+| Do semantic peaks imply a correct answer? | On the separate panel, *seal* and *spring* each met the peak criterion in both models, with all 16/16 paired senses ordered per word and model. SmolLM2 preferred *wildlife* on all 64 doubly held-out *seal* prompts, including every document context. |
+| Does a sense-matched residual transfer matter? | At the terminal cue, opposite-sense minus same-sense equal-length fiber transfers shifted the intended-token margin by −1.062 nats in Qwen and −0.066 in SmolLM2. The sign held across all six words in Qwen and two in SmolLM2. |
+| How much does option order matter? | Reversing the listed options changed 8/192 choices in Qwen and 62/192 in SmolLM2 on identical doubly held-out contexts. |
+| Does field training improve prediction? | In the ten new paired seeds the field arm gained 24.53 accuracy points over ordinary training and 13.28 over shuffled targets on the common test corpus. The four-cohort equal-seed gains were 18.65 and 7.14 points. |
+
+![Peak survival, held-out ordering and sensitivity to option order in two pretrained decoders.](output/figures/lexical_generalization.png)
+
+[Crossed lexical design](docs/LEXICAL_GENERALIZATION.md) · [Fresh token-pair experiment](docs/FRESH_TARGETS.md) · [Matched donor interventions](docs/PRETRAINED_DONORS.md) · [Four-cohort training synthesis](docs/SEED_SERIES.md) · [Edition and validation record](evidence/generalization_validation.json)
 
 ## Cross-model experiments in 0.4.0
 
@@ -19,7 +35,7 @@ Qwen3-0.6B and the original SmolLM2-135M base checkpoint processed the same 288 
 
 ![Effect of four cue edits on final logits and next-token pair preferences at every layer in Qwen and SmolLM2.](output/figures/suffix_effects.png)
 
-The portable records retain paired prompt identities, both edited and intact logits, independent replay and hook checks, exact family resampling, seed-level estimates and source hashes. Prompt families in the pretrained study reuse authored lexical cues within each sense. The new training seeds share the synthetic corpus used for the earlier seed cohorts. [Peak replication](docs/PEAK_REPLICATION.md) · [Pretrained model intervention methods](docs/MODEL_INTERVENTIONS.md) · [Donor swaps and training seeds](docs/CAUSAL_SEEDS.md) · [Edition verification](evidence/transfer_validation.json)
+The portable records retain paired prompt identities, both edited and intact logits, independent replay and hook checks, exact family resampling, seed-level estimates and source hashes. Prompt families in the pretrained study reuse authored lexical cues within each sense. The new training seeds share the synthetic corpus used for the earlier seed cohorts. [Peak replication](docs/PEAK_REPLICATION.md) · [Pretrained model intervention methods](docs/MODEL_INTERVENTIONS.md) · [Donor swaps and training seeds](docs/CAUSAL_SEEDS.md) · [Edition verification](https://github.com/docxology/SEMWEFT/blob/44ed49aadf02ab9242efa7c6da2d42d6a206ad59/evidence/transfer_validation.json)
 
 ## Fresh experiments in 0.3.0
 
@@ -56,10 +72,10 @@ At the reference two-dimensional bandwidth, 13.0% of grid cells pass the prefix,
 
 ## Use the package
 
-The 0.4.0 wheel analyzes your own ordered hidden states and scalar contrasts in Python 3.12. The analysis command requires NumPy. The plot extra adds Matplotlib. Start with a bundled example, then substitute your trajectories or edit its TOML profile.
+The 0.5.0 wheel analyzes your own ordered hidden states and scalar contrasts in Python 3.12. The analysis command requires NumPy. The plot extra adds Matplotlib. Start with a bundled example, then substitute your trajectories or edit its TOML profile.
 
 ```sh
-python -m pip install './distribution/semweft-0.4.0-py3-none-any.whl[plot]'
+python -m pip install './distribution/semweft-0.5.0-py3-none-any.whl[plot]'
 semweft example demo
 semweft analyze demo/trajectories.json --config demo/analysis.toml --output demo/fields.json
 semweft plot demo/fields.json --output demo/fields.png

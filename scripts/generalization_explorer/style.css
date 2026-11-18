@@ -1,0 +1,19 @@
+#plotA .matrix{margin:.4rem 0 1rem;width:100%;border-spacing:3px;border-collapse:separate;table-layout:fixed}
+.matrix th,.matrix td{border:0;padding:0;text-align:center}
+.matrix thead th{font-size:.73rem;line-height:1.2;overflow-wrap:anywhere}
+.matrix th:first-child{text-align:left;width:17%}
+.matrix button{width:100%;border:0;border-radius:2px;padding:6px 1px;font-size:.82rem;font-variant-numeric:tabular-nums;line-height:1.35}
+.matrix button[aria-pressed="true"]{outline:2px solid #173444;outline-offset:-2px}
+.matrix button:focus-visible{outline:3px solid #ae5914;outline-offset:-2px}
+#table{max-height:25rem;overflow:auto;overscroll-behavior:contain}
+#table:focus-visible{outline:2px solid #146960}
+#table thead th{position:sticky;top:0;background:#f6f7f2}
+@media(max-width:400px){.matrix thead th{font-size:.66rem}#plotA .matrix{border-spacing:2px}.matrix button{font-size:.76rem}.matrix th:first-child{width:18%}.table-tools{max-width:100%}}
+#case-panel{border-top:1px solid var(--rule);margin-top:24px;padding-top:16px}
+#case-controls{display:flex;flex-wrap:wrap;gap:10px}
+.case-text{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.case-text div{background:white;padding:10px;border-left:3px solid var(--rule);min-width:0}
+.case-text b{display:block;color:var(--muted);font-size:.78rem}
+.case-text p{margin:.35rem 0;font-size:.88rem;white-space:pre-line}
+#case-table{overflow:auto}
+@media(max-width:700px){.case-text{grid-template-columns:1fr}.case-text div{padding:7px 10px}}

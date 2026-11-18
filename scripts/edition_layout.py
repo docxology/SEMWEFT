@@ -59,3 +59,16 @@ def word_font(styles, profile):
             if node is None:
                 node=etree.SubElement(prop,W+attr)
             node.set(W+"val", half_points)
+
+    # Use half a body em of separation so references stay distinct in a compact edition.
+    for style in styles.findall(W+"style"):
+        if style.get(W+"styleId") == "Bibliography":
+            prop = style.find(W+"pPr")
+            if prop is None:
+                prop = etree.Element(W+"pPr")
+                run = style.find(W+"rPr")
+                style.insert(style.index(run) if run is not None else len(style), prop)
+            spacing = prop.find(W+"spacing")
+            if spacing is None:
+                spacing = etree.SubElement(prop, W+"spacing")
+            spacing.set(W+"after", str(round(10*profile["points"])))

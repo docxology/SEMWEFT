@@ -17,6 +17,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile
 
+from atlas_pages import atlas_pages
+
 from lxml import etree, html
 from PIL import Image
 from pypdf import PdfReader
@@ -117,7 +119,8 @@ def read_contract(root,editions):
                     f'{100 * reference["supported_cell_fraction"]:.1f}',
                     f'{100 * reference["supported_mass_fraction"]:.1f}',
                     f'{abs(prefix["by_split"]["test"]["chart_r2"]):.3f}'])
-    for key in ("X_SMOL_TERMMAG", "X_QWEN_TERMMAG", "X_QWEN_MIDMAG", "X_SMOL_MIDMAG"):
+    for key in ("X_SMOL_TERMMAG", "X_QWEN_TERMMAG", "X_QWEN_MIDMAG", "X_SMOL_MIDMAG",
+                "LEX_N", "LEX_BATG", "DONOR_MATCH_GAP", "SER_FRESH"):
         numbers.append(catalog["values"][key]["value"])
     return dict(paths=paths,headings=headings,eqs=eqs,forms=forms,fig_ids=fig_ids,registry=registry,tables=tables,
                 bib=bib,numbers=numbers,title=title,subtitle=subtitle,plate_headings=plate_headings)
@@ -140,18 +143,16 @@ def textual(text,contract,edition):
 def verify_html(directory,c):
     files=["index.html"]+[f"manuscript__{p.stem}.html" for p in c["paths"]]
     require(sorted(p.name for p in directory.glob("*.html"))==sorted(files),"Split HTML page inventory differs")
-    explorer = directory / "atlas/index.html"
-    require(explorer.read_bytes() == (ROOT / "atlas/index.html").read_bytes(), "Portable explorer differs from registered source")
-    require((directory/"atlas/depth.html").read_bytes()==(ROOT/"atlas/depth.html").read_bytes(), "Layer atlas differs")
-    require((directory/"atlas/transfer.html").read_bytes() == (ROOT/"atlas/transfer.html").read_bytes(), "Intervention atlas differs")
-    require((directory/"atlas/prompts.html").read_bytes() == (ROOT/"atlas/prompts.html").read_bytes(), "Per-prompt atlas differs")
+    atlas_files = [entry["file"] for entry in atlas_pages(ROOT)]
+    require({p.name for p in (directory/"atlas").glob("*.html")}==set(atlas_files),"Atlas inventory differs")
+    for name in atlas_files:
+        require((directory/"atlas"/name).read_bytes() == (ROOT/"atlas"/name).read_bytes(), f"Atlas bytes differ for {name}")
     pages={name:html.parse(str(directory/name)) for name in files}
     for name,page in pages.items():
         require(page.xpath('count(//nav[@data-edition-navigation])')==1,f"{name}: missing reader navigation")
-        require(page.xpath('//nav/a[@href="atlas/prompts.html"]'), f"{name}: missing per-prompt atlas link")
-        require(page.xpath('//nav/a[@href="atlas/transfer.html"]'), f"{name}: missing intervention atlas link")
-        require(page.xpath('//nav/a[@href="atlas/index.html"]'), f"{name}: missing explorer link")
-        require(page.xpath('//nav/a[@href="atlas/depth.html"]') and page.xpath('//*[@id="semweft-edition-layout"]'), f"{name}: missing layer atlas or typography")
+        for atlas_file in atlas_files:
+            require(page.xpath("//nav/a[@href=$u]",u="atlas/"+atlas_file),f"{name}: missing {atlas_file} link")
+        require(page.xpath('//*[@id="semweft-edition-layout"]'),f"{name}: missing typography")
         for node in page.xpath('//*[@src or @href or @srcset]'):
             for field in ("href","src","srcset"):
                 if field not in node.attrib:continue

@@ -620,28 +620,29 @@ mjx-container[display="true"] {
 <script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
 <style id="semweft-edition-layout">body{font-size:15px;max-width:52em;padding:1.4rem 22px;line-height:1.43}nav[data-edition-navigation]{display:flex;align-items:baseline;gap:.75em;flex-wrap:wrap}figure img{max-width:100%;height:auto} table{font-variant-numeric:tabular-nums}@media(max-width:600px){body{padding:1rem .8rem} table{display:block;overflow-x:auto} span.math.display{display:block;overflow-x:auto}}</style></head>
 <body>
-<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__01_introduction.html">Next section</a>  <a href="atlas/index.html">Explore the measurements</a><a href="atlas/depth.html">Explore layers and training seeds</a><a href="atlas/transfer.html">Compare models and residual edits</a><a href="atlas/prompts.html">Inspect individual token logits</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
+<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__01_introduction.html">Next section</a>  <a href="atlas/index.html">Explore the prefix fields</a><a href="atlas/depth.html">Explore layers and training seeds</a><a href="atlas/transfer.html">Compare models and residual edits</a><a href="atlas/prompts.html">Inspect individual token logits</a><a href="atlas/generalization.html">Test new clues and fiber donors</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
 <h1 data-number="1" id="abstract"><span class="header-section-number">1</span> Abstract</h1>
-<p>A low-dimensional semantic heatmap describes where a language model’s
-hidden states occur. The coordinates outside the heatmap can still
-change its next-token decision. We tested these claims in two
-independently pretrained local decoders by crossing 288 matched prompts
-with 12 new presentation families and 6 ambiguous words. At a
-preregistered bandwidth of 0.35 training standard deviations, the
-terminal anchor maps in both models retained two sense-associated peaks
-after every single-family deletion. At 1.10 standard deviations all 12
-maps had one peak. An unordered median-matching control passed 44 of 64
-family relabelings per word, exposing the limits of inferring meaning
-from the shape alone. At each layer we intervened on the unnormalized
-cue residual and propagated the edit to the vocabulary head. Removing
-the terminal fiber changed 23 of 144 pair preferences in Qwen3-0.6B and
-24 in SmolLM2-135M. The mean absolute final-logit shifts were 1.158 and
-0.796 nats, respectively. In a separate cohort of small trained
-decoders, matched donor swaps tested whether the residual complement
-carried sense-specific information through the remaining network. The
-atlas links each geometric comparison to its prompt family, decoder cut,
-bandwidth or training seed.</p>
+<p>What does a peak in a semantic heatmap predict about a language
+model’s next token? We measured Qwen3-0.6B and SmolLM2-135M on 1,536
+prompts per model, fitted charts on separate clue and format sets, and
+followed the anchor token through every block. At 0.35 training standard
+deviations, two sense-associated terminal peaks survived family and clue
+deletions in both models for 5 of 6 words. Qwen’s <em>bat</em> retained
+one peak although all 16 held-out pairs moved in the training-defined
+sense direction. Reversing answer-option order changed 8 of 192 Qwen
+preferences and 62 of 192 SmolLM2 preferences. A separate 512-prompt
+panel tested <em>seal</em> and <em>spring</em> with new continuation
+tokens. Both words retained two peaks in both models, yet SmolLM2
+preferred <em>wildlife</em> in 64 of 64 held-out <em>seal</em> prompts,
+including every document context. On the original donor panel,
+equal-length opposite-sense versus same-sense fiber transfers at the
+final answer cue shifted intended-token margins by -1.062 and -0.066
+nats. The SmolLM2 sign depended on which family was omitted. In a
+separate small-decoder experiment, 10 fresh paired training seeds gave
+held-out accuracy gains of +24.53 percentage points versus ordinary
+training and +13.28 versus shuffled field targets on the same
+corpus.</p>
 </main>
 </body>
 </html>

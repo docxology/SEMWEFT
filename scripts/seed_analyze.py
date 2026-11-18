@@ -44,9 +44,9 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def collect(workspace, design):
+def collect(workspace, design, *, plan_path=PLAN, runs_dir=RUNS, receipt_path=RECEIPT):
     frozen = read(workspace / "receipts/frozen-seed-design.json")
-    require(frozen["design_sha256"] == digest(PLAN), "Design differs from the original launch")
+    require(frozen["design_sha256"] == digest(plan_path), "Design differs from the original launch")
     for name, sha in frozen["source_sha256"].items():
         require(digest(ROOT / name) == sha, f"Execution source changed: {name}")
     bound = set(frozen["source_sha256"]) | {"uv.lock"}
@@ -60,7 +60,7 @@ def collect(workspace, design):
         require(not bound.intersection(rec["input_changes"]), f"Input changed during {mode} {arm}-{seed}")
         for name in bound.intersection(rec["inputs_at_launch"], frozen["source_sha256"]):
             require(rec["inputs_at_launch"][name] == frozen["source_sha256"][name], f"Unbound {name}")
-        require(Path(args[args.index("--design")+1]).resolve() == PLAN, "Unbound design argument")
+        require(Path(args[args.index("--design")+1]).resolve() == plan_path, "Unbound design argument")
         require(Path(args[args.index("--runs")+1]).resolve() == workspace/"bulk/runs"
                 and Path(args[args.index("--weights")+1]).resolve() == workspace/"bulk/weights",
                 "Unexpected run or checkpoint directory")
@@ -93,22 +93,22 @@ def collect(workspace, design):
                              "measurement_sha256": digest(path)})
             measurements[path.name] = path.read_bytes()
         require(len(initial) == 1 and len(schedules) == 1, f"Initialization or minibatches differ across arms, seed {seed}")
-    RUNS.mkdir(exist_ok=True)
+    runs_dir.mkdir(exist_ok=True)
     for name, payload in measurements.items():
-        dest = RUNS/name
+        dest = runs_dir/name
         if dest.exists() and dest.read_bytes() != payload:
             raise ValueError(f"Refusing to overwrite different retained observations at {dest}")
         if not dest.exists():
             with dest.open("xb") as stream:
                 stream.write(payload)
     nsteps = len(verified)*len(design["checkpoints"])
-    receipt = {"schema": 1, "design_sha256": digest(PLAN), "source_sha256": frozen["source_sha256"],
+    receipt = {"schema": 1, "design_sha256": digest(plan_path), "source_sha256": frozen["source_sha256"],
                "frozen_design_receipt_sha256": digest(workspace/"receipts/frozen-seed-design.json"),
                "verification": {"fresh_fits": len(verified), "fresh_checkpoints_reloaded": nsteps,
                                 "exact_split_evaluations": 2*nsteps, "checkpoint_bytes": n_bytes,
                                 "matched_initialization": True, "matched_minibatch_schedule": True},
                "executions": verified}
-    write(RECEIPT, receipt)
+    write(receipt_path, receipt)
 
 
 def analyze(design):

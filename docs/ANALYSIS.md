@@ -7,7 +7,7 @@ SEMWEFT takes ordered vectors and a scalar score. A language-model example is a 
 The wheel includes a three-dimensional synthetic dataset with three training and three test trajectories. Two trajectories run through similar displayed regions with different hidden readout contributions. In Python 3.12, install the wheel from this checkout and copy its example into a new directory.
 
 ```sh
-python -m pip install './distribution/semweft-0.4.0-py3-none-any.whl[plot]'
+python -m pip install './distribution/semweft-0.5.0-py3-none-any.whl[plot]'
 semweft example demo
 semweft analyze demo/trajectories.json --config demo/analysis.toml --output demo/fields.json
 semweft plot demo/fields.json --output demo/fields.png
@@ -153,3 +153,5 @@ semweft transport evidence/causal_results.json --candidate fiber --compare rando
 ```
 
 The input JSON maps `models` to model labels. Each model supplies `blocks` and a `pooled` list of observations. Every row supplies `arm`, the integer count of completed blocks `depth`, and a `family_abs_delta` mapping from held-out family identifiers to mean absolute changes in final logit difference. Use the same families and cuts in both arms, including the input and terminal cut. Intermediate cuts may be unevenly spaced. The report retains each family's area, arm difference, paired mean and the range obtained by omitting one family. The source data and the CLI output can travel independently of model weights. The Python API is `semweft.transport.summarize_transport(models, candidate, comparisons)`.
+
+For independent cohorts with paired candidate and reference arms, the installed `semweft cohorts` command computes seed-level differences, exact sign counts and whole-cohort deletion ranges. [Input contract and worked commands](SEED_SERIES.md)

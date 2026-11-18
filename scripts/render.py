@@ -14,6 +14,8 @@ import sys
 import tempfile
 from zipfile import ZipFile
 
+from atlas_pages import atlas_pages
+
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE_COMMIT = "f89c4cf959d42854e09dfb46c2fdf3340b4dcdfd"
 ROUTE = "working/semweft"
@@ -72,6 +74,7 @@ def portable_html(web: Path, target: Path, figures: Path, manuscripts):
     assets=target/"assets"; figure_dir=assets/"figures"; figure_dir.mkdir(parents=True)
     shutil.copyfile(web/"favicon.ico",target/"favicon.ico")
     shutil.copyfile(web/"assets"/"source-web-fonts.js",assets/"source-web-fonts.js")
+    atlas_navigation = atlas_pages(ROOT)
     for name,page in pages.items():
         html_style(page, layout)
         for node in page.xpath('//script[@data-template-mathjax-config or contains(@src,"mathjax@")]'):
@@ -109,10 +112,8 @@ def portable_html(web: Path, target: Path, figures: Path, manuscripts):
             if idx+1<len(files): choices.append(("Next section",files[idx+1]))
             for label,dest in choices:
                 a=etree.SubElement(nav,"a",href=dest);a.text=label;a.tail="  "
-        etree.SubElement(nav, "a", href="atlas/index.html").text = "Explore the measurements"
-        etree.SubElement(nav, "a", href="atlas/depth.html").text = "Explore layers and training seeds"
-        etree.SubElement(nav, "a", href="atlas/transfer.html").text = "Compare models and residual edits"
-        etree.SubElement(nav, "a", href="atlas/prompts.html").text = "Inspect individual token logits"
+        for entry in atlas_navigation:
+            etree.SubElement(nav,"a",href="atlas/"+entry["file"]).text = entry["label"]
         body.insert(0,nav)
         (target/name).write_bytes(html.tostring(page,encoding="utf-8",method="html",doctype="<!DOCTYPE html>"))
 
@@ -159,7 +160,8 @@ def export(staged, slug):
     shutil.copyfile(figures/"figure_registry.json",staged/"figure_registry.json")
     portable_html(web,staged/"html",figures,manuscript)
     (staged / "html" / "atlas").mkdir()
-    for page in ("index.html", "depth.html", "transfer.html", "prompts.html"):
+    for entry in atlas_pages(ROOT):
+        page = entry["file"]
         shutil.copyfile(ROOT / "atlas" / page, staged / "html/atlas" / page)
     sums=[]
     for artifact in sorted(staged.rglob("*")):
@@ -199,10 +201,8 @@ def main():
     run([science,ROOT/"scripts/analyze_uncertainty.py"],env=env)
     run([science,ROOT/"scripts/field_decisions.py","--check"],env=env)
     run([science,ROOT/"scripts/build_atlas.py"],env=env)
-    run([science,ROOT/"scripts/build_explorer.py"],env=env)
-    run([science,ROOT/"scripts/build_depth_explorer.py"],env=env)
-    run([science,ROOT/"scripts/build_transfer_atlas.py"],env=env)
-    run([science,ROOT/"scripts/build_prompt_atlas.py"],env=env)
+    for entry in atlas_pages(ROOT):
+        run([science,ROOT/"scripts"/entry["builder"]],env=env)
     run([renderer,ROOT/"scripts/paper_bindings.py","--template",template],env=env)
     run([renderer,template/"scripts/pipeline/stage_03_render.py","--project",ROUTE],directory=template,env=env,timeout=1200)
     with tempfile.TemporaryDirectory(dir=ROOT/"output",prefix="editions-build-") as temp:

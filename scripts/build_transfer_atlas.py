@@ -51,7 +51,8 @@ def build(root=ROOT):
     # Inline data must stay text even for an authored prompt containing HTML.
     data = data.replace("&", r"\u0026").replace("<", r"\u003c").replace(">", r"\u003e")
     text = (assets/"template.html").read_text().replace("__CSS__", (assets/"style.css").read_text())
-    return text.replace("__JS__", (assets/"app.js").read_text()).replace("__DATA__", data)
+    charts = (root/"scripts/atlas_charts.js").read_text()
+    return text.replace("__JS__", charts + "\n" + (assets/"app.js").read_text()).replace("__DATA__", data)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "title": "Matched donor specificity in two pretrained decoders",
+  "models": [
+    "qwen",
+    "smol"
+  ],
+  "cuts": [
+    "embedding",
+    "quarter",
+    "half",
+    "three_quarters",
+    "terminal"
+  ],
+  "cut_rule": "Round the fraction of the model's native block count to nearest integer with ties rounded upward. Final cut precedes model RMSNorm.",
+  "parts": [
+    "fiber",
+    "chart",
+    "full"
+  ],
+  "arms": [
+    "same_fiber",
+    "opposite_fiber",
+    "same_chart",
+    "opposite_chart",
+    "same_full",
+    "opposite_full",
+    "sham"
+  ],
+  "design": "lexical_design.json",
+  "receivers": "All doubly-held-out family/clue cells, both option orders, senses and all six anchor words.",
+  "calibration": "For each word and cut fit centered raw decision-cue PCA on training families and training clues only, both option orders and senses. Keep the two leading chart directions. Use training rank when fewer directions are identifiable.",
+  "matching": "Fix family, word, receiver option order. Every other held-out clue index supplies both donors: same sense and opposite sense. Exchange the named raw component on the final cue only; retain the recipient prefix and other component.",
+  "primary": "Mean final recipient-intended minus alternative logit under opposite-sense fiber transfer less the same quantity under same-sense fiber transfer, separately at both pretrained terminal cuts. Equal weight per receiver and alternative clue ID.",
+  "secondary": "Inspect matched chart/whole-state swaps, proportion of pair preferences changed against intact final head, absolute and sense-aligned shifts, and the embedding/quarter/half/three-quarter cuts.",
+  "sensitivity": "Delete one held-out family (remove receivers and donors) or one paired clue index (remove all receiver and donor uses) and refit no model or frame. Report ranges conditional on these fixed corpora, models and charts. No independent-donor or independent-cut standard errors.",
+  "sham_tolerance": 0.001,
+  "hook_tolerance": 0.001,
+  "audit": "For the first receiver of every anchor in roster order, compare every unique edit to a full forward hook at every selected cut; for every recipient require final full-donor logits to equal the original donor head logits and sham to equal intact receiver throughout."
+}

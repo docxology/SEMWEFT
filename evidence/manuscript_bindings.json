@@ -4,9 +4,14 @@
     "data/causal_seed.toml": "469c7138f6633465971419a63a952f2ee0190f8df7ce75239ee1f2674360f33c",
     "data/cross_design.json": "e7a70a251b3ffc27f716e0fb6e8843efe7d9fd93b58c800bc4e7060a87bb7411",
     "data/depth_design.json": "98736656aad3a596ace581a7b3fc3c889642a64a2280fa56e11528442337c156",
+    "data/fresh_targets.json": "0b7767dae56b0d69a8b0269038fcd491a3fa326e792972a46e0f8170691d99f2",
     "data/history.json": "a3c1d77eb94c06d63a728a950b60520063d0ec10a4f42fe6b60bb287f4ebd739",
-    "data/notation.json": "92d71dc6a32dad730c75ed111e79440a0f03072acf8d7ffbb10fc5baf707f600",
+    "data/lexical_design.json": "a23c66ee99f42fa8eb2f5f66ec26b26e3ad34f6fc01838942b0fa38710770d61",
+    "data/notation.json": "8a75e597e6d6d75cebd66e89f92ffaa3b6be226150426fc4c0fdac8eae850d2d",
+    "data/pretrained_donor.json": "0ab4123f5f4465ff0f6739edb7fcf2e995a1e960042a1fa468035112ca5f8bdc",
+    "data/pretrained_donor_dose.json": "0fa5644a07a2baf6b5206f90e42c53ff2d0d3922508df6c21b4cc7c80e708c55",
     "data/seed_replication.toml": "eae094dc4e2dfd69f8aef04f9919c36227764ab119cbaf6f2ea8ee9a1d8ac882",
+    "data/seed_series.toml": "0754d75566666a1d74f475a9c8df473a5fead5b6cea6164c44c54e2ce0eedb44",
     "data/seed_trace.toml": "6ed520552c733dcc368a838963a412dc8937a28d230000b61bb438b3a34f030b",
     "data/transport.toml": "252567c90cf55ed8251441eb753f71646c49da63e380200afdecc047d7aef3ac",
     "data/uncertainty.toml": "f7223d735809ddd66d6416eec1e3fb50d9d1e60657d7799acff2be6a3248f4cb",
@@ -25,15 +30,33 @@
     "evidence/depth_observations.npz": "e2d182c069debacb0bb062fe4852fcd8734dc7553ceac22f4031d594183e0a5e",
     "evidence/depth_results.json": "b14b6a9bc02d06c318530435e7aa365dda163a654c98b1658d4ae24f484c159e",
     "evidence/field_decisions.json": "f744b14ad001c475cf3de9571a154201f60776f18b0a212f0b140fc44c70ec15",
+    "evidence/fresh_targets_manifest.json": "88aff7c4d26f82d4ccebe34ebe41e60c6460e1854df970c5bd4e51cc2dcaea74",
+    "evidence/fresh_targets_observations.npz": "dc6f3f32521fff4693cad052e1ed5356f22e528f7cef9b510eea3f482b634b74",
+    "evidence/fresh_targets_registration.json": "b1db194fad1518db8d2548fad2ec0458fb7c182f4cca124c10a5b02056aedc76",
+    "evidence/fresh_targets_results.json": "f43222f0327ec9520af4cce6bf2c7d8fd207080ae43a9f7fd256c05b2a2dbb31",
     "evidence/history_trajectory.json": "685840901992b0f1383cff41e7a180a716189fc84d4910fb515568f48be01de1",
+    "evidence/lexical_manifest.json": "2f60c8ec30d6adfafcfbfa0d1132047e250a83df73e59c419a6539b4d84f058a",
+    "evidence/lexical_observations.npz": "8752b6d99204f1010127637ac2cdcc20f2d7c3b33c81b7511665b37f066a384f",
+    "evidence/lexical_registration.json": "adb29f3d5b9110c688c5be1f4d317d63fef7672293766165d77b323da255fa2b",
+    "evidence/lexical_results.json": "31c69d94da8244dc79dbc1a703a3f4767321c90fb012d334f424c2f4f8ef6dfe",
     "evidence/niche_files.json": "325bd0ef8ae8ea02965aef65b62b2b98f6bc1c5ae50849c93582b6e5f258ae31",
     "evidence/niche_pairs.json": "c94dac0a947aeb1aee4b3d3c1d35cf5d66cbffb5fe32a1f9367c0d2574f142f2",
     "evidence/prefix_profile.json": "66d48720955c47d750ed130ab9bef4e41752fbe7780cca4d85092ef6953bb59c",
+    "evidence/pretrained_donor_manifest.json": "6d06ece8f15f4923b887d9d5ae9f9bafc8960e7bdbf4c5aa13496f7267fc13ec",
+    "evidence/pretrained_donor_qwen.npz": "e8188bc042ad1ed84372874af2f68057592e74efe8cde5a7f291132ace5a4d3a",
+    "evidence/pretrained_donor_qwen_audit.json": "3a90e0d13b73721dc3364a7d3ec8a07c57764c59d1e7a8e57ec058497e8c6521",
+    "evidence/pretrained_donor_registration.json": "47da20dff01c9bec6c160606a8f740ff728ec96328a5c0cffed6acbe968b87d5",
+    "evidence/pretrained_donor_results.json": "6f3369a575051f98b4d096c0328cc19e894bccfabd608ce5d1de97127e360021",
+    "evidence/pretrained_donor_smol.npz": "fa424054dca3d6c3263b0b33eebb91fda302d78f6ab23b5a76806e2cf89cad06",
+    "evidence/pretrained_donor_smol_audit.json": "147ba011d1fdd2cefb685008fda24eefa5a83a4d5d0e379852d4b82e2823d5a9",
     "evidence/process_checks.json": "47eb8396fbc86ced54bbdba6e0be7e7d1eb0128bdd2aaa3d818bfd8af8252097",
     "evidence/qwen_fields.json": "dc6ed9a5b1768f404f4cb4154f031644546c7084889435a957e4a1bb1a97d325",
     "evidence/readout_audit.json": "3a0a1355e48a96b7d06a7ea4807ce2988c8dc774fdc8014af2a0a6747fa7c779",
     "evidence/seed_depth.json": "7619079ebcc0e0f61f9114a3916248f5c1c56cbaf75945d24cce8fb3d1b1c5e5",
     "evidence/seed_replication.json": "1f3bedffdf6c187695fd6e142c9002fbd3cf4b10f795fd09a1812efbfd3dea9e",
+    "evidence/seed_series_pairs.json": "f07235815a864b844ea584828bd147dce5c583838b50481a5541bd7a8c68288e",
+    "evidence/seed_series_receipt.json": "032b2980d737dde46ce12f5ecf0b42fb0624732e2d15d3998e165941eaabf8ac",
+    "evidence/seed_series_results.json": "3b304f01f494a518ebfa1fdf5853f29c0d10cebb960be11fb18e8f4f5ec9600f",
     "evidence/synthetic_summary.json": "99ceac6503de032fbb557c7e20a2a2e19f53d760bb8a73a5c4364853d194de0a",
     "evidence/training/ordinary-11.json": "761c3e2e4ecae8c6e66d47c95e936a20ef585a38aa1372e4e27f3dd499abe48a",
     "evidence/training/summary.json": "fa764d38e1d38fc4f75b3f8604e65a5207575e819cbdbb90af49a909a7bf8cae",
@@ -43,25 +66,29 @@
   "schema": 1,
   "sources": {
     "00_abstract.md": {
-      "source_sha256": "882d30bc844cd6c25cc231bd1060c292b368be82f75b64c6daef4c01fbf5b8a4",
+      "source_sha256": "cd5149cbb674fa3b71d14371ed72a18dae9628791d903867ff8205ff7fb8d913",
       "uses": {
-        "X_FAMILIES": 1,
-        "X_PAIRS": 1,
-        "X_PRIMARY": 1,
-        "X_PROMPTS": 1,
-        "X_QWEN_TERMFLIP": 1,
-        "X_QWEN_TERMMAG": 1,
-        "X_RELABEL_LO": 1,
-        "X_SMOL_TERMFLIP": 1,
-        "X_SMOL_TERMMAG": 1,
-        "X_SWAPS": 1,
-        "X_TEST": 1,
-        "X_WIDE": 1,
-        "X_WIDE_ONE": 1
+        "LEX_BATN": 1,
+        "LEX_N": 1,
+        "LEX_QWEN_FLIPS": 1,
+        "LEX_QWEN_ORDER_N": 1,
+        "LEX_ROBUST": 1,
+        "LEX_SMOL_FLIPS": 1,
+        "LEX_SMOL_ORDER_N": 1,
+        "LEX_WIDTH": 1,
+        "LEX_WORDS": 1,
+        "MATCH_QWEN_EQUAL": 1,
+        "MATCH_SMOL_EQUAL": 1,
+        "NEW_PROMPTS": 1,
+        "NEW_SEAL_N": 1,
+        "NEW_SEAL_WILDLIFE": 1,
+        "SER_FRESH": 1,
+        "SER_ORD_FRESH": 1,
+        "SER_SHUF_FRESH": 1
       }
     },
     "01_introduction.md": {
-      "source_sha256": "7d6a1ae03b29320fb164160cf5a0ee6a711fe191c400c6981d31d9b93876b0ab",
+      "source_sha256": "9d55a872b33ce5c110f80a03d18e53527eb41788d0faa9f99f0657a45ecc48e7",
       "uses": {}
     },
     "01z_direction.md": {
@@ -252,7 +279,7 @@
       "uses": {}
     },
     "06_discussion.md": {
-      "source_sha256": "c84e62bae7816308338f856bea12d481b0e41f7dcc49b662e3a43ab52e03bcd9",
+      "source_sha256": "45fd4d2178d10b89daf234b983128ed6953c971eda06ff6595112eef758a7ab1",
       "uses": {
         "Q_MASS": 1,
         "Q_PROBE_WINS": 1,
@@ -343,7 +370,7 @@
       "uses": {}
     },
     "07_ontology.md": {
-      "source_sha256": "324cd8ba873b456e6651393d2079d1d07ba876dcae1fc57fbf5c36e499e4caca",
+      "source_sha256": "c8102a481529f97fbbd5873e8fbc986643b99eb23e8bd041b1e2de8133ec66ee",
       "uses": {}
     },
     "08_depth.md": {
@@ -608,12 +635,157 @@
       "source_sha256": "825f8a7d728b3c37ca1e27a73b1895cbf06456a843f2644b29e493848b391715",
       "uses": {}
     },
+    "10_lexical.md": {
+      "source_sha256": "6c0232880daff2c21bd01eebe22ef67c96aafa748666de543d7e0878cb4e30b2",
+      "uses": {
+        "LEX_BATA": 1,
+        "LEX_BATG": 1,
+        "LEX_BATH": 1,
+        "LEX_BATL": 1,
+        "LEX_BATN": 1,
+        "LEX_BATR": 1,
+        "LEX_BOOT": 1,
+        "LEX_CLAUSES": 1,
+        "LEX_FAMILIES": 1,
+        "LEX_HELD_CLUES": 1,
+        "LEX_MASKS": 1,
+        "LEX_N": 1,
+        "LEX_P": 1,
+        "LEX_QWEN_ABSHIFT": 1,
+        "LEX_QWEN_ALIGNED": 1,
+        "LEX_QWEN_CENTER": 1,
+        "LEX_QWEN_CORRECT": 1,
+        "LEX_QWEN_EVAL": 1,
+        "LEX_QWEN_FLIPS": 1,
+        "LEX_QWEN_ORDER_N": 1,
+        "LEX_QWEN_PAIRS": 1,
+        "LEX_ROBUST": 1,
+        "LEX_SMOL_ABSHIFT": 1,
+        "LEX_SMOL_ALIGNED": 1,
+        "LEX_SMOL_CENTER": 1,
+        "LEX_SMOL_CORRECT": 1,
+        "LEX_SMOL_EVAL": 1,
+        "LEX_SMOL_FLIPS": 1,
+        "LEX_SMOL_ORDER_N": 1,
+        "LEX_SMOL_PAIRS": 1,
+        "LEX_TABLE": 1,
+        "LEX_TRAIN_CLUES": 1,
+        "LEX_WIDTH": 1,
+        "LEX_WORDS": 2
+      }
+    },
+    "10b_donors.md": {
+      "source_sha256": "91574b6b0240b34231850ce1934ba87e72a31ffb2f2660dce07326d0208927a0",
+      "uses": {
+        "DONOR_ALTERNATIVES": 1,
+        "DONOR_CUTS": 1,
+        "DONOR_DOSE_GAP": 1,
+        "DONOR_HOOK_LOGITS": 1,
+        "DONOR_JOINT_N": 1,
+        "DONOR_LOGITS": 1,
+        "DONOR_MATCH_GAP": 1,
+        "DONOR_PAIRS": 1,
+        "DONOR_QWEN_JOINT_NEG": 1,
+        "DONOR_QWEN_NEG_WORDS": 1,
+        "DONOR_QWEN_OPPOSITE_FIBER_FLIPS": 1,
+        "DONOR_QWEN_SAME_FIBER_FLIPS": 1,
+        "DONOR_QWEN_STRONG_CUT": 1,
+        "DONOR_QWEN_STRONG_MEAN": 1,
+        "DONOR_ROWS": 1,
+        "DONOR_SMOL_JOINT_NEG": 1,
+        "DONOR_SMOL_NEG_NAMES": 1,
+        "DONOR_SMOL_NEG_WORDS": 1,
+        "DONOR_SMOL_OPPOSITE_FIBER_FLIPS": 1,
+        "DONOR_SMOL_SAME_FIBER_FLIPS": 1,
+        "DONOR_SMOL_STRONG_CUT": 1,
+        "DONOR_SMOL_STRONG_MEAN": 1,
+        "DONOR_TABLE": 1
+      }
+    },
+    "10c_geometry_decisions.md": {
+      "source_sha256": "c2cf126e1a7e5798fa63664f756fc287cf8fc9f39c9a3b16662e87e4c35b46b5",
+      "uses": {
+        "LEX_BATA": 1,
+        "LEX_BATG": 1,
+        "LEX_BATN": 1,
+        "LEX_BATR": 1,
+        "LEX_WORDS": 2,
+        "MATCH_QWEN_NEG": 1,
+        "MATCH_SMOL_FAM_HI": 1,
+        "MATCH_SMOL_FAM_LO": 1,
+        "MATCH_SMOL_NEG": 1,
+        "MATCH_TABLE": 1
+      }
+    },
+    "10d_seed_series.md": {
+      "source_sha256": "536c5ddb871e9d3a0b5d2a027e3fffaaa66944b01eb8766599aaaeb4d3bf8c34",
+      "uses": {
+        "SER_CKPT": 1,
+        "SER_EVAL": 1,
+        "SER_FITS": 1,
+        "SER_FRESH": 1,
+        "SER_N": 1,
+        "SER_ORD_FRESH": 1,
+        "SER_ORD_GEO": 1,
+        "SER_ORD_HI": 1,
+        "SER_ORD_HOLM": 1,
+        "SER_ORD_LO": 1,
+        "SER_ORD_POOL": 1,
+        "SER_SHUF_FRESH": 1,
+        "SER_SHUF_GEO": 1,
+        "SER_SHUF_HI": 1,
+        "SER_SHUF_HOLM": 1,
+        "SER_SHUF_LO": 1,
+        "SER_SHUF_POOL": 1,
+        "SER_SIGNS": 1,
+        "SER_TABLE": 1,
+        "SER_TEST": 1
+      }
+    },
+    "10e_fresh_targets.md": {
+      "source_sha256": "c985037e6b94e4721b6f346382f04919cc60ac9da6ac1e4d872eda6217f8c92f",
+      "uses": {
+        "NEW_ALIGNED": 1,
+        "NEW_CELL_N": 1,
+        "NEW_CLAUSES": 1,
+        "NEW_FORMATS": 1,
+        "NEW_OPTIONS": 1,
+        "NEW_ORDER_N": 2,
+        "NEW_PROMPTS": 1,
+        "NEW_QFLIPS": 1,
+        "NEW_ROBUST": 1,
+        "NEW_SEAL_CORRECT": 1,
+        "NEW_SEAL_N": 2,
+        "NEW_SEAL_WILDLIFE": 1,
+        "NEW_SENSE_N": 1,
+        "NEW_SFLIPS": 1,
+        "NEW_TABLE": 1,
+        "NEW_WIDTH": 1,
+        "NEW_WORDS": 1
+      }
+    },
+    "10z_lexical.md": {
+      "source_sha256": "116c26149569ae839b3c94470e321d92e6855c1de7a6338c567800086204dffc",
+      "uses": {}
+    },
+    "10zz_donors.md": {
+      "source_sha256": "7c38e51dd2c263fabf538cd5752fafeb50bdec9bce1591ddc23437a8c7074c13",
+      "uses": {}
+    },
+    "10zzz_seed_series.md": {
+      "source_sha256": "48bf7a794781fbe471b52cf09561fd7c597607876253171cddcb8fda85a3f9bb",
+      "uses": {}
+    },
+    "10zzzz_fresh_targets.md": {
+      "source_sha256": "5c0a4ef4b0d1a1d30053ca2301913fe624243ec7f55a0b2e7c5b259dc073a0db",
+      "uses": {}
+    },
     "99_references.md": {
       "source_sha256": "20f4a91ee979db68b8c62777d4518e3a6bd40994562308aa12f827ba621567a0",
       "uses": {}
     },
     "preamble.md": {
-      "source_sha256": "5dc19ddd3682d2737b5d8dc8e825a3ddd3092a7bf5390b6a609561ef51355a49",
+      "source_sha256": "bcff237b680262b7aa08d5d648dd4e94389fff8d36023c32f50b0383a3fbf2a3",
       "uses": {}
     }
   },
@@ -1083,6 +1255,121 @@
       "uses": 1,
       "value": "4"
     },
+    "DONOR_ALTERNATIVES": {
+      "provider": "donor",
+      "uses": 1,
+      "value": "3"
+    },
+    "DONOR_CUTS": {
+      "provider": "donor",
+      "uses": 1,
+      "value": "5"
+    },
+    "DONOR_DOSE_GAP": {
+      "provider": "donor",
+      "uses": 1,
+      "value": "0.00000031"
+    },
+    "DONOR_HOOK_LOGITS": {
+      "provider": "donor",
+      "uses": 1,
+      "value": "3,000"
+    },
+    "DONOR_JOINT_N": {
+      "provider": "donor",
+      "uses": 1,
+      "value": "16"
+    },
+    "DONOR_LOGITS": {
+      "provider": "donor",
+      "uses": 1,
+      "value": "192,000"
+    },
+    "DONOR_MATCH_GAP": {
+      "provider": "donor",
+      "uses": 1,
+      "value": "0.000032"
+    },
+    "DONOR_PAIRS": {
+      "provider": "donor",
+      "uses": 1,
+      "value": "1,152"
+    },
+    "DONOR_QWEN_JOINT_NEG": {
+      "provider": "donor",
+      "uses": 1,
+      "value": "16"
+    },
+    "DONOR_QWEN_NEG_WORDS": {
+      "provider": "donor",
+      "uses": 1,
+      "value": "6"
+    },
+    "DONOR_QWEN_OPPOSITE_FIBER_FLIPS": {
+      "provider": "donor",
+      "uses": 1,
+      "value": "20.1"
+    },
+    "DONOR_QWEN_SAME_FIBER_FLIPS": {
+      "provider": "donor",
+      "uses": 1,
+      "value": "8.0"
+    },
+    "DONOR_QWEN_STRONG_CUT": {
+      "provider": "donor",
+      "uses": 1,
+      "value": "28"
+    },
+    "DONOR_QWEN_STRONG_MEAN": {
+      "provider": "donor",
+      "uses": 1,
+      "value": "-1.227"
+    },
+    "DONOR_ROWS": {
+      "provider": "donor",
+      "uses": 1,
+      "value": "384"
+    },
+    "DONOR_SMOL_JOINT_NEG": {
+      "provider": "donor",
+      "uses": 1,
+      "value": "12"
+    },
+    "DONOR_SMOL_NEG_NAMES": {
+      "provider": "donor",
+      "uses": 1,
+      "value": "mouse and pitch"
+    },
+    "DONOR_SMOL_NEG_WORDS": {
+      "provider": "donor",
+      "uses": 1,
+      "value": "2"
+    },
+    "DONOR_SMOL_OPPOSITE_FIBER_FLIPS": {
+      "provider": "donor",
+      "uses": 1,
+      "value": "12.2"
+    },
+    "DONOR_SMOL_SAME_FIBER_FLIPS": {
+      "provider": "donor",
+      "uses": 1,
+      "value": "6.9"
+    },
+    "DONOR_SMOL_STRONG_CUT": {
+      "provider": "donor",
+      "uses": 1,
+      "value": "23"
+    },
+    "DONOR_SMOL_STRONG_MEAN": {
+      "provider": "donor",
+      "uses": 1,
+      "value": "-0.170"
+    },
+    "DONOR_TABLE": {
+      "provider": "donor",
+      "uses": 1,
+      "value": "| Qwen3-0.6B | Natural fiber | -0.020 | -1.227 | -1.359 to -1.052 | -1.367 to -1.115 |\n| Qwen3-0.6B | Equal-length fiber | -0.011 | -1.062 | -1.173 to -0.923 | -1.192 to -0.963 |\n| Qwen3-0.6B | Chart | -0.004 | -3.637 | -3.859 to -3.330 | -3.699 to -3.522 |\n| Qwen3-0.6B | Whole state | -0.026 | -4.864 | -5.216 to -4.379 | -5.055 to -4.693 |\n| SmolLM2-135M | Natural fiber | +0.013 | -0.095 | -0.197 to +0.046 | -0.119 to -0.072 |\n| SmolLM2-135M | Equal-length fiber | +0.013 | -0.066 | -0.156 to +0.056 | -0.077 to -0.055 |\n| SmolLM2-135M | Chart | -0.011 | -1.775 | -1.841 to -1.675 | -1.809 to -1.746 |\n| SmolLM2-135M | Whole state | +0.002 | -1.872 | -2.040 to -1.630 | -1.930 to -1.838 |"
+    },
     "EDIT_APPLY_DELTA": {
       "provider": "historical",
       "uses": 1,
@@ -1347,6 +1634,296 @@
       "provider": "joint",
       "uses": 1,
       "value": "0"
+    },
+    "LEX_BATA": {
+      "provider": "lexical",
+      "uses": 2,
+      "value": "1"
+    },
+    "LEX_BATG": {
+      "provider": "lexical",
+      "uses": 2,
+      "value": "1.36"
+    },
+    "LEX_BATH": {
+      "provider": "lexical",
+      "uses": 1,
+      "value": "1.78"
+    },
+    "LEX_BATL": {
+      "provider": "lexical",
+      "uses": 1,
+      "value": "1.00"
+    },
+    "LEX_BATN": {
+      "provider": "lexical",
+      "uses": 3,
+      "value": "16"
+    },
+    "LEX_BATR": {
+      "provider": "lexical",
+      "uses": 2,
+      "value": "16"
+    },
+    "LEX_BOOT": {
+      "provider": "lexical",
+      "uses": 1,
+      "value": "65,536"
+    },
+    "LEX_CLAUSES": {
+      "provider": "lexical",
+      "uses": 1,
+      "value": "96"
+    },
+    "LEX_FAMILIES": {
+      "provider": "lexical",
+      "uses": 1,
+      "value": "8"
+    },
+    "LEX_HELD_CLUES": {
+      "provider": "lexical",
+      "uses": 1,
+      "value": "4"
+    },
+    "LEX_MASKS": {
+      "provider": "lexical",
+      "uses": 1,
+      "value": "16"
+    },
+    "LEX_N": {
+      "provider": "lexical",
+      "uses": 2,
+      "value": "1,536"
+    },
+    "LEX_P": {
+      "provider": "lexical",
+      "uses": 1,
+      "value": "0.125"
+    },
+    "LEX_QWEN_ABSHIFT": {
+      "provider": "lexical",
+      "uses": 1,
+      "value": "0.949"
+    },
+    "LEX_QWEN_ALIGNED": {
+      "provider": "lexical",
+      "uses": 1,
+      "value": "96"
+    },
+    "LEX_QWEN_CENTER": {
+      "provider": "lexical",
+      "uses": 1,
+      "value": "2.629"
+    },
+    "LEX_QWEN_CORRECT": {
+      "provider": "lexical",
+      "uses": 1,
+      "value": "348"
+    },
+    "LEX_QWEN_EVAL": {
+      "provider": "lexical",
+      "uses": 1,
+      "value": "384"
+    },
+    "LEX_QWEN_FLIPS": {
+      "provider": "lexical",
+      "uses": 2,
+      "value": "8"
+    },
+    "LEX_QWEN_ORDER_N": {
+      "provider": "lexical",
+      "uses": 2,
+      "value": "192"
+    },
+    "LEX_QWEN_PAIRS": {
+      "provider": "lexical",
+      "uses": 1,
+      "value": "96"
+    },
+    "LEX_ROBUST": {
+      "provider": "lexical",
+      "uses": 2,
+      "value": "5"
+    },
+    "LEX_SMOL_ABSHIFT": {
+      "provider": "lexical",
+      "uses": 1,
+      "value": "1.265"
+    },
+    "LEX_SMOL_ALIGNED": {
+      "provider": "lexical",
+      "uses": 1,
+      "value": "96"
+    },
+    "LEX_SMOL_CENTER": {
+      "provider": "lexical",
+      "uses": 1,
+      "value": "1.240"
+    },
+    "LEX_SMOL_CORRECT": {
+      "provider": "lexical",
+      "uses": 1,
+      "value": "290"
+    },
+    "LEX_SMOL_EVAL": {
+      "provider": "lexical",
+      "uses": 1,
+      "value": "384"
+    },
+    "LEX_SMOL_FLIPS": {
+      "provider": "lexical",
+      "uses": 2,
+      "value": "62"
+    },
+    "LEX_SMOL_ORDER_N": {
+      "provider": "lexical",
+      "uses": 2,
+      "value": "192"
+    },
+    "LEX_SMOL_PAIRS": {
+      "provider": "lexical",
+      "uses": 1,
+      "value": "96"
+    },
+    "LEX_TABLE": {
+      "provider": "lexical",
+      "uses": 1,
+      "value": "| Fitted / fitted | 6/6 | 6/6 | 11/192 | 75/192 |\n| New / fitted | 6/6 | 6/6 | 5/192 | 50/192 |\n| Fitted / new | 6/6 | 6/6 | 12/192 | 78/192 |\n| New / new | 5/6 | 6/6 | 8/192 | 62/192 |"
+    },
+    "LEX_TRAIN_CLUES": {
+      "provider": "lexical",
+      "uses": 1,
+      "value": "4"
+    },
+    "LEX_WIDTH": {
+      "provider": "lexical",
+      "uses": 2,
+      "value": "0.35"
+    },
+    "LEX_WORDS": {
+      "provider": "lexical",
+      "uses": 5,
+      "value": "6"
+    },
+    "MATCH_QWEN_EQUAL": {
+      "provider": "matched",
+      "uses": 1,
+      "value": "-1.062"
+    },
+    "MATCH_QWEN_NEG": {
+      "provider": "matched",
+      "uses": 1,
+      "value": "6"
+    },
+    "MATCH_SMOL_EQUAL": {
+      "provider": "matched",
+      "uses": 1,
+      "value": "-0.066"
+    },
+    "MATCH_SMOL_FAM_HI": {
+      "provider": "matched",
+      "uses": 1,
+      "value": "+0.056"
+    },
+    "MATCH_SMOL_FAM_LO": {
+      "provider": "matched",
+      "uses": 1,
+      "value": "-0.156"
+    },
+    "MATCH_SMOL_NEG": {
+      "provider": "matched",
+      "uses": 1,
+      "value": "2"
+    },
+    "MATCH_TABLE": {
+      "provider": "matched",
+      "uses": 1,
+      "value": "| Bank | 2 / 2 | -1.12 / +0.08 | -0.98 / +0.07 |\n| Bat | 1 / 2 | -0.67 / +0.01 | -0.62 / +0.03 |\n| Crane | 2 / 2 | -0.93 / +0.06 | -0.78 / +0.05 |\n| Pitch | 2 / 2 | -1.39 / -0.68 | -1.20 / -0.54 |\n| Bass | 2 / 2 | -1.26 / +0.04 | -1.12 / +0.06 |\n| Mouse | 2 / 2 | -1.98 / -0.09 | -1.68 / -0.07 |"
+    },
+    "NEW_ALIGNED": {
+      "provider": "fresh_targets",
+      "uses": 1,
+      "value": "16"
+    },
+    "NEW_CELL_N": {
+      "provider": "fresh_targets",
+      "uses": 1,
+      "value": "1,920"
+    },
+    "NEW_CLAUSES": {
+      "provider": "fresh_targets",
+      "uses": 1,
+      "value": "32"
+    },
+    "NEW_FORMATS": {
+      "provider": "fresh_targets",
+      "uses": 1,
+      "value": "8"
+    },
+    "NEW_OPTIONS": {
+      "provider": "fresh_targets",
+      "uses": 1,
+      "value": "*seal* (wildlife / document) and *spring* (season / hardware)"
+    },
+    "NEW_ORDER_N": {
+      "provider": "fresh_targets",
+      "uses": 2,
+      "value": "64"
+    },
+    "NEW_PROMPTS": {
+      "provider": "fresh_targets",
+      "uses": 2,
+      "value": "512"
+    },
+    "NEW_QFLIPS": {
+      "provider": "fresh_targets",
+      "uses": 1,
+      "value": "9"
+    },
+    "NEW_ROBUST": {
+      "provider": "fresh_targets",
+      "uses": 1,
+      "value": "2"
+    },
+    "NEW_SEAL_CORRECT": {
+      "provider": "fresh_targets",
+      "uses": 1,
+      "value": "32"
+    },
+    "NEW_SEAL_N": {
+      "provider": "fresh_targets",
+      "uses": 3,
+      "value": "64"
+    },
+    "NEW_SEAL_WILDLIFE": {
+      "provider": "fresh_targets",
+      "uses": 2,
+      "value": "64"
+    },
+    "NEW_SENSE_N": {
+      "provider": "fresh_targets",
+      "uses": 1,
+      "value": "16"
+    },
+    "NEW_SFLIPS": {
+      "provider": "fresh_targets",
+      "uses": 1,
+      "value": "16"
+    },
+    "NEW_TABLE": {
+      "provider": "fresh_targets",
+      "uses": 1,
+      "value": "| Qwen | *seal* | 2.08 [1.76, 2.34] | 4–28 | 5/32 | 37/64 |\n| Qwen | *spring* | 1.81 [1.69, 1.91] | 1–28 | 4/32 | 56/64 |\n| SmolLM2 | *seal* | 1.83 [1.58, 2.09] | 5–30 | 0/32 | 32/64 |\n| SmolLM2 | *spring* | 1.91 [1.76, 2.05] | 5–30 | 16/32 | 46/64 |"
+    },
+    "NEW_WIDTH": {
+      "provider": "fresh_targets",
+      "uses": 1,
+      "value": "0.35"
+    },
+    "NEW_WORDS": {
+      "provider": "fresh_targets",
+      "uses": 1,
+      "value": "2"
     },
     "Q_ABS": {
       "provider": "historical",
@@ -1857,6 +2434,106 @@
       "provider": "replication",
       "uses": 1,
       "value": "96"
+    },
+    "SER_CKPT": {
+      "provider": "series",
+      "uses": 1,
+      "value": "200"
+    },
+    "SER_EVAL": {
+      "provider": "series",
+      "uses": 1,
+      "value": "400"
+    },
+    "SER_FITS": {
+      "provider": "series",
+      "uses": 1,
+      "value": "40"
+    },
+    "SER_FRESH": {
+      "provider": "series",
+      "uses": 2,
+      "value": "10"
+    },
+    "SER_N": {
+      "provider": "series",
+      "uses": 1,
+      "value": "30"
+    },
+    "SER_ORD_FRESH": {
+      "provider": "series",
+      "uses": 2,
+      "value": "+24.53"
+    },
+    "SER_ORD_GEO": {
+      "provider": "series",
+      "uses": 1,
+      "value": "10"
+    },
+    "SER_ORD_HI": {
+      "provider": "series",
+      "uses": 1,
+      "value": "+22.83"
+    },
+    "SER_ORD_HOLM": {
+      "provider": "series",
+      "uses": 1,
+      "value": "0.0039"
+    },
+    "SER_ORD_LO": {
+      "provider": "series",
+      "uses": 1,
+      "value": "+15.70"
+    },
+    "SER_ORD_POOL": {
+      "provider": "series",
+      "uses": 1,
+      "value": "+18.65"
+    },
+    "SER_SHUF_FRESH": {
+      "provider": "series",
+      "uses": 2,
+      "value": "+13.28"
+    },
+    "SER_SHUF_GEO": {
+      "provider": "series",
+      "uses": 1,
+      "value": "10"
+    },
+    "SER_SHUF_HI": {
+      "provider": "series",
+      "uses": 1,
+      "value": "+8.29"
+    },
+    "SER_SHUF_HOLM": {
+      "provider": "series",
+      "uses": 1,
+      "value": "0.0391"
+    },
+    "SER_SHUF_LO": {
+      "provider": "series",
+      "uses": 1,
+      "value": "+4.06"
+    },
+    "SER_SHUF_POOL": {
+      "provider": "series",
+      "uses": 1,
+      "value": "+7.14"
+    },
+    "SER_SIGNS": {
+      "provider": "series",
+      "uses": 1,
+      "value": "1,073,741,824"
+    },
+    "SER_TABLE": {
+      "provider": "series",
+      "uses": 1,
+      "value": "| Original | 5 | +16.25 [+3.75, +24.69] | +2.50 [-11.88, +12.19] |\n| Replication | 7 | +4.91 [-10.94, +18.75] | +3.35 [-7.14, +12.28] |\n| Interchange | 8 | +24.80 [+11.72, +37.30] | +5.66 [-4.10, +17.97] |\n| Generalization | 10 | +24.53 [+15.31, +34.38] | +13.28 [+2.81, +23.12] |"
+    },
+    "SER_TEST": {
+      "provider": "series",
+      "uses": 1,
+      "value": "64"
     },
     "SYN_DIM": {
       "provider": "historical",
@@ -2390,7 +3067,7 @@
     },
     "X_FAMILIES": {
       "provider": "transfer",
-      "uses": 2,
+      "uses": 1,
       "value": "12"
     },
     "X_HOOKS": {
@@ -2415,7 +3092,7 @@
     },
     "X_PAIRS": {
       "provider": "transfer",
-      "uses": 2,
+      "uses": 1,
       "value": "6"
     },
     "X_PATHS": {
@@ -2430,7 +3107,7 @@
     },
     "X_PRIMARY": {
       "provider": "transfer",
-      "uses": 3,
+      "uses": 2,
       "value": "0.35"
     },
     "X_PRIMARY_DELETIONS": {
@@ -2445,7 +3122,7 @@
     },
     "X_PROMPTS": {
       "provider": "transfer",
-      "uses": 2,
+      "uses": 1,
       "value": "288"
     },
     "X_QWEN_BASE": {
@@ -2480,17 +3157,17 @@
     },
     "X_QWEN_TERMFLIP": {
       "provider": "transfer",
-      "uses": 2,
+      "uses": 1,
       "value": "23"
     },
     "X_QWEN_TERMMAG": {
       "provider": "transfer",
-      "uses": 2,
+      "uses": 1,
       "value": "1.158"
     },
     "X_RELABEL_LO": {
       "provider": "transfer",
-      "uses": 2,
+      "uses": 1,
       "value": "44"
     },
     "X_REPEAT": {
@@ -2555,22 +3232,22 @@
     },
     "X_SMOL_TERMFLIP": {
       "provider": "transfer",
-      "uses": 2,
+      "uses": 1,
       "value": "24"
     },
     "X_SMOL_TERMMAG": {
       "provider": "transfer",
-      "uses": 2,
+      "uses": 1,
       "value": "0.796"
     },
     "X_SWAPS": {
       "provider": "transfer",
-      "uses": 3,
+      "uses": 2,
       "value": "64"
     },
     "X_TEST": {
       "provider": "transfer",
-      "uses": 3,
+      "uses": 2,
       "value": "144"
     },
     "X_VARIANTS": {
@@ -2580,12 +3257,12 @@
     },
     "X_WIDE": {
       "provider": "transfer",
-      "uses": 2,
+      "uses": 1,
       "value": "1.10"
     },
     "X_WIDE_ONE": {
       "provider": "transfer",
-      "uses": 2,
+      "uses": 1,
       "value": "12"
     },
     "X_WORD_PASSES": {

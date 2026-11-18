@@ -219,5 +219,63 @@
       },
       "figure_sha256": "8c3ac179d0a7a4a972a32f6f3e1db9d762dcb00696765e0a5ff71bac07259ef1"
     }
+  },
+  "fig:lexical-generalization": {
+    "figure_id": "figure_014",
+    "label": "fig:lexical-generalization",
+    "filename": "lexical_generalization.png",
+    "caption": "Panels A and B give terminal sense gaps in training standard deviations. The axis orientation is fixed from calibration data. Color spans the observed terminal gaps across both models. An asterisk marks failure of the primary peak and deletion criterion. Fit, Format, Clue and Both denote the calibration cell, new format, new clue pair, and double holdout. In panel C lines give the median across identifiable anchor words, and shading spans their range at each model\u2019s native depth. Panel D counts pair-preference reversals on swapping the order of the answer options for the same semantic input.",
+    "generated_by": "semweft.generalization_plates.lexical_generalization",
+    "metadata": {
+      "alt_text": "Two annotated transfer matrices compare terminal sense gaps. Lower panels show double-holdout gap trajectories and option-order reversal frequencies.",
+      "inputs": {
+        "lexical_results.json": "31c69d94da8244dc79dbc1a703a3f4767321c90fb012d334f424c2f4f8ef6dfe"
+      },
+      "figure_sha256": "29e898d0bc9b29bb49d302fa27132b07f0bc98d65d85c27b36759454fb55fb9a"
+    }
+  },
+  "fig:donor-specificity": {
+    "figure_id": "figure_015",
+    "label": "fig:donor-specificity",
+    "filename": "donor_specificity.png",
+    "caption": "Every cell compares the final intended-minus-foil logit margin after an opposite-sense donor swap with that after a same-sense donor swap. Panels A and B show word-specific fiber effects in nats on a common color scale. Panels C and D pool recipients and compare fiber, equal-norm fiber, chart and whole-state effects. The shaded band spans single-format deletion estimates for the fiber, and dotted curves span single-clue deletion estimates. Each intervention edits one cue at one cut and propagates to the final vocabulary head.",
+    "generated_by": "semweft.generalization_plates.donor_specificity",
+    "metadata": {
+      "alt_text": "Word-by-cut heatmaps and pooled curves show the final-logit consequences of matching and changing donor sense under each edit.",
+      "inputs": {
+        "pretrained_donor_results.json": "6f3369a575051f98b4d096c0328cc19e894bccfabd608ce5d1de97127e360021"
+      },
+      "figure_sha256": "5f11f997051aa84f694251e2417befbbc35b377cae1a7ac08d886effd2ce38fb"
+    }
+  },
+  "fig:seed-series": {
+    "figure_id": "figure_016",
+    "label": "fig:seed-series",
+    "filename": "seed_series.png",
+    "caption": "Dots in the top panels are paired seeds, diamonds are cohort means, and black segments are whole-seed percentile intervals. Panel C omits one entire cohort at a time; vertical lines give the pooled estimates. Panel D holds the new cohort fixed and changes the evaluation format.",
+    "generated_by": "semweft.series_plate.seed_series",
+    "metadata": {
+      "alt_text": "Seed-level accuracy changes and cohort estimates are shown against ordinary and shuffled training, alongside cohort deletion and evaluation-format sensitivity.",
+      "inputs": {
+        "seed_series_results.json": "3b304f01f494a518ebfa1fdf5853f29c0d10cebb960be11fb18e8f4f5ec9600f"
+      },
+      "figure_sha256": "d5e11b2614c59c82e420f5c87f793d20f27e277102fa258c9ca5b814e2f8fee5"
+    }
+  },
+  "fig:fresh-targets": {
+    "figure_id": "figure_017",
+    "label": "fig:fresh-targets",
+    "filename": "fresh_targets.png",
+    "caption": "Each row follows one new ambiguous anchor in unseen formats with unseen clues. Colored curves give the two sense contributions to the terminal anchor density in a chart oriented only by calibration data. Baseline ticks give individual observations. The dark curve is the pooled density and dots mark prominent maxima at the registered bandwidth. Right panels show the training-oriented mean paired sense gap at every identifiable native cut. Filled points mark cuts with exactly two prominent maxima matched to the two sense medians. The horizontal scale is fractional model depth.",
+    "generated_by": "semweft.fresh_targets_plate.fresh_targets",
+    "metadata": {
+      "alt_text": "For each word, terminal sense densities and their pooled modes are shown beside the evolution of the paired standardized gap in both pretrained models.",
+      "inputs": {
+        "fresh_targets_results.json": "f43222f0327ec9520af4cce6bf2c7d8fd207080ae43a9f7fd256c05b2a2dbb31",
+        "fresh_targets_observations.npz": "dc6f3f32521fff4693cad052e1ed5356f22e528f7cef9b510eea3f482b634b74",
+        "fresh_targets_manifest.json": "88aff7c4d26f82d4ccebe34ebe41e60c6460e1854df970c5bd4e51cc2dcaea74"
+      },
+      "figure_sha256": "b4995f67601e50f2f2d078acb4a4fa4322ee814056a4d85a9c8069aedb8557b0"
+    }
   }
 }

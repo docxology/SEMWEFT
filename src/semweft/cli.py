@@ -139,6 +139,25 @@ def _transport_command(args):
     print(f"{len(report['model_summaries'])} model profiles written to {args.output}")
 
 
+def _cohorts_command(args):
+    from .cohorts import compare_cohorts
+
+    if args.input.resolve() == args.output.resolve():
+        raise ValueError("Choose an output distinct from the observations")
+    raw = args.input.read_bytes()
+    study = json.loads(raw, object_pairs_hook=_unique_object)
+    if not isinstance(study, dict) or study.get("schema") != 1 or not isinstance(study.get("rows"), list):
+        raise ValueError("Expected a version-1 table of paired correct-answer counts")
+    try:
+        result = compare_cohorts(study["rows"],args.candidate,args.reference,draws=args.draws,seed=args.seed)
+    except KeyError as exc:
+        raise ValueError(f"Missing paired-cohort field or arm {exc}") from exc
+    result.update(input_sha256=_sha(raw),candidate=args.candidate,reference=args.reference,
+                  bootstrap_draws=args.draws,bootstrap_seed=args.seed)
+    _write_report(args.output,result)
+    print(f"{result['pooled']['n']} paired seeds across {len(result['cohorts'])} cohorts")
+
+
 def _example_command(args):
     dest = args.directory
     if dest.exists() or dest.is_symlink():
@@ -216,6 +235,14 @@ def main(argv=None):
         help="Destination fields JSON; reruns atomically replace this file.",
     )
     analysis.set_defaults(run=_analyze_command)
+    cohorts = commands.add_parser("cohorts", help="Compare paired accuracy counts across independent seed cohorts.")
+    cohorts.add_argument("input", type=Path)
+    cohorts.add_argument("--output", type=Path, required=True)
+    cohorts.add_argument("--candidate", default="field")
+    cohorts.add_argument("--reference", default="ordinary")
+    cohorts.add_argument("--draws", default=20000, type=int)
+    cohorts.add_argument("--seed", default=181805, type=int)
+    cohorts.set_defaults(run=_cohorts_command)
     transport = commands.add_parser(
         "transport", help="Integrate measured final-logit effects across native depth, paired by family."
     )

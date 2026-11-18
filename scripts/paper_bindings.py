@@ -11,13 +11,21 @@ import shutil
 import sys
 import tempfile
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
 from paper_legacy_values import values as historical_values
 from paper_depth_values import values as depth_values
 from paper_seed_values import values as seed_values
 from paper_causal_seed_values import values as swap_values, INPUTS as SWAP_INPUTS
 from paper_transfer_values import values as transfer_values, INPUTS as TRANSFER_INPUTS
 
-ROOT = Path(__file__).resolve().parents[1]
+from paper_lexical_values import values as lexical_values, INPUTS as LEXICAL_INPUTS
+from paper_donor_values import values as donor_values, INPUTS as DONOR_INPUTS
+from paper_series_values import values as series_values, INPUTS as SERIES_INPUTS
+from paper_generalization_values import values as matched_values
+from paper_fresh_targets_values import values as fresh_target_values, INPUTS as FRESH_TARGET_INPUTS
+
 TOKEN = re.compile(r"\{\{([A-Z][A-Z0-9_]*)\}\}")
 BINDINGS = Path("evidence/manuscript_bindings.json")
 
@@ -36,14 +44,45 @@ def joint_values(root):
     return {k:str(v) for k,v in result.items()}
 
 
+# Each provider declares its own evidence. Joining providers may reuse a source.
+PROVIDERS = (
+    ("historical", historical_values, (
+        "data/notation.json", "data/history.json", "data/uncertainty.toml",
+        "evidence/process_checks.json", "evidence/synthetic_summary.json", "evidence/qwen_fields.json",
+        "evidence/niche_pairs.json", "evidence/niche_files.json", "evidence/history_trajectory.json",
+        "evidence/training/summary.json", "evidence/uncertainty.json", "evidence/readout_audit.json",
+        "evidence/prefix_profile.json",
+    )),
+    ("depth", depth_values, (
+        "data/depth_design.json", "evidence/depth_capture.json", "evidence/depth_results.json",
+        "evidence/depth_observations.npz",
+    )),
+    ("replication", seed_values, (
+        "data/seed_replication.toml", "data/seed_trace.toml", "evidence/training/ordinary-11.json",
+        "evidence/seed_replication.json", "evidence/seed_depth.json",
+    )),
+    ("joint", joint_values, ("evidence/field_decisions.json", "data/depth_design.json")),
+    ("transfer", transfer_values, TRANSFER_INPUTS),
+    ("interchange", swap_values, SWAP_INPUTS),
+    ("lexical", lexical_values, LEXICAL_INPUTS),
+    ("fresh_targets", fresh_target_values, FRESH_TARGET_INPUTS),
+    ("donor", donor_values, DONOR_INPUTS),
+    ("series", series_values, SERIES_INPUTS),
+    ("matched", matched_values, (
+        "evidence/lexical_results.json", "evidence/pretrained_donor_results.json",
+        "evidence/lexical_manifest.json", "evidence/pretrained_donor_manifest.json",
+    )),
+)
+
+
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def build_catalog(root=ROOT):
-    providers = {"historical": historical_values, "depth": depth_values, "replication": seed_values, "joint":joint_values, "transfer":transfer_values, "interchange":swap_values}
-    values, owners = {}, {}
-    for owner, function in providers.items():
+    values, owners, inputs = {}, {}, set()
+    for owner, function, evidence_paths in PROVIDERS:
+        inputs.update(evidence_paths)
         for key, value in function(root).items():
             if key in owners or not TOKEN.fullmatch("{{"+key+"}}") or not isinstance(value,str) or not value.strip() or "{{" in value:
                 raise ValueError(f"Invalid or duplicate {owner} binding {key}")
@@ -59,14 +98,7 @@ def build_catalog(root=ROOT):
             raise ValueError(f"{path.name} has unresolved keys: {sorted(missing)}")
         pages[path.name] = {"source_sha256":sha(path),"uses":dict(sorted(tokens.items()))}
         counts.update(tokens)
-    inputs = ["data/notation.json","data/seed_replication.toml","data/history.json","evidence/training/ordinary-11.json","data/depth_design.json","data/seed_trace.toml","data/uncertainty.toml",
-              "evidence/process_checks.json","evidence/synthetic_summary.json","evidence/qwen_fields.json",
-              "evidence/niche_pairs.json","evidence/niche_files.json","evidence/history_trajectory.json",
-              "evidence/training/summary.json","evidence/uncertainty.json","evidence/readout_audit.json","evidence/prefix_profile.json",
-              "evidence/depth_capture.json","evidence/depth_results.json","evidence/depth_observations.npz",
-              "evidence/seed_replication.json","evidence/seed_depth.json","evidence/field_decisions.json"]
-    inputs.extend(TRANSFER_INPUTS + SWAP_INPUTS)
-    return {"schema":1,"inputs":{k:sha(root/k) for k in inputs}, "sources":pages,
+    return {"schema":1,"inputs":{k:sha(root/k) for k in sorted(inputs)}, "sources":pages,
             "values":{key:{"value":values[key], "provider":owners[key], "uses":counts[key]} for key in sorted(counts)}}
 
 

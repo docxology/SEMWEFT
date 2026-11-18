@@ -10,7 +10,9 @@ sys.path.insert(0, str(ROOT / "src"))
 import matplotlib.pyplot as plt
 import numpy as np
 
-from semweft import atlas, depth_plates, transfer_plates
+from semweft import atlas, depth_plates, generalization_plates, transfer_plates
+from semweft.fresh_targets_plate import fresh_targets
+from semweft.series_plate import seed_series
 from semweft.readout_figure import plot_readout
 from semweft.uncertainty_plot import uncertainty
 
@@ -116,6 +118,23 @@ PLATES = [
      ["causal_seed_results.json"],
      "Field-trained decoders receive donor states from the same or the opposite sense. The top panels compare four edits at the endpoint. The lower left follows the effect of opposite-sense fiber transfer across saved updates. The lower right gives the mean paired donor contrast and whole-seed percentile interval.",
      "Layerwise final logit changes, reversals, checkpoint trajectories and paired intervals describe newly trained models."),
+    ("lexical_generalization", "10z_lexical", "Generalization across formats and lexical clues",
+     ["lexical_results.json"],
+     "Panels A and B give terminal sense gaps in training standard deviations. The axis orientation is fixed from calibration data. Color spans the observed terminal gaps across both models. An asterisk marks failure of the primary peak and deletion criterion. Fit, Format, Clue and Both denote the calibration cell, new format, new clue pair, and double holdout. In panel C lines give the median across identifiable anchor words, and shading spans their range at each model’s native depth. Panel D counts pair-preference reversals on swapping the order of the answer options for the same semantic input.",
+     "Two annotated transfer matrices compare terminal sense gaps. Lower panels show double-holdout gap trajectories and option-order reversal frequencies."),
+    ("donor_specificity", "10zz_donors", "Specificity of a matched donor interchange",
+     ["pretrained_donor_results.json"],
+     "Every cell compares the final intended-minus-foil logit margin after an opposite-sense donor swap with that after a same-sense donor swap. Panels A and B show word-specific fiber effects in nats on a common color scale. Panels C and D pool recipients and compare fiber, equal-norm fiber, chart and whole-state effects. The shaded band spans single-format deletion estimates for the fiber, and dotted curves span single-clue deletion estimates. Each intervention edits one cue at one cut and propagates to the final vocabulary head.",
+     "Word-by-cut heatmaps and pooled curves show the final-logit consequences of matching and changing donor sense under each edit."),
+
+    ("seed_series","10zzz_seed_series","How seed cohorts change the estimated accuracy gain",
+     ["seed_series_results.json"],
+     "Dots in the top panels are paired seeds, diamonds are cohort means, and black segments are whole-seed percentile intervals. Panel C omits one entire cohort at a time; vertical lines give the pooled estimates. Panel D holds the new cohort fixed and changes the evaluation format.",
+     "Seed-level accuracy changes and cohort estimates are shown against ordinary and shuffled training, alongside cohort deletion and evaluation-format sensitivity."),
+    ("fresh_targets", "10zzzz_fresh_targets", "Where peaks emerge for new target tokens",
+     ["fresh_targets_results.json", "fresh_targets_observations.npz", "fresh_targets_manifest.json"],
+     "Each row follows one new ambiguous anchor in unseen formats with unseen clues. Colored curves give the two sense contributions to the terminal anchor density in a chart oriented only by calibration data. Baseline ticks give individual observations. The dark curve is the pooled density and dots mark prominent maxima at the registered bandwidth. Right panels show the training-oriented mean paired sense gap at every identifiable native cut. Filled points mark cuts with exactly two prominent maxima matched to the two sense medians. The horizontal scale is fractional model depth.",
+     "For each word, terminal sense densities and their pooled modes are shown beside the evolution of the paired standardized gap in both pretrained models."),
 
 ]
 
@@ -179,8 +198,19 @@ def main():
         for i, (name, section, heading, inputs, caption, alt) in enumerate(PLATES):
             caption = caption.format_map(variables)
             alt = alt.format_map(variables)
-            audit_plots = {"uncertainty": uncertainty, "readout_sweep": plot_readout}
-            if name in ("matched_peaks", "suffix_effects", "seed_patches"):
+            audit_plots = {"uncertainty": uncertainty, "readout_sweep": plot_readout, "seed_series": seed_series}
+            if name == "fresh_targets":
+                draw = fresh_targets
+                design = ROOT / "data/fresh_targets.json"
+                manifest = atlas.load(inputs[2])
+                if sha(design) != manifest["design_sha256"] or sha(ROOT / "evidence" / inputs[1]) != manifest["observations_sha256"]:
+                    raise ValueError("Fresh-target figure inputs differ from the capture manifest")
+                with np.load(ROOT / "evidence" / inputs[1], allow_pickle=False) as arrays:
+                    fig = draw(atlas.load(inputs[0]), json.loads(design.read_bytes()), arrays)
+            elif name in ("lexical_generalization", "donor_specificity"):
+                draw = getattr(generalization_plates, name)
+                fig = draw(atlas.load(inputs[0]))
+            elif name in ("matched_peaks", "suffix_effects", "seed_patches"):
                 draw = getattr(transfer_plates, name)
                 fig = draw(atlas.load(inputs[0]))
             elif name == "layer_fibers":

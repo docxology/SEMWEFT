@@ -17,3 +17,5 @@ Reversing a finite path while reversing its segment durations preserves every sm
 :::
 
 The two claims in [@prop:orientation] have different witnesses in [@fig:direction]. Opposite arrows expose reversal. Even those arrows cannot distinguish the two fiber lifts. The constructions and their hypotheses appear in [@eq:occupation], [@eq:current], and [@eq:lift]. The ontology in [@tbl:ontology] fixes the identity of the quantities compared.
+
+The experiments revisit three questions at different scales. Does the same pair of peaks survive when both the clue and the prompt format change? Does transferring an observed fiber from a different sense move the final token odds more than transferring an equally long fiber from the same sense? Does training a small decoder to reproduce a field improve prediction across initializations? The per-word comparison in [@tbl:matched-geometry-donor], the fresh-token trajectories in [@fig:fresh-targets], and the paired training cohorts in [@tbl:four-cohorts] connect these questions to the observations that can answer them.

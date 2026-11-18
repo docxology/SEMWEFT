@@ -620,7 +620,7 @@ mjx-container[display="true"] {
 <script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
 <style id="semweft-edition-layout">body{font-size:15px;max-width:52em;padding:1.4rem 22px;line-height:1.43}nav[data-edition-navigation]{display:flex;align-items:baseline;gap:.75em;flex-wrap:wrap}figure img{max-width:100%;height:auto} table{font-variant-numeric:tabular-nums}@media(max-width:600px){body{padding:1rem .8rem} table{display:block;overflow-x:auto} span.math.display{display:block;overflow-x:auto}}</style></head>
 <body>
-<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__00_abstract.html">Previous section</a>  <a href="manuscript__01z_direction.html">Next section</a>  <a href="atlas/index.html">Explore the measurements</a><a href="atlas/depth.html">Explore layers and training seeds</a><a href="atlas/transfer.html">Compare models and residual edits</a><a href="atlas/prompts.html">Inspect individual token logits</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
+<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__00_abstract.html">Previous section</a>  <a href="manuscript__01z_direction.html">Next section</a>  <a href="atlas/index.html">Explore the prefix fields</a><a href="atlas/depth.html">Explore layers and training seeds</a><a href="atlas/transfer.html">Compare models and residual edits</a><a href="atlas/prompts.html">Inspect individual token logits</a><a href="atlas/generalization.html">Test new clues and fiber donors</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
 <h1 data-number="2" id="sec:intro"><span class="header-section-number">2</span> What a semantic map can
 recover</h1>
@@ -681,6 +681,16 @@ different witnesses in fig. <a href="manuscript__01z_direction.html#fig:directi
 arrows expose reversal. Even those arrows cannot distinguish the two
 fiber lifts. The constructions and their hypotheses appear in eq. <a href="manuscript__02_theory.html#eq:occupation">1</a>, eq. <a href="manuscript__02_theory.html#eq:current">2</a>, and eq. <a href="manuscript__02_theory.html#eq:lift">6</a>. The ontology in tbl. <a href="manuscript__07_ontology.html#tbl:ontology">5</a> fixes the identity of the quantities
 compared.</p>
+<p>The experiments revisit three questions at different scales. Does the
+same pair of peaks survive when both the clue and the prompt format
+change? Does transferring an observed fiber from a different sense move
+the final token odds more than transferring an equally long fiber from
+the same sense? Does training a small decoder to reproduce a field
+improve prediction across initializations? The per-word comparison in
+tbl. <a href="manuscript__10c_geometry_decisions.html#tbl:matched-geometry-donor">14</a>, the fresh-token
+trajectories in fig. <a href="manuscript__10zzzz_fresh_targets.html#fig:fresh-targets">18</a>, and the paired
+training cohorts in tbl. <a href="manuscript__10d_seed_series.html#tbl:four-cohorts">15</a> connect
+these questions to the observations that can answer them.</p>
 </main>
 </body>
 </html>
