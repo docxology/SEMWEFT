@@ -1,0 +1,767 @@
+{
+  "config": {
+    "smoothing": {
+      "bandwidth_scales": [
+        0.14,
+        0.28,
+        0.56
+      ],
+      "dimensions": [
+        1,
+        2
+      ],
+      "domain_padding_sd": 0.28,
+      "grid_sizes": [
+        41,
+        81
+      ],
+      "min_effective_families": 2,
+      "min_effective_prefixes": 5,
+      "min_relative_density": 0.02
+    },
+    "training": {
+      "candidate": "field",
+      "metrics": [
+        "continuation_accuracy",
+        "field_mmd2",
+        "next_token_nll",
+        "mean_continuation_margin"
+      ],
+      "references": [
+        "ordinary",
+        "classifier",
+        "shuffled"
+      ],
+      "split": "test",
+      "step": 1024
+    }
+  },
+  "config_sha256": "f7223d735809ddd66d6416eec1e3fb50d9d1e60657d7799acff2be6a3248f4cb",
+  "families": {
+    "probe_minus_decoder": {
+      "differences": [
+        0.5,
+        0.5,
+        0.25,
+        0.5
+      ],
+      "leave_one_out_range": [
+        0.4166666666666667,
+        0.5
+      ],
+      "mean": 0.4375,
+      "sign_flip": {
+        "assignments": 16,
+        "extreme": 2,
+        "p_two_sided": 0.125
+      },
+      "unit_ids": [
+        "python_comment",
+        "python_doc",
+        "repair",
+        "request"
+      ]
+    },
+    "rows": [
+      {
+        "decoder_accuracy": 0.5,
+        "family": "python_comment",
+        "mean_abs_fiber_1d": 0.6378449073093472,
+        "mean_abs_fiber_2d": 0.5091444037346868,
+        "medium": "code",
+        "n": 4,
+        "probe_accuracy": 1.0
+      },
+      {
+        "decoder_accuracy": 0.5,
+        "family": "python_doc",
+        "mean_abs_fiber_1d": 1.0478458402783797,
+        "mean_abs_fiber_2d": 1.4615901088545333,
+        "medium": "code",
+        "n": 4,
+        "probe_accuracy": 1.0
+      },
+      {
+        "decoder_accuracy": 0.75,
+        "family": "repair",
+        "mean_abs_fiber_1d": 0.8275523777051188,
+        "mean_abs_fiber_2d": 0.6698059708183067,
+        "medium": "prose",
+        "n": 4,
+        "probe_accuracy": 1.0
+      },
+      {
+        "decoder_accuracy": 0.5,
+        "family": "request",
+        "mean_abs_fiber_1d": 0.4487359280736254,
+        "mean_abs_fiber_2d": 0.7072299659914438,
+        "medium": "prose",
+        "n": 4,
+        "probe_accuracy": 1.0
+      }
+    ]
+  },
+  "fixtures": {
+    "logodds_difference": {
+      "differences": [
+        0.23214149475097656,
+        0.07882881164550781,
+        -0.08072566986083984,
+        -0.06555557250976562,
+        -0.06763172149658203,
+        -0.020372390747070312,
+        0.3481788635253906,
+        0.1825389862060547,
+        0.03607177734375,
+        -0.00315093994140625,
+        0.0037250518798828125,
+        -0.11408233642578125
+      ],
+      "leave_one_out_range": [
+        0.01652613553133878,
+        0.05854988098144531
+      ],
+      "mean": 0.04416386286417643,
+      "sign_flip": {
+        "assignments": 4096,
+        "extreme": 1282,
+        "p_two_sided": 0.31298828125
+      },
+      "unit_ids": [
+        "adjust",
+        "convert",
+        "score",
+        "scale",
+        "update",
+        "advance",
+        "shift",
+        "weight",
+        "credit",
+        "forecast",
+        "offset",
+        "measure"
+      ]
+    },
+    "rows": [
+      {
+        "logodds_difference": 0.23214149475097656,
+        "name": "adjust",
+        "success_difference": -1
+      },
+      {
+        "logodds_difference": 0.07882881164550781,
+        "name": "convert",
+        "success_difference": 0
+      },
+      {
+        "logodds_difference": -0.08072566986083984,
+        "name": "score",
+        "success_difference": -1
+      },
+      {
+        "logodds_difference": -0.06555557250976562,
+        "name": "scale",
+        "success_difference": -1
+      },
+      {
+        "logodds_difference": -0.06763172149658203,
+        "name": "update",
+        "success_difference": 0
+      },
+      {
+        "logodds_difference": -0.020372390747070312,
+        "name": "advance",
+        "success_difference": 1
+      },
+      {
+        "logodds_difference": 0.3481788635253906,
+        "name": "shift",
+        "success_difference": 0
+      },
+      {
+        "logodds_difference": 0.1825389862060547,
+        "name": "weight",
+        "success_difference": 0
+      },
+      {
+        "logodds_difference": 0.03607177734375,
+        "name": "credit",
+        "success_difference": 0
+      },
+      {
+        "logodds_difference": -0.00315093994140625,
+        "name": "forecast",
+        "success_difference": 1
+      },
+      {
+        "logodds_difference": 0.0037250518798828125,
+        "name": "offset",
+        "success_difference": 0
+      },
+      {
+        "logodds_difference": -0.11408233642578125,
+        "name": "measure",
+        "success_difference": 0
+      }
+    ],
+    "success_difference": {
+      "differences": [
+        -1.0,
+        0.0,
+        -1.0,
+        -1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "leave_one_out_range": [
+        -0.18181818181818182,
+        0.0
+      ],
+      "mean": -0.08333333333333333,
+      "sign_flip": {
+        "assignments": 4096,
+        "extreme": 4096,
+        "p_two_sided": 1.0
+      },
+      "unit_ids": [
+        "adjust",
+        "convert",
+        "score",
+        "scale",
+        "update",
+        "advance",
+        "shift",
+        "weight",
+        "credit",
+        "forecast",
+        "offset",
+        "measure"
+      ]
+    }
+  },
+  "input_sha256": {
+    "niche_pairs.json": "c94dac0a947aeb1aee4b3d3c1d35cf5d66cbffb5fe32a1f9367c0d2574f142f2",
+    "qwen_fields.json": "dc6ed9a5b1768f404f4cb4154f031644546c7084889435a957e4a1bb1a97d325",
+    "training/classifier-11.json": "221c9b25830b5ed815af068c245bad0016936d8fba20eb81f658556e24a462e1",
+    "training/classifier-23.json": "101bddcb93efec69c1615c6102dc677ccdf9de4009922c668fab9185c0f5a6c6",
+    "training/classifier-37.json": "a8e72dd5eb442263ad31af1db608ce5ab5540c697b2a065436907e3c7748e8af",
+    "training/classifier-53.json": "2b330863484ab397212f97dcdef2db64159ef6265a31fc991b6a308524139899",
+    "training/classifier-71.json": "3c22350af3055d31477544537d619793817509be3bdb5df4efb00f5b6d24005a",
+    "training/field-11.json": "fed975f838bcdf86f704d5c493a879038319591d73b47c7978f841414270a7cd",
+    "training/field-23.json": "acc7d747d2d7f53bf67685316728c946dbff1a724929c6ca83c879175898ad9f",
+    "training/field-37.json": "aa472fe794ef3772f48fac692a4e1d79194b2838029628ccb98c1a9ccab9ff0b",
+    "training/field-53.json": "7fd38fc9a25b53f944fb4e9901a71599ab7156a3b4d5e844c85f19f1cc9aac72",
+    "training/field-71.json": "d1d5483aa574ce84f7c1d112801e1d50f91dbf05560c7db8ed2e5d2a93ba166b",
+    "training/ordinary-11.json": "761c3e2e4ecae8c6e66d47c95e936a20ef585a38aa1372e4e27f3dd499abe48a",
+    "training/ordinary-23.json": "22a6099c1d8db556f04fd1e4c2400fdc76beacb4f9df7ae0b115f0bf9b4bfe7e",
+    "training/ordinary-37.json": "76fd4d999070349964bec50496830bc99f8647bba9fb86ed885ec2b7630aa671",
+    "training/ordinary-53.json": "056d419f54f9ca51c1d00e88995fa47e9d69f2716084b5e63790da9f43c31b86",
+    "training/ordinary-71.json": "c3056cf6f2e7c02971483772adb428504da660874a5847ec43d7757bc40d3f2c",
+    "training/shuffled-11.json": "e33a94cbbfd3f43408de03d15c4df6ca63e32e4b192f5e505cffb821ca265493",
+    "training/shuffled-23.json": "323fe2e5eeb1699d5248943b676d0b2219a8ebe76c78cb96e51ae9092cb48dd3",
+    "training/shuffled-37.json": "1dc1710f210814a20f081fd7e5010652269f6ecfe2abac650d140f34720beec7",
+    "training/shuffled-53.json": "3461cd570139cca808d0349b44cf9ed6a2538ca5ad67b38c417fed8fc8ecbd4f",
+    "training/shuffled-71.json": "9e1bdfbb988b731ff375dbaaf3eaefa1aa2d79c47dedc2f020c3d9b44a38063d",
+    "training/summary.json": "fa764d38e1d38fc4f75b3f8604e65a5207575e819cbdbb90af49a909a7bf8cae"
+  },
+  "schema": 1,
+  "smoothing": {
+    "axis_bounds": [
+      [
+        -48.667370037844535,
+        48.71321862767576
+      ],
+      [
+        -29.646306608375923,
+        53.5350531044468
+      ]
+    ],
+    "heldout_prefixes": 428,
+    "rows": [
+      {
+        "bandwidth_scale": 0.14,
+        "dimension": 1,
+        "domain_mass": 1.0000244801471838,
+        "family_deletion_rms": 0.3201367856841715,
+        "grid_size": 41,
+        "mean_effective_families": 3.8058597871703865,
+        "supported_cell_fraction": 0.5365853658536586,
+        "supported_mass_fraction": 0.9673339701334638
+      },
+      {
+        "bandwidth_scale": 0.14,
+        "dimension": 1,
+        "domain_mass": 0.9999959519640481,
+        "family_deletion_rms": 0.32703457933987234,
+        "grid_size": 81,
+        "mean_effective_families": 3.806882936114464,
+        "supported_cell_fraction": 0.5308641975308642,
+        "supported_mass_fraction": 0.966875978629605
+      },
+      {
+        "bandwidth_scale": 0.28,
+        "dimension": 1,
+        "domain_mass": 0.9997656297327869,
+        "family_deletion_rms": 0.29138769347114835,
+        "grid_size": 41,
+        "mean_effective_families": 3.8668337865147095,
+        "supported_cell_fraction": 0.6829268292682927,
+        "supported_mass_fraction": 0.9891652124792197
+      },
+      {
+        "bandwidth_scale": 0.28,
+        "dimension": 1,
+        "domain_mass": 0.9997498182285449,
+        "family_deletion_rms": 0.2914485859900091,
+        "grid_size": 81,
+        "mean_effective_families": 3.8675797133818257,
+        "supported_cell_fraction": 0.6790123456790124,
+        "supported_mass_fraction": 0.9887281271264314
+      },
+      {
+        "bandwidth_scale": 0.56,
+        "dimension": 1,
+        "domain_mass": 0.9987320015550204,
+        "family_deletion_rms": 0.2660884578823772,
+        "grid_size": 41,
+        "mean_effective_families": 3.921303805901873,
+        "supported_cell_fraction": 0.7560975609756098,
+        "supported_mass_fraction": 0.993636778835102
+      },
+      {
+        "bandwidth_scale": 0.56,
+        "dimension": 1,
+        "domain_mass": 0.9987199826480133,
+        "family_deletion_rms": 0.2660102678724691,
+        "grid_size": 81,
+        "mean_effective_families": 3.920273636366444,
+        "supported_cell_fraction": 0.7654320987654321,
+        "supported_mass_fraction": 0.9942919456414175
+      },
+      {
+        "bandwidth_scale": 0.14,
+        "dimension": 2,
+        "domain_mass": 1.0000615569414273,
+        "family_deletion_rms": 0.46997805919987035,
+        "grid_size": 41,
+        "mean_effective_families": 3.1064351567302055,
+        "supported_cell_fraction": 0.06067816775728733,
+        "supported_mass_fraction": 0.7529610218451008
+      },
+      {
+        "bandwidth_scale": 0.14,
+        "dimension": 2,
+        "domain_mass": 0.9999914720114598,
+        "family_deletion_rms": 0.46826793561916324,
+        "grid_size": 81,
+        "mean_effective_families": 3.112033685522053,
+        "supported_cell_fraction": 0.06127114769090078,
+        "supported_mass_fraction": 0.7528504586725587
+      },
+      {
+        "bandwidth_scale": 0.28,
+        "dimension": 2,
+        "domain_mass": 0.9995920660077672,
+        "family_deletion_rms": 0.3983181753680671,
+        "grid_size": 41,
+        "mean_effective_families": 3.295241723169523,
+        "supported_cell_fraction": 0.1273051754907793,
+        "supported_mass_fraction": 0.8932040808673458
+      },
+      {
+        "bandwidth_scale": 0.28,
+        "dimension": 2,
+        "domain_mass": 0.9995645676860289,
+        "family_deletion_rms": 0.4012451036319965,
+        "grid_size": 81,
+        "mean_effective_families": 3.29298727831983,
+        "supported_cell_fraction": 0.1300106691053193,
+        "supported_mass_fraction": 0.895261835447524
+      },
+      {
+        "bandwidth_scale": 0.56,
+        "dimension": 2,
+        "domain_mass": 0.9976364262804284,
+        "family_deletion_rms": 0.32312025781665504,
+        "grid_size": 41,
+        "mean_effective_families": 3.5188454991060616,
+        "supported_cell_fraction": 0.24568709101725164,
+        "supported_mass_fraction": 0.9538661619838523
+      },
+      {
+        "bandwidth_scale": 0.56,
+        "dimension": 2,
+        "domain_mass": 0.9976021101081363,
+        "family_deletion_rms": 0.3233146627685368,
+        "grid_size": 81,
+        "mean_effective_families": 3.5186910487328977,
+        "supported_cell_fraction": 0.24508459076360312,
+        "supported_mass_fraction": 0.9536806701936967
+      }
+    ],
+    "train_axis_sd": [
+      10.767434298751413,
+      8.454044966658465
+    ]
+  },
+  "training": {
+    "rows": [
+      {
+        "candidate": "field",
+        "differences": [
+          0.203125,
+          0.25,
+          -0.078125,
+          0.265625,
+          0.171875
+        ],
+        "leave_one_out_range": [
+          0.13671875,
+          0.22265625
+        ],
+        "mean": 0.1625,
+        "metric": "continuation_accuracy",
+        "reference": "ordinary",
+        "sign_flip": {
+          "assignments": 32,
+          "extreme": 4,
+          "p_two_sided": 0.125
+        },
+        "unit_ids": [
+          11,
+          23,
+          37,
+          53,
+          71
+        ]
+      },
+      {
+        "candidate": "field",
+        "differences": [
+          -0.7562319338321686,
+          -0.4172528386116028,
+          -0.4421563148498535,
+          -0.7359795570373535,
+          -0.9514200985431671
+        ],
+        "leave_one_out_range": [
+          -0.7214469760656357,
+          -0.5879051610827446
+        ],
+        "mean": -0.6606081485748291,
+        "metric": "field_mmd2",
+        "reference": "ordinary",
+        "sign_flip": {
+          "assignments": 32,
+          "extreme": 2,
+          "p_two_sided": 0.0625
+        },
+        "unit_ids": [
+          11,
+          23,
+          37,
+          53,
+          71
+        ]
+      },
+      {
+        "candidate": "field",
+        "differences": [
+          0.12357139587402344,
+          0.007813692092895508,
+          0.09665989875793457,
+          -0.0008530616760253906,
+          -0.14262676239013672
+        ],
+        "leave_one_out_range": [
+          -0.009751558303833008,
+          0.05679798126220703
+        ],
+        "mean": 0.01691303253173828,
+        "metric": "next_token_nll",
+        "reference": "ordinary",
+        "sign_flip": {
+          "assignments": 32,
+          "extreme": 28,
+          "p_two_sided": 0.875
+        },
+        "unit_ids": [
+          11,
+          23,
+          37,
+          53,
+          71
+        ]
+      },
+      {
+        "candidate": "field",
+        "differences": [
+          3.64810848236084,
+          0.7272646427154541,
+          -0.6711510419845581,
+          1.2981517314910889,
+          3.8722169399261475
+        ],
+        "leave_one_out_range": [
+          1.2505934536457062,
+          2.3864354491233826
+        ],
+        "mean": 1.7749181509017944,
+        "metric": "mean_continuation_margin",
+        "reference": "ordinary",
+        "sign_flip": {
+          "assignments": 32,
+          "extreme": 4,
+          "p_two_sided": 0.125
+        },
+        "unit_ids": [
+          11,
+          23,
+          37,
+          53,
+          71
+        ]
+      },
+      {
+        "candidate": "field",
+        "differences": [
+          0.40625,
+          -0.078125,
+          -0.140625,
+          0.1875,
+          0.046875
+        ],
+        "leave_one_out_range": [
+          0.00390625,
+          0.140625
+        ],
+        "mean": 0.084375,
+        "metric": "continuation_accuracy",
+        "reference": "classifier",
+        "sign_flip": {
+          "assignments": 32,
+          "extreme": 16,
+          "p_two_sided": 0.5
+        },
+        "unit_ids": [
+          11,
+          23,
+          37,
+          53,
+          71
+        ]
+      },
+      {
+        "candidate": "field",
+        "differences": [
+          -0.9929973185062408,
+          -0.49048924446105957,
+          -0.12328588962554932,
+          -0.5087637901306152,
+          -1.1192852556705475
+        ],
+        "leave_one_out_range": [
+          -0.7778839021921158,
+          -0.5288840606808662
+        ],
+        "mean": -0.6469642996788025,
+        "metric": "field_mmd2",
+        "reference": "classifier",
+        "sign_flip": {
+          "assignments": 32,
+          "extreme": 2,
+          "p_two_sided": 0.0625
+        },
+        "unit_ids": [
+          11,
+          23,
+          37,
+          53,
+          71
+        ]
+      },
+      {
+        "candidate": "field",
+        "differences": [
+          0.03354048728942871,
+          -0.004558563232421875,
+          0.17311477661132812,
+          0.11704325675964355,
+          -0.012585878372192383
+        ],
+        "leave_one_out_range": [
+          0.0333598256111145,
+          0.07978498935699463
+        ],
+        "mean": 0.06131081581115723,
+        "metric": "next_token_nll",
+        "reference": "classifier",
+        "sign_flip": {
+          "assignments": 32,
+          "extreme": 8,
+          "p_two_sided": 0.25
+        },
+        "unit_ids": [
+          11,
+          23,
+          37,
+          53,
+          71
+        ]
+      },
+      {
+        "candidate": "field",
+        "differences": [
+          3.8546369075775146,
+          -1.1127262115478516,
+          -2.522537648677826,
+          0.22174072265625,
+          2.3985981941223145
+        ],
+        "leave_one_out_range": [
+          -0.25373123586177826,
+          1.3405624032020569
+        ],
+        "mean": 0.5679423928260803,
+        "metric": "mean_continuation_margin",
+        "reference": "classifier",
+        "sign_flip": {
+          "assignments": 32,
+          "extreme": 20,
+          "p_two_sided": 0.625
+        },
+        "unit_ids": [
+          11,
+          23,
+          37,
+          53,
+          71
+        ]
+      },
+      {
+        "candidate": "field",
+        "differences": [
+          0.15625,
+          0.03125,
+          -0.25,
+          0.078125,
+          0.109375
+        ],
+        "leave_one_out_range": [
+          -0.0078125,
+          0.09375
+        ],
+        "mean": 0.025,
+        "metric": "continuation_accuracy",
+        "reference": "shuffled",
+        "sign_flip": {
+          "assignments": 32,
+          "extreme": 24,
+          "p_two_sided": 0.75
+        },
+        "unit_ids": [
+          11,
+          23,
+          37,
+          53,
+          71
+        ]
+      },
+      {
+        "candidate": "field",
+        "differences": [
+          -0.5106447637081146,
+          -0.3357212543487549,
+          0.21654051542282104,
+          -0.25141191482543945,
+          -0.6981430351734161
+        ],
+        "leave_one_out_range": [
+          -0.4489802420139313,
+          -0.22030935436487198
+        ],
+        "mean": -0.31587609052658083,
+        "metric": "field_mmd2",
+        "reference": "shuffled",
+        "sign_flip": {
+          "assignments": 32,
+          "extreme": 4,
+          "p_two_sided": 0.125
+        },
+        "unit_ids": [
+          11,
+          23,
+          37,
+          53,
+          71
+        ]
+      },
+      {
+        "candidate": "field",
+        "differences": [
+          0.06622028350830078,
+          0.08086872100830078,
+          0.16776442527770996,
+          0.09558558464050293,
+          -0.043381452560424805
+        ],
+        "leave_one_out_range": [
+          0.04982328414916992,
+          0.10260975360870361
+        ],
+        "mean": 0.07341151237487793,
+        "metric": "next_token_nll",
+        "reference": "shuffled",
+        "sign_flip": {
+          "assignments": 32,
+          "extreme": 4,
+          "p_two_sided": 0.125
+        },
+        "unit_ids": [
+          11,
+          23,
+          37,
+          53,
+          71
+        ]
+      },
+      {
+        "candidate": "field",
+        "differences": [
+          1.378769874572754,
+          0.6561973094940186,
+          -3.892755448818207,
+          0.8663506507873535,
+          3.3302712440490723
+        ],
+        "leave_one_out_range": [
+          -0.2478594034910202,
+          1.5578972697257996
+        ],
+        "mean": 0.4677667260169983,
+        "metric": "mean_continuation_margin",
+        "reference": "shuffled",
+        "sign_flip": {
+          "assignments": 32,
+          "extreme": 20,
+          "p_two_sided": 0.625
+        },
+        "unit_ids": [
+          11,
+          23,
+          37,
+          53,
+          71
+        ]
+      }
+    ],
+    "split": "test",
+    "step": 1024
+  }
+}

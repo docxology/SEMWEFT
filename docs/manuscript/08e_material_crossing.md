@@ -1,0 +1,20 @@
+## Separating the source of the format from the source of the clue {#sec:material-crossing}
+
+The dose experiment changed the prompt frame and the disambiguating clue together. A lost peak in that comparison could arise from either change, their interaction, or the choice of calibration axes. To separate these possibilities we crossed formats drawn from the earlier and later studies with clues drawn from the same sources. We refer to them as the replication and dose collections, in that order. We kept the original models frozen. Each decoder read {{CROSS_PROMPTS}} distinct texts spanning {{CROSS_WORDS}}. Every word and native cut used a shared chart fitted only on its calibration prefixes. This design measures the contribution of the selected materials under that chart. A claim about human judgments of relatedness would require observations such as graded judgments on controlled word-in-context pairs [@trott2021rawc].
+
+::: {.definition #def:material-interaction title="Interaction of fixed material origins"}
+Let $\mu_{fc}$ be an equally weighted held-cell mean, where $f$ labels the format origin and $c$ labels the clue origin. Subscripts $\mathrm E$ and $\mathrm L$ below denote the earlier and later sources. A format effect conditional on clue origin is $\Delta_{\mathcal F}(c)=\mu_{\mathrm Lc}-\mu_{\mathrm Ec}$. The marginal format effect averages these conditional effects, and their difference is the interaction.
+:::
+
+$$
+\overline{\Delta}_{\mathcal F}=\tfrac{1}{2}\{\Delta_{\mathcal F}(\mathrm E)+\Delta_{\mathcal F}(\mathrm L)\},\qquad
+\Delta_{\mathcal F\times\mathcal C}=\Delta_{\mathcal F}(\mathrm L)-\Delta_{\mathcal F}(\mathrm E).
+$$ {#eq:material-interaction}
+
+Exchanging the roles of format and clue gives the same interaction. This is a contrast among observed, deliberately selected materials. Factorial designs can support randomization-based inference when the assignment and sampling assumptions apply [@dasgupta2015]. Here we compute each registered comparison on the finite roster and repeat it after deleting a matched format and clue slot across origins. Reusing the common calibration keeps a deletion from silently changing the measurement axis. A mean sense gap estimates directional separation. The peak rule also requires qualifying interior maxima at the actual smoothing width, so the gap and mode outcomes can differ.
+
+At the lexical anchor, each held material cell supplies {{CROSS_HELD_ANCHORS}} unique prefixes per word. We fit each word's chart using {{CROSS_CAL_ANCHORS}} calibration prefixes. At the later cue, {{CROSS_RECIPIENTS}} held endings per decoder support the material comparison. Scoring every displayed pair against every vocabulary gave {{CROSS_LOGIT_PAIRS}} intact pairs of token logits across the checkpoints. The primary decision uses the vocabulary that was displayed. Reversed option order gives another ending of the same prefix. {{CROSS_PEAK_SUMMARY}} [@tbl:crossing-peaks; @fig:material-crossing]
+
+For the secondary centered decision, subtract the calibration mean token gap for the same displayed pair, scored pair and order. With balanced senses this offset cancels in the mean intended margin. With raw token gaps $y_A,y_B$ and a shared offset $\bar y$, the centered intended gaps sum to $(y_A-\bar y)-(y_B-\bar y)=y_A-y_B$. Strict winner counts can still change when either gap crosses the decision threshold. We retain the raw logits so this diagnostic can be inspected independently of the model's own choice. {{CROSS_MARGIN_SUMMARY}} [@tbl:crossing-cues; @tbl:crossing-effects]
+
+At the terminal cue the intervention compares a same-sense and an opposite-sense donor under the same material crossing. Both displacements have the same available fiber length, after removing their components along the calibrated cue chart. The terminal normalization and vocabulary readout determine the edited logits. The held edits yielded {{CROSS_EDITS}} scored pairs across checkpoints. {{CROSS_DISPLAY_SUMMARY}} {{CROSS_FIBER_SUMMARY}}

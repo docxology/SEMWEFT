@@ -1,0 +1,10 @@
+# Fixed before either pretrained decoder's intervention outcomes were available.
+schema = 1
+metric = "family_abs_delta"
+candidate = "fiber"
+comparison_arms = ["chart", "random", "sham"]
+depth_coordinate = "completed_blocks / total_blocks"
+integration = "piecewise linear trapezoids across measured cuts"
+replicate = "held-out prompt family"
+uncertainty = "range of paired means after dropping one entire family"
+

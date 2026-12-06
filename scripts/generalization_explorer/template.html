@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEMWEFT · Lexical transfer and donor specificity</title><style>__CSS__</style></head>
+<body><main>
+<header><strong>SEMWEFT</strong><nav aria-label="Other experiments"><a href="transfer.html">Cross-model replication</a><a href="prompts.html">Edited token logits</a><a href="factorial.html">Crossed answer tokens</a><a href="dose.html">Fiber dose response</a><a href="crossing.html">Format and clue origins</a></nav></header>
+<h1>Lexical transfer and donor specificity</h1>
+<p class="lead">Follow a semantic axis into unfamiliar contexts, inspect the final logits after a donor swap, or compare field training across independent seed cohorts.</p>
+<nav class="tabs" aria-label="Experiment"><button type="button" id="lexical" data-view="lexical" aria-pressed="true">Lexical transfer</button><button type="button" id="replication" data-view="replication" aria-pressed="false">Seal and bat replication</button><button type="button" id="donors" data-view="donors" aria-pressed="false">Donor interventions</button><button type="button" id="seeds" data-view="seeds" aria-pressed="false">Training cohorts</button><button type="button" data-view="budget" id="budget" aria-pressed="false">Training budget</button><button type="button" data-view="training-transfer" id="training-transfer" aria-pressed="false">Grammar transfer</button><button type="button" data-view="training-weights" id="training-weights" aria-pressed="false">Field weights</button></nav>
+<section id="controls" aria-label="Experiment settings"></section>
+<section id="summary" aria-label="Selected measurements" aria-live="polite"></section>
+<div class="panels"><figure><h2 id="titleA"></h2><div id="plotA"></div><figcaption id="captionA"></figcaption></figure><figure><h2 id="titleB"></h2><div id="plotB"></div><figcaption id="captionB"></figcaption></figure></div>
+<section id="peak-surface" aria-labelledby="surface-title"><div class="surface-heading"><div><h2 id="surface-title"></h2><p id="surface-condition"></p></div><div class="table-tools"><label id="surface-mode-label">Grid color<select id="surface-mode"><option value="peaks">Full-data peak count</option><option value="joint">Joint omissions meeting rule</option></select></label><button id="surface-table" type="button">Inspect both models’ data</button></div></div>
+<p class="surface-copy">Rows give KDE bandwidth in training SD. Columns follow native decoder cuts from the input to the final block. <span id="surface-color-description">Fill gives peak count.</span></p><div id="peak-legend" aria-label="Peak count legend"></div><div id="surface-plots"></div>
+<p class="surface-note">Select a cell or use arrow keys to inspect each model at the nearest fraction of completed blocks. Equal fractions can represent different computations. The dot marks two qualifying peaks near the two sense medians. Each width reuses the same prompts.</p></section>
+<section id="peak-stability" aria-labelledby="stability-title">
+<div class="surface-heading"><div><h2 id="stability-title">Peak stability under deletion</h2><p id="stability-selection" class="surface-copy"></p></div><button id="stability-download" type="button">Download deletion outcomes</button></div>
+<div id="stability-content"></div>
+</section>
+<section class="readout"><div class="table-head"><h2 id="tableTitle"></h2><div class="table-tools"><label>Observation table<select id="tableKind"></select></label><button id="download" type="button">Download CSV</button></div></div>
+<div id="table" tabindex="0" role="region" aria-labelledby="tableTitle"></div></section>
+<section id="case-panel" hidden aria-label="Individual donor experiment"><h2>One receiver and its matched donors</h2><div id="case-controls"></div><p id="case-target"></p><div class="case-text" id="case-text"></div><div class="table-head"><h3>Measured final token logits</h3><button type="button" id="case-download">Download case CSV</button></div><div id="case-table" tabindex="0" role="region" aria-label="Intact and edited final token logits"></div></section>
+<details><summary>Sampling units and data sources</summary><p id="method"></p><div id="sources"></div></details>
+</main><script type="application/json" id="dataset">__DATA__</script><script>__JS__</script></body></html>

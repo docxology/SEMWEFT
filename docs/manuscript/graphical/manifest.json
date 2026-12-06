@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "implementation_sha256": {
+    "scripts/build_graphical_abstracts.py": "074e5fbb081d2cb071546f4f45f4e3f66594ebb58479d698d98143958d63fbf4",
+    "scripts/graphical_abstract_style.py": "168d167df6ef0893b76e541a49bc3c45bc6e405ba89cd395fc0a14ece03bb047",
+    "scripts/graphical_abstract_system.py": "7c217c67a10ddcd19e7599ae39fbe9656f25333be2a731207ae461e9fef78f83",
+    "scripts/graphical_abstract_inference.py": "c1233aec32296d5e5e8cf3655623dd32679b018d3ae3ab56224aa6dc1790fbf7",
+    "scripts/graphical_abstract_applications.py": "ded12667b396c515f3e29c535a960a673973d5781db03274373451504a88aee3",
+    "src/semweft/analysis.py": "4ebbf35c4e1ed08cd1ab83a2c1e6e843394f92c84275bac1b0f97f34375701f1",
+    "src/semweft/analysis_config.py": "7e0be7fa6c0133db9e99ca81f0e00a4a4656cceebb1bd01c6472bd45f2066955",
+    "src/semweft/fields.py": "ec32a1f0c2c7c02991e8b7be6811342d5629c207e01a428353e860a99c7ce28e",
+    "src/semweft/qwen.py": "f081fda139c177fb0de77ac17d1e2e6576d686c6366a1d42035e0860dd97f8b3",
+    "scripts/paper_visual_values.py": "f537023229f2d73f92b726bf60dbe4cb4689223aea50199d376d27047f20beb1",
+    "scripts/paper_metadata_values.py": "a6b37482d4b821a3a8deda004e00c3fec3ccc69a1c71955e9b9dd99211137e7b",
+    "src/semweft/figure_protocol.py": "43d2c59b9207bf902fbc924986b718cee495aa8ff4828f48ec54d0e987419367",
+    "scripts/manuscript_tokens.py": "3f8c11ba2dd207fab40482e9fa877b654496c0980f61f7bdde7b15913eb6ac83"
+  },
+  "pages": [
+    {
+      "id": "ga-system",
+      "file": "system.png",
+      "title": "What a semantic map measures",
+      "caption": "The synthetic lifts share a projected path. Their common occupation and current accompany different values of a readout along fiber coordinate 1.",
+      "alt": "An orthogonal projection separates chart and fiber coordinates. The occupation map integrates 360 shared path segments. The traces differ by 2.00 score units at the marked time. The lower panels define occupation, conditional score and directed current.",
+      "templates": {
+        "title": "What a semantic map measures",
+        "caption": "The synthetic lifts share a projected path. Their common occupation and current accompany different values of a readout along fiber coordinate {{GA_SCORE_AXIS}}.",
+        "alt": "An orthogonal projection separates chart and fiber coordinates. The occupation map integrates {{GA_SEGMENTS}} shared path segments. The traces differ by {{GA_GAP}} score units at the marked time. The lower panels define occupation, conditional score and directed current."
+      },
+      "text_variables": {
+        "GA_SCORE_AXIS": "1",
+        "GA_SEGMENTS": "360",
+        "GA_GAP": "2.00"
+      },
+      "sha256": "b0aadd3748cf09085ca71e653f864aea1f6ebd83100191e8632318fe2c7afa50",
+      "inputs": {
+        "evidence/synthetic_arrays.npz": "0de50bf96067b4c900b73c3ecdcd7cd2e56b00136c3a53173e79aab40e48adf5",
+        "data/graphical_abstracts.toml": "bcfb909e0472edfe4ddf67362d6a8721cc81ff0e9a109ad73ccef605b3b19ab7"
+      },
+      "values": {
+        "fiber_score_axis": 1,
+        "segments": 360,
+        "midpoint_score_gap": 2.0,
+        "constant_fiber_score_gap": 2.0,
+        "time_at_midpoint": 0.5,
+        "base_at_midpoint": [
+          0.26946645216325477,
+          -0.2319690339920799
+        ],
+        "fiber_scores_at_midpoint": [
+          -0.6374239897486874,
+          1.3625760102513125
+        ]
+      }
+    },
+    {
+      "id": "ga-inference",
+      "file": "inference.png",
+      "title": "Lexical density and the decision across checkpoints",
+      "caption": "The earlier-material bat density is shown at 0.35 calibration SD. The middle panels follow component edits at the answer cue of a separate battery. The lower panels compare 4 checkpoints on a battery of 8 nouns and on patches of the anchor state with the clue first.",
+      "alt": "The bat fields contain 4 numerical maxima in Qwen3-0.6B and 3 in SmolLM2-135M. Lines follow chart, fiber and whole-donor edits and their interaction across intervention cuts. For each checkpoint, dots give the nouns whose peaks pass under every omission, the share of 2,048 held comparisons won by the intended token, the terminal fiber effect and the largest mean anchor-patch change. Filled dots mark post-trained releases and open dots base releases.",
+      "templates": {
+        "title": "Lexical density and the decision across checkpoints",
+        "caption": "The earlier-material {{GA_ANCHOR}} density is shown at {{GA_WIDTH}} calibration SD. The middle panels follow component edits at the answer cue of a separate battery. The lower panels compare {{GA_CHECKPOINTS}} checkpoints on a battery of {{GA_BATTERY_NOUNS}} nouns and on patches of the anchor state with the clue first.",
+        "alt": "The {{GA_ANCHOR}} fields contain {{GA_Q_MODES}} numerical maxima in {{MODEL_QWEN}} and {{GA_S_MODES}} in {{MODEL_SMOL}}. Lines follow chart, fiber and whole-donor edits and their interaction across intervention cuts. For each checkpoint, dots give the nouns whose peaks pass under every omission, the share of {{GA_HELD_N}} held comparisons won by the intended token, the terminal fiber effect and the largest mean anchor-patch change. Filled dots mark post-trained releases and open dots base releases."
+      },
+      "text_variables": {
+        "GA_ANCHOR": "bat",
+        "GA_WIDTH": "0.35",
+        "GA_BATTERY_NOUNS": "8",
+        "GA_HELD_N": "2,048",
+        "GA_CHECKPOINTS": "4",
+        "MODEL_QWEN": "Qwen3-0.6B",
+        "GA_Q_MODES": "4",
+        "MODEL_SMOL": "SmolLM2-135M",
+        "GA_S_MODES": "3"
+      },
+      "sha256": "4813b8b8abed8b9b4a105d32ea7c1e8b3d5771420918910fb51f1e744d513563",
+      "inputs": {
+        "evidence/planar_results.json": "9469d89a92043da5d648372ae12cf33970a84151729b8a0aaeed59c84930de30",
+        "evidence/component_results.json": "efab3d7a4d1ec0e5e9bcc2fd318db3193f31f8c67bc720a9d42a2eeff5942936",
+        "evidence/stage_factorial_results.json": "5aa16a4248359269e1e0cdb74c673c28bf2ed8219f8ffe62ca7d5207f0e96eff",
+        "evidence/family_results.json": "f993f8f84b84423536b2bf8a96e49881297decfde7da74a55d1093d05994945a",
+        "evidence/anchor_results.json": "8f00ac3875b8448c302c77cca728da5800578de1beeddb4de41d49cb08c68a72",
+        "data/causal_protocol.json": "d344787bdca0dbf88d95501c629022c05f65eac5ec3dc536f2f87d3723486dcf",
+        "data/publication.yaml": "daa330e1c4f3b673188fd666e545c47ffcca011a1ccd6451666869436ee493a4",
+        "data/visual_examples.toml": "75a8efa7a4808007ecca4890f3a0983d77a015498a3f7b655a163b626869a408",
+        "data/graphical_abstracts.toml": "bcfb909e0472edfe4ddf67362d6a8721cc81ff0e9a109ad73ccef605b3b19ab7"
+      },
+      "values": {
+        "anchor": "bat",
+        "width": 0.35,
+        "models": {
+          "qwen": {
+            "maxima": 4,
+            "terminal": {
+              "chart": 0.06038658072551092,
+              "fiber": -1.219915750126044,
+              "whole": -1.1585020422935486,
+              "interaction": 0.0010271271069844563
+            }
+          },
+          "smol": {
+            "maxima": 3,
+            "terminal": {
+              "chart": -0.8964040378729502,
+              "fiber": 0.9799801707267761,
+              "whole": 0.08245383203029633,
+              "interaction": -0.0011223008235295613
+            }
+          }
+        },
+        "checkpoints": {
+          "nouns": 8,
+          "held_n": 2048,
+          "anchor_words": 2,
+          "rows": [
+            {
+              "key": "qwen_post",
+              "family": "qwen",
+              "post_trained": true,
+              "name": "Qwen3-0.6B",
+              "robust": 6,
+              "held_correct": 1574,
+              "held_n": 2048,
+              "fiber_terminal": -0.47145330905914307,
+              "anchor_best": -0.28070318326354027,
+              "anchor_flips": 14,
+              "anchor_n": 256,
+              "anchor_depth": 1
+            },
+            {
+              "key": "qwen_base",
+              "family": "qwen",
+              "post_trained": false,
+              "name": "Qwen3-0.6B-Base",
+              "robust": 5,
+              "held_correct": 1541,
+              "held_n": 2048,
+              "fiber_terminal": 0.27149002999067307,
+              "anchor_best": -0.24881583452224731,
+              "anchor_flips": 28,
+              "anchor_n": 256,
+              "anchor_depth": 1
+            },
+            {
+              "key": "smol_base",
+              "family": "smol",
+              "post_trained": false,
+              "name": "SmolLM2-135M",
+              "robust": 6,
+              "held_correct": 1331,
+              "held_n": 2048,
+              "fiber_terminal": -0.06961526721715927,
+              "anchor_best": -0.2685070298612118,
+              "anchor_flips": 30,
+              "anchor_n": 256,
+              "anchor_depth": 3
+            },
+            {
+              "key": "smol_instruct",
+              "family": "smol",
+              "post_trained": true,
+              "name": "SmolLM2-135M-Instruct",
+              "robust": 3,
+              "held_correct": 1300,
+              "held_n": 2048,
+              "fiber_terminal": -0.3355802148580551,
+              "anchor_best": -0.13971317932009697,
+              "anchor_flips": 7,
+              "anchor_n": 256,
+              "anchor_depth": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ga-applications",
+      "file": "applications.png",
+      "title": "How to use the atlas",
+      "caption": "The software example maps held-out paths and attributes an affine score. The lower panels give exact intervals for comparisons between training objectives: the validation grammar test over 10 seeds and the endpoint controls over 48 seeds.",
+      "alt": "The packaged example shows a kernel score field and fiber contributions for 3 held-out paths. On the new validation frames, field training exceeds shuffled-label training by +5.50 percentage points and ordinary training by +11.30. At the last update, the fixed-center arm differs from field training by -7.16 points and the plane classifier by -17.61.",
+      "templates": {
+        "title": "How to use the atlas",
+        "caption": "The software example maps held-out paths and attributes an affine score. The lower panels give exact intervals for comparisons between training objectives: the validation grammar test over {{GA_VG_SEEDS}} seeds and the endpoint controls over {{GA_CONTROL_SEEDS}} seeds.",
+        "alt": "The packaged example shows a kernel score field and fiber contributions for {{GA_PATHS}} held-out paths. On the new validation frames, field training exceeds shuffled-label training by {{GA_VG_SHUFFLED}} percentage points and ordinary training by {{GA_VG_ORDINARY}}. At the last update, the fixed-center arm differs from field training by {{GA_CENTER_FIELD}} points and the plane classifier by {{GA_PLANE_FIELD}}."
+      },
+      "text_variables": {
+        "GA_PATHS": "3",
+        "GA_VG_SEEDS": "10",
+        "GA_CONTROL_SEEDS": "48",
+        "GA_VG_SHUFFLED": "+5.50",
+        "GA_VG_ORDINARY": "+11.30",
+        "GA_CENTER_FIELD": "-7.16",
+        "GA_PLANE_FIELD": "-17.61"
+      },
+      "sha256": "de7a0b3f26beb7f2e9a98979fe25cce67a04d0a84beb156357b953f118eef23e",
+      "inputs": {
+        "src/semweft/examples/trajectories.json": "34ab4f9fe8fdf94d2999ef878431f44b7397a676f0f3a877515d8356ce06d4c4",
+        "src/semweft/examples/analysis.toml": "7311768aacc28701f267a408fec1e23d1bf26f67e321bc88f3b095cca7fb353d",
+        "evidence/validation_grammar.json": "305bbb666fc684404591e7da7d5f360cf88affb656e65db3a161e61972001497",
+        "evidence/training_controls.json": "c64af10b3701fa5eabdd6a22c1641c6643ecc7858d01aa493d7b95ca7b5e9bd1",
+        "evidence/training_plane_control.json": "9bcf5b9072cf6e2c32f28220f895cc7960801b13dee699b6c2cdfe6b38399d09",
+        "data/graphical_abstracts.toml": "bcfb909e0472edfe4ddf67362d6a8721cc81ff0e9a109ad73ccef605b3b19ab7"
+      },
+      "values": {
+        "analysis_example": {
+          "field_trajectories": 3,
+          "field_states": 21,
+          "field_segments": 18,
+          "integrated_density_on_grid": 0.9996494027077165,
+          "field_states_in_grid": 21,
+          "occupation_atom_mass_in_grid": 1.0000000000000002,
+          "supported_cells": 1629,
+          "grid_cells": 3721
+        },
+        "training_comparisons": {
+          "Field − shuffled": {
+            "mean_pp": 5.5029296875,
+            "exact_interval_pp": [
+              2.718505859375,
+              8.389892578125
+            ],
+            "seeds": 10
+          },
+          "Field − ordinary": {
+            "mean_pp": 11.302490234375,
+            "exact_interval_pp": [
+              6.50146484375,
+              15.540771484374998
+            ],
+            "seeds": 10
+          },
+          "Fixed center − field": {
+            "mean_pp": -7.161458333333333,
+            "exact_interval_pp": [
+              -11.653645833333332,
+              -2.506510416666667
+            ],
+            "seeds": 48
+          },
+          "Fixed center − ordinary": {
+            "mean_pp": 12.337239583333332,
+            "exact_interval_pp": [
+              7.03125,
+              17.447916666666664
+            ],
+            "seeds": 48
+          },
+          "Plane classifier − field": {
+            "mean_pp": -17.610677083333336,
+            "exact_interval_pp": [
+              -23.600260416666664,
+              -11.295572916666668
+            ],
+            "seeds": 48
+          },
+          "Plane classifier − ordinary": {
+            "mean_pp": 1.8880208333333333,
+            "exact_interval_pp": [
+              -1.85546875,
+              5.631510416666666
+            ],
+            "seeds": 48
+          }
+        }
+      }
+    }
+  ]
+}

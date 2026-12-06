@@ -1,0 +1,73 @@
+[project]
+name = "semweft"
+version = "0.20.0"
+description = "Semantic Embedding Maps With Explicit Fiber Terms"
+readme = "README.md"
+license = "MIT AND Apache-2.0"
+license-files = ["LICENSE", "data/history.LICENSE"]
+authors = [{ name = "Daniel Ari Friedman" }]
+keywords = ["interpretability", "language models", "word senses", "hidden states", "kernel density"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy==2.2.6"]
+
+[project.urls]
+Repository = "https://github.com/docxology/SEMWEFT"
+Changelog = "https://github.com/docxology/SEMWEFT/blob/main/CHANGELOG.md"
+
+[project.scripts]
+semweft = "semweft.cli:main"
+
+[project.optional-dependencies]
+plot = ["matplotlib==3.10.7"]
+stability = ["scipy==1.17.1"]
+research = [
+  "scipy==1.17.1", "scikit-learn==1.7.2",
+  "matplotlib==3.10.7", "torch==2.8.0", "transformers==4.57.1",
+  "safetensors==0.6.2", "pytest==8.4.2", "threadpoolctl==3.6.0",
+]
+
+# A checkout reproduces the published studies; a wheel installs the lean analysis API.
+[dependency-groups]
+dev = ["semweft[research]"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.uv]
+package = true
+
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/semweft"]
+# Publication plates read the repository's evidence/ folder and set Matplotlib
+# state at import. They run from a checkout and are not part of the installed API.
+exclude = [
+  "src/semweft/atlas.py",
+  "src/semweft/depth_plates.py",
+  "src/semweft/fresh_targets_plate.py",
+  "src/semweft/generalization_plates.py",
+  "src/semweft/matched_outcomes_plate.py",
+  "src/semweft/peak_stability_plate.py",
+  "src/semweft/readout_figure.py",
+  "src/semweft/seal_bat_plate.py",
+  "src/semweft/series_plate.py",
+  "src/semweft/transfer_plates.py",
+  "src/semweft/uncertainty_plot.py",
+]
+
+[tool.hatch.build.targets.wheel.force-include]
+"data/history.json" = "semweft/data/history.json"
+"data/history.LICENSE" = "semweft/data/history.LICENSE"
+"data/causal_protocol.json" = "semweft/data/causal_protocol.json"
+"data/seal_bat.json" = "semweft/data/seal_bat.json"

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "question": "Does field supervision improve held prediction on new grammar frames at a loss weight fixed in advance on a separate validation grammar?",
+  "validation": {
+    "source": "evidence/weight_results.json",
+    "panel": "new",
+    "rule": "Choose the sampled loss weight with the largest mean update-integrated true-minus-shuffled accuracy (the specificity curve) on the field-weight study's held grammar panel. Ties go to the smaller weight.",
+    "note": "The field-weight study sampled three weights, so the choice is the best of that grid rather than an optimum."
+  },
+  "test_frames": [
+    {"name": "repeated_word", "genre": "english", "prefix": "here {word} is in a {cue} context . the {word} means"},
+    {"name": "clue_and_word", "genre": "english", "prefix": "the clue {cue} is here and the word {word} means"},
+    {"name": "named_sense", "genre": "english", "prefix": "in the {cue} sense the word {word} means"},
+    {"name": "this_word", "genre": "english", "prefix": "this {word} is in the context {cue} . this {word} means"},
+    {"name": "call_compare", "genre": "python", "prefix": "lex ( \"{word}\" , \"{cue}\" ) == \""},
+    {"name": "return_branch", "genre": "python", "prefix": "if \"{word}\" == word and clue == \"{cue}\" :\n    return \""},
+    {"name": "keyword_call", "genre": "python", "prefix": "def sense ( word = \"{word}\" , clue = \"{cue}\" ) :\n    return \""},
+    {"name": "assigned_clue", "genre": "python", "prefix": "clue = \"{cue}\"\nif word == \"{word}\" :\n    sense = \""}
+  ],
+  "test_frame_origin": "Authored for this study from the closed training vocabulary. None appears in any training family, earlier transfer panel or validation panel, and the cues are the legacy cues because new cue words would be outside the vocabulary.",
+  "seeds": [2003, 2011, 2017, 2027, 2029, 2039, 2053, 2063, 2069, 2081],
+  "arms": ["ordinary", "field", "shuffled"],
+  "updates": [0, 32, 128, 512, 1024],
+  "primary": "Field minus shuffled held accuracy on the test frames, averaged by trapezoids over the update span and divided by it, seeds weighted equally. Exact percentile interval over seeds and the exact two-sided sign reference.",
+  "secondary": "Field minus ordinary on the same scale; both contrasts at the last update; the same contrasts on the legacy held families.",
+  "scored_once": "The test frames are scored only on fits trained for this study, once, after registration."
+}

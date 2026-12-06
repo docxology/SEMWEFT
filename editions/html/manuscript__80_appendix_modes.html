@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc 3.14">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="author" content="Daniel Ari Friedman">
+  <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
+  <title>SEMWEFT</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+
+
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+<style id="semweft-edition-layout">body{font-size:15px;max-width:52em;padding:1.4rem 22px;line-height:1.43}header#title-block-header h1.title{border-bottom:0}nav[data-edition-navigation]{display:flex;align-items:baseline;gap:.75em;flex-wrap:wrap}figure img{max-width:100%;height:auto} table{font-variant-numeric:tabular-nums}@media(max-width:600px){body{padding:1rem .8rem} table{display:block;overflow-x:auto} span.math.display{display:block;overflow-x:auto}}:root{--semweft-link:#9C1E28;--semweft-link-on-dark:#FFB6BC}
+body a[href]:any-link{color:var(--semweft-link);text-decoration-line:underline;text-decoration-thickness:.075em;text-underline-offset:.17em}
+body a[href]:hover{ text-decoration-thickness:.14em }
+body a[href]:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.dark-link-surface,body a.skip-link:any-link{--semweft-link:var(--semweft-link-on-dark)}
+#TOC a[href]:any-link{color:var(--semweft-link)}
+@media screen and (prefers-color-scheme:dark){:root{--semweft-link:var(--semweft-link-on-dark)}html,body,main,#TOC,.toc{color:var(--web-text);background-color:var(--web-bg)}h1,h2,h3,h4,h5,h6{color:var(--web-text)}th,td,tr:nth-child(even),blockquote,:not(pre)>code{color:var(--web-text);background-color:var(--web-surface)}}
+</style></head>
+<body>
+<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__11_scope.html">Previous section</a>  <a href="manuscript__80a_modes.html">Next section</a>  <a href="evidence/index.html">Trace manuscript variables</a><a href="atlas/index.html">Explore the prefix fields</a><a href="atlas/depth.html">Explore layers and training seeds</a><a href="atlas/transfer.html">Compare models and residual edits</a><a href="atlas/prompts.html">Inspect individual token logits</a><a href="atlas/generalization.html">Test new clues and fiber donors</a><a href="atlas/factorial.html">Compare displayed and scored answer tokens</a><a href="atlas/dose.html">Trace fiber edits across doses</a><a href="atlas/crossing.html">Cross prompt formats and clue origins</a><a href="atlas/context.html">Test fiber and donor edits on new contexts</a><a href="atlas/angles.html">Rotate the lexical chart</a><a href="atlas/components.html">Separate chart and fiber edits</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="13" id="sec:math-appendix"><span class="header-section-number">13</span> Mathematical appendix</h1>
+<p>The population example and the frame constructions here are positive
+controls with known answers. They support the measurement model without
+entering any empirical count.</p>
+<h2 data-number="13.1" id="why-a-peak-disappears"><span class="header-section-number">13.1</span> Why a peak disappears</h2>
+<p>Consider two equally weighted univariate Gaussians, both with
+variance <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math></span>, whose centers
+are <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">-a</annotation></semantics></math></span> and <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">+a</annotation></semantics></math></span>. Convolution with a Gaussian of
+bandwidth <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span> gives the same two
+centers and variance <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>+</mo><msup><mi>ℓ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma_\ell^2=\sigma^2+\ell^2</annotation></semantics></math></span>. Writing
+<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒩</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>;</mo><mi>μ</mi><mo>,</mo><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal N(x;\mu,\sigma_\ell^2)</annotation></semantics></math></span> for
+the Gaussian density with mean <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span>
+and that variance gives</p>
+<p><span id="eq:mix"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi mathvariant="script">𝒩</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>;</mo><mi>a</mi><mo>,</mo><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi mathvariant="script">𝒩</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>;</mo><mi>−</mi><mi>a</mi><mo>,</mo><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><mrow><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt><mspace width="0.167em"></mspace><msub><mi>σ</mi><mi>ℓ</mi></msub></mrow></mfrac><mrow><mi mathvariant="normal">cosh</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>x</mi><mi>/</mi><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>45</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_\ell(x)=\tfrac12\mathcal
+N(x;a,\sigma_\ell^2)+\tfrac12\mathcal N(x;-a,\sigma_\ell^2)
+=\frac{\exp[-(x^2+a^2)/(2\sigma_\ell^2)]}{\sqrt{2\pi}\,\sigma_\ell}\cosh(ax/\sigma_\ell^2).\qquad{(45)}</annotation></semantics></math></span></span></p>
+<p>At a stationary point the log derivative vanishes. Its fixed-point
+equation and the center curvature are</p>
+<p><span id="eq:bifurcation"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>a</mi><mrow><mi mathvariant="normal">tanh</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>x</mi><mi>/</mi><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>p</mi><mi>ℓ</mi><mo>″</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>p</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mfrac><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup></mrow><msubsup><mi>σ</mi><mi>ℓ</mi><mn>4</mn></msubsup></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>46</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=a\tanh(ax/\sigma_\ell^2),\qquad
+p_\ell''(0)=p_\ell(0)\frac{a^2-\sigma_\ell^2}{\sigma_\ell^4}.\qquad{(46)}</annotation></semantics></math></span></span></p>
+<p>On the positive half-line the right-hand side of eq. <a href="#eq:bifurcation">46</a> is increasing and strictly concave for
+<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&gt;0</annotation></semantics></math></span>, with initial slope <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mi>/</mi><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">a^2/\sigma_\ell^2</annotation></semantics></math></span> and finite asymptote
+<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></span>. Thus there are two distinct
+maxima exactly when <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mo>&gt;</mo><mn>2</mn><msqrt><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>+</mo><msup><mi>ℓ</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">2a&gt;2\sqrt{\sigma^2+\ell^2}</annotation></semantics></math></span>. At
+equality there is one flat-topped maximum at zero. For a Gaussian kernel
+density estimate (KDE) this boundary describes the
+<strong>expected</strong> estimator under this population. Finite
+samples add fluctuations. Unequal masses move the critical separation
+and the maxima generally move away from the component means. This
+equal-variance, equal-weight boundary is a special case of classical
+results on the modes of a mixture of normal distributions <span class="citation" data-cites="behboodian1970">(<a href="index.html#ref-behboodian1970" role="doc-biblioref">Behboodian
+1970</a>)</span>. Ray and Lindsay characterize critical points of
+broader Gaussian mixtures, and Silverman treats bandwidth as a parameter
+governing empirical modality <span class="citation" data-cites="raylindsay2005 silverman1981">(<a href="index.html#ref-raylindsay2005" role="doc-biblioref">Ray and Lindsay 2005</a>; <a href="index.html#ref-silverman1981" role="doc-biblioref">Silverman
+1981</a>)</span>.</p>
+<p>A fitted density with parameters <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span>, a reported point, and a counted
+mode answer three different questions. For observations <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math></span> and an estimated density <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>p</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat p</annotation></semantics></math></span> they can be written</p>
+<p><span id="eq:objectives"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mo>∈</mo><munder><mi mathvariant="normal">arg max</mi><mi>θ</mi></munder><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo>∈</mo><munder><mi mathvariant="normal">arg max</mi><mi>x</mi></munder><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi mathvariant="script">ℳ</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>:</mo><mspace width="0.222em"></mspace><mi>x</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> is a strict local maximum of </mtext><mspace width="0.333em"></mspace></mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">}</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>47</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\hat\theta\in\operatorname*{arg\,max}_{\theta}\sum_{i=1}^{n}\log
+p_\theta(x_i),
+\qquad
+\hat x\in\operatorname*{arg\,max}_{x}\hat p(x),
+\qquad
+\mathcal M(\hat p)=\{x:\ x\text{ is a strict local maximum of }\hat
+p\}.\qquad{(47)}</annotation></semantics></math></span></span></p>
+<p>Reporting one global maximizer in eq. <a href="#eq:objectives">47</a>
+discards the other modes by construction. Estimating a single Gaussian
+can absorb multiple source populations into one wide component. A
+bandwidth can merge modes even with unlimited data, as eq. <a href="#eq:bifurcation">46</a> illustrates. With finite samples a rare
+component of mass <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span> can be absent
+entirely with probability <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>w</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">(1-w)^n</annotation></semantics></math></span>
+under independent draws. Finally, a two-component likelihood can
+converge to a stationary solution determined by initialization. In
+fixed-variance Gaussian expectation–maximization (EM), equal means
+produce equal-shaped conditional densities. Both updated means then
+equal the sample mean at every iteration. This invariant subspace
+provides an exact diagnostic initialization. The synthetic fit also runs
+asymmetric starts and retains the best attained training likelihood. Jin
+and colleagues exhibit poor local optima even for some well-separated
+mixtures with at least three components <span class="citation" data-cites="jin2016">(<a href="index.html#ref-jin2016" role="doc-biblioref">Jin et
+al. 2016</a>)</span>. Our two-component coincident-start control tests a
+specific invariant initialization. The common known variance prevents a
+component from concentrating on a single observation; the fit still
+carries no proof of global optimality <span class="citation" data-cites="dempster1977">(<a href="index.html#ref-dempster1977" role="doc-biblioref">Dempster et al. 1977</a>)</span>.</p>
+<p>The phase study treats the maxima of the underlying generating
+density as targets. A recovered sample must have the same number of
+interior peaks, each with absolute prominence at least <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.005</mn><annotation encoding="application/x-tex">0.005</annotation></semantics></math></span>, and an order-preserving match
+within <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.6</mn><mi>σ</mi></mrow><annotation encoding="application/x-tex">0.6\sigma</annotation></semantics></math></span>. Both requirements
+matter. An over-rough estimate can place small extra maxima near
+isolated samples; a broad fit can give plausible validation likelihood
+while omitting a real mode. The eq. <a href="#eq:bifurcation">46</a>
+boundary applies to the symmetric population slice. Other slices use
+numerical maxima of the exact unequal-weight density. Pointwise binomial
+intervals describe replicate uncertainty in a fixed cell; bandwidths
+share the same sampled observations.</p>
+<p>At right-component mass 0.06, separation 5 standard deviations and
+kernel bandwidth 0.5 standard deviations, we generated 64 independent
+samples per size. The recovery denominator includes missing and extra
+modes. The location diagnostic conditions on the subset with the correct
+count tbl. <a href="manuscript__91_supplement_fields.html#tbl:sample_sweep">2</a>. Its recovery rates carry
+pointwise Wilson score intervals <span class="citation" data-cites="wilson1927">(<a href="index.html#ref-wilson1927" role="doc-biblioref">Wilson 1927</a>)</span>. Missing every member of
+the rare component is a different event from failing to detect a mode
+whose members are present. At the smallest sample size of 64, the
+probability of drawing no member is 0.019, while 29 of 64 samples
+recovered both modes. Most failures at that size therefore occurred with
+rare-component members in the sample.</p>
+<p>The recovery maps and rare-mode fits in fig. <a href="manuscript__80a_modes.html#fig:peaks">31</a> show how sampling, bandwidth and initialization
+affect the recovered maxima.</p>
+</main>
+</body>
+</html>

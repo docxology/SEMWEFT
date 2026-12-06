@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "words": [
+    "seal",
+    "bat"
+  ],
+  "senses": {
+    "seal": [
+      "marine mammal",
+      "impressed official mark"
+    ],
+    "bat": [
+      "flying mammal",
+      "hitting implement"
+    ]
+  },
+  "formats": {
+    "ledger_entry": "Ledger entry. The witness wrote that {clue}. The subject field reads the {anchor}.",
+    "field_transcript": "Transcribed observation: {clue}. The speaker named the {anchor}.",
+    "map_annotation": "In the margin of a map someone noted that {clue}. The next line identifies the {anchor}.",
+    "recall_exercise": "Memory exercise. Remember that {clue}. The item to recall is the {anchor}.",
+    "wire_message": "A short wire arrived: {clue}. Its last sentence describes the {anchor}.",
+    "index_slip": "On a handwritten index slip: {clue}. The heading names the {anchor}.",
+    "listener_reply": "A listener reports that {clue}. Asked for the subject, they mention the {anchor}."
+  },
+  "calibration_formats": [
+    "ledger_entry",
+    "field_transcript",
+    "map_annotation",
+    "recall_exercise"
+  ],
+  "held_formats": [
+    "wire_message",
+    "index_slip",
+    "listener_reply"
+  ],
+  "calibration_clues": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "held_clues": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "clues": {
+    "seal": [
+      [
+        "a tagged diver rested on a floe after fishing",
+        "the chancellor impressed an emblem in soft resin"
+      ],
+      [
+        "the harbor animal tucked its flippers underneath",
+        "the clerk traced the insignia below the decree"
+      ],
+      [
+        "a spotted youngster floated alongside its mother",
+        "a herald checked the relief on a folded commission"
+      ],
+      [
+        "a herring vanished between the whiskered jaws",
+        "the official device left a ridge on the charter"
+      ],
+      [
+        "the keeper weighed a wet pup after its swim",
+        "a raised crest closed the royal correspondence"
+      ],
+      [
+        "a gray head bobbed alongside a lobster pot",
+        "the notary embossed the foot of the certificate"
+      ],
+      [
+        "the patient returned to the surf after rehabilitation",
+        "the dispatch arrived bearing an authenticated impression"
+      ],
+      [
+        "the flippered visitor hauled itself onto a buoy",
+        "the inspector examined the imprint on a summons"
+      ]
+    ],
+    "bat": [
+      [
+        "the roost emptied as the evening insects rose",
+        "a coach sanded the striking face before practice"
+      ],
+      [
+        "a leathery silhouette circled the orchard at dusk",
+        "a batter replaced a cracked handle during the interval"
+      ],
+      [
+        "the winged pollinator reached inside a cactus flower",
+        "the striker marked the middle of a new willow blade"
+      ],
+      [
+        "the roosting mammal clung to a limestone ledge",
+        "a player carried the wooden implement toward the wicket"
+      ],
+      [
+        "the attic colony streamed out through a gable vent",
+        "a groundsman oiled the blade for the opening innings"
+      ],
+      [
+        "a tiny flier picked a beetle from a leaf",
+        "the hitter checked the grain before stepping up"
+      ],
+      [
+        "the upside down sleeper wrapped itself in thin wings",
+        "a trainer taped the grip after a long batting session"
+      ],
+      [
+        "a sonar pulse returned from the tunnel wall",
+        "the slugger rested the barrel on a shoulder"
+      ]
+    ]
+  },
+  "choices": {
+    "seal": [
+      [
+        " coast",
+        " ink"
+      ],
+      [
+        " tide",
+        " parchment"
+      ]
+    ],
+    "bat": [
+      [
+        " moth",
+        " pitch"
+      ],
+      [
+        " colony",
+        " runs"
+      ]
+    ]
+  },
+  "pair_ids": [
+    "association_a",
+    "association_b"
+  ],
+  "ending": "\nPick the related term from {first} and {second}.\nTerm:",
+  "bandwidths": [
+    0.18,
+    0.35,
+    0.7,
+    1.1
+  ],
+  "primary_bandwidth": 0.35,
+  "peak_rule": {
+    "domain_sd": 5,
+    "grid_nodes": 401,
+    "prominence_fraction": 0.06,
+    "median_match_sd": 0.65,
+    "min_median_separation_sd": 0.5
+  },
+  "checks": {
+    "sham_max_abs_nats": 0.001,
+    "independent_hook_max_abs_nats": 0.001,
+    "relative_edit_tolerance": 1e-05,
+    "repeat_acquisitions": 2
+  },
+  "arms": [
+    "fiber_same",
+    "fiber_opposite",
+    "donor_same",
+    "donor_opposite"
+  ],
+  "cuts": "Quarter, half, three quarters and terminal. For j=1..4 use floor((j*blocks+2)/4).",
+  "anchor": "Apply the frozen final RMS transform at each native cut and fit the lexical PC1 using only calibration formats crossed with calibration clues, both senses equally weighted. Evaluate the fixed sense-median peak rule over the double holdout. No option ending contributes an additional anchor.",
+  "interventions": "At the final cue fit a two-dimensional raw-residual PCA per word and intervention cut using the double-calibration cells and all endings. Keep receiver context, format, label set and order fixed. Pair each receiver with every other held clue in both senses. Fiber arms replace the receiver by the projected donor-minus-receiver displacement orthogonal to this plane, added at the smaller of the two available lengths. Observed-state arms transplant either complete donor cue residual into the receiver at natural displacement. A sham carries the intact receiver back through the same suffix. Alternative donors are observed states, while combining donor cues and receiver prefixes can be outside the natural joint distribution.",
+  "estimands": "For each checkpoint, word, and intervention cut, average the opposite-minus-same intended token margin over matched receiver and alternate donor clues. Report this for both equal-length fiber and complete observed-state arms, with token-pair means, strict winner disagreement counts and simultaneous one-format/one-clue omission range. Remove each omitted clue in both donor and receiver roles. For the terminal full-donor check, comparison uses the intact logits of its own donor prompt. Primary geometry uses the full double-holdout lexical rule at the registered width, with 12 joint omissions. Report all widths and native cuts. The observed and projected arms use different displacement lengths and compare descriptive effects only.",
+  "material_origin": "All formats, paired clues, option pairs and the answer scaffold were written for this transfer; the earlier protocol supplies only the target senses, peak rule and control tolerances."
+}

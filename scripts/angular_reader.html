@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEMWEFT · Rotating the lexical chart</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f8f5ee;color:#172e31;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:clamp(14px,4vw,45px)}header{border-bottom:1px solid #b6b8aa}h1,h2{font-family:Georgia,serif;line-height:1.12}h1{font-size:clamp(2rem,5vw,3.2rem);margin:.35em 0}h2{font-size:1.36rem}
+nav,form{display:flex;flex-wrap:wrap;gap:.65rem 1rem}form{margin:1.2rem 0}label{display:grid;font-weight:600;font-size:.88rem;gap:.2rem}select,button,input{font:inherit}select,button{padding:.45rem;border:1px solid #878f86;background:white;color:#183b3a;border-radius:.25rem}input{width:min(190px,80vw)}.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1rem}section{background:#fffdf8;border:1px solid #c9cbc0;padding:1rem;border-radius:.4rem}canvas{width:100%;height:auto;display:block}output{font-weight:650}p{max-width:83ch}table{border-collapse:collapse;width:100%}td,th{text-align:left;border-bottom:1px solid #ddd;padding:.28em}@media(max-width:600px){#planar .panels>div{min-width:0}#planar table{font-size:.78rem}#planar th,#planar td{padding:.15em}#planar select,#planar button{max-width:100%;white-space:normal}}__LINK_CSS__
+</style></head><body><main><nav><a href="index.html">Atlas home</a><a href="crossing.html">Crossed materials</a><a href="context.html">Fresh contexts</a><a href="#planar">Planar density maxima</a></nav>
+<header><h1>Rotating the lexical chart</h1><p>Each point is a held prompt prefix. Rotate the measurement direction within the plane fitted on calibration prefixes, and follow the same peak rule through native decoder cuts.</p></header>
+<form onsubmit="return false"><label>Decoder<select id="model"></select></label><label>Word<select id="word"></select></label><label>Format / clue source<select id="cell"></select></label><label>Direction <output id="angleLabel"></output><input id="angle" type="range" min="0" value="0" aria-label="Projection direction"></label></form>
+<div class="panels"><section><h2>Terminal coordinates</h2><canvas id="plane" width="480" height="310" aria-label="Terminal sense point cloud and selected projection axis"></canvas><p id="cloud"></p></section><section><h2>Peak support by layer</h2><canvas id="depth" width="480" height="310" aria-label="Share of angular directions passing the peak rule at each native cut"></canvas><p id="status" aria-live="polite"></p></section></div>
+<h2>Terminal measurements</h2><table><tbody id="measures"></tbody></table><p>The angular fraction describes the sampled lines in this whitened plane. The energy contrast compares the full planar point clouds using their pairwise distances. Gray bars mark unresolved calibration planes.</p><button type="button" id="save">Download layer and angle decisions (CSV)</button>
+<section id="planar" style="margin-top:1.4rem"><h2>Density maxima in the terminal plane</h2>
+<p>Use the decoder, word and material selectors above to change the observed prefixes. Vary the kernel width to see which basins merge or split. Each prefix starts an ascent of the fitted density.</p>
+<label>Planar kernel width<select id="planarWidth"></select></label><div class="panels"><div><canvas id="planarMap" width="400" height="340" aria-label="Planar Gaussian density, observed prefixes, and numerical maxima"></canvas><p id="planarKey"></p></div>
+<div><h3>Basin occupancy</h3><p id="planarSummary" aria-live="polite"></p><table style="font-size:.88rem"><thead><tr><th>Mode</th><th>PC1</th><th>PC2</th><th>Density</th><th>First</th><th>Second</th></tr></thead><tbody id="planarModes"></tbody></table><p id="planarOmit"></p><button type="button" id="planarDownload">Download mode coordinates and basin counts (CSV)</button></div></div></section>
+</main><script type="application/json" id="observations">__DATA__</script><script>
+"use strict";
+const data=JSON.parse(document.getElementById("observations").textContent), study=data.study, byId=id=>document.getElementById(id);
+const select=(id,entries)=>byId(id).replaceChildren(...entries.map(([v,t])=>new Option(t,v)));
+select("model",Object.entries(data.names));select("word",Object.keys(data.senses).map(w=>[w,w]));
+select("cell",["Earlier / earlier","Earlier / later","Later / earlier","Later / later"].map((s,i)=>[i,s]));
+byId("cell").value="3";byId("angle").max=study.directions-1;
+const current=()=>study.models[byId("model").value][byId("word").value][+byId("cell").value];
+const ctx=id=>{const g=byId(id).getContext("2d");g.clearRect(0,0,480,310);g.font="14px system-ui";return g};
+function line(g,x,y,u,v,color,width=1){g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.strokeStyle=color;g.lineWidth=width;g.stroke()}
+function draw(){
+ const p=current(),term=p.cuts.at(-1),k=+byId("angle").value,n=study.directions;
+ const angle=180*k/n,t=Math.PI*k/n,pts=p.terminal_points,yes=term.passes.filter(Boolean).length;
+ byId("angleLabel").textContent=angle.toFixed(1)+"°";const g=ctx("plane"),lim=Math.max(2.5,...pts.flat().map(Math.abs))*1.12, unit=118/lim;
+ const pos=([x,y])=>[240+x*unit,150-y*unit];line(g,85,150,395,150,"#b9bdb4");line(g,240,25,240,272,"#b9bdb4");
+ line(g,...pos([-lim*Math.cos(t),-lim*Math.sin(t)]),...pos([lim*Math.cos(t),lim*Math.sin(t)]),"#474460",2);
+ for(let i=0;i<pts.length;i+=2)line(g,...pos(pts[i]),...pos(pts[i+1]),"#bbb6ab");
+ pts.forEach((point,i)=>{const [x,y]=pos(point);g.beginPath();g.fillStyle=i%2?"#ab4526":"#00736b";if(i%2){g.moveTo(x,y-5);g.lineTo(x+5,y+4);g.lineTo(x-5,y+4);g.closePath()}else{g.arc(x,y,4,0,2*Math.PI)}g.fill()});
+ g.fillStyle="#233e42";g.fillText("PC1 / calibration SD",168,301);g.fillText("PC2",190,23);g.fillText("0",226,164);
+ const h=ctx("depth"),w=389/p.cuts.length;line(h,50,255,448,255,"#9ba59e");h.fillStyle="#294143";h.fillText("100%",9,42);h.fillText("0%",19,255);
+ p.cuts.forEach((r,i)=>{const x=52+i*w;if(!r){h.fillStyle="#c9c8bc";h.fillRect(x,40,w-1,215);return}const v=r.passes.filter(Boolean).length/n;h.fillStyle="#16847c";h.fillRect(x,255-v*215,w-1,v*215);if(r.passes[k]){h.fillStyle="#a44723";h.beginPath();h.arc(x+w/2,270,2.9,0,2*Math.PI);h.fill()}});
+ h.fillStyle="#233e42";h.fillText("0",48,292);h.fillText("Native cut",215,292);h.fillText(p.cuts.length-1,429,292);
+ const senses=data.senses[byId("word").value];byId("cloud").textContent="Circles: "+senses[0]+". Triangles: "+senses[1]+". Lines join matched format–clue pairs. The dark line is the selected direction.";
+ byId("status").textContent="Terminal peak rule: "+(term.passes[k]?"pass":"fail")+" at "+angle.toFixed(1)+"°. Teal bars show the share of directions passing. Orange dots mark cuts that pass at this angle.";
+ const vals=[["Original grid",yes+" / "+n],["Shifted grid",term.shifted+" / "+n],["Planar energy contrast",term.energy.toFixed(3)+" calibration SD"],["Terminal prefixes",String(pts.length)]];
+ byId("measures").replaceChildren(...vals.map(([name,value])=>{const tr=document.createElement("tr");for(const [tag,text] of [["th",name],["td",value]]){const el=document.createElement(tag);el.textContent=text;tr.append(el)}return tr}));
+}
+for(const id of ["model","word","cell","angle"])byId(id).addEventListener("input",draw);
+byId("save").onclick=()=>{const rows=["model,word,format_origin,clue_origin,cut,degrees,pass"],p=current();p.cuts.forEach((r,i)=>{for(let k=0;k<study.directions;k++)rows.push([byId("model").value,byId("word").value,p.format_origin,p.clue_origin,i,180*k/study.directions,r?Number(r.passes[k]):""].join(","))});const url=URL.createObjectURL(new Blob([rows.join("\n")+"\n"],{type:"text/csv"})),a=document.createElement("a");a.href=url;a.download="semweft-angular-decisions.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+draw();
+__PLANAR_JS__
+</script></body></html>

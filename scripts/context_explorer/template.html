@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEMWEFT · New contexts and donor controls</title><style>__CSS__</style></head>
+<body><main>
+<header><strong>SEMWEFT</strong><nav aria-label="Related experiments"><a href="crossing.html">Format and clue origins</a><a href="dose.html">Fiber dose curves</a><a href="transfer.html">Cross-model replication</a><a href="components.html">Chart and fiber components</a></nav></header>
+<h1>New contexts and donor controls</h1><p class="lead">Follow the lexical peak through each native cut. At the answer cue, compare a length-matched fiber edit with a replacement that copies the donor’s whole observed state.</p>
+<section id="controls" aria-label="Checkpoint and ambiguous word"><label>Decoder<select id="model"></select></label><label>Word<select id="word"></select></label></section>
+<div class="panels">
+<div class="geometry-stack"><figure><h2>Anchor peak survival</h2><div id="peak-map"></div><div class="peak-key"><span>Undefined</span><span>Full fails</span><span>Omission-sensitive</span><span>All pass</span></div><figcaption>Each cell tests the pooled held prefixes at one bandwidth and native cut. Choose a cell to inspect the individual omissions.</figcaption>
+<div class="pickers"><label>Bandwidth (calibration SD)<select id="width"></select></label><label>Anchor cut<select id="depth"></select></label></div>
+<p id="peak-summary" aria-live="polite"></p><details><summary>Individual omissions</summary><div class="overflow"><table id="omissions"></table></div></details>
+</figure><figure><h2 id="titleC"></h2><div id="plotC"></div><figcaption id="captionC"></figcaption><p id="coord-readout" aria-live="polite"></p></figure></div>
+<figure><h2 id="titleA"></h2><div class="pickers"><label>Panel vocabulary<select id="vocabulary"></select></label></div><div id="plotA"></div><figcaption id="captionA"></figcaption><div class="overflow"><table id="cuts"></table></div></figure>
+</div>
+<section class="readout" id="case-settings"><div class="table-head"><h2>Individual held prompt and donor</h2><button id="csv" type="button">Download case across cuts</button></div>
+<div class="pickers"><label>Format<select id="format"></select></label><label>Recipient clue<select id="clue"></select></label><label>Recipient sense<select id="sense"></select></label><label>Token pair<select id="pair"></select></label><label>Printed order<select id="order"></select></label><label>Donor clue<select id="donor"></select></label><label>Intervention cut<select id="cut"></select></label></div>
+<div class="texts"><p><b>Recipient</b><span id="recipient"></span></p><p><b>Same-sense donor</b><span id="same"></span></p><p><b>Opposite-sense donor</b><span id="opposite"></span></p></div>
+<div class="panels"><figure><h2 id="titleB"></h2><div id="plotB"></div><figcaption id="captionB"></figcaption></figure><figure><h2>Edited final logits</h2><div class="overflow"><table id="arms"></table></div><figcaption id="arm-note"></figcaption></figure></div>
+</section><details><summary>Measurement and source hashes</summary><p>A matched pair uses the same recipient, donor clue, token pair, printed order and intervention cut. Raw donor replacement copies a state observed under another prompt into the current prefix. Fiber displacement operates perpendicular to the fitted cue plane and matches its length across sense arms. Omission ranges describe observed sensitivity to the chosen material.</p><div id="sources"></div></details>
+</main><script type="application/json" id="dataset">__DATA__</script><script>__JS__</script></body></html>

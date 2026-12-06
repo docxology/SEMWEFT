@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "utc": "2026-11-19T00:36:00.498581+00:00",
+  "epoch": "Prior to either frozen decoder forward pass, following tokenizer-only validation.",
+  "previous_main": "9ea29eee583b70cea154b0779655aa930dc24a61",
+  "design_sha256": "5c7cc01f7cd6cfd36929e69d7b73c67faebaa76faca7c6e2df5f1dfcf19da172",
+  "donor_protocol_sha256": "7fcbfbed968aab26440444e74241c66d13a7bc5c995e7617806512a0e8656eb3",
+  "token_ids": {
+    "qwen": {
+      "seal": [
+        28591,
+        5777
+      ],
+      "bat": [
+        10971,
+        7096
+      ]
+    },
+    "smol": {
+      "seal": [
+        6562,
+        3425
+      ],
+      "bat": [
+        6688,
+        3813
+      ]
+    }
+  },
+  "bindings": {
+    "data/lexical_design.json": "a23c66ee99f42fa8eb2f5f66ec26b26e3ad34f6fc01838942b0fa38710770d61",
+    "data/fresh_targets.json": "0b7767dae56b0d69a8b0269038fcd491a3fa326e792972a46e0f8170691d99f2",
+    "data/causal_protocol.json": "d344787bdca0dbf88d95501c629022c05f65eac5ec3dc536f2f87d3723486dcf",
+    "data/pretrained_donor.json": "0ab4123f5f4465ff0f6739edb7fcf2e995a1e960042a1fa468035112ca5f8bdc",
+    "data/pretrained_donor_dose.json": "0fa5644a07a2baf6b5206f90e42c53ff2d0d3922508df6c21b4cc7c80e708c55",
+    "evidence/peak_stability.json": "d2a75496d1e8a1a526b208a9d45560d7d7561d9ed1cc1a091f90140f1ac0d213",
+    "scripts/seal_bat_run.py": "98dad770fc6805061cb5df3792db828981f58f704c83404ed99f69c4a236735c",
+    "src/semweft/fresh_targets.py": "ddf932c197a6bb57f1d11693378775488de8b87fc221fc08c7792d955b04a612",
+    "src/semweft/lexical_capture.py": "e4fb0b3e8245aaeb3ab204fa316e7c26cf2c0383b6b09385c988b3403044d820",
+    "src/semweft/lexical_statistics.py": "0c4bc3671ea49fd635edd0907721641610ac37095a844723c2bcf4b6520f0028",
+    "src/semweft/peak_stability.py": "32e49329a52b20009f97951bc4bceddf015bc53697fa6f15cbc9c359064364af",
+    "src/semweft/depth_statistics.py": "4bad403cbfdc0b362b8d625febd93419e5eac5e029bd1d7450df5651fb7f331d"
+  },
+  "chart": "At each native cut apply the original normalization and fit the word-specific first principal direction on calibration-family and calibration-clue anchor states with order zero. Keep frame and calibration scale fixed across all evaluation deletions.",
+  "primary": "In the double holdout at the final cut and 0.35 calibration SD, compare registered historical full and 4 format, 4 clue and 16 joint deletion signatures by word/checkpoint. Previous seal passes all 25 fits in both checkpoints. Previous bat passes all in SmolLM2, fails the full sample in Qwen and passes 8/16 Qwen joint omissions. Report exact matches and mismatches for full status, single-block counts and joint counts separately. Distinct new factor identities preclude matching semantic identity of named deletions.",
+  "secondary": "For terminal seal at 0.70 compare full pass, all eight singles pass, and exactly 15/16 joint passes in SmolLM2. Track full and all deletion results at all native cuts and four historical bandwidths. All subsets and cuts reuse observations. Undefined calibration scale remains undefined. The new token pair follows the measured anchor, so anchor peak comparisons address fresh prompt contexts. Choice logits use both answer orders.",
+  "donor": "Apply the five-cut paired interventions and specified dose, sham, rank and block checks in data/seal_bat_donors.json. Use each model and word separately.",
+  "runs": "Two independent network-denied CPU processes per checkpoint. Require raw residuals, logits, tokenizer IDs and prompt records to agree across replays before accepting observations."
+}

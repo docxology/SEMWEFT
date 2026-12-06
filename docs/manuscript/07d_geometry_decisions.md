@@ -1,0 +1,11 @@
+## When a pair separates inside a single peak {#sec:geometry-specificity}
+
+For each anchor the same held-out family and clue identify a matched pair of sense contexts. This pairing makes it possible to ask whether a sense cue consistently moves the coordinate, even when the two sets of coordinates overlap. The distinction has a simple population example.
+
+::: {.proposition #prop:paired-unimodality title="Perfect paired ordering within a unimodal field"}
+Let $\bar b$ be Gaussian with variance $\sigma^2$. Define the paired coordinates $b_-=\bar b-a$ and $b_+=\bar b+a$, with equal marginal weights. For $0<a\leq\sqrt{\sigma^2+\ell^2}$, every paired difference is positive and the marginal field smoothed with a Gaussian kernel of width $\ell$ has one mode.
+:::
+
+Subtracting the coordinates gives $b_+-b_-=2a$ for each realization. Marginalizing over the two senses gives the equally weighted Gaussian mixture in [@eq:mix], translated by the mean of $\bar b$, whose stationary points satisfy [@eq:bifurcation]. Its unique maximum in the stated range proves [@prop:paired-unimodality]. The example explains how these two measurements can coexist. The empirical analysis estimates its density directly from the observed anchor coordinates.
+
+{{MODEL_QWEN_SHORT}}'s *{{LATE_WORD_BAT}}* had a mode count of {{LEX_BATA}} at the reference width. The training-oriented paired gap was {{LEX_BATG}} training standard deviations, with the expected direction in {{LEX_BATR}} of {{LEX_BATN}} pairs. Across words, an equal-length opposite-sense fiber transfer produced a lower terminal intended-token margin in {{MATCH_QWEN_NEG}} of {{LEX_WORDS}} {{MODEL_QWEN_SHORT}} contrasts and {{MATCH_SMOL_NEG}} of {{LEX_WORDS}} {{MODEL_SMOL_SHORT}} contrasts [@tbl:matched-geometry-donor]. The pooled {{MODEL_SMOL_SHORT}} estimate ranged from {{MATCH_SMOL_FAM_LO}} to {{MATCH_SMOL_FAM_HI}} nats after deleting one held-out family. A paired coordinate gap, a peak count and a response to a hidden-state edit therefore answer empirically distinct questions. The design supports comparisons within each fitted chart, word and model. It supplies {{LEX_WORDS}} word-level observations for a proposed relation between map shape and donor specificity.

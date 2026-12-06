@@ -1,0 +1,26 @@
+# Prospective fifth paired cohort on the previously frozen training corpus.
+schema = 1
+original = [11, 23, 37, 53, 71]
+fresh = [491, 509, 523, 541, 557, 571, 587, 601]
+arms = ["ordinary", "field", "classifier", "shuffled"]
+checkpoints = [0, 32, 128, 512, 1024]
+
+[analysis]
+split = "test"
+endpoint = 1024
+candidate = "field"
+references = ["ordinary", "shuffled", "classifier"]
+metrics = ["continuation_accuracy", "field_mmd2", "next_token_nll", "mean_continuation_margin"]
+primary_metric = "continuation_accuracy"
+primary_references = ["ordinary", "shuffled"]
+primary_cohort = "fresh"
+familywise_alpha = 0.05
+bootstrap_draws = 20000
+bootstrap_seed = 41201
+
+[confirmation]
+cohort = "confirmation"
+historical_pairs = "evidence/seed_series_pairs.json"
+historical_pairs_sha256 = "f07235815a864b844ea584828bd147dce5c583838b50481a5541bd7a8c68288e"
+primary = "Equal-seed field-minus-reference held-out correct fraction at the final update; two-sided exact sign assignment per reference and Holm across the primary contrasts within the fresh cohort."
+secondary = "Count fresh seeds with both strictly smaller field MMD squared and strictly higher accuracy than the shuffled arm at the endpoint. Show all fresh paired differences and the equal-seed pooled contrast across cohorts."

@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc 3.14">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="author" content="Daniel Ari Friedman">
+  <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
+  <title>SEMWEFT</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+
+
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+<style id="semweft-edition-layout">body{font-size:15px;max-width:52em;padding:1.4rem 22px;line-height:1.43}header#title-block-header h1.title{border-bottom:0}nav[data-edition-navigation]{display:flex;align-items:baseline;gap:.75em;flex-wrap:wrap}figure img{max-width:100%;height:auto} table{font-variant-numeric:tabular-nums}@media(max-width:600px){body{padding:1rem .8rem} table{display:block;overflow-x:auto} span.math.display{display:block;overflow-x:auto}}:root{--semweft-link:#9C1E28;--semweft-link-on-dark:#FFB6BC}
+body a[href]:any-link{color:var(--semweft-link);text-decoration-line:underline;text-decoration-thickness:.075em;text-underline-offset:.17em}
+body a[href]:hover{ text-decoration-thickness:.14em }
+body a[href]:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.dark-link-surface,body a.skip-link:any-link{--semweft-link:var(--semweft-link-on-dark)}
+#TOC a[href]:any-link{color:var(--semweft-link)}
+@media screen and (prefers-color-scheme:dark){:root{--semweft-link:var(--semweft-link-on-dark)}html,body,main,#TOC,.toc{color:var(--web-text);background-color:var(--web-bg)}h1,h2,h3,h4,h5,h6{color:var(--web-text)}th,td,tr:nth-child(even),blockquote,:not(pre)>code{color:var(--web-text);background-color:var(--web-surface)}}
+</style></head>
+<body>
+<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__08q_peak_rule_join.html">Previous section</a>  <a href="manuscript__08ra_training_stage_plate.html">Next section</a>  <a href="evidence/index.html">Trace manuscript variables</a><a href="atlas/index.html">Explore the prefix fields</a><a href="atlas/depth.html">Explore layers and training seeds</a><a href="atlas/transfer.html">Compare models and residual edits</a><a href="atlas/prompts.html">Inspect individual token logits</a><a href="atlas/generalization.html">Test new clues and fiber donors</a><a href="atlas/factorial.html">Compare displayed and scored answer tokens</a><a href="atlas/dose.html">Trace fiber edits across doses</a><a href="atlas/crossing.html">Cross prompt formats and clue origins</a><a href="atlas/context.html">Test fiber and donor edits on new contexts</a><a href="atlas/angles.html">Rotate the lexical chart</a><a href="atlas/components.html">Separate chart and fiber edits</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h2 data-number="9.18" id="sec:training-stage"><span class="header-section-number">9.18</span> Does training stage account
+for the checkpoint difference?</h2>
+<p>The two published checkpoints differ in training stage as well as
+size, tokenizer and data sec. <a href="manuscript__06_transfer.html#sec:cross-transfer">7</a>. A
+comparison within one model family removes most of those differences. We
+replayed the chart-and-fiber battery of sec. <a href="manuscript__08l_component_interactions.html#sec:component-interactions">9.12</a>, unchanged, on
+<code>Qwen/Qwen3-0.6B-Base</code>, the base release of the post-trained
+Qwen3-0.6B checkpoint. Both checkpoints share a vocabulary and read
+identical token IDs for all 1,024 prompts. The study and its estimands
+were registered before any forward pass. The captures ran through the
+registered capture function with the template disabled, without the
+offline launcher used for the published acquisitions tbl. <a href="manuscript__98_supplement_y_ledger.html#tbl:study-index">42</a>.</p>
+<p>The lexical peaks did not distinguish the checkpoints. All 6 of 6
+word–checkpoint panels passed the projected peak rule on the full sample
+and under every omission, including both panels of the base release
+tbl. <a href="manuscript__98_supplement_z_stage.html#tbl:stage-peaks">44</a>. The displayed choice differed
+modestly. On the 256 jointly held-out endings the intended token won 155
+times in the post-trained checkpoint, 146 in its base release and 119 in
+SmolLM2-135M. The mean intended margin was +0.405 nats after
+post-training and +0.194 before it, a mean base-minus-post difference of
+-0.211 nats with a mean absolute difference of 1.121. Both chose the
+intended token on 112 endings, the post-trained checkpoint alone on 43,
+the base release alone on 34 and neither on 67. The margins of the two
+checkpoints had a correlation of 0.56 across endings.</p>
+<p>The response to a donor edit differed more. For <em>bat</em> the
+post-trained checkpoint gave a whole-donor contrast of -1.159 nats,
+allocated +0.061 to the chart and -1.219 to the fiber. Its base release
+gave -0.136 nats from a chart allocation of -1.217 and a fiber
+allocation of +1.081. Opposing chart and fiber allocations of that kind
+were the pattern of SmolLM2-135M on this battery, where the same word
+gave -0.897 and +0.979. For <em>seal</em> the base release again had the
+larger opposing allocations, -1.534 and +0.895 nats against -0.592 and
++0.131 after post-training fig. <a href="manuscript__08ra_training_stage_plate.html#fig:training-stage">23</a>,
+tbl. <a href="manuscript__98_supplement_z_stage.html#tbl:stage-donors">45</a>. On this battery, then, the
+allocation pattern that separated the published checkpoints also
+separates a base release from its post-trained successor. The comparison
+covers a single pair of releases and a single battery of 2 words. It
+shows that this pair of releases differs in this way, without isolating
+training stage from the other changes made during post-training. It does
+not show that size, tokenizer or data contribute nothing, and the larger
+battery below locates most of the difference in displayed choices
+elsewhere.</p>
+<p>The prompt interface mattered as well. We presented the same endings
+to the post-trained checkpoint through its chat template, with the
+question in the user turn, an empty thinking block, and the answer cue
+prefilled in the assistant turn so that the scored tokens keep their
+leading space. This scaffold was fixed after registration and before any
+outcome was inspected. The intended token won 157 of 256 held endings,
+close to the raw-prompt count, and the mean margin rose to +0.770 nats.
+The agreement in totals concealed a change in which endings were won.
+Both interfaces chose the intended token on 95 endings, the raw prompt
+alone on 60, the chat format alone on 62 and neither on 39. The margins
+had a correlation of 0.09 across endings and a mean absolute difference
+of 2.102 nats. A result stated for the raw completion interface
+therefore does not transfer to the documented one without
+measurement.</p>
+<p>The same comparison on the larger battery sharpens what training
+stage does and does not explain. We replayed the crossed
+answer-vocabulary battery of sec. <a href="manuscript__03c_factorial.html#sec:factorial-study">4.2</a>
+on the base release, registered after the comparison above had been
+inspected. All 8 nouns and all 2,048 held questions are those of the
+published study, and the replays of the 2 published checkpoints
+reproduced their archived records byte for byte in 2 cases. The base
+release chose the intended token on 1,541 held questions, against 1,574
+after post-training and 1,331 for SmolLM2-135M. Both Qwen releases were
+correct on 1,365 questions, the post-trained release alone on 209, the
+base release alone on 176 and neither on 298. Reversing the offered
+answers reversed the winning sense in 21.2% of comparisons before
+post-training and 21.1% after it, against 33.5% for SmolLM2-135M.
+Training stage therefore accounts for little of the difference in
+displayed choices between the published checkpoints on this battery.
+Most of that difference remains between the two families, which differ
+in size, tokenizer, training data and depth.</p>
+<p>The peaks again changed little. The same 7 nouns met the projected
+rule on the full sample in the base release as after post-training, and
+5 against 6 met it under every omission. The response to an equal-length
+fiber edit did change. At the terminal cut the mean opposite-minus-same
+effect was -0.471 nats after post-training and +0.271 nats before it,
+against -0.070 for SmolLM2-135M tbls. <a href="manuscript__98_supplement_z_stage.html#tbl:stage-battery">51</a>, <a href="manuscript__98_supplement_z_stage.html#tbl:stage-battery-words">52</a>. Across both batteries
+post-training left the full-sample peaks and most displayed choices of
+Qwen in place while changing how the final margin responds to an edit of
+the off-chart component.</p>
+<p>A second model family shows the same direction of change. We replayed
+both batteries, registered after the Qwen comparisons had been
+inspected, on SmolLM2-135M-Instruct, which adds supervised fine-tuning
+and preference optimization to the SmolLM2-135M base checkpoint and
+shares its tokenizer. The lexical peaks again passed on the component
+battery. Post-training again shrank the opposing chart and fiber
+allocations: for <em>seal</em> they moved from -1.253 and +1.592 nats to
+-0.543 and +0.781, and additive-prediction failures fell from 17 to 0.
+On the eight-noun battery the terminal fiber effect moved from -0.070 to
+-0.336 nats, in the same direction as in Qwen, while the held wins
+changed little, 1,331 against 1,300. Fewer nouns kept their peaks under
+every omission after post-training, 3 against 6 tbls. <a href="manuscript__98_supplement_z_stage.html#tbl:family-components">58</a>, <a href="manuscript__98_supplement_z_stage.html#tbl:family-battery">59</a>. Through its chat template the
+instruction-tuned checkpoint won 142 of 256 held endings of the
+component battery. Two releases per family remain a small sample of
+training stages.</p>
+</main>
+</body>
+</html>

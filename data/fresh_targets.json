@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "study": "Independent two-anchor transfer of the crossed lexical measurement",
+  "families": {
+    "broadcast": [
+      "train",
+      "A broadcaster reports that {clue}. The keyword is the {anchor}."
+    ],
+    "glossary": [
+      "train",
+      "Example: {clue}. Headword: the {anchor}."
+    ],
+    "puzzle": [
+      "train",
+      "In the puzzle, {clue}. The solution mentions the {anchor}."
+    ],
+    "dispatch": [
+      "train",
+      "Dispatch — {clue}. Subject — the {anchor}."
+    ],
+    "postcard": [
+      "test",
+      "On a postcard someone wrote that {clue}. They meant the {anchor}."
+    ],
+    "obituary": [
+      "test",
+      "A biographer recalled that {clue}. One detail was the {anchor}."
+    ],
+    "exhibit": [
+      "test",
+      "Exhibit text: {clue}. Look closely at the {anchor}."
+    ],
+    "gloss": [
+      "test",
+      "Passage: {clue}. Underlined noun: the {anchor}."
+    ]
+  },
+  "choices": {
+    "seal": [
+      " wildlife",
+      " document"
+    ],
+    "spring": [
+      " season",
+      " hardware"
+    ]
+  },
+  "clues": {
+    "seal": [
+      [
+        "the whiskered swimmer hunted cod offshore",
+        "a notary pressed wax onto parchment"
+      ],
+      [
+        "a pup suckled on an ice floe",
+        "the ambassador authenticated a treaty"
+      ],
+      [
+        "the colony barked beside rocky shoals",
+        "a herald embossed the royal crest"
+      ],
+      [
+        "a flipper brushed against drifting kelp",
+        "a magistrate certified the writ"
+      ],
+      [
+        "a blubbery mammal dived beneath crashing waves",
+        "an archivist examined a stamped charter"
+      ],
+      [
+        "the aquarium keeper tossed herring",
+        "a signet left an impression in clay"
+      ],
+      [
+        "a leopard of the Antarctic seas pursued penguins",
+        "the registrar affixed an official emblem"
+      ],
+      [
+        "the pinniped surfaced near a trawler",
+        "letters bore a sovereign insignia"
+      ]
+    ],
+    "spring": [
+      [
+        "the last snow melted as tulips emerged",
+        "a mechanic replaced the coiled suspension part"
+      ],
+      [
+        "the equinox brought longer afternoons",
+        "the mattress contained a helical steel support"
+      ],
+      [
+        "apple blossoms opened throughout the valley",
+        "a loaded latch recoiled upon release"
+      ],
+      [
+        "robins returned when winter ended",
+        "the axle bounced against a compressed coil"
+      ],
+      [
+        "daffodils flowered during April showers",
+        "a watchmaker wound the spiral tighter"
+      ],
+      [
+        "the thaw awakened dormant bulbs",
+        "an engineer measured elastic recoil"
+      ],
+      [
+        "swallows arrived while orchards bloomed",
+        "the trampoline stretched under a jumper"
+      ],
+      [
+        "March sunlight warmed newborn lambs",
+        "a clock ticked as stored tension unwound"
+      ]
+    ]
+  },
+  "train_clues": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "held_clues": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "bandwidths": [
+    0.18,
+    0.35,
+    0.7,
+    1.1
+  ],
+  "primary_bandwidth": 0.35,
+  "peak_rule": {
+    "domain_sd": 5,
+    "grid_nodes": 401,
+    "prominence_fraction": 0.06,
+    "median_match_sd": 0.65,
+    "min_median_separation_sd": 0.5
+  },
+  "stopwords": [
+    "a",
+    "an",
+    "the",
+    "and",
+    "or",
+    "of",
+    "to",
+    "from",
+    "under",
+    "over",
+    "across",
+    "below",
+    "into",
+    "inside",
+    "near",
+    "before",
+    "outside",
+    "beside",
+    "behind",
+    "between",
+    "onto",
+    "at",
+    "on",
+    "in",
+    "for",
+    "along",
+    "around",
+    "among",
+    "above",
+    "past",
+    "beneath",
+    "with",
+    "its",
+    "his",
+    "her",
+    "their",
+    "yesterday",
+    "s",
+    "against",
+    "after",
+    "as"
+  ],
+  "protocol": {
+    "units": "Two new anchors and four new continuations; all eight presentation stems and thirty-two situational clauses are new. Format and clue independently partition 4/4. Every format crosses every clue pair, both senses and both option orders.",
+    "primary": "At the terminal lexical anchor in the doubly held-out condition, test robust median-associated two-mode KDE at 0.35 fitted PC1 standard deviations on the complete group and after each one-format or one-clue deletion; score within each model and jointly for each new word.",
+    "secondary": "Report every layer, bandwidth and condition; calibration-oriented paired sense concordance and standardized mean gap with crossed 4x4 empirical-product percentile resampling; actual order-paired final preference flips and accuracy. Report training-on-training metrics as descriptive.",
+    "causality": "Only swap listed option order. No hidden-state intervention in this extension.",
+    "replay": "Independent fresh process per run, two per pinned model, all raw residuals and actual logits must match bytewise. Fit word, model and layer specific PC1 with only unique calibration anchors. Record anchor order dependence and fail if above 1e-4."
+  }
+}

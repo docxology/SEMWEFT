@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "question": "Does removing the self-pairs from the field loss's within-class term stop the training-family classes from contracting inside the target spread, and does it change held-out accuracy?",
+  "arms": {
+    "field": "The registered field arm, a V-statistic over every ordered within-class pair of a minibatch, rerun so that it records the same measurements as the new arm.",
+    "field_u": "The same loss with the within-class kernel mean taken over distinct pairs only, a U-statistic. Every minibatch holds four examples of each class, so the estimator is always defined."
+  },
+  "seeds_source": "evidence/budget_results.json paired_counts, as in the matched training controls.",
+  "matching": "Both arms start from the registered initial tensors and read the registered minibatch stream. Their initial-tensor and minibatch digests must equal those of the rerun field arm in evidence/training_control_runs.json, and the rerun field arm must reproduce that arm's endpoint count of correct held-out answers for every seed.",
+  "endpoint": 1024,
+  "measurements": "At every registered checkpoint and on both splits: correct answers, next-token loss, the classwise squared MMD to the targets under both estimators, and the mean class standard deviation over classes and both chart axes, the statistic the paper reports for the contraction.",
+  "primary_estimand": "Per-seed endpoint difference in the mean training-split class standard deviation, unbiased arm minus registered field arm. The target standard deviation is 0.35.",
+  "secondary_estimands": [
+    "The same spread difference on the held-out split.",
+    "Per-seed endpoint difference in held-out correct answers: unbiased arm minus registered field arm, minus ordinary training and minus the fixed-center arm."
+  ],
+  "prior_knowledge": "The contraction of the registered field arm's training-family classes, the self-pair identity and the fixed-center, arrangement and plane-classifier controls on these seeds were inspected before registration. No arm with an unbiased field loss had been trained.",
+  "inference": "Paired descriptive differences. Count differences get exact lattice bootstrap intervals and the exact sign reference. Spread differences are real-valued; they get their range, the number of seeds with each sign and an exact two-sided sign test."
+}

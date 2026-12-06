@@ -1,0 +1,294 @@
+{
+  "schema": 1,
+  "design_sha256": "24f6fb9fa2aef4aa7d7acaccd7003ea6e5bd4a53580c8bd2199fc3c5e7dc6786",
+  "registration_sha256": "c14878e3a12573b0f1b62b6f2e907936128e6a5fa253cc5cdfc353c8cc75bf5b",
+  "prompt_stream_sha256": "74557a0471075ebb098cfcf174530157344d63a4af60cf2cfec07dc2faf3676c",
+  "models": {
+    "smol": {
+      "axes": {
+        "actual_norms": [
+          2,
+          3,
+          3,
+          2,
+          2,
+          2,
+          3,
+          2,
+          5,
+          2
+        ],
+        "fiber_logits": [
+          2,
+          3,
+          3,
+          2,
+          2,
+          2,
+          3,
+          2,
+          5,
+          2,
+          2
+        ],
+        "intact_logits": [
+          2,
+          6,
+          6,
+          2,
+          2,
+          2,
+          2
+        ],
+        "pc1": [
+          2,
+          6,
+          6,
+          2,
+          31
+        ]
+      },
+      "compact_sha256": "c4c28ca8624b48c457838ceef8089c6d920bc4c68e48e4bbf1cb37b9a0314553",
+      "cuts": [
+        15,
+        23,
+        30
+      ],
+      "distinct_prefixes": 144,
+      "hook_max_abs_nats": 1.33514404296875e-05,
+      "independent_hook_panels": 6,
+      "native_cut_count": 31,
+      "prompts": 576,
+      "raw_sha256": "236226540285296289b7fa44b136d537c9852d5bf9d89fafc733daf7cab8c76d",
+      "relative_chart_leakage": 4.060302401797234e-07,
+      "relative_length_error": 6.486968620429708e-07,
+      "sham_max_abs_nats": 1.71661376953125e-05,
+      "repo": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "snapshot_sha256": {
+        "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+        "generation_config.json": "2056c988e990b0d13670f63f2f3b87b3b6d07edaf7a3416998ba27dab2d8a059",
+        "merges.txt": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+        "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+        "special_tokens_map.json": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3",
+        "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+        "tokenizer_config.json": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424",
+        "vocab.json": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79"
+      },
+      "source_sha256": {
+        "scripts/fiber_dose_run.py": "4abf631552bea246e0a925b8a25fe339b6f281f43ca9a2af3d9bee1920bc8d7e",
+        "scripts/offline.py": "56470aa558d490f225631499f5cab5998a91e3ff184a86ce6b26e5fd84992455",
+        "scripts/reproduce.py": "54cadf5b7221f9f3b851e83a7dd35711a64aa038e49b8d4e13a7f97d94cd84d3",
+        "src/semweft/fiber_dose_capture.py": "b5d68b351d3e07176b7d37bca4ec52103c27dcde541bdf444a33b3c8de8a738a",
+        "src/semweft/qwen.py": "f081fda139c177fb0de77ac17d1e2e6576d686c6366a1d42035e0860dd97f8b3",
+        "src/semweft/causal_geometry.py": "0f3565918523e4782c3407a5b7deb66e760a622c1cf36b8d9f96a712e175fe3d",
+        "src/semweft/depth_design.py": "9c73674abe24d49ed0b85ae9198b950cec26cca84623f8b046f1de9612b4b0cc",
+        "src/semweft/causal_capture.py": "84378b7047c95a0accde3c90bc00d794a31c58e5676f5acd6125be15e684279d",
+        "src/semweft/fiber_dose_design.py": "e561082e646d875f6218d6c75cb6637a62de65d9b2922d6a22fcec4afa09b9e3",
+        "src/semweft/pretrained_donors.py": "544f825842f9773ac54b09df6dfcd6ea0e22b092fbb16ee3e2ebdbf648e64e25",
+        "src/semweft/depth_projection.py": "866b75df1c27836a2eb13c8a507af4a266c1fa6362265f7601561209031d37b1",
+        "uv.lock": "af8cc301388268b457b38d1498154b561ad61c36fde21a86341586b1789487d8",
+        "pyproject.toml": "955b1256f25b642285f18657f8d2b996a665a541b1b292514d58985524c05e7e",
+        "evidence/fiber_dose_registration.json": "c14878e3a12573b0f1b62b6f2e907936128e6a5fa253cc5cdfc353c8cc75bf5b",
+        "data/causal_protocol.json": "d344787bdca0dbf88d95501c629022c05f65eac5ec3dc536f2f87d3723486dcf",
+        "data/fiber_dose_design.json": "24f6fb9fa2aef4aa7d7acaccd7003ea6e5bd4a53580c8bd2199fc3c5e7dc6786",
+        "scripts/fiber_dose_register.py": "d4e9a3e3dd36ab4b6702cc7df8483168804db33451bee1055fdbaf054a1d1fdd"
+      },
+      "repeats": [
+        {
+          "acquisition_receipt_sha256": "345d0355344980268c014c8f052da537d4bdc9b12dbbb81a9c867d54daa43cdd",
+          "qualification_sha256": "e3adad01ffef52610549fc32e5a3fffa87ac63349c89fb8626853ca0e653dcf6",
+          "runtime_receipt_sha256": "26a12149bd48453f5323175fb5ce77039a4408cc02a6e18cc958a6fd6ec658c1",
+          "start_utc": "2026-11-19T02:53:17.773735+00:00",
+          "end_utc": "2026-11-19T02:53:41.068719+00:00",
+          "elapsed_seconds": 23.294623582973145,
+          "sandbox_sha256": "58569c2052c89753dde05425053dfa6ba2ccfc57ae3d11241a73cc4acabd85b3"
+        },
+        {
+          "acquisition_receipt_sha256": "8c14819d59209d83e85c240365285f1574a956c2be0abc99094350f8c7f88368",
+          "qualification_sha256": "0eaf13e56dd7d61674f7cabc165048107ce30573f8b13f2591f53172d400121e",
+          "runtime_receipt_sha256": "26a12149bd48453f5323175fb5ce77039a4408cc02a6e18cc958a6fd6ec658c1",
+          "start_utc": "2026-11-19T02:53:17.767463+00:00",
+          "end_utc": "2026-11-19T02:53:41.887706+00:00",
+          "elapsed_seconds": 24.119847125024535,
+          "sandbox_sha256": "d5a7dd47391c6c60606a7bdcfe39d0baa2fdcbd12353457824b2131c7f5340fa"
+        }
+      ]
+    },
+    "qwen": {
+      "axes": {
+        "actual_norms": [
+          2,
+          3,
+          3,
+          2,
+          2,
+          2,
+          3,
+          2,
+          5,
+          2
+        ],
+        "fiber_logits": [
+          2,
+          3,
+          3,
+          2,
+          2,
+          2,
+          3,
+          2,
+          5,
+          2,
+          2
+        ],
+        "intact_logits": [
+          2,
+          6,
+          6,
+          2,
+          2,
+          2,
+          2
+        ],
+        "pc1": [
+          2,
+          6,
+          6,
+          2,
+          29
+        ]
+      },
+      "compact_sha256": "bfb80393e3bc80642ee47740be011624f0a40f351ec142be63384ba50585f5e3",
+      "cuts": [
+        14,
+        21,
+        28
+      ],
+      "distinct_prefixes": 144,
+      "hook_max_abs_nats": 2.765655517578125e-05,
+      "independent_hook_panels": 6,
+      "native_cut_count": 29,
+      "prompts": 576,
+      "raw_sha256": "9b8e963ae4f80f25974c6722f19cfe3cdbf6ed6a8baea3b56c03713c7eabb46a",
+      "relative_chart_leakage": 5.657149258691562e-07,
+      "relative_length_error": 1.9865288719538275e-07,
+      "sham_max_abs_nats": 3.0517578125e-05,
+      "repo": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "snapshot_sha256": {
+        "config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+        "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+        "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "source_sha256": {
+        "scripts/fiber_dose_run.py": "4abf631552bea246e0a925b8a25fe339b6f281f43ca9a2af3d9bee1920bc8d7e",
+        "scripts/offline.py": "56470aa558d490f225631499f5cab5998a91e3ff184a86ce6b26e5fd84992455",
+        "scripts/reproduce.py": "54cadf5b7221f9f3b851e83a7dd35711a64aa038e49b8d4e13a7f97d94cd84d3",
+        "src/semweft/fiber_dose_capture.py": "b5d68b351d3e07176b7d37bca4ec52103c27dcde541bdf444a33b3c8de8a738a",
+        "src/semweft/qwen.py": "f081fda139c177fb0de77ac17d1e2e6576d686c6366a1d42035e0860dd97f8b3",
+        "src/semweft/causal_geometry.py": "0f3565918523e4782c3407a5b7deb66e760a622c1cf36b8d9f96a712e175fe3d",
+        "src/semweft/depth_design.py": "9c73674abe24d49ed0b85ae9198b950cec26cca84623f8b046f1de9612b4b0cc",
+        "src/semweft/causal_capture.py": "84378b7047c95a0accde3c90bc00d794a31c58e5676f5acd6125be15e684279d",
+        "src/semweft/fiber_dose_design.py": "e561082e646d875f6218d6c75cb6637a62de65d9b2922d6a22fcec4afa09b9e3",
+        "src/semweft/pretrained_donors.py": "544f825842f9773ac54b09df6dfcd6ea0e22b092fbb16ee3e2ebdbf648e64e25",
+        "src/semweft/depth_projection.py": "866b75df1c27836a2eb13c8a507af4a266c1fa6362265f7601561209031d37b1",
+        "uv.lock": "af8cc301388268b457b38d1498154b561ad61c36fde21a86341586b1789487d8",
+        "pyproject.toml": "955b1256f25b642285f18657f8d2b996a665a541b1b292514d58985524c05e7e",
+        "evidence/fiber_dose_registration.json": "c14878e3a12573b0f1b62b6f2e907936128e6a5fa253cc5cdfc353c8cc75bf5b",
+        "data/causal_protocol.json": "d344787bdca0dbf88d95501c629022c05f65eac5ec3dc536f2f87d3723486dcf",
+        "data/fiber_dose_design.json": "24f6fb9fa2aef4aa7d7acaccd7003ea6e5bd4a53580c8bd2199fc3c5e7dc6786",
+        "scripts/fiber_dose_register.py": "d4e9a3e3dd36ab4b6702cc7df8483168804db33451bee1055fdbaf054a1d1fdd"
+      },
+      "repeats": [
+        {
+          "acquisition_receipt_sha256": "7f3ac1083ccd5aa376d6e1615800d3e73ffa3d1abd501c7fe1a5b3d5b3027a32",
+          "qualification_sha256": "78ef8dd0b0a99a61a40d77c3bdc87370164b3d3d1ae96576629b5b3b2649e9f4",
+          "runtime_receipt_sha256": "26a12149bd48453f5323175fb5ce77039a4408cc02a6e18cc958a6fd6ec658c1",
+          "start_utc": "2026-11-19T02:53:18.184795+00:00",
+          "end_utc": "2026-11-19T02:54:31.428149+00:00",
+          "elapsed_seconds": 73.24266866594553,
+          "sandbox_sha256": "b6a584f1d1bdbd80a75f045d58fcee7008979fbc308826143706d3f044eec8f0"
+        },
+        {
+          "acquisition_receipt_sha256": "6813e1c4b2e664eb0292b25662fac0bb199b2223eea9fe7839662d079a64ebd5",
+          "qualification_sha256": "9273991cda222c92f409a5973b9b43c87634f1f39086857c8deac2fb93d7c137",
+          "runtime_receipt_sha256": "26a12149bd48453f5323175fb5ce77039a4408cc02a6e18cc958a6fd6ec658c1",
+          "start_utc": "2026-11-19T02:53:18.193815+00:00",
+          "end_utc": "2026-11-19T02:54:31.833516+00:00",
+          "elapsed_seconds": 73.63900666602422,
+          "sandbox_sha256": "0b5803a51555be5dc284aedc38129b04fdab18add0a101a0ec62a4807c1ccfb2"
+        }
+      ]
+    }
+  },
+  "axes": {
+    "intact_logits": [
+      "word",
+      "format",
+      "clue",
+      "sense",
+      "pair",
+      "order",
+      "target"
+    ],
+    "fiber_logits": [
+      "word",
+      "held_format",
+      "held_clue",
+      "sense",
+      "pair",
+      "order",
+      "cut",
+      "donor_clue",
+      "dose",
+      "arm",
+      "target"
+    ],
+    "actual_norms": [
+      "word",
+      "held_format",
+      "held_clue",
+      "sense",
+      "pair",
+      "order",
+      "cut",
+      "donor_clue",
+      "dose",
+      "arm"
+    ],
+    "pc1": [
+      "word",
+      "format",
+      "clue",
+      "sense",
+      "native_cut"
+    ],
+    "donor_clues": [
+      "held_clue",
+      "donor_clue"
+    ],
+    "doses": [
+      "dose"
+    ],
+    "cuts": [
+      "cut"
+    ]
+  },
+  "arms": [
+    "same",
+    "opposite"
+  ],
+  "target_order": "lexical sense order before intention alignment",
+  "runtime": {
+    "device": "CPU",
+    "dtype": "float32",
+    "attention": "eager",
+    "threads": 1,
+    "network": "denied"
+  }
+}

@@ -1,0 +1,26 @@
+# Prospective sixth paired cohort on the previously frozen training corpus.
+schema = 1
+original = [11, 23, 37, 53, 71]
+fresh = [613, 631, 647, 661, 683, 701, 719, 739, 757, 773]
+arms = ["ordinary", "field", "classifier", "shuffled"]
+checkpoints = [0, 32, 128, 512, 1024]
+
+[analysis]
+split = "test"
+endpoint = 1024
+candidate = "field"
+references = ["ordinary", "shuffled", "classifier"]
+metrics = ["normalized_trapezoidal_accuracy", "continuation_accuracy", "field_mmd2", "next_token_nll", "mean_continuation_margin"]
+primary_metric = "normalized_trapezoidal_accuracy"
+primary_references = ["ordinary", "shuffled"]
+primary_cohort = "fresh"
+familywise_alpha = 0.05
+bootstrap_draws = 20000
+bootstrap_seed = 61319
+
+[budget]
+cohort = "budget"
+history = "evidence/confirmation_seed_results.json"
+history_sha256 = "3491c27e6f3072ec1436e2049dfd00a95801c89b5edb8b15f7e38fac717d91d1"
+primary = "Normalized trapezoidal area of held-out accuracy over optimizer updates, paired by seed at the five frozen checkpoints. Two comparisons, field minus ordinary and shuffled, equal seed weights, two-sided exact whole-seed sign reference with Holm adjustment. Whole-seed percentile bootstrap intervals."
+secondary = "Display fresh endpoint gains, checkpoint differences and pooled endpoint effects with historical cohorts. Compare signs of step-weighted and endpoint gains within seed. The curve between saved updates is represented by straight segments; no intermediate behavior is observed."

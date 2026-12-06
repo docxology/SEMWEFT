@@ -1,0 +1,30 @@
+
+#case-controls,.picks{display:flex;gap:12px;flex-wrap:wrap;padding:0 0 16px}
+[hidden]{display:none!important}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px}
+.card{min-width:0;background:white;border:1px solid var(--rule);padding:clamp(13px,2vw,25px)}
+.card h2{margin:0 0 8px;font-size:1.5rem}
+.card p{margin:7px 0 14px}.table-wrap{overflow:auto;max-width:100%}
+#matrix{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed;min-width:330px}
+#matrix th,#matrix td{border:0;white-space:normal;padding:0;text-align:center;background:white}
+#matrix th{font-weight:600;line-height:1.15;font-size:.79rem;padding:4px 2px;overflow-wrap:anywhere}
+#matrix caption{text-align:left;padding:0 0 7px;color:var(--muted);font-size:.85rem}
+#matrix button{width:100%;font-variant-numeric:tabular-nums;background:var(--tint);color:#182c30;border:1px solid transparent;border-radius:2px;padding:10px 2px}
+#matrix button.diagonal{border-color:#526260}
+#matrix button[aria-pressed=true]{outline:2px solid #183842;outline-offset:0;font-weight:750}
+#matrix button:focus-visible{outline:3px solid #a45c00;outline-offset:1px}
+.positive,.negative{padding:2px 4px}.positive{background:#c3e5d9}.negative{background:#eed8df}
+.legend,#example-note,#interaction{font-size:.87rem;color:var(--muted)}
+#example{margin:12px 0;border-left:3px solid #4b7972;padding:8px 12px;white-space:pre-wrap;background:#f0f4ef}
+.decomposition{margin:16px 0}.picks{padding:0}
+#terms,#cell-detail{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px;margin:14px 0}
+.measure{border-top:1px solid var(--rule);padding-top:7px}
+.measure strong,.measure span{display:block}.measure strong{font:600 1.55rem Georgia,serif}.measure span{font-size:.82rem;color:var(--muted)}
+#sources{overflow-wrap:anywhere}button,select{touch-action:manipulation}
+@media(max-width:760px){.grid{grid-template-columns:1fr}#matrix{min-width:280px}.card{padding:12px}#matrix th{font-size:.73rem}}
+
+.support{margin:16px 0}.support table{width:100%;border-collapse:collapse;table-layout:fixed}
+.support caption{font-size:.84rem;text-align:left;padding:8px 0;color:var(--muted)}
+.support td,.support th{text-align:center;border:1px solid var(--rule);padding:6px 3px;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+.support td.positive{background:#c3e5d9}.support td.negative{background:#eed8df}
+.support td,.support th{font-size:.79rem}#omissions th:first-child{width:28%}

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEMWEFT · Chart and fiber interventions</title><style>__STYLE__</style></head>
+<body><main><nav><a href="index.html">Atlas home</a><a href="context.html">Earlier donor controls</a><a href="angles.html#planar">Planar fields</a></nav>
+<header><h1>Chart and fiber interventions</h1><p>Choose a receiver and a clue donor. Inspect what the decoder predicts after moving along the chart, along its orthogonal complement, or along both components of the same donor displacement.</p></header>
+<form><fieldset><legend>Receiver and donor</legend><div class="controls">
+<label>Decoder<select id="model"></select></label><label>Anchor<select id="word"></select></label><label>Format<select id="format"></select></label><label>Receiver clue<select id="clue"></select></label>
+<label>Intended sense<select id="sense"></select></label><label>Token contrast<select id="pair"></select></label><label>Printed order<select id="order"></select></label><label>Donor clue<select id="donor"></select></label><label>Native cut<select id="cut"></select></label></div></fieldset></form>
+<details><summary>Exact receiver and donor prompts</summary><h3>Receiver</h3><pre id="receiver"></pre><h3>Same-sense donor</h3><pre id="same"></pre><h3>Opposite-sense donor</h3><pre id="opposite"></pre></details>
+<div class="cols"><section><h2>Final token margins</h2><div id="drawing"></div><p>Positive values favor the receiver’s intended token. Circles use the same-sense donor. Triangles use the opposite-sense donor.</p></section>
+<section><h2>Component interaction</h2><div id="interaction" aria-live="polite"></div><p>The interaction is the joint margin minus the chart-only and fiber-only margins, plus the receiver margin. All terms use the same receiver, donor and native cut.</p></section></div>
+<section><h2>Measured token scores</h2><p id="labels"></p><div class="scroll"><table><thead><tr><th>Donor</th><th>Corner</th><th>Intended logit</th><th>Other logit</th><th>Margin</th><th>Edit length</th></tr></thead><tbody id="raw"></tbody></table></div></section>
+<section><h2>Terminal readout normalization</h2><p id="normal"></p><div class="scroll"><table><thead><tr><th>Donor</th><th>Receiver scale term</th><th>Chart scale term</th><th>Fiber scale term</th><th>Numerator closure</th></tr></thead><tbody id="rms"></tbody></table></div></section>
+<button id="save" type="button">Download this case at every tested cut (CSV)</button></main>
+<script type="application/json" id="payload">__DATA__</script><script>__SCRIPT__</script></body></html>

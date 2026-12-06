@@ -1,0 +1,930 @@
+{
+  "fig:direction": {
+    "figure_id": "figure_000",
+    "label": "fig:direction",
+    "filename": "direction.png",
+    "caption": "A and B follow the same 360 segments of a synthetic path in opposite orders. Color gives time spent per unit chart area. White arrows show local signed current on the same scale. In C the traces read the first coordinate in forward and reverse time. In D two distinct hidden paths share a projected footprint, traced by the dotted line.",
+    "generated_by": "semweft.atlas.direction",
+    "metadata": {
+      "alt_text": "The bright occupation lobes coincide on the two maps while their arrows reverse. Two three-dimensional curves follow the same base path at different fiber heights.",
+      "text_variables": {
+        "FIG_SEGMENTS": "360"
+      },
+      "templates": {
+        "heading": "Reading a trajectory in both directions",
+        "caption": "A and B follow the same {{FIG_SEGMENTS}} segments of a synthetic path in opposite orders. Color gives time spent per unit chart area. White arrows show local signed current on the same scale. In C the traces read the first coordinate in forward and reverse time. In D two distinct hidden paths share a projected footprint, traced by the dotted line.",
+        "alt": "The bright occupation lobes coincide on the two maps while their arrows reverse. Two three-dimensional curves follow the same base path at different fiber heights."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "synthetic_arrays.npz": "0de50bf96067b4c900b73c3ecdcd7cd2e56b00136c3a53173e79aab40e48adf5",
+        "synthetic_summary.json": "99ceac6503de032fbb557c7e20a2a2e19f53d760bb8a73a5c4364853d194de0a"
+      },
+      "figure_sha256": "ea3585704df78f2d42ae6a4392e069f4d31098dcb41c5e6fb8c35bdde0e3c3e9"
+    }
+  },
+  "fig:uncertainty": {
+    "figure_id": "figure_001",
+    "label": "fig:uncertainty",
+    "filename": "uncertainty.png",
+    "caption": "Each panel uses its own replication unit. A joins pair-choice accuracy (circles) and centroid-probe accuracy (diamonds) within each held-out family. B shows one endpoint accuracy difference per paired seed (5 per comparator), with a diamond at the mean. C ranks the change in target log-odds after the first edit on 12 paired fixtures. D compares the fraction of supported grid cells with the fraction of occupation mass they contain at 3 bandwidths on a 81-node-per-axis grid.",
+    "generated_by": "semweft.uncertainty_plot.uncertainty",
+    "metadata": {
+      "alt_text": "The centroid probe exceeds the decoder in 4 of 4 families. In B, each row groups paired seeds by comparator. In C, each fixture has a position on the horizontal axis. In D, cells receive equal weights for the grid fraction and occupation weights for the mass fraction.",
+      "text_variables": {
+        "FIG_FAMILY_COUNT": "4",
+        "FIG_FAMILY_GAINS": "4",
+        "FIG_NODES": "81",
+        "FIG_PAIRED_FIXTURES": "12",
+        "FIG_PAIRED_SEEDS": "5",
+        "FIG_WIDTH_COUNT": "3"
+      },
+      "templates": {
+        "heading": "Sampling units and field sensitivity",
+        "caption": "Each panel uses its own replication unit. A joins pair-choice accuracy (circles) and centroid-probe accuracy (diamonds) within each held-out family. B shows one endpoint accuracy difference per paired seed ({{FIG_PAIRED_SEEDS}} per comparator), with a diamond at the mean. C ranks the change in target log-odds after the first edit on {{FIG_PAIRED_FIXTURES}} paired fixtures. D compares the fraction of supported grid cells with the fraction of occupation mass they contain at {{FIG_WIDTH_COUNT}} bandwidths on a {{FIG_NODES}}-node-per-axis grid.",
+        "alt": "The centroid probe exceeds the decoder in {{FIG_FAMILY_GAINS}} of {{FIG_FAMILY_COUNT}} families. In B, each row groups paired seeds by comparator. In C, each fixture has a position on the horizontal axis. In D, cells receive equal weights for the grid fraction and occupation weights for the mass fraction."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "uncertainty.json": "10a060d33d185c647fc2adc69c15e4920764c9dd3e7eceeabc6613b6838b1b37"
+      },
+      "figure_sha256": "170858399d8a9d8e865dc74ca3a38d31806e99c51f5a907abca90bc22453d748"
+    }
+  },
+  "fig:readout-sweep": {
+    "figure_id": "figure_002",
+    "label": "fig:readout-sweep",
+    "filename": "readout_sweep.png",
+    "caption": "A and B measure how much training-state variance and squared readout weight the leading principal axes capture. C and D evaluate reconstruction on 16 held-out cues, using explained variance and root-mean-square logit error. Diamonds use a single axis aligned to the known token contrast. The dashed baseline predicts the training mean on every cue. The readout axis accounts for 0.60% of training variance and achieves a held-out error of 6.43e-07 nats.",
+    "generated_by": "semweft.readout_figure.plot_readout",
+    "metadata": {
+      "alt_text": "The readout-aligned diamond marks a held-out logit error of 6.43e-07 nats. The PCA curve measures reconstruction error as displayed dimension increases.",
+      "text_variables": {
+        "FIG_ALIGNED_VAR": "0.60%",
+        "FIG_READOUT_RMSE": "6.43e-07",
+        "FIG_READOUT_TEST": "16"
+      },
+      "templates": {
+        "heading": "Which variance preserves the decoder?",
+        "caption": "A and B measure how much training-state variance and squared readout weight the leading principal axes capture. C and D evaluate reconstruction on {{FIG_READOUT_TEST}} held-out cues, using explained variance and root-mean-square logit error. Diamonds use a single axis aligned to the known token contrast. The dashed baseline predicts the training mean on every cue. The readout axis accounts for {{FIG_ALIGNED_VAR}} of training variance and achieves a held-out error of {{FIG_READOUT_RMSE}} nats.",
+        "alt": "The readout-aligned diamond marks a held-out logit error of {{FIG_READOUT_RMSE}} nats. The PCA curve measures reconstruction error as displayed dimension increases."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "readout_audit.json": "3a0a1355e48a96b7d06a7ea4807ce2988c8dc774fdc8014af2a0a6747fa7c779"
+      },
+      "figure_sha256": "b128e2392eb785fa4f6951e6c460bce335476ae1d798a439f8bcdbd3b6fc2324"
+    }
+  },
+  "fig:factorial-study": {
+    "figure_id": "figure_003",
+    "label": "fig:factorial-study",
+    "filename": "factorial_study.png",
+    "caption": "A and D track the registered peak rule from the embedding to the last residual cut. Each row is one word. A full-sample match can fail after a format or clue deletion. B and E compare the mean absolute contributions of the displayed alternatives and the scored vocabulary to matched changes in the final margin. C and F show the signed opposite-sense minus same-sense equal-length fiber effect in nats. Points mark full recipient means and lines span means after jointly omitting one recipient format and one clue pair.",
+    "generated_by": "factorial_plate.factorial_study",
+    "metadata": {
+      "alt_text": "Checkpoint rows compare color-coded peak classifications across layers for 8 nouns, display and vocabulary contributions, and matched fiber effects at the sampled recipient cuts.",
+      "text_variables": {
+        "FIG_FACTORIAL_WORDS": "8"
+      },
+      "templates": {
+        "heading": "Word geometry, answer tokens and fiber interventions",
+        "caption": "A and D track the registered peak rule from the embedding to the last residual cut. Each row is one word. A full-sample match can fail after a format or clue deletion. B and E compare the mean absolute contributions of the displayed alternatives and the scored vocabulary to matched changes in the final margin. C and F show the signed opposite-sense minus same-sense equal-length fiber effect in nats. Points mark full recipient means and lines span means after jointly omitting one recipient format and one clue pair.",
+        "alt": "Checkpoint rows compare color-coded peak classifications across layers for {{FIG_FACTORIAL_WORDS}} nouns, display and vocabulary contributions, and matched fiber effects at the sampled recipient cuts."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "factorial_results.json": "84765d52ba531d0f91434a5e610108070cb40faf960547738ad36069ca7fd877",
+        "factorial_manifest.json": "afe379f774e8fab760ea112b2c3ecf0b598e50d865b1e5327c8a12c4f0f49366"
+      },
+      "figure_sha256": "abaf8b0d0f91d877a096934ee339d1cfd1bbb4eb8e4eff6907138d5615d5e414"
+    }
+  },
+  "fig:semantic": {
+    "figure_id": "figure_004",
+    "label": "fig:semantic",
+    "filename": "semantic.png",
+    "caption": "A and B locate 428 equally weighted prefixes from 16 held-out Qwen passages in the training bank-token chart. Arrows summarize 412 within-passage transitions. Smoothing uses 0.28 training-prefix standard deviations per axis. B masks cells below 2% of peak density or 5 effective prefixes. The family-support table applies an additional effective-family criterion and uses a separate mask. C marginalizes over the vertical chart coordinate, giving density on the left scale and mean finance-minus-geography log-odds on the right. In D each stem joins a chart prediction on the diagonal to the measured final cue log-odds. Its signed height is the fiber contribution in nats.",
+    "generated_by": "semweft.atlas.semantic",
+    "metadata": {
+      "alt_text": "The field of prefix visits differs from the field of token preference. In the cue plot, circles denote finance and triangles geography. Vertical distance from the diagonal measures the omitted contribution.",
+      "text_variables": {
+        "FIG_FLOOR": "2%",
+        "FIG_NEG_TOKEN": "geography",
+        "FIG_ORIGINAL_ANCHOR": "bank",
+        "FIG_POS_TOKEN": "finance",
+        "FIG_PREFIXES": "5",
+        "FIG_QWEN_PREFIXES": "428",
+        "FIG_QWEN_SEGMENTS": "412",
+        "FIG_QWEN_TEST": "16",
+        "FIG_WIDTH": "0.28",
+        "MODEL_QWEN_SHORT": "Qwen"
+      },
+      "templates": {
+        "heading": "Occupation and semantic intensity in real prefixes",
+        "caption": "A and B locate {{FIG_QWEN_PREFIXES}} equally weighted prefixes from {{FIG_QWEN_TEST}} held-out {{MODEL_QWEN_SHORT}} passages in the training {{FIG_ORIGINAL_ANCHOR}}-token chart. Arrows summarize {{FIG_QWEN_SEGMENTS}} within-passage transitions. Smoothing uses {{FIG_WIDTH}} training-prefix standard deviations per axis. B masks cells below {{FIG_FLOOR}} of peak density or {{FIG_PREFIXES}} effective prefixes. The family-support table applies an additional effective-family criterion and uses a separate mask. C marginalizes over the vertical chart coordinate, giving density on the left scale and mean {{FIG_POS_TOKEN}}-minus-{{FIG_NEG_TOKEN}} log-odds on the right. In D each stem joins a chart prediction on the diagonal to the measured final cue log-odds. Its signed height is the fiber contribution in nats.",
+        "alt": "The field of prefix visits differs from the field of token preference. In the cue plot, circles denote {{FIG_POS_TOKEN}} and triangles {{FIG_NEG_TOKEN}}. Vertical distance from the diagonal measures the omitted contribution."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "qwen_fields.json": "dc6ed9a5b1768f404f4cb4154f031644546c7084889435a957e4a1bb1a97d325"
+      },
+      "figure_sha256": "07612274aa0dadcfb01fd76371b83f666883d5394b2ec46e343ea8358c6ff15b"
+    }
+  },
+  "fig:layer-fibers": {
+    "figure_id": "figure_005",
+    "label": "fig:layer-fibers",
+    "filename": "layer_fibers.png",
+    "caption": "A and B follow each named pair through 29 Qwen cuts on held-out families. The normalized vocabulary lens gives intended-minus-foil margins in nats. Panel B reports the root-mean-square error of the training-fitted cue-plane chart. C follows the mean cue state for each bank sense in a single final-layer frame. Dots are spaced 4 cuts apart. Circles mark the embedding and diamonds mark the terminal mean. Faint points are individual terminal cue states. D counts disagreements per 32 prompts under terminal charts of ranks 1 and 2. A leftward mark favors the chart and a rightward mark favors the full decoder on the intended-token choice.",
+    "generated_by": "semweft.depth_plates.layer_fibers",
+    "metadata": {
+      "alt_text": "Traces distinguish the 4 token pairs. Endpoint clouds show the spread of terminal states around each sense mean. The disagreement plot counts chart-only and decoder-only correct choices separately.",
+      "text_variables": {
+        "FIG_DEPTHS": "29",
+        "FIG_DEPTH_PAIRS": "4",
+        "FIG_DEPTH_PAIR_N": "32",
+        "FIG_DEPTH_RANKS": "1 and 2",
+        "FIG_DEPTH_STRIDE": "4",
+        "FIG_FIRST_PAIR": "bank",
+        "MODEL_QWEN_SHORT": "Qwen"
+      },
+      "templates": {
+        "heading": "Following a preference through the decoder",
+        "caption": "A and B follow each named pair through {{FIG_DEPTHS}} {{MODEL_QWEN_SHORT}} cuts on held-out families. The normalized vocabulary lens gives intended-minus-foil margins in nats. Panel B reports the root-mean-square error of the training-fitted cue-plane chart. C follows the mean cue state for each {{FIG_FIRST_PAIR}} sense in a single final-layer frame. Dots are spaced {{FIG_DEPTH_STRIDE}} cuts apart. Circles mark the embedding and diamonds mark the terminal mean. Faint points are individual terminal cue states. D counts disagreements per {{FIG_DEPTH_PAIR_N}} prompts under terminal charts of ranks {{FIG_DEPTH_RANKS}}. A leftward mark favors the chart and a rightward mark favors the full decoder on the intended-token choice.",
+        "alt": "Traces distinguish the {{FIG_DEPTH_PAIRS}} token pairs. Endpoint clouds show the spread of terminal states around each sense mean. The disagreement plot counts chart-only and decoder-only correct choices separately."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "depth_capture.json": "1d6b29de76b51db154104347bf1845f297d67546e4dfc8a7f021666ee71bc3fc",
+        "depth_observations.npz": "e2d182c069debacb0bb062fe4852fcd8734dc7553ceac22f4031d594183e0a5e"
+      },
+      "figure_sha256": "00c71d4d02228b7cb9881cd347d848e179958765c18ef705c1b076b7eb0a5f62"
+    }
+  },
+  "fig:layer-modes": {
+    "figure_id": "figure_006",
+    "label": "fig:layer-modes",
+    "filename": "layer_modes.png",
+    "caption": "Each cell combines a completed Qwen block and a smoothing width in training-anchor standard deviations. Color is the fraction of 8 leave-one-family-out samples retaining exactly two prominent, sense-associated maxima. A ring marks a pass on the full held-out set. Gray marks a cut with an unresolved training axis. Read horizontally to follow depth at fixed smoothing.",
+    "generated_by": "semweft.depth_plates.layer_modes",
+    "metadata": {
+      "alt_text": "Each row follows one smoothing width with increasing depth. Rings locate full-sample passes, and cell color gives the passing fraction after omitting each prompt family in turn.",
+      "text_variables": {
+        "FIG_FAMILY_DELETIONS": "8",
+        "MODEL_QWEN_SHORT": "Qwen"
+      },
+      "templates": {
+        "heading": "Which semantic peaks survive a family deletion?",
+        "caption": "Each cell combines a completed {{MODEL_QWEN_SHORT}} block and a smoothing width in training-anchor standard deviations. Color is the fraction of {{FIG_FAMILY_DELETIONS}} leave-one-family-out samples retaining exactly two prominent, sense-associated maxima. A ring marks a pass on the full held-out set. Gray marks a cut with an unresolved training axis. Read horizontally to follow depth at fixed smoothing.",
+        "alt": "Each row follows one smoothing width with increasing depth. Rings locate full-sample passes, and cell color gives the passing fraction after omitting each prompt family in turn."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "depth_results.json": "b14b6a9bc02d06c318530435e7aa365dda163a654c98b1658d4ae24f484c159e"
+      },
+      "figure_sha256": "5a842cfd75b66da319779309cfaf5777c9cf115a46b0adf64aefe870f16b0298"
+    }
+  },
+  "fig:matched-peaks": {
+    "figure_id": "figure_007",
+    "label": "fig:matched-peaks",
+    "filename": "matched_peaks.png",
+    "caption": "Each panel overlays terminal anchor densities for one word (24 held-out prompts per word and model). Within a word and decoder, the axis is divided by its training standard deviation and oriented so the held-out median of the second registered sense lies to the right. This orientation is visual. The signed gaps of the later lexical study use an orientation learned on calibration prompts. Smoothing uses 0.35 training standard deviations. Open circles identify Qwen maxima and open diamonds SmolLM2 maxima. All panels share the density scale. Horizontal positions refer to independently fitted model axes.",
+    "generated_by": "semweft.transfer_plates.matched_peaks",
+    "metadata": {
+      "alt_text": "At the reference width, 6 of 6 words satisfy the registered matched-peak and deletion checks in both models. Relative peak heights use a common density scale.",
+      "text_variables": {
+        "FIG_CROSS_PER_WORD": "24",
+        "FIG_CROSS_ROBUST": "6",
+        "FIG_CROSS_WIDTH": "0.35",
+        "FIG_CROSS_WORDS": "6",
+        "MODEL_QWEN_SHORT": "Qwen",
+        "MODEL_SMOL_SHORT": "SmolLM2"
+      },
+      "templates": {
+        "heading": "Matched terminal anchor densities",
+        "caption": "Each panel overlays terminal anchor densities for one word ({{FIG_CROSS_PER_WORD}} held-out prompts per word and model). Within a word and decoder, the axis is divided by its training standard deviation and oriented so the held-out median of the second registered sense lies to the right. This orientation is visual. The signed gaps of the later lexical study use an orientation learned on calibration prompts. Smoothing uses {{FIG_CROSS_WIDTH}} training standard deviations. Open circles identify {{MODEL_QWEN_SHORT}} maxima and open diamonds {{MODEL_SMOL_SHORT}} maxima. All panels share the density scale. Horizontal positions refer to independently fitted model axes.",
+        "alt": "At the reference width, {{FIG_CROSS_ROBUST}} of {{FIG_CROSS_WORDS}} words satisfy the registered matched-peak and deletion checks in both models. Relative peak heights use a common density scale."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "cross_peaks.json": "7f3f526ba09a37e8cfef9792dfc98cd5f3b2908717c06111947a28183aea9bb6"
+      },
+      "figure_sha256": "a75c4adbe788fab15b8f691e8a453655b899bfbce1bca70aed9ccf3b09472610"
+    }
+  },
+  "fig:suffix-effects": {
+    "figure_id": "figure_008",
+    "label": "fig:suffix-effects",
+    "filename": "suffix_effects.png",
+    "caption": "Each edit replaces a component of the answer cue after the indicated number of blocks. The remaining decoder then produces the final logits on the same 144 held-out prompts. A and B show the mean absolute change in the two-token margin, with a pointwise family-bootstrap band for the fiber clamp. C and D show the percentage preferring a different token. Panels share a vertical scale within each row.",
+    "generated_by": "semweft.transfer_plates.suffix_effects",
+    "metadata": {
+      "alt_text": "At the terminal cut the fiber clamp reverses 23 choices in Qwen and 24 in SmolLM2. The upper and lower panels distinguish margin magnitude from decisions across earlier native cuts.",
+      "text_variables": {
+        "FIG_CAUSAL_HELD": "144",
+        "FIG_QWEN_CLAMP": "23",
+        "FIG_SMOL_CLAMP": "24",
+        "MODEL_QWEN_SHORT": "Qwen",
+        "MODEL_SMOL_SHORT": "SmolLM2"
+      },
+      "templates": {
+        "heading": "Propagating a residual edit to the vocabulary head",
+        "caption": "Each edit replaces a component of the answer cue after the indicated number of blocks. The remaining decoder then produces the final logits on the same {{FIG_CAUSAL_HELD}} held-out prompts. A and B show the mean absolute change in the two-token margin, with a pointwise family-bootstrap band for the fiber clamp. C and D show the percentage preferring a different token. Panels share a vertical scale within each row.",
+        "alt": "At the terminal cut the fiber clamp reverses {{FIG_QWEN_CLAMP}} choices in {{MODEL_QWEN_SHORT}} and {{FIG_SMOL_CLAMP}} in {{MODEL_SMOL_SHORT}}. The upper and lower panels distinguish margin magnitude from decisions across earlier native cuts."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "causal_results.json": "58f6e0095b9cf842bb535afb67d8fef4a9047e3dd02f349654578be119becb8f"
+      },
+      "figure_sha256": "41152206ac206cf102c5fed5adba67b78642b4c5797aa3ed8442716411b655fa"
+    }
+  },
+  "fig:lexical-generalization": {
+    "figure_id": "figure_009",
+    "label": "fig:lexical-generalization",
+    "filename": "lexical_generalization.png",
+    "caption": "A and B give mean paired terminal sense gaps in training standard deviations. Fit uses calibration formats and clues. Format, Clue and Both hold out the named factors. An outlined asterisk marks a failed peak or deletion check at width 0.35. C follows the median gap across identifiable words, with the full word range shaded. In D the bar height is the percent reversing when option order changes. The printed count is out of 192 matched prompts per cell.",
+    "generated_by": "semweft.generalization_plates.lexical_generalization",
+    "metadata": {
+      "alt_text": "The oriented terminal gap is positive in 12 of 12 joint-holdout cells. For bat, reversing option order switches 4 choices for Qwen and 18 for SmolLM2.",
+      "text_variables": {
+        "FIG_EXAMPLE_WORD": "bat",
+        "FIG_LEX_CELLS": "12",
+        "FIG_LEX_FLIPS_Q": "4",
+        "FIG_LEX_FLIPS_S": "18",
+        "FIG_LEX_ORDER_PAIRS": "192",
+        "FIG_LEX_POSITIVE": "12",
+        "FIG_LEX_WIDTH": "0.35",
+        "MODEL_QWEN_SHORT": "Qwen",
+        "MODEL_SMOL_SHORT": "SmolLM2"
+      },
+      "templates": {
+        "heading": "Generalization across formats and lexical clues",
+        "caption": "A and B give mean paired terminal sense gaps in training standard deviations. Fit uses calibration formats and clues. Format, Clue and Both hold out the named factors. An outlined asterisk marks a failed peak or deletion check at width {{FIG_LEX_WIDTH}}. C follows the median gap across identifiable words, with the full word range shaded. In D the bar height is the percent reversing when option order changes. The printed count is out of {{FIG_LEX_ORDER_PAIRS}} matched prompts per cell.",
+        "alt": "The oriented terminal gap is positive in {{FIG_LEX_POSITIVE}} of {{FIG_LEX_CELLS}} joint-holdout cells. For {{FIG_EXAMPLE_WORD}}, reversing option order switches {{FIG_LEX_FLIPS_Q}} choices for {{MODEL_QWEN_SHORT}} and {{FIG_LEX_FLIPS_S}} for {{MODEL_SMOL_SHORT}}."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "lexical_results.json": "31c69d94da8244dc79dbc1a703a3f4767321c90fb012d334f424c2f4f8ef6dfe"
+      },
+      "figure_sha256": "eac3b693abb5c63deeeeb3881c3148a8021a5788b5c790a6ea8f117f5088a9d1"
+    }
+  },
+  "fig:donor-specificity": {
+    "figure_id": "figure_010",
+    "label": "fig:donor-specificity",
+    "filename": "donor_specificity.png",
+    "caption": "A and B give the mean final intended-minus-foil margin under opposite-sense minus same-sense natural fiber transfers, by word and recipient cut. C and D pool 384 held-out recipients per model over 1,152 matched donor pairs per cut. Negative values mean the opposite-sense donor suppresses the intended margin more. Shading spans single-format deletions of the natural fiber estimate and dotted bounds span single-clue deletions. Both lower panels use the same vertical logit scale in nats.",
+    "generated_by": "semweft.generalization_plates.donor_specificity",
+    "metadata": {
+      "alt_text": "The smallest pooled natural fiber estimate occurs at native cut 28 for Qwen and cut 23 for SmolLM2. The matched-shape curves show the chart and whole-state controls.",
+      "text_variables": {
+        "FIG_DONOR_CUT_Q": "28",
+        "FIG_DONOR_CUT_S": "23",
+        "FIG_DONOR_PAIRS": "1,152",
+        "FIG_DONOR_RECEIVERS": "384",
+        "MODEL_QWEN_SHORT": "Qwen",
+        "MODEL_SMOL_SHORT": "SmolLM2"
+      },
+      "templates": {
+        "heading": "Specificity of a matched donor interchange",
+        "caption": "A and B give the mean final intended-minus-foil margin under opposite-sense minus same-sense natural fiber transfers, by word and recipient cut. C and D pool {{FIG_DONOR_RECEIVERS}} held-out recipients per model over {{FIG_DONOR_PAIRS}} matched donor pairs per cut. Negative values mean the opposite-sense donor suppresses the intended margin more. Shading spans single-format deletions of the natural fiber estimate and dotted bounds span single-clue deletions. Both lower panels use the same vertical logit scale in nats.",
+        "alt": "The smallest pooled natural fiber estimate occurs at native cut {{FIG_DONOR_CUT_Q}} for {{MODEL_QWEN_SHORT}} and cut {{FIG_DONOR_CUT_S}} for {{MODEL_SMOL_SHORT}}. The matched-shape curves show the chart and whole-state controls."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "pretrained_donor_results.json": "6f3369a575051f98b4d096c0328cc19e894bccfabd608ce5d1de97127e360021",
+        "lexical_results.json": "31c69d94da8244dc79dbc1a703a3f4767321c90fb012d334f424c2f4f8ef6dfe"
+      },
+      "figure_sha256": "f9ab4e14ac50be43d71cf82e9257fa886e7580b459055611cf7c6e8515da0c6f"
+    }
+  },
+  "fig:matched-outcomes": {
+    "figure_id": "figure_011",
+    "label": "fig:matched-outcomes",
+    "filename": "matched_outcomes.png",
+    "caption": "Rows align the same words with format and clue held out together. A and D give terminal anchor gaps over 16 format\u2013clue pairs. Whiskers are crossed-bootstrap 95% intervals. Filled dots pass the full and single-deletion peak checks at 0.35 training SD. B and E partition 32 contexts by whether the token choice was correct in both, one or neither option order. C and F compare natural and equal-length fiber transfers at the terminal cue. Each point averages 192 opposite-minus-same donor pairs per word. Whiskers span leave-one-format-out means. Negative values favor the intended token more under the same-sense donor.",
+    "generated_by": "semweft.matched_outcomes_plate.matched_outcomes",
+    "metadata": {
+      "alt_text": "For bat, Qwen and SmolLM2 have terminal sense gaps of +1.36 and +1.83 training SD. Their prominent-peak counts are 1 and 2. The right panels place donor-effect ranges on the same signed margin scale.",
+      "text_variables": {
+        "FIG_EXAMPLE_WORD": "bat",
+        "FIG_GAP_INTERVAL": "95%",
+        "FIG_LEX_GAP_Q": "+1.36",
+        "FIG_LEX_GAP_S": "+1.83",
+        "FIG_LEX_MODES_Q": "1",
+        "FIG_LEX_MODES_S": "2",
+        "FIG_LEX_WIDTH": "0.35",
+        "FIG_MATCHED_DONORS": "192",
+        "FIG_MATCHED_GAP_PAIRS": "16",
+        "FIG_MATCHED_ORDERS": "32",
+        "MODEL_QWEN_SHORT": "Qwen",
+        "MODEL_SMOL_SHORT": "SmolLM2"
+      },
+      "templates": {
+        "heading": "From lexical separation to final choices",
+        "caption": "Rows align the same words with format and clue held out together. A and D give terminal anchor gaps over {{FIG_MATCHED_GAP_PAIRS}} format\u2013clue pairs. Whiskers are crossed-bootstrap {{FIG_GAP_INTERVAL}} intervals. Filled dots pass the full and single-deletion peak checks at {{FIG_LEX_WIDTH}} training SD. B and E partition {{FIG_MATCHED_ORDERS}} contexts by whether the token choice was correct in both, one or neither option order. C and F compare natural and equal-length fiber transfers at the terminal cue. Each point averages {{FIG_MATCHED_DONORS}} opposite-minus-same donor pairs per word. Whiskers span leave-one-format-out means. Negative values favor the intended token more under the same-sense donor.",
+        "alt": "For {{FIG_EXAMPLE_WORD}}, {{MODEL_QWEN_SHORT}} and {{MODEL_SMOL_SHORT}} have terminal sense gaps of {{FIG_LEX_GAP_Q}} and {{FIG_LEX_GAP_S}} training SD. Their prominent-peak counts are {{FIG_LEX_MODES_Q}} and {{FIG_LEX_MODES_S}}. The right panels place donor-effect ranges on the same signed margin scale."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "lexical_results.json": "31c69d94da8244dc79dbc1a703a3f4767321c90fb012d334f424c2f4f8ef6dfe",
+        "pretrained_donor_results.json": "6f3369a575051f98b4d096c0328cc19e894bccfabd608ce5d1de97127e360021"
+      },
+      "figure_sha256": "31d6a0a90119ca049eb48a338bfb31adbe74983749fdc7a644e84f8134ae0be0"
+    }
+  },
+  "fig:fresh-targets": {
+    "figure_id": "figure_012",
+    "label": "fig:fresh-targets",
+    "filename": "fresh_targets.png",
+    "caption": "Each row holds out both format and clue for one word. The density panels plot the terminal anchor at width 0.35 training standard deviations. Baseline ticks are individual coordinates, offset vertically by sense. The dark sum has dots at its prominent maxima. Upper-left counts give actual final-head preferences for the named token over its foil, including both option orders. The right column follows signed gaps at every identifiable cut. Filled points indicate two peaks matched to the two sense medians.",
+    "generated_by": "semweft.fresh_targets_plate.fresh_targets",
+    "metadata": {
+      "alt_text": "The terminal curves for seal and spring meet the matched-peaks criterion in 4 of 4 model-by-word cells. Actual final-head token counts appear above the density estimate for each model.",
+      "text_variables": {
+        "FIG_TARGET_CELLS": "4",
+        "FIG_TARGET_PASS": "4",
+        "FIG_TARGET_WIDTH": "0.35",
+        "FIG_TARGET_WORDS": "seal and spring"
+      },
+      "templates": {
+        "heading": "Where peaks emerge for new target tokens",
+        "caption": "Each row holds out both format and clue for one word. The density panels plot the terminal anchor at width {{FIG_TARGET_WIDTH}} training standard deviations. Baseline ticks are individual coordinates, offset vertically by sense. The dark sum has dots at its prominent maxima. Upper-left counts give actual final-head preferences for the named token over its foil, including both option orders. The right column follows signed gaps at every identifiable cut. Filled points indicate two peaks matched to the two sense medians.",
+        "alt": "The terminal curves for {{FIG_TARGET_WORDS}} meet the matched-peaks criterion in {{FIG_TARGET_PASS}} of {{FIG_TARGET_CELLS}} model-by-word cells. Actual final-head token counts appear above the density estimate for each model."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "fresh_targets_results.json": "f43222f0327ec9520af4cce6bf2c7d8fd207080ae43a9f7fd256c05b2a2dbb31",
+        "fresh_targets_observations.npz": "dc6f3f32521fff4693cad052e1ed5356f22e528f7cef9b510eea3f482b634b74",
+        "fresh_targets_manifest.json": "88aff7c4d26f82d4ccebe34ebe41e60c6460e1854df970c5bd4e51cc2dcaea74"
+      },
+      "figure_sha256": "e59b671dae920ee018ebf84981ca88062d162915c2da15ccfe5b9ff012130e90"
+    }
+  },
+  "fig:peak-stability": {
+    "figure_id": "figure_013",
+    "label": "fig:peak-stability",
+    "filename": "peak_stability.png",
+    "caption": "A and B give the joint deletions that retain two sense-matched terminal peaks out of 16, with darker cells showing higher counts. \u00d7 marks a full sample that fails the peak rule. The horizontal line separates the original and fresh word panels. C and D count the 8 words at each native cut at width 0.35 training SD. Each full-sample match is classified by the first check it fails, first the 8 single-factor deletions, then the 16 joint deletions. Hatching marks undefined calibration scale.",
+    "generated_by": "semweft.peak_stability_plate.peak_stability",
+    "metadata": {
+      "alt_text": "At the primary width the full-data test for Qwen bat failed. Of the joint omissions, 8 of 16 pass. At 0.7 the full-data test for SmolLM2 seal passed, with 8 of 8 single omissions and 15 of 16 joint omissions passing.",
+      "text_variables": {
+        "LATE_WORD_BAT": "bat",
+        "LATE_WORD_SEAL": "seal",
+        "MODEL_QWEN_SHORT": "Qwen",
+        "MODEL_SMOL_SHORT": "SmolLM2",
+        "STAB_BAT_FULL": "failed",
+        "STAB_BAT_PASS": "8",
+        "STAB_JOINT": "16",
+        "STAB_MARGINAL": "8",
+        "STAB_SEAL_FULL": "passed",
+        "STAB_SEAL_PASS": "15",
+        "STAB_SEAL_SINGLE": "8",
+        "STAB_SEAL_WIDTH": "0.7",
+        "STAB_WIDTH": "0.35",
+        "STAB_WORDS": "8"
+      },
+      "templates": {
+        "heading": "Which detected peaks survive paired block deletion?",
+        "caption": "A and B give the joint deletions that retain two sense-matched terminal peaks out of {{STAB_JOINT}}, with darker cells showing higher counts. \u00d7 marks a full sample that fails the peak rule. The horizontal line separates the original and fresh word panels. C and D count the {{STAB_WORDS}} words at each native cut at width {{STAB_WIDTH}} training SD. Each full-sample match is classified by the first check it fails, first the {{STAB_MARGINAL}} single-factor deletions, then the {{STAB_JOINT}} joint deletions. Hatching marks undefined calibration scale.",
+        "alt": "At the primary width the full-data test for {{MODEL_QWEN_SHORT}} {{LATE_WORD_BAT}} {{STAB_BAT_FULL}}. Of the joint omissions, {{STAB_BAT_PASS}} of {{STAB_JOINT}} pass. At {{STAB_SEAL_WIDTH}} the full-data test for {{MODEL_SMOL_SHORT}} {{LATE_WORD_SEAL}} {{STAB_SEAL_FULL}}, with {{STAB_SEAL_SINGLE}} of {{STAB_MARGINAL}} single omissions and {{STAB_SEAL_PASS}} of {{STAB_JOINT}} joint omissions passing."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "peak_stability.json": "d2a75496d1e8a1a526b208a9d45560d7d7561d9ed1cc1a091f90140f1ac0d213"
+      },
+      "figure_sha256": "b8d9a93b76866649e66302808a17a83ef3a71f61c31800ddccedb6a5426b709d"
+    }
+  },
+  "fig:seal-bat-replication": {
+    "figure_id": "figure_014",
+    "label": "fig:seal-bat-replication",
+    "filename": "seal_bat_replication.png",
+    "caption": "A and B count the joint format and clue omissions retaining two sense-matched terminal peaks out of 16. \u00d7 marks a full sample that misses the peak rule. C and D show how a fiber exchange at each measured cut changes the final intended-token margin for fresh prompts. Each point subtracts the same-sense donor result from the opposite-sense result. Shading spans the equal-length means after dropping one format and one clue pair together. Lines connect measured cuts. Negative values indicate a smaller intended-token margin.",
+    "generated_by": "semweft.seal_bat_plate.seal_bat_replication",
+    "metadata": {
+      "alt_text": "Paired rows compare terminal peak support for seal and bat on earlier and fresh prompt sets. The lower panels compare natural-length and equal-length donor effects across measured native cuts in each decoder, with a common vertical scale in nats and ranges across whole-group omissions.",
+      "text_variables": {
+        "FIG_REPLICATION_WORDS": "seal and bat",
+        "STAB_JOINT": "16"
+      },
+      "templates": {
+        "heading": "Do peaks and fiber effects recur for {{FIG_REPLICATION_WORDS}}?",
+        "caption": "A and B count the joint format and clue omissions retaining two sense-matched terminal peaks out of {{STAB_JOINT}}. \u00d7 marks a full sample that misses the peak rule. C and D show how a fiber exchange at each measured cut changes the final intended-token margin for fresh prompts. Each point subtracts the same-sense donor result from the opposite-sense result. Shading spans the equal-length means after dropping one format and one clue pair together. Lines connect measured cuts. Negative values indicate a smaller intended-token margin.",
+        "alt": "Paired rows compare terminal peak support for {{FIG_REPLICATION_WORDS}} on earlier and fresh prompt sets. The lower panels compare natural-length and equal-length donor effects across measured native cuts in each decoder, with a common vertical scale in nats and ranges across whole-group omissions."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "peak_stability.json": "d2a75496d1e8a1a526b208a9d45560d7d7561d9ed1cc1a091f90140f1ac0d213",
+        "seal_bat_peaks.json": "873b11e463c266da5ad163bd6bbd024f55f9c547607d1db7991b946b9be76b69",
+        "seal_bat_donor_results.json": "3ef3e99e8b8649cadeccbe61bd4c09fa5610b2ee450a938b2984d4c4b8cbd5de"
+      },
+      "figure_sha256": "627a1af1346f13d5b0a13dd014581326775b9dc24c3c6677969a50a018bafaad"
+    }
+  },
+  "fig:fiber-dose": {
+    "figure_id": "figure_015",
+    "label": "fig:fiber-dose",
+    "filename": "fiber_dose.png",
+    "caption": "Checkpoint rows show how the final intended-token margin changes across 5 doses at 3 native cuts. In A, B, D and E, each point is the matched opposite-minus-same donor mean. Shading spans the means after jointly omitting a held format and a clue from both donor and recipient roles. C and F compare the observed effect with linear interpolation between each pair\u2019s endpoint effects. Open circles give the largest absolute mean departure over doses. Diamonds give the largest mean absolute departure over doses. The gap between markers shows the influence of cancellation across pairs.",
+    "generated_by": "fiber_dose_plate.fiber_dose",
+    "metadata": {
+      "alt_text": "Adjacent word panels show the measured dose curves and their deletion ranges on a shared signed logit-margin scale. Each checkpoint\u2019s rightmost panel compares signed aggregation with the typical magnitude of departure from endpoint interpolation. The largest sampled mean absolute departure was 0.045 nats (Qwen, seal, cut 14, dose 0.5). The signed mean departure there was +0.006 nats.",
+      "text_variables": {
+        "DOSE_CURVATURE_ALT": "The largest sampled mean absolute departure was 0.045 nats (Qwen, seal, cut 14, dose 0.5). The signed mean departure there was +0.006 nats.",
+        "DOSE_CUT_COUNT": "3",
+        "DOSE_LEVELS": "5"
+      },
+      "templates": {
+        "heading": "How a matched fiber transfer changes with dose",
+        "caption": "Checkpoint rows show how the final intended-token margin changes across {{DOSE_LEVELS}} doses at {{DOSE_CUT_COUNT}} native cuts. In A, B, D and E, each point is the matched opposite-minus-same donor mean. Shading spans the means after jointly omitting a held format and a clue from both donor and recipient roles. C and F compare the observed effect with linear interpolation between each pair\u2019s endpoint effects. Open circles give the largest absolute mean departure over doses. Diamonds give the largest mean absolute departure over doses. The gap between markers shows the influence of cancellation across pairs.",
+        "alt": "Adjacent word panels show the measured dose curves and their deletion ranges on a shared signed logit-margin scale. Each checkpoint\u2019s rightmost panel compares signed aggregation with the typical magnitude of departure from endpoint interpolation. {{DOSE_CURVATURE_ALT}}"
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "fiber_dose_results.json": "8cb674f08075d104744faa39e0aa836ae85ad7a9ef279eaa359cdc414ad5538b",
+        "fiber_dose_qwen.npz": "bfb80393e3bc80642ee47740be011624f0a40f351ec142be63384ba50585f5e3",
+        "fiber_dose_smol.npz": "c4c28ca8624b48c457838ceef8089c6d920bc4c68e48e4bbf1cb37b9a0314553"
+      },
+      "figure_sha256": "ea847b225a615f53df430d15e33652ea8275b499fe92338cd502d173b222703b"
+    }
+  },
+  "fig:material-crossing": {
+    "figure_id": "figure_016",
+    "label": "fig:material-crossing",
+    "filename": "material_crossing.png",
+    "caption": "Rows identify the decoder and ambiguous word. R denotes material from the replication study and D material from the dose study, with format before clue. A classifies the anchor peak match at 0.35 calibration SD before and after registered format and clue omissions. B tracks the mean paired sense gap on the same calibrated axis in training SD. C compares changes in the intact intended margin (diamonds) and the opposite-minus-same terminal fiber effect (open circles), scoring the displayed pair. Lines span estimates after jointly omitting format and clue slots, removing the clue from both donor and recipient roles for fiber effects.",
+    "generated_by": "crossing_plate.material_crossing",
+    "metadata": {
+      "alt_text": "Within each decoder and word, colored strips show peak stability through native cuts. Curves show the paired sense separation for each combination of prompt materials. Point estimates and omission ranges summarize the corresponding changes in final token margins on a common scale.",
+      "text_variables": {
+        "CROSS_WIDTH": "0.35"
+      },
+      "templates": {
+        "heading": "Format and clue origins across decoder depth",
+        "caption": "Rows identify the decoder and ambiguous word. R denotes material from the replication study and D material from the dose study, with format before clue. A classifies the anchor peak match at {{CROSS_WIDTH}} calibration SD before and after registered format and clue omissions. B tracks the mean paired sense gap on the same calibrated axis in training SD. C compares changes in the intact intended margin (diamonds) and the opposite-minus-same terminal fiber effect (open circles), scoring the displayed pair. Lines span estimates after jointly omitting format and clue slots, removing the clue from both donor and recipient roles for fiber effects.",
+        "alt": "Within each decoder and word, colored strips show peak stability through native cuts. Curves show the paired sense separation for each combination of prompt materials. Point estimates and omission ranges summarize the corresponding changes in final token margins on a common scale."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "crossing_results.json": "e233408f2da9a02045c3dada348df0f18f0929a9da86535c72cf8623cdb77851"
+      },
+      "figure_sha256": "3ce1a4f5340cf63d8929e70bd7e0bc8ab27433b0ba06b1a14beee078428957fb"
+    }
+  },
+  "fig:context-transfer": {
+    "figure_id": "figure_017",
+    "label": "fig:context-transfer",
+    "filename": "context_transfer.png",
+    "caption": "Each row follows one decoder and word from its lexical anchor to its final answer. A shows the anchor peak decision at each native cut and bandwidth in calibration SD. Colors distinguish an undefined chart, a failed full panel, a pass sensitive to omission, and a pass surviving every registered omission. B compares the mean opposite-minus-same donor effect on the intended token margin after a length-matched fiber displacement (filled circles) or whole donor-state replacement (open diamonds). Vertical lines span the means after jointly removing a format and a clue. C gives the fraction of matched comparisons in which the two donor arms have strictly opposite final token winners. A change of margin alone need not reverse a winner.",
+    "generated_by": "context_plate.context_transfer",
+    "metadata": {
+      "alt_text": "Each row has a depth-by-bandwidth peak map, paired estimates and omission ranges in nats at measured intervention cuts, and the fractions of strict winner disagreements for fiber and whole-state edits. Shared vertical scales permit comparisons across the checkpoints and words.",
+      "text_variables": {},
+      "templates": {
+        "heading": "Peak survival and donor controls on new contexts",
+        "caption": "Each row follows one decoder and word from its lexical anchor to its final answer. A shows the anchor peak decision at each native cut and bandwidth in calibration SD. Colors distinguish an undefined chart, a failed full panel, a pass sensitive to omission, and a pass surviving every registered omission. B compares the mean opposite-minus-same donor effect on the intended token margin after a length-matched fiber displacement (filled circles) or whole donor-state replacement (open diamonds). Vertical lines span the means after jointly removing a format and a clue. C gives the fraction of matched comparisons in which the two donor arms have strictly opposite final token winners. A change of margin alone need not reverse a winner.",
+        "alt": "Each row has a depth-by-bandwidth peak map, paired estimates and omission ranges in nats at measured intervention cuts, and the fractions of strict winner disagreements for fiber and whole-state edits. Shared vertical scales permit comparisons across the checkpoints and words."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "transfer_results.json": "76bac0a6677ef92d5531ba011f49d6722caf4661acfbe2cede7b5b3eb5d5703b"
+      },
+      "figure_sha256": "83817bce4b196f358bb5a6b32805c8bffa22522b344f8294be56a62b6ffac358"
+    }
+  },
+  "fig:angular-fields": {
+    "figure_id": "figure_018",
+    "label": "fig:angular-fields",
+    "filename": "angular_fields.png",
+    "caption": "A shows the later-format, later-clue terminal field. Gray contours show an isotropic Gaussian density at the reference bandwidth. Circles and triangles distinguish the senses in their registered order and lines join matched prefixes. Coordinate scales use the calibration standard deviation of each principal score. B shows which sampled lines pass the sense-matched peak rule (green) at the terminal cut. Codes give format and clue source, E for earlier and L for later. C shows the fraction passing through depth, varying from dark purple for none to yellow for all. Gray marks an unresolved plane.",
+    "generated_by": "angular_plate.angular_fields",
+    "metadata": {
+      "alt_text": "Paired point clouds, angular decision strips and depth maps for each checkpoint and ambiguous word. The latest seal materials show planar separation but no passing terminal directions in either model.",
+      "text_variables": {},
+      "templates": {
+        "heading": "How the lexical field depends on viewing direction",
+        "caption": "A shows the later-format, later-clue terminal field. Gray contours show an isotropic Gaussian density at the reference bandwidth. Circles and triangles distinguish the senses in their registered order and lines join matched prefixes. Coordinate scales use the calibration standard deviation of each principal score. B shows which sampled lines pass the sense-matched peak rule (green) at the terminal cut. Codes give format and clue source, E for earlier and L for later. C shows the fraction passing through depth, varying from dark purple for none to yellow for all. Gray marks an unresolved plane.",
+        "alt": "Paired point clouds, angular decision strips and depth maps for each checkpoint and ambiguous word. The latest seal materials show planar separation but no passing terminal directions in either model."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "angular_results.json": "0ecfe765f06b95ea2a8367d6b66d12db7f4d002a73253f5bedfc00d7986ff2fe"
+      },
+      "figure_sha256": "88133f71e5252d221e3899d7977f4b7a7348316fda2457784c1b6b6c5b5f6ad5"
+    }
+  },
+  "fig:component-interactions": {
+    "figure_id": "figure_019",
+    "label": "fig:component-interactions",
+    "filename": "component_interactions.png",
+    "caption": "A shows lexical peak outcomes across calibration bandwidths (rows, in SD) and native cuts. Gray marks an undefined chart, slate a failed full-panel match, amber an omission-sensitive match and green a match under every omission. B partitions the opposite-minus-same whole-donor change into order-averaged chart and fiber allocations. C compares signed within-donor interactions (solid) and their mean absolute sizes (dotted) for same-sense and opposite-sense donors. Interventions use each donor's natural component lengths; ticks show the measured native cuts.",
+    "generated_by": "component_plate.component_interactions",
+    "metadata": {
+      "alt_text": "For each checkpoint and noun, an anchor sensitivity map precedes the allocation and interaction profiles measured at the answer cue. Signed and absolute effects distinguish systematic shifts from cancellation.",
+      "text_variables": {},
+      "templates": {
+        "heading": "Natural chart and fiber displacements through the decoder",
+        "caption": "A shows lexical peak outcomes across calibration bandwidths (rows, in SD) and native cuts. Gray marks an undefined chart, slate a failed full-panel match, amber an omission-sensitive match and green a match under every omission. B partitions the opposite-minus-same whole-donor change into order-averaged chart and fiber allocations. C compares signed within-donor interactions (solid) and their mean absolute sizes (dotted) for same-sense and opposite-sense donors. Interventions use each donor's natural component lengths; ticks show the measured native cuts.",
+        "alt": "For each checkpoint and noun, an anchor sensitivity map precedes the allocation and interaction profiles measured at the answer cue. Signed and absolute effects distinguish systematic shifts from cancellation."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "component_results.json": "efab3d7a4d1ec0e5e9bcc2fd318db3193f31f8c67bc720a9d42a2eeff5942936"
+      },
+      "figure_sha256": "984d34f06074ae9b0ffe35bc89181c08d757381414f5a48715b7dcef5a5e300c"
+    }
+  },
+  "fig:planar-modes": {
+    "figure_id": "figure_020",
+    "label": "fig:planar-modes",
+    "filename": "planar_modes.png",
+    "caption": "A displays the terminal later-format, later-clue density at the reference width. Circles and triangles mark the registered senses and crosses mark strict maxima. The shading shows density from pale to dark on the shared scale. B reports terminal counts as the kernel widens for each source of format and clue, with E for earlier and L for later. Boxes identify sense-matched pairs. C follows the count at the reference width along the native cuts. Gray marks unresolved charts; black dots mark sense-matched pairs.",
+    "generated_by": "planar_plate.planar_modes",
+    "metadata": {
+      "alt_text": "Planar density fields, stationary maxima and sense-specific occupancy accompany bandwidth and native-depth mode counts across the crossed materials.",
+      "text_variables": {},
+      "templates": {
+        "heading": "Modes of the smoothed lexical plane",
+        "caption": "A displays the terminal later-format, later-clue density at the reference width. Circles and triangles mark the registered senses and crosses mark strict maxima. The shading shows density from pale to dark on the shared scale. B reports terminal counts as the kernel widens for each source of format and clue, with E for earlier and L for later. Boxes identify sense-matched pairs. C follows the count at the reference width along the native cuts. Gray marks unresolved charts; black dots mark sense-matched pairs.",
+        "alt": "Planar density fields, stationary maxima and sense-specific occupancy accompany bandwidth and native-depth mode counts across the crossed materials."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "planar_results.json": "9469d89a92043da5d648372ae12cf33970a84151729b8a0aaeed59c84930de30"
+      },
+      "figure_sha256": "207b61b3a56911c54d03e0d5fc9143d1361b9e636b283bbb78bf6b2c6e1f0784"
+    }
+  },
+  "fig:peak-rule-join": {
+    "figure_id": "figure_021",
+    "label": "fig:peak-rule-join",
+    "filename": "peak_rule_join.png",
+    "caption": "A classifies each terminal crossed-material cell at 0.35 calibration SD by the full-sample outcome of the projected and planar peak rules. Rows give the checkpoint and noun. Columns give the format origin, then the clue origin (E = earlier, L = later). Each cell names its outcome and counts the strict maxima found in the plane. B counts the terminal donor cases in which adding the separately normalized chart-only and fiber-only margins predicted a different strict winner from the joint edit. Every bar has a denominator of 384 cases. Solid bars use same-sense donors and hatched bars use opposite-sense donors.",
+    "generated_by": "ledger_plate.peak_rule_join",
+    "metadata": {
+      "alt_text": "A grid of labeled outcomes for each checkpoint, noun and material origin shows that cells passing only the projected rule have additional planar maxima. Horizontal bars compare additive-prediction failures between same-sense and opposite-sense donors.",
+      "text_variables": {
+        "CROSS_ORIGIN_KEY": "E = earlier, L = later",
+        "LG_ADD_TOP_N": "384",
+        "LG_JOIN_WIDTH": "0.35"
+      },
+      "templates": {
+        "heading": "Peak rules on identical states and additive predictions by donor sense",
+        "caption": "A classifies each terminal crossed-material cell at {{LG_JOIN_WIDTH}} calibration SD by the full-sample outcome of the projected and planar peak rules. Rows give the checkpoint and noun. Columns give the format origin, then the clue origin ({{CROSS_ORIGIN_KEY}}). Each cell names its outcome and counts the strict maxima found in the plane. B counts the terminal donor cases in which adding the separately normalized chart-only and fiber-only margins predicted a different strict winner from the joint edit. Every bar has a denominator of {{LG_ADD_TOP_N}} cases. Solid bars use same-sense donors and hatched bars use opposite-sense donors.",
+        "alt": "A grid of labeled outcomes for each checkpoint, noun and material origin shows that cells passing only the projected rule have additional planar maxima. Horizontal bars compare additive-prediction failures between same-sense and opposite-sense donors."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "claim_ledger.json": "fd2332ea0aa7ad30459a931318ddfd9636dc2984e05ff0e428c2eb5e19c8af37"
+      },
+      "figure_sha256": "16cdac877a52cc0d9bea0fa425a5cf0773b78ad0bcac0ec3afa1bb0b4edbc2c4"
+    }
+  },
+  "fig:training-stage": {
+    "figure_id": "figure_022",
+    "label": "fig:training-stage",
+    "filename": "training_stage.png",
+    "caption": "A gives the opposite-minus-same donor contrast at the terminal cut for each checkpoint and word of the component battery, with its order-averaged chart allocation (solid), fiber allocation (hatched) and their sum, the whole-donor contrast (dotted). Within each group the bars run from the post-trained checkpoint to its base release, then from the smaller base checkpoint to its instruction-tuned release. Tick labels abbreviate post-trained as post. B gives endpoint differences in held-out accuracy between matched training arms, including the plane classifier, across 48 seeds. Diamonds are means and segments are exact percentile intervals over seeds. The dashed line marks no difference.",
+    "generated_by": "stage_plate.training_stage",
+    "metadata": {
+      "alt_text": "Grouped bars show chart and fiber allocations of opposite sign in the base checkpoints, a negative whole-donor contrast in the post-trained checkpoint of the larger family and smaller opposing allocations in the instruction-tuned release. Interval plots compare a fixed-center objective, alternative class arrangements and a plane classifier with field training.",
+      "text_variables": {
+        "TC_SEEDS": "48"
+      },
+      "templates": {
+        "heading": "Donor allocations by training stage and matched training controls",
+        "caption": "A gives the opposite-minus-same donor contrast at the terminal cut for each checkpoint and word of the component battery, with its order-averaged chart allocation (solid), fiber allocation (hatched) and their sum, the whole-donor contrast (dotted). Within each group the bars run from the post-trained checkpoint to its base release, then from the smaller base checkpoint to its instruction-tuned release. Tick labels abbreviate post-trained as post. B gives endpoint differences in held-out accuracy between matched training arms, including the plane classifier, across {{TC_SEEDS}} seeds. Diamonds are means and segments are exact percentile intervals over seeds. The dashed line marks no difference.",
+        "alt": "Grouped bars show chart and fiber allocations of opposite sign in the base checkpoints, a negative whole-donor contrast in the post-trained checkpoint of the larger family and smaller opposing allocations in the instruction-tuned release. Interval plots compare a fixed-center objective, alternative class arrangements and a plane classifier with field training."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "stage_results.json": "853425c7b902fa0400b1bcd87ad52bafdf1ff301b3045b961c65e62aa817315e",
+        "training_controls.json": "c64af10b3701fa5eabdd6a22c1641c6643ecc7858d01aa493d7b95ca7b5e9bd1",
+        "family_results.json": "f993f8f84b84423536b2bf8a96e49881297decfde7da74a55d1093d05994945a",
+        "training_plane_control.json": "9bcf5b9072cf6e2c32f28220f895cc7960801b13dee699b6c2cdfe6b38399d09"
+      },
+      "figure_sha256": "ebc551a25090624a699bb3662fb22a60268fd82b97707b8e464d0baec9e16662"
+    }
+  },
+  "fig:anchor-patching": {
+    "figure_id": "figure_023",
+    "label": "fig:anchor-patching",
+    "filename": "anchor_patching.png",
+    "caption": "A gives the mean change in the recipient's intended margin when the anchor state is replaced with that of the opposite sense, with the clue before the anchor, at each relative depth of 4 checkpoints. B counts the prompts of 256 whose intact winner reversed under those patches. C gives the same margin change for patches of the answer cue, with the clue before (solid) or after (dashed) the anchor. With the clue after the anchor, every anchor patch left the logits unchanged, as the design requires.",
+    "generated_by": "anchor_plate.anchor_patching",
+    "metadata": {
+      "alt_text": "Line plots by relative depth show that anchor patches lower the intended margin at intermediate depths in every checkpoint, bars count reversed winners, and cue patches move the margin mainly at the deeper cuts of each decoder.",
+      "text_variables": {
+        "AN_CHECKPOINTS": "4",
+        "AN_PER_ORDER": "256"
+      },
+      "templates": {
+        "heading": "Anchor-site and cue-site patching by depth",
+        "caption": "A gives the mean change in the recipient's intended margin when the anchor state is replaced with that of the opposite sense, with the clue before the anchor, at each relative depth of {{AN_CHECKPOINTS}} checkpoints. B counts the prompts of {{AN_PER_ORDER}} whose intact winner reversed under those patches. C gives the same margin change for patches of the answer cue, with the clue before (solid) or after (dashed) the anchor. With the clue after the anchor, every anchor patch left the logits unchanged, as the design requires.",
+        "alt": "Line plots by relative depth show that anchor patches lower the intended margin at intermediate depths in every checkpoint, bars count reversed winners, and cue patches move the margin mainly at the deeper cuts of each decoder."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "anchor_results.json": "8f00ac3875b8448c302c77cca728da5800578de1beeddb4de41d49cb08c68a72"
+      },
+      "figure_sha256": "7b6607c6214b85dc8cf74884fb90e739ef4a14bf6ef335e178a721e59d6b6527"
+    }
+  },
+  "fig:learning": {
+    "figure_id": "figure_024",
+    "label": "fig:learning",
+    "filename": "learning.png",
+    "caption": "A\u2013C track held-out field discrepancy, next-concept accuracy and per-token loss at the saved updates. Each curve averages 5 matched initializations. The band is one between-seed standard deviation. Updates are spaced categorically. In D a gray line follows one seed across the 4 objectives at update 1,024, allowing within-seed comparisons.",
+    "generated_by": "semweft.atlas.learning",
+    "metadata": {
+      "alt_text": "At the last update, the lowest mean held-out field discrepancy belongs to field. Connected points track the same seed across objectives.",
+      "text_variables": {
+        "FIG_BEST_ARM": "field",
+        "FIG_ORIGINAL_ENDPOINT": "1,024",
+        "FIG_ORIGINAL_SEEDS": "5",
+        "FIG_TRAINING_ARMS": "4"
+      },
+      "templates": {
+        "heading": "Field shaping across training",
+        "caption": "A\u2013C track held-out field discrepancy, next-concept accuracy and per-token loss at the saved updates. Each curve averages {{FIG_ORIGINAL_SEEDS}} matched initializations. The band is one between-seed standard deviation. Updates are spaced categorically. In D a gray line follows one seed across the {{FIG_TRAINING_ARMS}} objectives at update {{FIG_ORIGINAL_ENDPOINT}}, allowing within-seed comparisons.",
+        "alt": "At the last update, the lowest mean held-out field discrepancy belongs to {{FIG_BEST_ARM}}. Connected points track the same seed across objectives."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "training/summary.json": "fa764d38e1d38fc4f75b3f8604e65a5207575e819cbdbb90af49a909a7bf8cae",
+        "training/classifier-11.json": "221c9b25830b5ed815af068c245bad0016936d8fba20eb81f658556e24a462e1",
+        "training/classifier-23.json": "101bddcb93efec69c1615c6102dc677ccdf9de4009922c668fab9185c0f5a6c6",
+        "training/classifier-37.json": "a8e72dd5eb442263ad31af1db608ce5ab5540c697b2a065436907e3c7748e8af",
+        "training/classifier-53.json": "2b330863484ab397212f97dcdef2db64159ef6265a31fc991b6a308524139899",
+        "training/classifier-71.json": "3c22350af3055d31477544537d619793817509be3bdb5df4efb00f5b6d24005a",
+        "training/field-11.json": "fed975f838bcdf86f704d5c493a879038319591d73b47c7978f841414270a7cd",
+        "training/field-23.json": "acc7d747d2d7f53bf67685316728c946dbff1a724929c6ca83c879175898ad9f",
+        "training/field-37.json": "aa472fe794ef3772f48fac692a4e1d79194b2838029628ccb98c1a9ccab9ff0b",
+        "training/field-53.json": "7fd38fc9a25b53f944fb4e9901a71599ab7156a3b4d5e844c85f19f1cc9aac72",
+        "training/field-71.json": "d1d5483aa574ce84f7c1d112801e1d50f91dbf05560c7db8ed2e5d2a93ba166b",
+        "training/ordinary-11.json": "761c3e2e4ecae8c6e66d47c95e936a20ef585a38aa1372e4e27f3dd499abe48a",
+        "training/ordinary-23.json": "22a6099c1d8db556f04fd1e4c2400fdc76beacb4f9df7ae0b115f0bf9b4bfe7e",
+        "training/ordinary-37.json": "76fd4d999070349964bec50496830bc99f8647bba9fb86ed885ec2b7630aa671",
+        "training/ordinary-53.json": "056d419f54f9ca51c1d00e88995fa47e9d69f2716084b5e63790da9f43c31b86",
+        "training/ordinary-71.json": "c3056cf6f2e7c02971483772adb428504da660874a5847ec43d7757bc40d3f2c",
+        "training/shuffled-11.json": "e33a94cbbfd3f43408de03d15c4df6ca63e32e4b192f5e505cffb821ca265493",
+        "training/shuffled-23.json": "323fe2e5eeb1699d5248943b676d0b2219a8ebe76c78cb96e51ae9092cb48dd3",
+        "training/shuffled-37.json": "1dc1710f210814a20f081fd7e5010652269f6ecfe2abac650d140f34720beec7",
+        "training/shuffled-53.json": "3461cd570139cca808d0349b44cf9ed6a2538ca5ad67b38c417fed8fc8ecbd4f",
+        "training/shuffled-71.json": "9e1bdfbb988b731ff375dbaaf3eaefa1aa2d79c47dedc2f020c3d9b44a38063d"
+      },
+      "figure_sha256": "64d62d4bf20b6db46fe693be4d0491cff074d905cc67bee0c9a856a78f843241"
+    }
+  },
+  "fig:seed-replication": {
+    "figure_id": "figure_025",
+    "label": "fig:seed-replication",
+    "filename": "seed_replication.png",
+    "caption": "A and B follow held-out accuracy and field discrepancy at 5 saved updates, averaging the 7 paired seeds of the replication cohort. C gives individual seed differences in final accuracy for field training minus each comparator. Circles identify 5 original seeds and squares the replication cohort. D displays the mean and a 95% whole-seed percentile interval for each cohort and the 12 seeds combined. Positive differences favor field training.",
+    "generated_by": "semweft.depth_plates.seed_replication",
+    "metadata": {
+      "alt_text": "Individual points in C retain within-seed differences against each comparator. Intervals in D summarize their means within each cohort and across the pooled seeds.",
+      "text_variables": {
+        "FIG_CHECKPOINTS": "5",
+        "FIG_FRESH": "7",
+        "FIG_OLD": "5",
+        "FIG_POOLED": "12",
+        "FIG_SEED_INTERVAL": "95%"
+      },
+      "templates": {
+        "heading": "Replicating field training across seeds",
+        "caption": "A and B follow held-out accuracy and field discrepancy at {{FIG_CHECKPOINTS}} saved updates, averaging the {{FIG_FRESH}} paired seeds of the replication cohort. C gives individual seed differences in final accuracy for field training minus each comparator. Circles identify {{FIG_OLD}} original seeds and squares the replication cohort. D displays the mean and a {{FIG_SEED_INTERVAL}} whole-seed percentile interval for each cohort and the {{FIG_POOLED}} seeds combined. Positive differences favor field training.",
+        "alt": "Individual points in C retain within-seed differences against each comparator. Intervals in D summarize their means within each cohort and across the pooled seeds."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "seed_replication.json": "1f3bedffdf6c187695fd6e142c9002fbd3cf4b10f795fd09a1812efbfd3dea9e"
+      },
+      "figure_sha256": "31d984c6d26330b891fe8f9869e87ae1fb5ddfb5b20c5b1c9aaabab4a10b09ee"
+    }
+  },
+  "fig:seed-patches": {
+    "figure_id": "figure_026",
+    "label": "fig:seed-patches",
+    "filename": "seed_patches.png",
+    "caption": "A and B track mean absolute logit shifts and preference reversals for the displayed donor transfers in field-trained decoders from 8 matched seeds at the last saved update. C follows the signed final-margin change from an opposite-sense fiber donor through training at 3 recipient sites. D contrasts opposite- and same-sense fiber donors, using whole-seed 95% percentile intervals. Negative values indicate a smaller intended-token margin for opposite-sense donors.",
+    "generated_by": "semweft.transfer_plates.seed_patches",
+    "metadata": {
+      "alt_text": "At the terminal cue, the paired opposite-minus-same fiber estimate is -5.792 nats. The preference and magnitude panels show how the decision threshold converts a continuous logit change into a reversal.",
+      "text_variables": {
+        "FIG_PATCH_DEPTHS": "3",
+        "FIG_PATCH_INTERVAL": "95%",
+        "FIG_PATCH_SEEDS": "8",
+        "FIG_PATCH_TERMINAL": "-5.792"
+      },
+      "templates": {
+        "heading": "Transporting a fiber between matched senses",
+        "caption": "A and B track mean absolute logit shifts and preference reversals for the displayed donor transfers in field-trained decoders from {{FIG_PATCH_SEEDS}} matched seeds at the last saved update. C follows the signed final-margin change from an opposite-sense fiber donor through training at {{FIG_PATCH_DEPTHS}} recipient sites. D contrasts opposite- and same-sense fiber donors, using whole-seed {{FIG_PATCH_INTERVAL}} percentile intervals. Negative values indicate a smaller intended-token margin for opposite-sense donors.",
+        "alt": "At the terminal cue, the paired opposite-minus-same fiber estimate is {{FIG_PATCH_TERMINAL}} nats. The preference and magnitude panels show how the decision threshold converts a continuous logit change into a reversal."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "causal_seed_results.json": "9aab6ba84ebd159452e3601b337f4244cf204cdd4a2babc160eeef4bf832e78a"
+      },
+      "figure_sha256": "e65c0a392f6866bfe78e75bde9b547e4c599b4c8be453c5e8c6ceff544cc6511"
+    }
+  },
+  "fig:seed-series": {
+    "figure_id": "figure_027",
+    "label": "fig:seed-series",
+    "filename": "seed_series.png",
+    "caption": "A and B share an accuracy-gain scale. Dots are paired seed differences in percentage points, diamonds cohort means and black segments 95% whole-seed percentile intervals. C omits each cohort in turn. Dashed lines mark the pooled means across 30 seeds. D conditions on the 10 new seeds and changes the held-out format. Small marks show each paired seed difference and large diamonds their mean. Every seed was evaluated on the same 64 prompts.",
+    "generated_by": "semweft.series_plate.seed_series",
+    "metadata": {
+      "alt_text": "The new cohort has mean paired gains of +24.53 percentage points against ordinary training and +13.28 against shuffled targets. Individual points retain seed-level variation.",
+      "text_variables": {
+        "FIG_SERIES_FRESH": "10",
+        "FIG_SERIES_INTERVAL": "95%",
+        "FIG_SERIES_MEAN": "+24.53",
+        "FIG_SERIES_SEEDS": "30",
+        "FIG_SERIES_SHUFFLE": "+13.28",
+        "FIG_SERIES_TEST": "64"
+      },
+      "templates": {
+        "heading": "How seed cohorts change the estimated accuracy gain",
+        "caption": "A and B share an accuracy-gain scale. Dots are paired seed differences in percentage points, diamonds cohort means and black segments {{FIG_SERIES_INTERVAL}} whole-seed percentile intervals. C omits each cohort in turn. Dashed lines mark the pooled means across {{FIG_SERIES_SEEDS}} seeds. D conditions on the {{FIG_SERIES_FRESH}} new seeds and changes the held-out format. Small marks show each paired seed difference and large diamonds their mean. Every seed was evaluated on the same {{FIG_SERIES_TEST}} prompts.",
+        "alt": "The new cohort has mean paired gains of {{FIG_SERIES_MEAN}} percentage points against ordinary training and {{FIG_SERIES_SHUFFLE}} against shuffled targets. Individual points retain seed-level variation."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "seed_series_results.json": "3b304f01f494a518ebfa1fdf5853f29c0d10cebb960be11fb18e8f4f5ec9600f",
+        "seed_series_receipt.json": "032b2980d737dde46ce12f5ecf0b42fb0624732e2d15d3998e165941eaabf8ac",
+        "series_runs/ordinary-347.json": "39284fe257600bf193f37ecb38a141136ff387f13f2f41a149349819f88246f4",
+        "series_runs/field-347.json": "62915dfd0fe9afd74398f3f19bdad1d5c1bfcd47dc3898e8efbfddab99b7ee1c",
+        "series_runs/shuffled-347.json": "00b99b770c6141a2976fca95c66718fd8d00f900021ab95d797e0b0124f799bd",
+        "series_runs/ordinary-359.json": "e72fa9430a2a1013b7bd1774408cc39f9e29ee042406d6a02feca3e42d6db347",
+        "series_runs/field-359.json": "b2db8e1afa915035106c62486fa2601720033c1e425b14cd2358ba36beae7350",
+        "series_runs/shuffled-359.json": "3f64b28e7b51ecc66f02446966f083fe50c5402014f5d35753776f06445c6a90",
+        "series_runs/ordinary-373.json": "76f99065b76c4c6061d5ee1554d01de22364e8521fe2c3e677c557f45ab2d20b",
+        "series_runs/field-373.json": "b655d1cb934179f6fc9fad9ff25bbedf11e0f9b9350e6fa78116234620182801",
+        "series_runs/shuffled-373.json": "eb830d2ce37a49de20cad7b9b02c5a5027cbcd2df6a87749e3893b9d52928166",
+        "series_runs/ordinary-389.json": "992b452f9879d11d9b0f8de4c6a592baa0169f7e39edd7be46c3a572b91f361c",
+        "series_runs/field-389.json": "b491a34b2ebb170479be5758d65047d3a29b437e687a3682157d7ab87490c17e",
+        "series_runs/shuffled-389.json": "9ef61da2d0e1317c6f262c71c3cf75f1d5170dde89812f52f0bb41abe981c5cc",
+        "series_runs/ordinary-401.json": "6def8cf02c23d09f429e3bb9e4aaec2cd7e6dd8d149c81cfcaae5820c7c4b90b",
+        "series_runs/field-401.json": "9e647243ac775b8482fe43d74a792b4078c86fa1831d33a68b6caa71f8925781",
+        "series_runs/shuffled-401.json": "7d8d2752676614d50580749d9923b07fc369f25846289e37121e005b125a169d",
+        "series_runs/ordinary-419.json": "9afcaed0f41649c64631c0ab7e48e9c635ad2772f7dc23c30ee50fb3ff5f4802",
+        "series_runs/field-419.json": "7030cd1826f9508e6aa3fb39fe842ac215850d351cda33170c728fe51f38e673",
+        "series_runs/shuffled-419.json": "c7767f6cd09a38182b7fb18108910fa152c2ad69517d943db08d744a5d291dad",
+        "series_runs/ordinary-431.json": "86edd9f131a74ef26d15bfb6dcbdea9f9241c4451cf6daa6070782c16ab798d8",
+        "series_runs/field-431.json": "e0b9b39ac5710e6d962e7d104dd69b754e5a3d37cc84de233844942c77d5b5d1",
+        "series_runs/shuffled-431.json": "55e6f21ad91611a48d9859d0c63b447621796f1a1bf5de4e491cbd944cf369c1",
+        "series_runs/ordinary-449.json": "3f9f880813091448aac8a72189286f77cc8f56e3ffa391abd51db9f5006d04a2",
+        "series_runs/field-449.json": "64d2ba09e8969c8ce5183b2e5994afcd19784cf7012a9efd2cf4057f2104024d",
+        "series_runs/shuffled-449.json": "aca4da8e200f50c0b2ad1f267352fc89772a3f08f4cf01f645424e168028c6d4",
+        "series_runs/ordinary-461.json": "c37f7dd804407aded9082227855327fb549d68520a5c9bb045897a62d38ba5c2",
+        "series_runs/field-461.json": "ab72c306a35c2cd6eae18f7a35802e908cc82078e4000ca150a90936be920314",
+        "series_runs/shuffled-461.json": "4500e701134906a562b5c4da490e0f69f8053c09e6df9d2c494f451ceff9049d",
+        "series_runs/ordinary-479.json": "6238c6028be52d2ea12cb77b2f2aa043c11a8bb84ca9fcde36c3b43e20f588c0",
+        "series_runs/field-479.json": "14a73a7ea92950a4b1480a200cbd801013685c9d63cf47ac8f972d3dcc480b84",
+        "series_runs/shuffled-479.json": "3a544534b2d2a1662498288477876b12919a0f7850ceb767b3436c3a8dd1a3c7"
+      },
+      "figure_sha256": "c32c4e4cd7bed0e6a1d9674b1978f1af387bc612f8d2ad769cae2cdaccd17e3b"
+    }
+  },
+  "fig:training-transfer": {
+    "figure_id": "figure_028",
+    "label": "fig:training-transfer",
+    "filename": "training_transfer.png",
+    "caption": "A and C trace full-vocabulary accuracy for field minus reference training on legacy and recombined frames. B and D pair the corresponding budget-integrated gains within each of 10 seeds. Open squares mark legacy and circles mark new material. E gives the gain for each family in percentage points. A heavy line separates the panels and fine lines separate the genres. The material shift integrates over the same checkpoint spacing in each panel.",
+    "generated_by": "training_transfer_plate.training_transfer",
+    "metadata": {
+      "alt_text": "Measured learning curves and paired seed markers accompany a matrix of field gains by individual grammar family against ordinary and shuffled training.",
+      "text_variables": {
+        "ST_SEEDS": "10"
+      },
+      "templates": {
+        "heading": "How field training transfers to new grammar",
+        "caption": "A and C trace full-vocabulary accuracy for field minus reference training on legacy and recombined frames. B and D pair the corresponding budget-integrated gains within each of {{ST_SEEDS}} seeds. Open squares mark legacy and circles mark new material. E gives the gain for each family in percentage points. A heavy line separates the panels and fine lines separate the genres. The material shift integrates over the same checkpoint spacing in each panel.",
+        "alt": "Measured learning curves and paired seed markers accompany a matrix of field gains by individual grammar family against ordinary and shuffled training."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "training_transfer_results.json": "be07567184c909bb5ade8fc836932b0dfd972489c1a740accc755910ec950a99"
+      },
+      "figure_sha256": "2a98954898afa6f10456cdbc4f8b2f9505c2276ac205788da9ce2d4a924f0d0c"
+    }
+  },
+  "fig:training-weights": {
+    "figure_id": "figure_029",
+    "label": "fig:training-weights",
+    "filename": "training_weights.png",
+    "caption": "A shows update-integrated changes in held accuracy against the shared ordinary arm. Solid circles use true target labels and dashed squares use shuffled labels. Colors distinguish the held panels. B subtracts the shuffled curve from the true-label curve at the same coefficient, with paired seed percentile intervals. C shows each seed's change in that benefit under adjacent coefficients for the new grammar frames, with means and percentile intervals beneath the observations. D measures the average terminal training-field discrepancy against the true targets in every arm.",
+    "generated_by": "weight_plate.training_weights",
+    "metadata": {
+      "alt_text": "Matched weights isolate the benefit of label assignment from changes shared with shuffled supervision. Paired seed changes show dispersion around the panel averages.",
+      "text_variables": {},
+      "templates": {
+        "heading": "How auxiliary loss strength changes held accuracy",
+        "caption": "A shows update-integrated changes in held accuracy against the shared ordinary arm. Solid circles use true target labels and dashed squares use shuffled labels. Colors distinguish the held panels. B subtracts the shuffled curve from the true-label curve at the same coefficient, with paired seed percentile intervals. C shows each seed's change in that benefit under adjacent coefficients for the new grammar frames, with means and percentile intervals beneath the observations. D measures the average terminal training-field discrepancy against the true targets in every arm.",
+        "alt": "Matched weights isolate the benefit of label assignment from changes shared with shuffled supervision. Paired seed changes show dispersion around the panel averages."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "weight_results.json": "ff10d035daf7d88b1cc3dfa3b8342b026db3edff369ce23a0234631d34f2b015"
+      },
+      "figure_sha256": "0284ee3185f980386434cc288d10d15ee010e55f6fefb772d13aafaa60f72b1d"
+    }
+  },
+  "fig:peaks": {
+    "figure_id": "figure_030",
+    "label": "fig:peaks",
+    "filename": "peaks.png",
+    "caption": "A\u2013C give the fraction of 32 synthetic samples of 256 points, drawn from known mixtures, that recovered the population peak count and locations within 0.6 standard deviations. The white dashed curve in A is the equal-mass smoothing boundary. D and E reuse one sample with a 6% minor component. Narrow and broad kernel fits use widths 0.5 and 1.8. Likelihood fits compare coincident initialization with the best of 12 starts. In F each contour is a fixed fraction of its own density maximum and crosses locate the generating centers.",
+    "generated_by": "semweft.atlas.peaks",
+    "metadata": {
+      "alt_text": "The narrow and broad kernels yield 2 and 1 maxima on the displayed sample. Coincident and multistart mixture fits yield 1 and 2 maxima.",
+      "text_variables": {
+        "FIG_EM_MULTI": "2",
+        "FIG_EM_SINGLE": "1",
+        "FIG_KDE_FINE": "2",
+        "FIG_KDE_SMOOTH": "1",
+        "FIG_PHASE_N": "256",
+        "FIG_RARE_BROAD": "1.8",
+        "FIG_RARE_MASS": "6%",
+        "FIG_RARE_NARROW": "0.5",
+        "FIG_REPLICATES": "32",
+        "FIG_STARTS": "12",
+        "FIG_TOLERANCE": "0.6"
+      },
+      "templates": {
+        "heading": "When a rare mode survives",
+        "caption": "A\u2013C give the fraction of {{FIG_REPLICATES}} synthetic samples of {{FIG_PHASE_N}} points, drawn from known mixtures, that recovered the population peak count and locations within {{FIG_TOLERANCE}} standard deviations. The white dashed curve in A is the equal-mass smoothing boundary. D and E reuse one sample with a {{FIG_RARE_MASS}} minor component. Narrow and broad kernel fits use widths {{FIG_RARE_NARROW}} and {{FIG_RARE_BROAD}}. Likelihood fits compare coincident initialization with the best of {{FIG_STARTS}} starts. In F each contour is a fixed fraction of its own density maximum and crosses locate the generating centers.",
+        "alt": "The narrow and broad kernels yield {{FIG_KDE_FINE}} and {{FIG_KDE_SMOOTH}} maxima on the displayed sample. Coincident and multistart mixture fits yield {{FIG_EM_SINGLE}} and {{FIG_EM_MULTI}} maxima."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "synthetic_arrays.npz": "0de50bf96067b4c900b73c3ecdcd7cd2e56b00136c3a53173e79aab40e48adf5",
+        "synthetic_summary.json": "99ceac6503de032fbb557c7e20a2a2e19f53d760bb8a73a5c4364853d194de0a"
+      },
+      "figure_sha256": "412dd4fc91288ebbc4310287ba6277b45e156b42c1fc1fc8f420e24476f502e0"
+    }
+  },
+  "fig:frames": {
+    "figure_id": "figure_031",
+    "label": "fig:frames",
+    "filename": "frames.png",
+    "caption": "A and B follow the same synthetic hidden vector in two rotating coordinate frames. Its first component changes, but its length agrees at each time. C gives the mismatch norm on each overlap after one local assignment is perturbed. D projects 600 held-out synthetic 4-coordinate examples onto training principal axes 1 and 3. Each marker shape is a class.",
+    "generated_by": "semweft.atlas.frames",
+    "metadata": {
+      "alt_text": "The frame panels compare coordinate components with vector lengths. After the local perturbation, 2 of 3 overlaps have nonzero residuals. The projection shows class labels along the two displayed axes.",
+      "text_variables": {
+        "FIG_EDGE_COUNT": "3",
+        "FIG_EDGE_NONZERO": "2",
+        "FIG_FRAME_AXES": "1 and 3",
+        "FIG_HIDDEN_DIMS": "4",
+        "FIG_PCA_TEST": "600"
+      },
+      "templates": {
+        "heading": "Which geometric measurements survive a frame change",
+        "caption": "A and B follow the same synthetic hidden vector in two rotating coordinate frames. Its first component changes, but its length agrees at each time. C gives the mismatch norm on each overlap after one local assignment is perturbed. D projects {{FIG_PCA_TEST}} held-out synthetic {{FIG_HIDDEN_DIMS}}-coordinate examples onto training principal axes {{FIG_FRAME_AXES}}. Each marker shape is a class.",
+        "alt": "The frame panels compare coordinate components with vector lengths. After the local perturbation, {{FIG_EDGE_NONZERO}} of {{FIG_EDGE_COUNT}} overlaps have nonzero residuals. The projection shows class labels along the two displayed axes."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "synthetic_arrays.npz": "0de50bf96067b4c900b73c3ecdcd7cd2e56b00136c3a53173e79aab40e48adf5",
+        "synthetic_summary.json": "99ceac6503de032fbb557c7e20a2a2e19f53d760bb8a73a5c4364853d194de0a"
+      },
+      "figure_sha256": "2e8cedbeb7bb8ec5392556a60a9cf7721e14a9ef23081b0cb9a4ae2cb71c7dde"
+    }
+  },
+  "fig:code": {
+    "figure_id": "figure_032",
+    "label": "fig:code",
+    "filename": "code.png",
+    "caption": "A pairs the suppressed and applied first edit on each of 12 fixtures. The fixed-target log-odds use nats. B is the fraction of fixtures solved under each edit policy, including 2 scripted controls and replay. C and D track Euclidean hidden-state distance from the preceding observed revision at 4 named readouts and 29 shared anchors across 12 first-parent revisions. The first revision is compared with itself.",
+    "generated_by": "semweft.atlas.code",
+    "metadata": {
+      "alt_text": "The paired lines connect the suppressed-edit and applied-edit results for each fixture. Displacement traces use the same readouts at neighboring historical revisions.",
+      "text_variables": {
+        "FIG_ANCHORS": "29",
+        "FIG_FIXTURES": "12",
+        "FIG_READOUTS": "4",
+        "FIG_REVISIONS": "12",
+        "FIG_SCRIPTED": "2"
+      },
+      "templates": {
+        "heading": "Edited environments and historical code",
+        "caption": "A pairs the suppressed and applied first edit on each of {{FIG_FIXTURES}} fixtures. The fixed-target log-odds use nats. B is the fraction of fixtures solved under each edit policy, including {{FIG_SCRIPTED}} scripted controls and replay. C and D track Euclidean hidden-state distance from the preceding observed revision at {{FIG_READOUTS}} named readouts and {{FIG_ANCHORS}} shared anchors across {{FIG_REVISIONS}} first-parent revisions. The first revision is compared with itself.",
+        "alt": "The paired lines connect the suppressed-edit and applied-edit results for each fixture. Displacement traces use the same readouts at neighboring historical revisions."
+      },
+      "catalog_sha256": "6c915fc8825529a861a015b857d41443fd4cbdb67c2a78d14e3c161d876c76a6",
+      "inputs": {
+        "niche_pairs.json": "c94dac0a947aeb1aee4b3d3c1d35cf5d66cbffb5fe32a1f9367c0d2574f142f2",
+        "history_trajectory.json": "685840901992b0f1383cff41e7a180a716189fc84d4910fb515568f48be01de1"
+      },
+      "figure_sha256": "3c2a2a6a61be0a5a4521532bfe02f79f0849243245a433586d56678815ca4ccd"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+schema_version = 1
+
+[chart]
+method = "pca"
+dimensions = 2
+
+[field]
+split = "test"
+occupation = "visits"
+weighting = "trajectory"
+grid_points = 61
+bandwidth = [0.42, 0.55]
+bandwidth_units = "training_sd"
+padding = 3.0
+min_effective_n = 2.0
+min_relative_density = 0.02

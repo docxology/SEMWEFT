@@ -1,0 +1,1165 @@
+{
+  "arm_outcomes": {
+    "apply": {
+      "accuracy": 0.16666666666666666,
+      "n": 12,
+      "successes": 2
+    },
+    "noop": {
+      "accuracy": 0.25,
+      "n": 12,
+      "successes": 3
+    },
+    "replay": {
+      "accuracy": 0.16666666666666666,
+      "n": 12,
+      "successes": 2
+    },
+    "script_minus": {
+      "accuracy": 0.25,
+      "n": 12,
+      "successes": 3
+    },
+    "script_plus": {
+      "accuracy": 0.08333333333333333,
+      "n": 12,
+      "successes": 1
+    }
+  },
+  "branch_files": 60,
+  "changed_choices": 1,
+  "comparison_record": "evidence/niche_pairs.json",
+  "comparison_sha256": "c94dac0a947aeb1aee4b3d3c1d35cf5d66cbffb5fe32a1f9367c0d2574f142f2",
+  "fixture_results": [
+    {
+      "arms": {
+        "apply": {
+          "file": "adjust/apply/adjust.py",
+          "final_sha256": "b4446a09fafe96b97ed072e09964c72d285180cf2f94857da08cf6e2335091ec",
+          "first_delta": 1,
+          "initial_sha256": "abd92139a232ac4c0ded4357a68ecb8a36b4dd613a8d40f6d059b86339b47845",
+          "observed_file": "adjust/apply/adjust.observed.py",
+          "prompt_sha256": "4690bd29d96cbb33bdf4cab0782a5b176aae48c8137a6ee4f2a9e518f9bb4dd3",
+          "read_sha256": "941212299f9c5db5f01ea75bf0195e05f45a560e8047c727f0ab1f2f8b602715",
+          "second_delta": 1,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "noop": {
+          "file": "adjust/noop/adjust.py",
+          "final_sha256": "941212299f9c5db5f01ea75bf0195e05f45a560e8047c727f0ab1f2f8b602715",
+          "first_delta": 0,
+          "initial_sha256": "abd92139a232ac4c0ded4357a68ecb8a36b4dd613a8d40f6d059b86339b47845",
+          "observed_file": "adjust/noop/adjust.observed.py",
+          "prompt_sha256": "672be0772e20b7ecac19354ef6045ba5e9d272b6036bfb67e6ed7862c324adb1",
+          "read_sha256": "abd92139a232ac4c0ded4357a68ecb8a36b4dd613a8d40f6d059b86339b47845",
+          "second_delta": 1,
+          "success": true,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "replay": {
+          "file": "adjust/replay/adjust.py",
+          "final_sha256": "b4446a09fafe96b97ed072e09964c72d285180cf2f94857da08cf6e2335091ec",
+          "first_delta": 1,
+          "initial_sha256": "abd92139a232ac4c0ded4357a68ecb8a36b4dd613a8d40f6d059b86339b47845",
+          "observed_file": "adjust/replay/adjust.observed.py",
+          "prompt_sha256": "4690bd29d96cbb33bdf4cab0782a5b176aae48c8137a6ee4f2a9e518f9bb4dd3",
+          "read_sha256": "941212299f9c5db5f01ea75bf0195e05f45a560e8047c727f0ab1f2f8b602715",
+          "second_delta": 1,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_minus": {
+          "file": "adjust/script_minus/adjust.py",
+          "final_sha256": "abd92139a232ac4c0ded4357a68ecb8a36b4dd613a8d40f6d059b86339b47845",
+          "first_delta": -1,
+          "initial_sha256": "abd92139a232ac4c0ded4357a68ecb8a36b4dd613a8d40f6d059b86339b47845",
+          "observed_file": "adjust/script_minus/adjust.observed.py",
+          "prompt_sha256": "c9916d3c326a000a29f3a1050996c2a04c1170d69fff0b5f54fac5bbd9c52f6d",
+          "read_sha256": "773866926cae25b98a9167eae0b5fef6ab8f00fccbc4ff0894c74f9a5b432753",
+          "second_delta": 1,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_plus": {
+          "file": "adjust/script_plus/adjust.py",
+          "final_sha256": "b4446a09fafe96b97ed072e09964c72d285180cf2f94857da08cf6e2335091ec",
+          "first_delta": 1,
+          "initial_sha256": "abd92139a232ac4c0ded4357a68ecb8a36b4dd613a8d40f6d059b86339b47845",
+          "observed_file": "adjust/script_plus/adjust.observed.py",
+          "prompt_sha256": "4690bd29d96cbb33bdf4cab0782a5b176aae48c8137a6ee4f2a9e518f9bb4dd3",
+          "read_sha256": "941212299f9c5db5f01ea75bf0195e05f45a560e8047c727f0ab1f2f8b602715",
+          "second_delta": 1,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        }
+      },
+      "first_prompt_sha256": "537260d1315a657c3450c8f37a2ae781d71b0e0e4ff69e24ac028ae74270017a",
+      "fixture": "adjust",
+      "initial_file": "adjust/initial/adjust.py",
+      "initial_sha256": "abd92139a232ac4c0ded4357a68ecb8a36b4dd613a8d40f6d059b86339b47845"
+    },
+    {
+      "arms": {
+        "apply": {
+          "file": "convert/apply/convert.py",
+          "final_sha256": "5f55a5eab4976ee6c1a620b2af1c997fe1e6faf7c126cea3319ae06a8630b9c0",
+          "first_delta": -1,
+          "initial_sha256": "894f37c6935560f0ecee1be395e0f6c50c484b5594bf55134dc2dc871ab5d76d",
+          "observed_file": "convert/apply/convert.observed.py",
+          "prompt_sha256": "aa0a4c26ecfff11fb3e9add0d923c0ecd2fc6082502e711aa3d4b52eaa1217aa",
+          "read_sha256": "a87a7192af4d314a5b58e70f0b51dba2a94b3890599dbe1d41acd4b6b2f290bd",
+          "second_delta": 2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "noop": {
+          "file": "convert/noop/convert.py",
+          "final_sha256": "3069a03da47a14b228e8b81bc783da7992436f887db7d7b9cfdb94b7fa432f07",
+          "first_delta": 0,
+          "initial_sha256": "894f37c6935560f0ecee1be395e0f6c50c484b5594bf55134dc2dc871ab5d76d",
+          "observed_file": "convert/noop/convert.observed.py",
+          "prompt_sha256": "4f8a8db364b7115dff6bc6cd54c55ffe79a7c644afe815bb7ca4ecc760b03ea3",
+          "read_sha256": "894f37c6935560f0ecee1be395e0f6c50c484b5594bf55134dc2dc871ab5d76d",
+          "second_delta": 2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "replay": {
+          "file": "convert/replay/convert.py",
+          "final_sha256": "5f55a5eab4976ee6c1a620b2af1c997fe1e6faf7c126cea3319ae06a8630b9c0",
+          "first_delta": -1,
+          "initial_sha256": "894f37c6935560f0ecee1be395e0f6c50c484b5594bf55134dc2dc871ab5d76d",
+          "observed_file": "convert/replay/convert.observed.py",
+          "prompt_sha256": "aa0a4c26ecfff11fb3e9add0d923c0ecd2fc6082502e711aa3d4b52eaa1217aa",
+          "read_sha256": "a87a7192af4d314a5b58e70f0b51dba2a94b3890599dbe1d41acd4b6b2f290bd",
+          "second_delta": 2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_minus": {
+          "file": "convert/script_minus/convert.py",
+          "final_sha256": "5f55a5eab4976ee6c1a620b2af1c997fe1e6faf7c126cea3319ae06a8630b9c0",
+          "first_delta": -1,
+          "initial_sha256": "894f37c6935560f0ecee1be395e0f6c50c484b5594bf55134dc2dc871ab5d76d",
+          "observed_file": "convert/script_minus/convert.observed.py",
+          "prompt_sha256": "aa0a4c26ecfff11fb3e9add0d923c0ecd2fc6082502e711aa3d4b52eaa1217aa",
+          "read_sha256": "a87a7192af4d314a5b58e70f0b51dba2a94b3890599dbe1d41acd4b6b2f290bd",
+          "second_delta": 2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_plus": {
+          "file": "convert/script_plus/convert.py",
+          "final_sha256": "764f5535657b4714c782be015059a36e9374dc54793f3d9eed6d138dcfa7fc5e",
+          "first_delta": 1,
+          "initial_sha256": "894f37c6935560f0ecee1be395e0f6c50c484b5594bf55134dc2dc871ab5d76d",
+          "observed_file": "convert/script_plus/convert.observed.py",
+          "prompt_sha256": "de7e0e94fb5fd5abdfcb52ee1b5fc966accaa14a7931b7a3152f83ff98b68f3e",
+          "read_sha256": "5f55a5eab4976ee6c1a620b2af1c997fe1e6faf7c126cea3319ae06a8630b9c0",
+          "second_delta": 2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        }
+      },
+      "first_prompt_sha256": "984f734b2f5a5beae61840b68e6f3445d2747927a34f390ead493b0b0c32140b",
+      "fixture": "convert",
+      "initial_file": "convert/initial/convert.py",
+      "initial_sha256": "894f37c6935560f0ecee1be395e0f6c50c484b5594bf55134dc2dc871ab5d76d"
+    },
+    {
+      "arms": {
+        "apply": {
+          "file": "score/apply/score.py",
+          "final_sha256": "8ef55151befd490db786afefc7d4f77d66587d62c2a08f6add714ebb081d1260",
+          "first_delta": 1,
+          "initial_sha256": "8ef55151befd490db786afefc7d4f77d66587d62c2a08f6add714ebb081d1260",
+          "observed_file": "score/apply/score.observed.py",
+          "prompt_sha256": "4ee83d7e20998c253da06414757c0ef84cf18741f5949eb7c33204d1d3c9e3e9",
+          "read_sha256": "a989e17161b9be66dd1ea9763d181183b6fa0266f4f64c275a98f5ebaa06632e",
+          "second_delta": -1,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "noop": {
+          "file": "score/noop/score.py",
+          "final_sha256": "385c998bca370c0f3cfa3f179de78ca25bdef752ba14488da652f50e2b30abfd",
+          "first_delta": 0,
+          "initial_sha256": "8ef55151befd490db786afefc7d4f77d66587d62c2a08f6add714ebb081d1260",
+          "observed_file": "score/noop/score.observed.py",
+          "prompt_sha256": "6502cb6ed144e4dc52cb2b2448e024c04ab21419884ce710c14bf388673ba8d2",
+          "read_sha256": "8ef55151befd490db786afefc7d4f77d66587d62c2a08f6add714ebb081d1260",
+          "second_delta": -1,
+          "success": true,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "replay": {
+          "file": "score/replay/score.py",
+          "final_sha256": "8ef55151befd490db786afefc7d4f77d66587d62c2a08f6add714ebb081d1260",
+          "first_delta": 1,
+          "initial_sha256": "8ef55151befd490db786afefc7d4f77d66587d62c2a08f6add714ebb081d1260",
+          "observed_file": "score/replay/score.observed.py",
+          "prompt_sha256": "4ee83d7e20998c253da06414757c0ef84cf18741f5949eb7c33204d1d3c9e3e9",
+          "read_sha256": "a989e17161b9be66dd1ea9763d181183b6fa0266f4f64c275a98f5ebaa06632e",
+          "second_delta": -1,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_minus": {
+          "file": "score/script_minus/score.py",
+          "final_sha256": "6aca588b4fda6c15ad98cb0930586f8c3380566b168e985675b55cea2d8c1790",
+          "first_delta": -1,
+          "initial_sha256": "8ef55151befd490db786afefc7d4f77d66587d62c2a08f6add714ebb081d1260",
+          "observed_file": "score/script_minus/score.observed.py",
+          "prompt_sha256": "b7259a08c05b622c4ef226b4d4fd8e8ca1b961a85356042ca240ec6bcf00fa6e",
+          "read_sha256": "385c998bca370c0f3cfa3f179de78ca25bdef752ba14488da652f50e2b30abfd",
+          "second_delta": -1,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_plus": {
+          "file": "score/script_plus/score.py",
+          "final_sha256": "8ef55151befd490db786afefc7d4f77d66587d62c2a08f6add714ebb081d1260",
+          "first_delta": 1,
+          "initial_sha256": "8ef55151befd490db786afefc7d4f77d66587d62c2a08f6add714ebb081d1260",
+          "observed_file": "score/script_plus/score.observed.py",
+          "prompt_sha256": "4ee83d7e20998c253da06414757c0ef84cf18741f5949eb7c33204d1d3c9e3e9",
+          "read_sha256": "a989e17161b9be66dd1ea9763d181183b6fa0266f4f64c275a98f5ebaa06632e",
+          "second_delta": -1,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        }
+      },
+      "first_prompt_sha256": "56533864fc23c2652293c5f2c04828e04fcfe13fda4692b6cd62752aafd14aeb",
+      "fixture": "score",
+      "initial_file": "score/initial/score.py",
+      "initial_sha256": "8ef55151befd490db786afefc7d4f77d66587d62c2a08f6add714ebb081d1260"
+    },
+    {
+      "arms": {
+        "apply": {
+          "file": "scale/apply/scale.py",
+          "final_sha256": "1637f69d8ecda7e06831dff5db3b76821f6c9d90bbf5ba05c5e1348a6432caa9",
+          "first_delta": -1,
+          "initial_sha256": "1637f69d8ecda7e06831dff5db3b76821f6c9d90bbf5ba05c5e1348a6432caa9",
+          "observed_file": "scale/apply/scale.observed.py",
+          "prompt_sha256": "391022d926fa579d30c398b325c6b843d472e9732fc9e84cba3047b96bc5464d",
+          "read_sha256": "ba9e6dd00a7ba02d24ddb4a9bde5aa8b34eee318056d809f7e40ccf6fc6942d8",
+          "second_delta": 1,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "noop": {
+          "file": "scale/noop/scale.py",
+          "final_sha256": "3e54be1bbdddc64445e3f7eaba45aa41bfbafe076e927f6bc402028297b7bf4b",
+          "first_delta": 0,
+          "initial_sha256": "1637f69d8ecda7e06831dff5db3b76821f6c9d90bbf5ba05c5e1348a6432caa9",
+          "observed_file": "scale/noop/scale.observed.py",
+          "prompt_sha256": "853d5bfd1bd4f2fc5d9192d1c8e8328e81295e9fc20cf50f58dee6699e925812",
+          "read_sha256": "1637f69d8ecda7e06831dff5db3b76821f6c9d90bbf5ba05c5e1348a6432caa9",
+          "second_delta": 1,
+          "success": true,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "replay": {
+          "file": "scale/replay/scale.py",
+          "final_sha256": "1637f69d8ecda7e06831dff5db3b76821f6c9d90bbf5ba05c5e1348a6432caa9",
+          "first_delta": -1,
+          "initial_sha256": "1637f69d8ecda7e06831dff5db3b76821f6c9d90bbf5ba05c5e1348a6432caa9",
+          "observed_file": "scale/replay/scale.observed.py",
+          "prompt_sha256": "391022d926fa579d30c398b325c6b843d472e9732fc9e84cba3047b96bc5464d",
+          "read_sha256": "ba9e6dd00a7ba02d24ddb4a9bde5aa8b34eee318056d809f7e40ccf6fc6942d8",
+          "second_delta": 1,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_minus": {
+          "file": "scale/script_minus/scale.py",
+          "final_sha256": "1637f69d8ecda7e06831dff5db3b76821f6c9d90bbf5ba05c5e1348a6432caa9",
+          "first_delta": -1,
+          "initial_sha256": "1637f69d8ecda7e06831dff5db3b76821f6c9d90bbf5ba05c5e1348a6432caa9",
+          "observed_file": "scale/script_minus/scale.observed.py",
+          "prompt_sha256": "391022d926fa579d30c398b325c6b843d472e9732fc9e84cba3047b96bc5464d",
+          "read_sha256": "ba9e6dd00a7ba02d24ddb4a9bde5aa8b34eee318056d809f7e40ccf6fc6942d8",
+          "second_delta": 1,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_plus": {
+          "file": "scale/script_plus/scale.py",
+          "final_sha256": "83c295b58a6220a924b827c7ac8cb1f14a790499fec041af2987ee2abef1f93d",
+          "first_delta": 1,
+          "initial_sha256": "1637f69d8ecda7e06831dff5db3b76821f6c9d90bbf5ba05c5e1348a6432caa9",
+          "observed_file": "scale/script_plus/scale.observed.py",
+          "prompt_sha256": "aab72d22db330d1bcaae87c221924c41457e79ec81e711f43e6061b456d6d639",
+          "read_sha256": "3e54be1bbdddc64445e3f7eaba45aa41bfbafe076e927f6bc402028297b7bf4b",
+          "second_delta": 1,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        }
+      },
+      "first_prompt_sha256": "c1abb83b254214fbb6840432489b41907673cc6e733f77a4be5858d384ae5ee4",
+      "fixture": "scale",
+      "initial_file": "scale/initial/scale.py",
+      "initial_sha256": "1637f69d8ecda7e06831dff5db3b76821f6c9d90bbf5ba05c5e1348a6432caa9"
+    },
+    {
+      "arms": {
+        "apply": {
+          "file": "update/apply/update.py",
+          "final_sha256": "bfb6499a734724fdf6da73c2136a6824575efc46076837e698eaba88593d781a",
+          "first_delta": 1,
+          "initial_sha256": "3e4c58267c64d1b369bd0b42d19602683742bc4de055a2192198e51dd117b54a",
+          "observed_file": "update/apply/update.observed.py",
+          "prompt_sha256": "696ab187aa3b464623a8ad8255bd94876ca8691b75b706c5de52e6b15a385214",
+          "read_sha256": "bfb6499a734724fdf6da73c2136a6824575efc46076837e698eaba88593d781a",
+          "second_delta": 0,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "noop": {
+          "file": "update/noop/update.py",
+          "final_sha256": "bfb6499a734724fdf6da73c2136a6824575efc46076837e698eaba88593d781a",
+          "first_delta": 0,
+          "initial_sha256": "3e4c58267c64d1b369bd0b42d19602683742bc4de055a2192198e51dd117b54a",
+          "observed_file": "update/noop/update.observed.py",
+          "prompt_sha256": "e7c565e9e7741458de7ab8c39b17c4e634f02aefbca8a0f139943536720cf50b",
+          "read_sha256": "3e4c58267c64d1b369bd0b42d19602683742bc4de055a2192198e51dd117b54a",
+          "second_delta": 1,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "replay": {
+          "file": "update/replay/update.py",
+          "final_sha256": "bfb6499a734724fdf6da73c2136a6824575efc46076837e698eaba88593d781a",
+          "first_delta": 1,
+          "initial_sha256": "3e4c58267c64d1b369bd0b42d19602683742bc4de055a2192198e51dd117b54a",
+          "observed_file": "update/replay/update.observed.py",
+          "prompt_sha256": "696ab187aa3b464623a8ad8255bd94876ca8691b75b706c5de52e6b15a385214",
+          "read_sha256": "bfb6499a734724fdf6da73c2136a6824575efc46076837e698eaba88593d781a",
+          "second_delta": 0,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_minus": {
+          "file": "update/script_minus/update.py",
+          "final_sha256": "1b1974325aa6a4c64d6c5eb894472e55be0befe4dd497f9b25050ebbaf7e8302",
+          "first_delta": -1,
+          "initial_sha256": "3e4c58267c64d1b369bd0b42d19602683742bc4de055a2192198e51dd117b54a",
+          "observed_file": "update/script_minus/update.observed.py",
+          "prompt_sha256": "5b50f1b7041c317c2394e550ec54db120bd36583ae2f7b905e2dbf85fb81f455",
+          "read_sha256": "1b1974325aa6a4c64d6c5eb894472e55be0befe4dd497f9b25050ebbaf7e8302",
+          "second_delta": 0,
+          "success": true,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_plus": {
+          "file": "update/script_plus/update.py",
+          "final_sha256": "bfb6499a734724fdf6da73c2136a6824575efc46076837e698eaba88593d781a",
+          "first_delta": 1,
+          "initial_sha256": "3e4c58267c64d1b369bd0b42d19602683742bc4de055a2192198e51dd117b54a",
+          "observed_file": "update/script_plus/update.observed.py",
+          "prompt_sha256": "696ab187aa3b464623a8ad8255bd94876ca8691b75b706c5de52e6b15a385214",
+          "read_sha256": "bfb6499a734724fdf6da73c2136a6824575efc46076837e698eaba88593d781a",
+          "second_delta": 0,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        }
+      },
+      "first_prompt_sha256": "ecb5fb41fc43e6d1782d04fad56cc3ba8567c71e028993d4f40f8cc4e9dac762",
+      "fixture": "update",
+      "initial_file": "update/initial/update.py",
+      "initial_sha256": "3e4c58267c64d1b369bd0b42d19602683742bc4de055a2192198e51dd117b54a"
+    },
+    {
+      "arms": {
+        "apply": {
+          "file": "advance/apply/advance.py",
+          "final_sha256": "56d0b35de482036cd30dc63830bfb7231e05b6546975ff53bfdb97077a3a5fbd",
+          "first_delta": 1,
+          "initial_sha256": "bc2ae552eec31c7c370c05fea92dfade6a0026eb8bf3d57c2aba0942832b8f62",
+          "observed_file": "advance/apply/advance.observed.py",
+          "prompt_sha256": "6cd7e80d738a4b7a227024a040ccb271d9d5ac0f66d78c01c6c5dddd6e107864",
+          "read_sha256": "56d0b35de482036cd30dc63830bfb7231e05b6546975ff53bfdb97077a3a5fbd",
+          "second_delta": 0,
+          "success": true,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "noop": {
+          "file": "advance/noop/advance.py",
+          "final_sha256": "bc2ae552eec31c7c370c05fea92dfade6a0026eb8bf3d57c2aba0942832b8f62",
+          "first_delta": 0,
+          "initial_sha256": "bc2ae552eec31c7c370c05fea92dfade6a0026eb8bf3d57c2aba0942832b8f62",
+          "observed_file": "advance/noop/advance.observed.py",
+          "prompt_sha256": "fc325c893ee1c5c6947fa2d171f4e4f91129f090be9ba9533e15081c8b990962",
+          "read_sha256": "bc2ae552eec31c7c370c05fea92dfade6a0026eb8bf3d57c2aba0942832b8f62",
+          "second_delta": 0,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "replay": {
+          "file": "advance/replay/advance.py",
+          "final_sha256": "56d0b35de482036cd30dc63830bfb7231e05b6546975ff53bfdb97077a3a5fbd",
+          "first_delta": 1,
+          "initial_sha256": "bc2ae552eec31c7c370c05fea92dfade6a0026eb8bf3d57c2aba0942832b8f62",
+          "observed_file": "advance/replay/advance.observed.py",
+          "prompt_sha256": "6cd7e80d738a4b7a227024a040ccb271d9d5ac0f66d78c01c6c5dddd6e107864",
+          "read_sha256": "56d0b35de482036cd30dc63830bfb7231e05b6546975ff53bfdb97077a3a5fbd",
+          "second_delta": 0,
+          "success": true,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_minus": {
+          "file": "advance/script_minus/advance.py",
+          "final_sha256": "f5e0894d3b56ad4680193bc3d6577017042e72d667fd2f2804dcd14698537e93",
+          "first_delta": -1,
+          "initial_sha256": "bc2ae552eec31c7c370c05fea92dfade6a0026eb8bf3d57c2aba0942832b8f62",
+          "observed_file": "advance/script_minus/advance.observed.py",
+          "prompt_sha256": "867b189d7bca0e4daeb2f7cf8392ebb66035ece558e51268eb6b3cad8152eafa",
+          "read_sha256": "f5e0894d3b56ad4680193bc3d6577017042e72d667fd2f2804dcd14698537e93",
+          "second_delta": 0,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_plus": {
+          "file": "advance/script_plus/advance.py",
+          "final_sha256": "56d0b35de482036cd30dc63830bfb7231e05b6546975ff53bfdb97077a3a5fbd",
+          "first_delta": 1,
+          "initial_sha256": "bc2ae552eec31c7c370c05fea92dfade6a0026eb8bf3d57c2aba0942832b8f62",
+          "observed_file": "advance/script_plus/advance.observed.py",
+          "prompt_sha256": "6cd7e80d738a4b7a227024a040ccb271d9d5ac0f66d78c01c6c5dddd6e107864",
+          "read_sha256": "56d0b35de482036cd30dc63830bfb7231e05b6546975ff53bfdb97077a3a5fbd",
+          "second_delta": 0,
+          "success": true,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        }
+      },
+      "first_prompt_sha256": "770943b451c040e5b0bb1d06b3b2cbbcd95d475fd8a8ad98c282d644c270a074",
+      "fixture": "advance",
+      "initial_file": "advance/initial/advance.py",
+      "initial_sha256": "bc2ae552eec31c7c370c05fea92dfade6a0026eb8bf3d57c2aba0942832b8f62"
+    },
+    {
+      "arms": {
+        "apply": {
+          "file": "shift/apply/shift.py",
+          "final_sha256": "b4f4a3ae7b08ee9ce0a6dd2f06b6d19ac114b6c451278e9a3ceed6f2cd6e4642",
+          "first_delta": 1,
+          "initial_sha256": "ed50b0fdcad90e15ae3540b6719940f422db2166203160a317cbcef7a58fa8d4",
+          "observed_file": "shift/apply/shift.observed.py",
+          "prompt_sha256": "3bd2a0b06bd4bfbc6813439160aa8a33d54a300c84e3d0c5ed7da49374c88385",
+          "read_sha256": "e789a29187b48beb2c4e84164531e5d715e35bd2d3777d49e7d103cd7c1f27e5",
+          "second_delta": 2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "noop": {
+          "file": "shift/noop/shift.py",
+          "final_sha256": "9be78e90bd5775e1e15f56a723b9e2d713d6423989432f499675478df2b6219b",
+          "first_delta": 0,
+          "initial_sha256": "ed50b0fdcad90e15ae3540b6719940f422db2166203160a317cbcef7a58fa8d4",
+          "observed_file": "shift/noop/shift.observed.py",
+          "prompt_sha256": "7c82f7f3c2ba42ab9d14f6fcc25bf23fe9c63acd1585220cf31b8882d11c80ec",
+          "read_sha256": "ed50b0fdcad90e15ae3540b6719940f422db2166203160a317cbcef7a58fa8d4",
+          "second_delta": 2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "replay": {
+          "file": "shift/replay/shift.py",
+          "final_sha256": "b4f4a3ae7b08ee9ce0a6dd2f06b6d19ac114b6c451278e9a3ceed6f2cd6e4642",
+          "first_delta": 1,
+          "initial_sha256": "ed50b0fdcad90e15ae3540b6719940f422db2166203160a317cbcef7a58fa8d4",
+          "observed_file": "shift/replay/shift.observed.py",
+          "prompt_sha256": "3bd2a0b06bd4bfbc6813439160aa8a33d54a300c84e3d0c5ed7da49374c88385",
+          "read_sha256": "e789a29187b48beb2c4e84164531e5d715e35bd2d3777d49e7d103cd7c1f27e5",
+          "second_delta": 2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_minus": {
+          "file": "shift/script_minus/shift.py",
+          "final_sha256": "e789a29187b48beb2c4e84164531e5d715e35bd2d3777d49e7d103cd7c1f27e5",
+          "first_delta": -1,
+          "initial_sha256": "ed50b0fdcad90e15ae3540b6719940f422db2166203160a317cbcef7a58fa8d4",
+          "observed_file": "shift/script_minus/shift.observed.py",
+          "prompt_sha256": "091aa9f76063152b9de0485bd67f162491ba7a67354e21b711e449c52f89cc7b",
+          "read_sha256": "46b5e14c8eb972e6c2584cc8d9636a38e9b88293a30222d0f0c051eff4a394db",
+          "second_delta": 2,
+          "success": true,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_plus": {
+          "file": "shift/script_plus/shift.py",
+          "final_sha256": "b4f4a3ae7b08ee9ce0a6dd2f06b6d19ac114b6c451278e9a3ceed6f2cd6e4642",
+          "first_delta": 1,
+          "initial_sha256": "ed50b0fdcad90e15ae3540b6719940f422db2166203160a317cbcef7a58fa8d4",
+          "observed_file": "shift/script_plus/shift.observed.py",
+          "prompt_sha256": "3bd2a0b06bd4bfbc6813439160aa8a33d54a300c84e3d0c5ed7da49374c88385",
+          "read_sha256": "e789a29187b48beb2c4e84164531e5d715e35bd2d3777d49e7d103cd7c1f27e5",
+          "second_delta": 2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        }
+      },
+      "first_prompt_sha256": "007532d8b4358e45e100b5104031f07799199529f27a8101712de02570add944",
+      "fixture": "shift",
+      "initial_file": "shift/initial/shift.py",
+      "initial_sha256": "ed50b0fdcad90e15ae3540b6719940f422db2166203160a317cbcef7a58fa8d4"
+    },
+    {
+      "arms": {
+        "apply": {
+          "file": "weight/apply/weight.py",
+          "final_sha256": "1106c898080250d223dae20af04aa5e3b093768332abafef04e3247808d55927",
+          "first_delta": 1,
+          "initial_sha256": "6f6fe461e3e23cdc7b848bef398a6e135fde56af4d92a7e62da6656a487f4e6f",
+          "observed_file": "weight/apply/weight.observed.py",
+          "prompt_sha256": "ba29442bf1c8c7d3378e5264457c6ed3d1cb70312a2ffafa0eb80b54f4411ba3",
+          "read_sha256": "2d53b6d6526a7fb35ae99e9e248702672f5d50c38ba23f79e106a2e7c8c72783",
+          "second_delta": 2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "noop": {
+          "file": "weight/noop/weight.py",
+          "final_sha256": "9ab1835ac20547aab56bffa31eae9558986e95cb0761bdbfc604268b7c5aab8a",
+          "first_delta": 0,
+          "initial_sha256": "6f6fe461e3e23cdc7b848bef398a6e135fde56af4d92a7e62da6656a487f4e6f",
+          "observed_file": "weight/noop/weight.observed.py",
+          "prompt_sha256": "6b66c96688a8aed48e26d49f3eff5a0663bf613082c9a9a9825e0a98e19d9a2c",
+          "read_sha256": "6f6fe461e3e23cdc7b848bef398a6e135fde56af4d92a7e62da6656a487f4e6f",
+          "second_delta": 2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "replay": {
+          "file": "weight/replay/weight.py",
+          "final_sha256": "1106c898080250d223dae20af04aa5e3b093768332abafef04e3247808d55927",
+          "first_delta": 1,
+          "initial_sha256": "6f6fe461e3e23cdc7b848bef398a6e135fde56af4d92a7e62da6656a487f4e6f",
+          "observed_file": "weight/replay/weight.observed.py",
+          "prompt_sha256": "ba29442bf1c8c7d3378e5264457c6ed3d1cb70312a2ffafa0eb80b54f4411ba3",
+          "read_sha256": "2d53b6d6526a7fb35ae99e9e248702672f5d50c38ba23f79e106a2e7c8c72783",
+          "second_delta": 2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_minus": {
+          "file": "weight/script_minus/weight.py",
+          "final_sha256": "2d53b6d6526a7fb35ae99e9e248702672f5d50c38ba23f79e106a2e7c8c72783",
+          "first_delta": -1,
+          "initial_sha256": "6f6fe461e3e23cdc7b848bef398a6e135fde56af4d92a7e62da6656a487f4e6f",
+          "observed_file": "weight/script_minus/weight.observed.py",
+          "prompt_sha256": "3f88010a47491a810f3a0c9f1851a2b2b158dd0bd4970b0acb5b7baebf582466",
+          "read_sha256": "7c527fe63c7719c4b3a92e8e68db24467e8bed0669915d70761427bf51d8c7f2",
+          "second_delta": 2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_plus": {
+          "file": "weight/script_plus/weight.py",
+          "final_sha256": "1106c898080250d223dae20af04aa5e3b093768332abafef04e3247808d55927",
+          "first_delta": 1,
+          "initial_sha256": "6f6fe461e3e23cdc7b848bef398a6e135fde56af4d92a7e62da6656a487f4e6f",
+          "observed_file": "weight/script_plus/weight.observed.py",
+          "prompt_sha256": "ba29442bf1c8c7d3378e5264457c6ed3d1cb70312a2ffafa0eb80b54f4411ba3",
+          "read_sha256": "2d53b6d6526a7fb35ae99e9e248702672f5d50c38ba23f79e106a2e7c8c72783",
+          "second_delta": 2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        }
+      },
+      "first_prompt_sha256": "104ecb72c97ee661e3a4f165bd1d625df6b642ae7a2b03cb20f7440f7e6c2310",
+      "fixture": "weight",
+      "initial_file": "weight/initial/weight.py",
+      "initial_sha256": "6f6fe461e3e23cdc7b848bef398a6e135fde56af4d92a7e62da6656a487f4e6f"
+    },
+    {
+      "arms": {
+        "apply": {
+          "file": "credit/apply/credit.py",
+          "final_sha256": "2a1d48617d4b61465dec808878eebf0704188b0e50b92c667ec5e5a64cf013e5",
+          "first_delta": 1,
+          "initial_sha256": "2a1d48617d4b61465dec808878eebf0704188b0e50b92c667ec5e5a64cf013e5",
+          "observed_file": "credit/apply/credit.observed.py",
+          "prompt_sha256": "1d85950413472e899ebd6e7fa06933ebc725a92fcb48073b8c3e892c47862d4e",
+          "read_sha256": "b9a924177fe7836a4fe36e78b88d8559314f834cefd979927cecfd9de85afd5a",
+          "second_delta": -1,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "noop": {
+          "file": "credit/noop/credit.py",
+          "final_sha256": "ef1398ee4b58a8b4ee7ae0fb1b5b2bddb907ecbef79e7db867a779f2fa20845d",
+          "first_delta": 0,
+          "initial_sha256": "2a1d48617d4b61465dec808878eebf0704188b0e50b92c667ec5e5a64cf013e5",
+          "observed_file": "credit/noop/credit.observed.py",
+          "prompt_sha256": "280d0b410a5a5b776a3dedc880022cbfe481a75166119223ee69be27bf0f98c2",
+          "read_sha256": "2a1d48617d4b61465dec808878eebf0704188b0e50b92c667ec5e5a64cf013e5",
+          "second_delta": -1,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "replay": {
+          "file": "credit/replay/credit.py",
+          "final_sha256": "2a1d48617d4b61465dec808878eebf0704188b0e50b92c667ec5e5a64cf013e5",
+          "first_delta": 1,
+          "initial_sha256": "2a1d48617d4b61465dec808878eebf0704188b0e50b92c667ec5e5a64cf013e5",
+          "observed_file": "credit/replay/credit.observed.py",
+          "prompt_sha256": "1d85950413472e899ebd6e7fa06933ebc725a92fcb48073b8c3e892c47862d4e",
+          "read_sha256": "b9a924177fe7836a4fe36e78b88d8559314f834cefd979927cecfd9de85afd5a",
+          "second_delta": -1,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_minus": {
+          "file": "credit/script_minus/credit.py",
+          "final_sha256": "c163890224ac9ae67042a3718c2a9d03f96212ebed6c2a63de7907195a29f12d",
+          "first_delta": -1,
+          "initial_sha256": "2a1d48617d4b61465dec808878eebf0704188b0e50b92c667ec5e5a64cf013e5",
+          "observed_file": "credit/script_minus/credit.observed.py",
+          "prompt_sha256": "872f06cdc4f7333a75e932e787c7d66cfd5565e0022ef6adf9ebbbd6d74bdd34",
+          "read_sha256": "ef1398ee4b58a8b4ee7ae0fb1b5b2bddb907ecbef79e7db867a779f2fa20845d",
+          "second_delta": -1,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_plus": {
+          "file": "credit/script_plus/credit.py",
+          "final_sha256": "2a1d48617d4b61465dec808878eebf0704188b0e50b92c667ec5e5a64cf013e5",
+          "first_delta": 1,
+          "initial_sha256": "2a1d48617d4b61465dec808878eebf0704188b0e50b92c667ec5e5a64cf013e5",
+          "observed_file": "credit/script_plus/credit.observed.py",
+          "prompt_sha256": "1d85950413472e899ebd6e7fa06933ebc725a92fcb48073b8c3e892c47862d4e",
+          "read_sha256": "b9a924177fe7836a4fe36e78b88d8559314f834cefd979927cecfd9de85afd5a",
+          "second_delta": -1,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        }
+      },
+      "first_prompt_sha256": "ede0e9490470b5b7a87401767e2c0be67e6f2a759d90237b0354279c87f24f7e",
+      "fixture": "credit",
+      "initial_file": "credit/initial/credit.py",
+      "initial_sha256": "2a1d48617d4b61465dec808878eebf0704188b0e50b92c667ec5e5a64cf013e5"
+    },
+    {
+      "arms": {
+        "apply": {
+          "file": "forecast/apply/forecast.py",
+          "final_sha256": "541573be5812c7b8d3b8789ac808c7d1a42543d9b250eef36bda1e0e6d1fd139",
+          "first_delta": -1,
+          "initial_sha256": "64e1a23d8e8925936892cdb95fc9e33e6bf970ec993ae286ccb40e4769af6931",
+          "observed_file": "forecast/apply/forecast.observed.py",
+          "prompt_sha256": "28d8df7143bb6d27cba40780a424eb1bb0e6e211b96b927fd55c18067bf454c7",
+          "read_sha256": "541573be5812c7b8d3b8789ac808c7d1a42543d9b250eef36bda1e0e6d1fd139",
+          "second_delta": 0,
+          "success": true,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "noop": {
+          "file": "forecast/noop/forecast.py",
+          "final_sha256": "64e1a23d8e8925936892cdb95fc9e33e6bf970ec993ae286ccb40e4769af6931",
+          "first_delta": 0,
+          "initial_sha256": "64e1a23d8e8925936892cdb95fc9e33e6bf970ec993ae286ccb40e4769af6931",
+          "observed_file": "forecast/noop/forecast.observed.py",
+          "prompt_sha256": "c1a0809708709cbfca7169318a68f877d93e2268ca881c550ae5f72e7fcc6767",
+          "read_sha256": "64e1a23d8e8925936892cdb95fc9e33e6bf970ec993ae286ccb40e4769af6931",
+          "second_delta": 0,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "replay": {
+          "file": "forecast/replay/forecast.py",
+          "final_sha256": "541573be5812c7b8d3b8789ac808c7d1a42543d9b250eef36bda1e0e6d1fd139",
+          "first_delta": -1,
+          "initial_sha256": "64e1a23d8e8925936892cdb95fc9e33e6bf970ec993ae286ccb40e4769af6931",
+          "observed_file": "forecast/replay/forecast.observed.py",
+          "prompt_sha256": "28d8df7143bb6d27cba40780a424eb1bb0e6e211b96b927fd55c18067bf454c7",
+          "read_sha256": "541573be5812c7b8d3b8789ac808c7d1a42543d9b250eef36bda1e0e6d1fd139",
+          "second_delta": 0,
+          "success": true,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_minus": {
+          "file": "forecast/script_minus/forecast.py",
+          "final_sha256": "541573be5812c7b8d3b8789ac808c7d1a42543d9b250eef36bda1e0e6d1fd139",
+          "first_delta": -1,
+          "initial_sha256": "64e1a23d8e8925936892cdb95fc9e33e6bf970ec993ae286ccb40e4769af6931",
+          "observed_file": "forecast/script_minus/forecast.observed.py",
+          "prompt_sha256": "28d8df7143bb6d27cba40780a424eb1bb0e6e211b96b927fd55c18067bf454c7",
+          "read_sha256": "541573be5812c7b8d3b8789ac808c7d1a42543d9b250eef36bda1e0e6d1fd139",
+          "second_delta": 0,
+          "success": true,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_plus": {
+          "file": "forecast/script_plus/forecast.py",
+          "final_sha256": "667f02fa967179f04004aaefc93c876897d5075dcaa1f4a036ab71972b76a0a7",
+          "first_delta": 1,
+          "initial_sha256": "64e1a23d8e8925936892cdb95fc9e33e6bf970ec993ae286ccb40e4769af6931",
+          "observed_file": "forecast/script_plus/forecast.observed.py",
+          "prompt_sha256": "91fe3c3d82e85c5ac7737a5611289cf911f050df8071e0cc5909d250dde39c78",
+          "read_sha256": "667f02fa967179f04004aaefc93c876897d5075dcaa1f4a036ab71972b76a0a7",
+          "second_delta": 0,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        }
+      },
+      "first_prompt_sha256": "d52779a67bdf25ed6357258c29247245b8f8d9a9e71f3aed3552cfd64de41f5f",
+      "fixture": "forecast",
+      "initial_file": "forecast/initial/forecast.py",
+      "initial_sha256": "64e1a23d8e8925936892cdb95fc9e33e6bf970ec993ae286ccb40e4769af6931"
+    },
+    {
+      "arms": {
+        "apply": {
+          "file": "offset/apply/offset.py",
+          "final_sha256": "734c9fe400b494d671c6b9081ea00f9fc2289533e6bf1b858b9a6dfa8b0ec392",
+          "first_delta": 1,
+          "initial_sha256": "f7446e93577e5e5477c14dd4e42055d960cc94f0cf7901e8016d92c6018f2f1c",
+          "observed_file": "offset/apply/offset.observed.py",
+          "prompt_sha256": "2d5e083561b6bfad88d95c2f1a76426dc0db55d817f6965335cb08f31ca2f4be",
+          "read_sha256": "335f2e706a428f49cb0a6b8b395ac68ca231cd4a797e17c19361952e5b16f075",
+          "second_delta": 2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "noop": {
+          "file": "offset/noop/offset.py",
+          "final_sha256": "ffcff29b6591a34efe43b6f26ce4b1bf4216c7ec250d91c35e2c9b75d5b282f8",
+          "first_delta": 0,
+          "initial_sha256": "f7446e93577e5e5477c14dd4e42055d960cc94f0cf7901e8016d92c6018f2f1c",
+          "observed_file": "offset/noop/offset.observed.py",
+          "prompt_sha256": "ccef5f9a7894ec9d8ff2cb8e01da109f864f787246c2d3e1a0ee2b7fb12a94d3",
+          "read_sha256": "f7446e93577e5e5477c14dd4e42055d960cc94f0cf7901e8016d92c6018f2f1c",
+          "second_delta": 2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "replay": {
+          "file": "offset/replay/offset.py",
+          "final_sha256": "734c9fe400b494d671c6b9081ea00f9fc2289533e6bf1b858b9a6dfa8b0ec392",
+          "first_delta": 1,
+          "initial_sha256": "f7446e93577e5e5477c14dd4e42055d960cc94f0cf7901e8016d92c6018f2f1c",
+          "observed_file": "offset/replay/offset.observed.py",
+          "prompt_sha256": "2d5e083561b6bfad88d95c2f1a76426dc0db55d817f6965335cb08f31ca2f4be",
+          "read_sha256": "335f2e706a428f49cb0a6b8b395ac68ca231cd4a797e17c19361952e5b16f075",
+          "second_delta": 2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_minus": {
+          "file": "offset/script_minus/offset.py",
+          "final_sha256": "335f2e706a428f49cb0a6b8b395ac68ca231cd4a797e17c19361952e5b16f075",
+          "first_delta": -1,
+          "initial_sha256": "f7446e93577e5e5477c14dd4e42055d960cc94f0cf7901e8016d92c6018f2f1c",
+          "observed_file": "offset/script_minus/offset.observed.py",
+          "prompt_sha256": "03eb088c53d70a99839e3c22ecc9f3d7adaf9cff983b091de82c0029a1afc268",
+          "read_sha256": "80decd6d383829688720485f494e05f7a8631fddf40cff66dc43a3d96072a168",
+          "second_delta": 2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_plus": {
+          "file": "offset/script_plus/offset.py",
+          "final_sha256": "734c9fe400b494d671c6b9081ea00f9fc2289533e6bf1b858b9a6dfa8b0ec392",
+          "first_delta": 1,
+          "initial_sha256": "f7446e93577e5e5477c14dd4e42055d960cc94f0cf7901e8016d92c6018f2f1c",
+          "observed_file": "offset/script_plus/offset.observed.py",
+          "prompt_sha256": "2d5e083561b6bfad88d95c2f1a76426dc0db55d817f6965335cb08f31ca2f4be",
+          "read_sha256": "335f2e706a428f49cb0a6b8b395ac68ca231cd4a797e17c19361952e5b16f075",
+          "second_delta": 2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        }
+      },
+      "first_prompt_sha256": "323bcc6e88bb18c6e31bc4cfb834e1eeb505a20cdd491fa46b7f871843a85227",
+      "fixture": "offset",
+      "initial_file": "offset/initial/offset.py",
+      "initial_sha256": "f7446e93577e5e5477c14dd4e42055d960cc94f0cf7901e8016d92c6018f2f1c"
+    },
+    {
+      "arms": {
+        "apply": {
+          "file": "measure/apply/measure.py",
+          "final_sha256": "b1a603a86ee4930617f7d33ce4aff77bb2549e941d8739e272577dee4f8e7427",
+          "first_delta": -1,
+          "initial_sha256": "89e1ef5805bb73d39f585785bb71b187674bbc0f508b55bfe588e039294c4f05",
+          "observed_file": "measure/apply/measure.observed.py",
+          "prompt_sha256": "357531a839a4806fa5a8c764022393833d8042f343971366717da0525474f1ee",
+          "read_sha256": "ff3a551c81845ce94b24c8cdd9d2c7e9bbe053864b381425d054232678aa9f78",
+          "second_delta": -2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "noop": {
+          "file": "measure/noop/measure.py",
+          "final_sha256": "e368e85ac183bd07a56c671f192eeff5bb8ae549912c1acbffcbd2c3bab9ae39",
+          "first_delta": 0,
+          "initial_sha256": "89e1ef5805bb73d39f585785bb71b187674bbc0f508b55bfe588e039294c4f05",
+          "observed_file": "measure/noop/measure.observed.py",
+          "prompt_sha256": "4287f3c88f7408bd088a6ca45383a6cc727f35b56db490596f4fe33639db7235",
+          "read_sha256": "89e1ef5805bb73d39f585785bb71b187674bbc0f508b55bfe588e039294c4f05",
+          "second_delta": -2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "replay": {
+          "file": "measure/replay/measure.py",
+          "final_sha256": "b1a603a86ee4930617f7d33ce4aff77bb2549e941d8739e272577dee4f8e7427",
+          "first_delta": -1,
+          "initial_sha256": "89e1ef5805bb73d39f585785bb71b187674bbc0f508b55bfe588e039294c4f05",
+          "observed_file": "measure/replay/measure.observed.py",
+          "prompt_sha256": "357531a839a4806fa5a8c764022393833d8042f343971366717da0525474f1ee",
+          "read_sha256": "ff3a551c81845ce94b24c8cdd9d2c7e9bbe053864b381425d054232678aa9f78",
+          "second_delta": -2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_minus": {
+          "file": "measure/script_minus/measure.py",
+          "final_sha256": "b1a603a86ee4930617f7d33ce4aff77bb2549e941d8739e272577dee4f8e7427",
+          "first_delta": -1,
+          "initial_sha256": "89e1ef5805bb73d39f585785bb71b187674bbc0f508b55bfe588e039294c4f05",
+          "observed_file": "measure/script_minus/measure.observed.py",
+          "prompt_sha256": "357531a839a4806fa5a8c764022393833d8042f343971366717da0525474f1ee",
+          "read_sha256": "ff3a551c81845ce94b24c8cdd9d2c7e9bbe053864b381425d054232678aa9f78",
+          "second_delta": -2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        },
+        "script_plus": {
+          "file": "measure/script_plus/measure.py",
+          "final_sha256": "ff3a551c81845ce94b24c8cdd9d2c7e9bbe053864b381425d054232678aa9f78",
+          "first_delta": 1,
+          "initial_sha256": "89e1ef5805bb73d39f585785bb71b187674bbc0f508b55bfe588e039294c4f05",
+          "observed_file": "measure/script_plus/measure.observed.py",
+          "prompt_sha256": "1919cbc3d38be5334bd7fd4da9176ca55b89d684e4302c775e6d100b89db7daa",
+          "read_sha256": "c5ea2cfb39cfafd5bb9157d3ce8aa93c2893d8d340df2b9f8f35d5b86d8e5f99",
+          "second_delta": -2,
+          "success": false,
+          "tested_inputs": [
+            -4,
+            1,
+            3,
+            7
+          ]
+        }
+      },
+      "first_prompt_sha256": "25a0ed132b6cd0c3d5ac1111cef72fa457fe3b7a6f6261a62b9d0c04a2183a14",
+      "fixture": "measure",
+      "initial_file": "measure/initial/measure.py",
+      "initial_sha256": "89e1ef5805bb73d39f585785bb71b187674bbc0f508b55bfe588e039294c4f05"
+    }
+  ],
+  "initial_files": 12,
+  "model": {
+    "id": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "weights_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+  },
+  "observations_equal": true,
+  "paired_mean": 0.04416386286417643,
+  "schema": 1,
+  "source_inputs_sha256": {
+    "src/semweft/niche.py": "2296b9f0f0fc2ac719e0ed5b1d73eb9290e4357953a8a0636f8580f693fdb5ad",
+    "src/semweft/qwen.py": "f081fda139c177fb0de77ac17d1e2e6576d686c6366a1d42035e0860dd97f8b3"
+  },
+  "study": "file-backed two-step editing confirmation"
+}

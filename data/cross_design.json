@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "study": "prospective matched-decoder peak transfer on new text families",
+  "models": {
+    "qwen": {"model": "Qwen/Qwen3-0.6B", "revision": "c1899de289a04d12100db370d81485cdf75e47ca"},
+    "smol": {"model": "HuggingFaceTB/SmolLM2-135M", "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"}
+  },
+  "historical_contrasts": ["bank", "bat", "crane", "pitch"],
+  "new_contrasts": ["bass", "mouse"],
+  "primary_bandwidth": 0.35,
+  "bandwidths": [0.18, 0.35, 0.7, 1.1],
+  "peak_rule": {"domain_sd": 5.0, "grid_nodes": 401, "prominence_fraction": 0.06, "median_match_sd": 0.65, "min_median_separation_sd": 0.5},
+  "registration": {
+    "primary": "At the terminal lexical anchor fit PC1 independently in each model and contrast using final RMSNorm images of training rows. Apply the original two-sense mode test at 0.35 training population SD on held-out families. Replication requires success on every held-out family deletion AND on all held-out rows in BOTH models. Compare the four repeated contrasts to the original measured terminal rows; the two new contrasts test extension.",
+    "sampling": "Twelve authored template families with six distinct training and six test families, equally split between prose and structured formats. Every family crosses six contrasts, two sense-specific wording variants and two senses. Options are order-balanced within each family and sense, and paired between the two senses. The 48 unique situation clauses are disjoint across splits. Each variant is a second cue about the same sense. The same authored text enters both tokenizers.",
+    "sensitivity": "Report at each native model cut and bandwidth the mode locations, medians, and all six complete-family deletion results. The embedding can be constant at a shared anchor. For each terminal contrast and the primary bandwidth enumerate all 6^6 ordered whole-family bootstrap draws, computing both models on the identical draw. Collapse identical multisets with their exact multinomial weights. Report the paired empirical frequency that both models meet the two-sense mode rule, conditional on the fixed training charts. This is a stability diagnostic on the six observed families.",
+    "negative_control": "At the terminal primary bandwidth, the pooled KDE is invariant to sense labels. Swap the two sense identities independently within each entire held-out family, for all 2^6 assignments. Retain both variants and apply the same swap to both models. The reference fraction reports how often both models still satisfy the sense association rule on the unchanged modes; it is descriptive under family-level label exchangeability, with no cross-contrast discovery claims.",
+    "architecture": "Compare native depths and terminal depth. Ordinal block indices are model-specific. A normalized progress axis serves display only, without claiming layer or direction alignment.",
+    "interpretation": "The natural semantic unit is the anchor word in context, evaluated before the continuation-choice sentence. PCA is unsupervised within each contrast. The causal continuation experiment uses a separate cue-site intervention. Peak survival does not estimate causal mediation or a natural frequency of senses."
+  },
+  "families": [
+    ["forecast", "train", "prose", "Our forecast assumes that {clue}. The relevant term is the {anchor}."],
+    ["briefing", "train", "prose", "During a briefing we heard that {clue}. That explains the {anchor}."],
+    ["retelling", "train", "prose", "One account begins when {clue}. Later it describes the {anchor}."],
+    ["notecard", "train", "structured", "FRONT = {clue}\nBACK = the {anchor}"],
+    ["dictionary", "train", "structured", "gloss({clue}) -> entry(the {anchor})"],
+    ["table", "train", "structured", "| observation | {clue} |\n| headword | the {anchor} |"],
+    ["bulletin", "test", "prose", "The evening bulletin says {clue}. It refers to the {anchor}."],
+    ["translation", "test", "prose", "The interpreter explained that {clue}. The speaker meant the {anchor}."],
+    ["annotation", "test", "prose", "In the margin someone noted that {clue}. The underlined word is the {anchor}."],
+    ["yaml", "test", "structured", "context: {clue}\nsubject: the {anchor}"],
+    ["logic", "test", "structured", "GIVEN ({clue})\nREAD (the {anchor})"],
+    ["subtitles", "test", "structured", "[00:01] {clue}.\n[00:04] the {anchor}."]
+  ],
+  "contrasts": {
+    "bank": {"anchor": "bank", "choices": [" finance", " geography"], "train": [["the branch issued a debit card", "a broker deposited a check"], ["the water carved a steep ledge", "a heron stood beside the channel"]], "test": [["the clerk opened a checking account", "the manager set interest on a loan"], ["the canoe scraped the muddy shore", "otters dug into the edge of a stream"]]},
+    "bat": {"anchor": "bat", "choices": [" animal", " sport"], "train": [["the creature flew out of an attic", "the mammal slept beneath a bridge"], ["the player chose a maple club", "the batter splintered the wooden barrel"]], "test": [["a nocturnal flier devoured beetles", "dark wings fluttered inside the cave"], ["the cleanup hitter tapped home plate", "a fielder caught the ball after the swing"]]},
+    "crane": {"anchor": "crane", "choices": [" bird", " machine"], "train": [["the nesting pair waded through shallow water", "a tall chick stretched its feathers"], ["a hoist carried pipes onto a roof", "a rig swung loads over the dock"]], "test": [["a red crown rose above the wet grass", "long legs trailed behind a migrating flock"], ["the foreman attached the load to a hook", "the rigger signaled the lift operator"]]},
+    "pitch": {"anchor": "pitch", "choices": [" music", " baseball"], "train": [["the flutist produced a higher tone", "the choir director hummed a note"], ["the throw sailed over home plate", "the catcher waited for a changeup"]], "test": [["a tuner measured an oboe in hertz", "the pianist raised one note by a semitone"], ["the umpire watched a sinking curve", "the mound coach called for a fastball"]]},
+    "bass": {"anchor": "bass", "choices": [" fish", " music"], "train": [["an angler baited a hook beside the lake", "a striped catch swam into the net"], ["a quartet needed a lower instrument", "the band plugged four strings into an amplifier"]], "test": [["a lure drew a strike in the reservoir", "the fisherman released a large catch"], ["low frequencies shook the dance floor", "the rhythm section played a walking line"]]},
+    "mouse": {"anchor": "mouse", "choices": [" animal", " computer"], "train": [["a rodent gnawed the sack of grain", "a tiny creature nested in the pantry"], ["the pointer moved across the monitor", "a cable connected the input device"]], "test": [["a small mammal scurried under the cupboard", "a cat pursued a squeaking rodent"], ["the designer clicked an icon on the screen", "the user dragged a file to a folder"]]}
+  }
+}

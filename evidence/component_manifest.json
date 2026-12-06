@@ -1,0 +1,311 @@
+{
+  "schema": 1,
+  "axes": {
+    "terminal_rms": "word held_format held_clue sense pair order alternate_donor arm",
+    "receiver_rms": "word held_format held_clue sense pair order",
+    "pc1": "word format clue sense native_cut",
+    "intact_logits": "word format clue sense pair order target",
+    "edited_logits": "word held_format held_clue sense pair order cut alternate_donor arm target",
+    "actual_norms": "word held_format held_clue sense pair order cut alternate_donor arm",
+    "sham_logits": "word held_format held_clue sense pair order cut target",
+    "cuts": "cut",
+    "donor_clues": "held_clue alternate_donor"
+  },
+  "arms": [
+    "chart_same",
+    "chart_opposite",
+    "fiber_same",
+    "fiber_opposite",
+    "whole_same",
+    "whole_opposite"
+  ],
+  "design_sha256": "5faf05d57b0fe3341e16fff5a7007e6c95d5a33b322eba3787ba86f8633ee6a8",
+  "registration_sha256": "ed77a94516320e01b2d3b19adbfef401f558f298b30da1e268cee33eed1c28c2",
+  "models": {
+    "smol": {
+      "axes": {
+        "actual_norms": [
+          2,
+          4,
+          4,
+          2,
+          2,
+          2,
+          4,
+          3,
+          6
+        ],
+        "cuts": [
+          4
+        ],
+        "donor_clues": [
+          4,
+          3
+        ],
+        "edited_logits": [
+          2,
+          4,
+          4,
+          2,
+          2,
+          2,
+          4,
+          3,
+          6,
+          2
+        ],
+        "intact_logits": [
+          2,
+          8,
+          8,
+          2,
+          2,
+          2,
+          2
+        ],
+        "pc1": [
+          2,
+          8,
+          8,
+          2,
+          31
+        ],
+        "receiver_rms": [
+          2,
+          4,
+          4,
+          2,
+          2,
+          2
+        ],
+        "sham_logits": [
+          2,
+          4,
+          4,
+          2,
+          2,
+          2,
+          4,
+          2
+        ],
+        "terminal_rms": [
+          2,
+          4,
+          4,
+          2,
+          2,
+          2,
+          3,
+          6
+        ]
+      },
+      "compact_sha256": "c43178b6c6470b592d6439eb8fb4369aca26c25c26922c1b6089d29dd4a80874",
+      "cuts": [
+        8,
+        15,
+        23,
+        30
+      ],
+      "distinct_prefixes": 256,
+      "hook_max_abs_nats": 2.193450927734375e-05,
+      "independent_hook_panels": 8,
+      "native_cut_count": 31,
+      "prompts": 1024,
+      "raw_sha256": "ae52a24ec880d79fe3b97ed8f83447ee3529df7425bae57993171c75bf725faa",
+      "relative_chart_leakage": 3.4506308144177967e-07,
+      "relative_closure_error": 7.499773619659178e-07,
+      "sham_max_abs_nats": 2.288818359375e-05,
+      "repo": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "snapshot_sha256": {
+        "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+        "generation_config.json": "2056c988e990b0d13670f63f2f3b87b3b6d07edaf7a3416998ba27dab2d8a059",
+        "merges.txt": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+        "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+        "special_tokens_map.json": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3",
+        "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+        "tokenizer_config.json": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424",
+        "vocab.json": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79"
+      },
+      "repeats": [
+        {
+          "worker_sha256": "d4ae33c329ce8327e40b9ffbb244481e84e5b594487bdc5d1bbca5d4ef9134e9",
+          "sandbox_qualification_sha256": "d415f792f5f93511d5bd6486192f60564d8491bd9f07902f9cd4a790b6020462",
+          "environment_sha256": "2ad0f7eb3dc0dd221118a2e296556ce3b34b007a892f3273c755a83def3110df",
+          "start_utc": "2026-11-19T04:10:36.355499+00:00",
+          "end_utc": "2026-11-19T04:11:27.754721+00:00"
+        },
+        {
+          "worker_sha256": "9d431f8fda80c2895a0f837e2a903de2defccc396b22a281d819d0cbed0be079",
+          "sandbox_qualification_sha256": "d9b7fa817909b218ac43f47f0884deb2fb245d02a7541fd87b1175d92c5cc5da",
+          "environment_sha256": "2ad0f7eb3dc0dd221118a2e296556ce3b34b007a892f3273c755a83def3110df",
+          "start_utc": "2026-11-19T04:10:36.351767+00:00",
+          "end_utc": "2026-11-19T04:11:29.461202+00:00"
+        }
+      ],
+      "source_sha256": {
+        "scripts/component_run.py": "c784006e52e567c9679ab2e53c2689f16aa28b950aa0d454a0ecc5234cad99e5",
+        "scripts/offline.py": "56470aa558d490f225631499f5cab5998a91e3ff184a86ce6b26e5fd84992455",
+        "scripts/reproduce.py": "54cadf5b7221f9f3b851e83a7dd35711a64aa038e49b8d4e13a7f97d94cd84d3",
+        "src/semweft/component_capture.py": "61a542406a7bd0061a3a37ba7df49e323140eceea1d09456e2610fd901d24455",
+        "src/semweft/fiber_dose_design.py": "e561082e646d875f6218d6c75cb6637a62de65d9b2922d6a22fcec4afa09b9e3",
+        "src/semweft/fiber_dose_capture.py": "b5d68b351d3e07176b7d37bca4ec52103c27dcde541bdf444a33b3c8de8a738a",
+        "src/semweft/causal_capture.py": "84378b7047c95a0accde3c90bc00d794a31c58e5676f5acd6125be15e684279d",
+        "src/semweft/depth_projection.py": "866b75df1c27836a2eb13c8a507af4a266c1fa6362265f7601561209031d37b1",
+        "src/semweft/causal_geometry.py": "0f3565918523e4782c3407a5b7deb66e760a622c1cf36b8d9f96a712e175fe3d",
+        "src/semweft/pretrained_donors.py": "544f825842f9773ac54b09df6dfcd6ea0e22b092fbb16ee3e2ebdbf648e64e25",
+        "src/semweft/depth_design.py": "9c73674abe24d49ed0b85ae9198b950cec26cca84623f8b046f1de9612b4b0cc",
+        "src/semweft/qwen.py": "f081fda139c177fb0de77ac17d1e2e6576d686c6366a1d42035e0860dd97f8b3",
+        "uv.lock": "b1914fe61f0ccdc4b207af3fea30380f372c5240a77000d8016565bcaf392c43",
+        "pyproject.toml": "8c81a0709fc5e918dba68297625cc4a23ad69b4e6cba4c3c2f9556cf885265f3",
+        "evidence/component_registration.json": "ed77a94516320e01b2d3b19adbfef401f558f298b30da1e268cee33eed1c28c2",
+        "data/causal_protocol.json": "d344787bdca0dbf88d95501c629022c05f65eac5ec3dc536f2f87d3723486dcf",
+        "data/component_design.json": "5faf05d57b0fe3341e16fff5a7007e6c95d5a33b322eba3787ba86f8633ee6a8",
+        "scripts/component_register.py": "5847e1a10892b8ba02f8a48e9ec2062ee3da7fa5f653b96bf61173a8888df869"
+      },
+      "terminal_donor_max_abs_nats": 0.0
+    },
+    "qwen": {
+      "axes": {
+        "actual_norms": [
+          2,
+          4,
+          4,
+          2,
+          2,
+          2,
+          4,
+          3,
+          6
+        ],
+        "cuts": [
+          4
+        ],
+        "donor_clues": [
+          4,
+          3
+        ],
+        "edited_logits": [
+          2,
+          4,
+          4,
+          2,
+          2,
+          2,
+          4,
+          3,
+          6,
+          2
+        ],
+        "intact_logits": [
+          2,
+          8,
+          8,
+          2,
+          2,
+          2,
+          2
+        ],
+        "pc1": [
+          2,
+          8,
+          8,
+          2,
+          29
+        ],
+        "receiver_rms": [
+          2,
+          4,
+          4,
+          2,
+          2,
+          2
+        ],
+        "sham_logits": [
+          2,
+          4,
+          4,
+          2,
+          2,
+          2,
+          4,
+          2
+        ],
+        "terminal_rms": [
+          2,
+          4,
+          4,
+          2,
+          2,
+          2,
+          3,
+          6
+        ]
+      },
+      "compact_sha256": "1ef713032671cfb1ee4c9d95cc6210ebc105f09b5a405894619713371f37cede",
+      "cuts": [
+        7,
+        14,
+        21,
+        28
+      ],
+      "distinct_prefixes": 256,
+      "hook_max_abs_nats": 3.337860107421875e-05,
+      "independent_hook_panels": 8,
+      "native_cut_count": 29,
+      "prompts": 1024,
+      "raw_sha256": "2c5e8490b76d92101e178deaca296ad016b585ba753108cbd2eb9a5d4fa0e89e",
+      "relative_chart_leakage": 1.6571883146711747e-07,
+      "relative_closure_error": 2.7148548509529124e-07,
+      "sham_max_abs_nats": 4.76837158203125e-05,
+      "repo": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "snapshot_sha256": {
+        "config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+        "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+        "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "repeats": [
+        {
+          "worker_sha256": "edd9f26e823411aababf4741bd4f9a1b3e21c939c322cdccaa7010fe7c91f966",
+          "sandbox_qualification_sha256": "374577cb6d8b79bfb799ed4bfe45d583e2d326612169fc9892f8adb1c34305e6",
+          "environment_sha256": "2ad0f7eb3dc0dd221118a2e296556ce3b34b007a892f3273c755a83def3110df",
+          "start_utc": "2026-11-19T04:10:36.770004+00:00",
+          "end_utc": "2026-11-19T04:13:57.655882+00:00"
+        },
+        {
+          "worker_sha256": "1ab36f841347178cbc8512e4b2f09a82806d2d55b682065a168290b77ccb0f75",
+          "sandbox_qualification_sha256": "d0725e84704ac2510ceb7c367e163a088025df9f2a5451ddfcf133fdf5c0ce4d",
+          "environment_sha256": "2ad0f7eb3dc0dd221118a2e296556ce3b34b007a892f3273c755a83def3110df",
+          "start_utc": "2026-11-19T04:10:36.786085+00:00",
+          "end_utc": "2026-11-19T04:14:01.864963+00:00"
+        }
+      ],
+      "source_sha256": {
+        "scripts/component_run.py": "c784006e52e567c9679ab2e53c2689f16aa28b950aa0d454a0ecc5234cad99e5",
+        "scripts/offline.py": "56470aa558d490f225631499f5cab5998a91e3ff184a86ce6b26e5fd84992455",
+        "scripts/reproduce.py": "54cadf5b7221f9f3b851e83a7dd35711a64aa038e49b8d4e13a7f97d94cd84d3",
+        "src/semweft/component_capture.py": "61a542406a7bd0061a3a37ba7df49e323140eceea1d09456e2610fd901d24455",
+        "src/semweft/fiber_dose_design.py": "e561082e646d875f6218d6c75cb6637a62de65d9b2922d6a22fcec4afa09b9e3",
+        "src/semweft/fiber_dose_capture.py": "b5d68b351d3e07176b7d37bca4ec52103c27dcde541bdf444a33b3c8de8a738a",
+        "src/semweft/causal_capture.py": "84378b7047c95a0accde3c90bc00d794a31c58e5676f5acd6125be15e684279d",
+        "src/semweft/depth_projection.py": "866b75df1c27836a2eb13c8a507af4a266c1fa6362265f7601561209031d37b1",
+        "src/semweft/causal_geometry.py": "0f3565918523e4782c3407a5b7deb66e760a622c1cf36b8d9f96a712e175fe3d",
+        "src/semweft/pretrained_donors.py": "544f825842f9773ac54b09df6dfcd6ea0e22b092fbb16ee3e2ebdbf648e64e25",
+        "src/semweft/depth_design.py": "9c73674abe24d49ed0b85ae9198b950cec26cca84623f8b046f1de9612b4b0cc",
+        "src/semweft/qwen.py": "f081fda139c177fb0de77ac17d1e2e6576d686c6366a1d42035e0860dd97f8b3",
+        "uv.lock": "b1914fe61f0ccdc4b207af3fea30380f372c5240a77000d8016565bcaf392c43",
+        "pyproject.toml": "8c81a0709fc5e918dba68297625cc4a23ad69b4e6cba4c3c2f9556cf885265f3",
+        "evidence/component_registration.json": "ed77a94516320e01b2d3b19adbfef401f558f298b30da1e268cee33eed1c28c2",
+        "data/causal_protocol.json": "d344787bdca0dbf88d95501c629022c05f65eac5ec3dc536f2f87d3723486dcf",
+        "data/component_design.json": "5faf05d57b0fe3341e16fff5a7007e6c95d5a33b322eba3787ba86f8633ee6a8",
+        "scripts/component_register.py": "5847e1a10892b8ba02f8a48e9ec2062ee3da7fa5f653b96bf61173a8888df869"
+      },
+      "terminal_donor_max_abs_nats": 0.0
+    }
+  }
+}

@@ -1,0 +1,49 @@
+## How many observations support a comparison? {#sec:uncertainty}
+
+The examples in this section come from the single-token study, the training experiment and the edit fixtures, which are reported in their own chapters [@sec:context; @sec:training; @sec:code]. The semantic map of the single-token study records {{U_PREFIX}} held-out prefixes. They belong to {{Q_TEST}} passages in {{Q_FAMILY_TEST}} authored families. Adjacent prefixes share most of their input, and two passages built from one template share its syntax. Counting prefixes measures occupation with each observed visit weighted equally. Generalizing to a new template requires replication across templates. The unit changes again for the training intervention, where every checkpoint along a seed's trajectory inherits its initialization and training data. This distinction between observations and experimental replication also arises in the design of field experiments [@hurlbert1984]. We retain each family, seed and edit fixture as a block in the comparisons below.
+
+For the *{{Q_ANCHOR}}* probe, the counts of correct anchor probes, correct terminal decisions and held-out passages are reported here in that order for each family ({{U_FAMILY_SCORES}}). The mean within-family gap between anchor-probe accuracy and terminal-decision accuracy was {{U_FGAP}} percentage points. Dropping one entire family gives gaps from {{U_FDEL}} points. These values compare two readouts at their specified token positions on the authored task. For the `{{Q_EXAMPLE_FAMILY}}` family, the mean absolute hidden contribution to the cue log-odds was {{U_DOC1}} nats on the leading axis and {{U_DOC2}} nats on the plane. The *{{Q_FIRST}}*-minus-*{{Q_SECOND}}* readout has signed contributions, so loss of cancellation can increase an individual residual.
+
+### Matched training runs and deterministic edit fixtures
+
+For each comparison let $d_g$ denote the candidate outcome minus the reference outcome on block $g$ of the block set $G$. The two-sided sign reference counts every assignment of signs to the observed magnitudes, including ties at the observed statistic,
+
+$$
+p_{\pm}=2^{-\lvert G\rvert}\sum_{G'\subseteq G}
+\mathbf{1}\!\left\{\left|\sum_{g\in G\setminus G'}d_g-\sum_{g\in G'}d_g\right|
+\geq \left|\sum_{g\in G}d_g\right|\right\}.
+$$ {#eq:paired-sign}
+
+The fraction in [@eq:paired-sign] gives a null probability when the paired differences have a joint null distribution invariant to independent sign changes, as under independent, symmetric, zero-centered differences [@winkler2014]. The experiments used fixed arm definitions and evaluated both arms within each block. We report this fraction as a sensitivity reference conditional on the observed magnitudes. A deletion range answers a separate question by recomputing the arithmetic mean after dropping each block in turn. It measures dependence on the included blocks and has no nominal confidence level.
+
+At step {{TR_END}}, the field-minus-ordinary difference in mean held-out continuation accuracy was {{TR_ACC_ORDINARY}} percentage points. Leaving out each seed gave a range of {{U_ODEL}} points. {{U_OP}} of the {{U_SIGNS}} possible sign assignments gave an absolute contrast at least as large. Against shuffled training, the mean difference was {{TR_ACC_SHUFFLED}} points, with a deletion range of {{U_SDEL}} and a sign reference of {{U_SP}}/{{U_SIGNS}}. For the same field-minus-shuffled comparison, the difference was {{TR_M_SHUF_DELTA}} in the field discrepancy [@eq:training_mmd] and {{U_NLL}} nats in all-token negative log likelihood. Directional agreement between target geometry, continuation accuracy and overall predictive loss therefore depends on the endpoint. With {{TR_N}} seeds, the two-sided reference has a minimum attainable fraction of $2/{{U_SIGNS}}$ in the absence of ties. The {{U_COMPS}} recorded comparisons share runs and endpoints. We report all of them descriptively, with no multiplicity-adjusted discovery claim. The source records' seed-bootstrap intervals resample the same {{TR_N}} whole pairs and also condition on this corpus.
+
+For the {{EDIT_COUNT}} edit fixtures, the apply-minus-suppress contrast used the same correct and foil letter within each pair. Its mean was ${{U_EDIT}}$ nats, with {{U_EEXT}}/{{U_ESIGNS}} sign assignments at least as extreme and a leave-one-fixture-out range of {{U_EDEL}} nats. Applying the first edit changed final contract failure to success in {{U_GAIN}} fixtures and success to failure in {{U_LOSS}}. The paired difference in success was thus ${{U_FIX_DIFF_N}}/{{EDIT_COUNT}}$. The finite fixture effects can be observed directly because both counterfactual files were evaluated. A population statement about new repositories would need a sampling design covering those repositories.
+
+### One interval for each seed-level contrast
+
+A percentile bootstrap of the $\lvert G\rvert$ paired differences resamples whole blocks with replacement and takes quantiles of the resampled mean. Its target is a finite distribution over the $\lvert G\rvert^{\lvert G\rvert}$ equally likely ordered resamples. Simulations with different random streams print different endpoints for an identical contrast. We compute the distribution itself. For count differences on a common test set the resampled sum lies on an integer lattice. Convolving the empirical distribution with itself $\lvert G\rvert$ times gives every attainable mean an exact integer weight. For real-valued differences from at most {{SI_MAX_UNITS}} blocks we enumerate each multiplicity vector with its multinomial weight. A cohort of {{SI_SMALL_N}} seeds has {{SI_SMALL_VECTORS}} such vectors and a cohort of {{SI_LARGE_N}} has {{SI_LARGE_VECTORS}}.
+
+::: {.definition #def:exact-interval title="Exact percentile interval"}
+Let $\Phi$ be the cumulative distribution of the resampled mean over all ordered resamples of whole blocks. The interval at level $1-\alpha$ has endpoints $\min\{x:\Phi(x)\geq\alpha/2\}$ and $\min\{x:\Phi(x)\geq1-\alpha/2\}$.
+:::
+
+Every endpoint accuracy contrast between matched training arms uses [@def:exact-interval] at level $1-\alpha={{SI_GAMMA}}$. Each is computed from the paired correct-answer counts of its cohort and reused wherever that cohort appears [@tbl:seed-replication; @tbl:four-cohorts; @tbl:confirmation-seeds]. The seed-level interchange effects in nats use the same definition [@tbl:causal-seed-donors]. Removing simulation error leaves a larger approximation in place. With few seeds the empirical distribution is a coarse substitute for the distribution of seeds, and percentile endpoints tend to be too narrow [@hesterberg2015]. We show the individual seed differences beside each interval [@fig:seed-series]. The update-integrated, grammar-transfer and field-weight contrasts keep the seeded Monte Carlo percentile intervals of their registered analyses. Each of those is printed from a single record.
+
+Each uncertainty display has its own target. A seed contrast on a fixed corpus describes variation over initialization and minibatch order under the specified training procedure. A crossed format-by-clue bootstrap reweights the observed formats and clue pairs in a fixed coordinate frame. A deletion range has no nominal coverage. The sign reference is conditional on sign symmetry. The seed lists and authored fixtures were fixed in advance and were never randomized. A percentile interval can exclude zero while a Holm-adjusted sign reference stays large, because the interval and the reference use different distributions and only the reference is adjusted for its family of tests [@tbl:training-transfer].
+
+### Which portion of a heatmap has support from multiple families?
+
+At location $u$ normalize each held-out prefix's Gaussian weight to $w_i(u)$. A family with many visits near $u$ can contribute most of the local mass. Summing weights within families gives a second, coarser concentration measure,
+
+$$
+w_g(u)=\sum_{i\in g}w_i(u),\qquad
+n_{\mathrm{eff,P}}(u)=\frac{1}{\sum_i w_i(u)^2},\qquad
+n_{\mathrm{eff,F}}(u)=\frac{1}{\sum_g w_g(u)^2}.
+$$ {#eq:family-support}
+
+With equally weighted families, $n_{\mathrm{eff,F}}$ equals their count. It approaches one when one family dominates. The effective counts in [@eq:family-support] describe the composition of kernel weights. Serial dependence remains within each prefix path. We retain cells with at least {{U_NP}} effective prefixes, {{U_NF}} effective families and at least {{U_FLOOR}}% of the peak grid density. We used bandwidth multipliers of {{U_WIDTHS}} relative to the training-prefix standard deviation on each retained axis. All widths share the same training-derived domain, padded by {{U_PADDING}} standard deviations at each end. All {{U_GRID_N}} grid resolutions use cell centers on that domain. We average squared changes in local intensity over {{Q_FAMILY_TEST}} whole-family deletions and over the originally supported cells, weighting cells by original density, then take the square root. This reports instability in nats on the part of the map being interpreted.
+
+At {{U_GRID}} cells per axis, bandwidth {{U_H}} supported {{U_AREA1}}% of the one-dimensional interval and {{U_MASS1}}% of its in-domain mass. On the planar chart it supported {{U_AREA2}}% of the area and {{U_MASS2}}% of the mass. Corresponding family-deletion root-mean-square (RMS) changes were {{U_RMS1}} and {{U_RMS2}} nats. Refining the grid from {{U_COARSE}} to {{U_GRID}} cells per axis changed the reference planar area fraction by {{U_GRID_DEL}} percentage points.
+
+Smoothing extends the influence of observed visits across more of the domain. A smooth color can coexist with little evidence for extrapolation. The full bandwidth sweep gives both the supported area and its share of in-domain mass [@tbl:family_support]. The contrasts and coverage measures appear together in [@fig:uncertainty].

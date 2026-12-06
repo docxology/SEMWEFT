@@ -1,0 +1,43 @@
+paper:
+  title: "{{PAPER_TITLE}}"
+  subtitle: "{{PAPER_SUBTITLE}}"
+  version: "{{PACKAGE_VERSION}}"
+  cover:
+    image: ../../docs/manuscript/cover.png
+    alt: "{{COVER_ALT}}"
+  date: "2026-12-06"
+authors:
+  - name: "Daniel Ari Friedman"
+    orcid: "0000-0001-6232-9096"
+publication:
+  repository_url: "https://github.com/docxology/SEMWEFT"
+  release_status: "released"
+metadata:
+  language: "en"
+  documentclass: extarticle
+  fontsize: 9pt
+  geometry: margin=0.68in
+  hypertext:
+    on_light: "#9C1E28"
+    on_dark: "#FFB6BC"
+render:
+  formats:
+    pdf: true
+    html: true
+    docx: true
+    slides: false
+    epub: false
+rendering:
+  section_breaks: false
+  cover_height_fraction: 0.78
+# Training stage and release identity of each checkpoint, as stated on its model card.
+model_training:
+  qwen:
+    stage: "pretraining and post-training"
+    base_release: "Qwen/Qwen3-0.6B-Base"
+  smol:
+    stage: "pretraining"
+# Short display names indexed by the model keys in the frozen checkpoint protocol.
+model_labels:
+  qwen: Qwen
+  smol: SmolLM2

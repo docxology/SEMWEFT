@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "question": "Does a supervised bottleneck on the two chart coordinates, with no target geometry, reproduce the accuracy gain of field training?",
+  "arm": "A linear classifier of the class label reads only the two chart coordinates and is trained jointly with the language-model loss at the registered auxiliary weight. Its weights are drawn from a separate generator after the registered decoder is initialized.",
+  "seeds_source": "evidence/budget_results.json paired_counts, as in the matched training controls.",
+  "matching": "Registered decoder tensors start from the same values as the archived arms of each seed, and the minibatch stream is the registered one. The initial-tensor and minibatch digests must equal those of the rerun field arm in evidence/training_control_runs.json. Gradient clipping includes the extra classifier weights, so the update of the shared tensors can differ from an arm without them even at equal gradients.",
+  "endpoint": 1024,
+  "estimands": "Per-seed endpoint difference in held-out correct answers: plane classifier minus field, minus ordinary and minus the full-width classifier arm.",
+  "prior_knowledge": "The fixed-center and arrangement controls on the same seeds were inspected before this arm was registered.",
+  "inference": "Descriptive paired differences with exact percentile intervals and the exact sign reference."
+}

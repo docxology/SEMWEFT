@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEMWEFT · Displayed and scored answer tokens</title><style>__CSS__</style></head>
+<body><main><header><strong>SEMWEFT</strong><nav aria-label="Related experiments"><a href="generalization.html#replication">Earlier seal and bat study</a><a href="prompts.html">Fiber interventions</a><a href="dose.html">Fiber dose response</a><a href="crossing.html">Format and clue origins</a></nav></header>
+<h1>Displayed and scored answer tokens</h1>
+<p class="lead">When the clue stays fixed, does the answer depend on the choices a model sees or the tokens used to score it? Select a word to compare all four answer pairs on the same held-out contexts.</p>
+<section id="controls" aria-label="Readout settings"><label>Checkpoint<select id="model"></select></label><label>Ambiguous word<select id="word"></select></label><label>Observations<select id="scope"></select></label></section>
+<section id="case-controls" aria-label="Matched context"><label>Prompt format<select id="format"></select></label><label>Paired clue ID<select id="clue"></select></label><label>Intended sense<select id="sense"></select></label><label>Display order<select id="order"></select></label></section>
+<div class="grid"><section class="card"><h2>From displayed choices to scored logits</h2><p id="population"></p>
+<div class="table-wrap"><table id="matrix"><caption>Rows give the choices in the prompt. Columns give the two vocabulary logits compared at the final cue.</caption></table></div>
+<p class="legend"><span class="positive">Positive</span> favors the intended sense. <span class="negative">Negative</span> favors the alternative. Outlined cells score the displayed choices. Select any cell to inspect it.</p>
+</section><section class="card" aria-live="polite"><h2>Selected comparison</h2><p id="cell-name"></p><div id="cell-detail"></div>
+<blockquote id="example" hidden></blockquote><p id="example-note"></p><button type="button" id="download">Download selected logits (CSV)</button></section></div>
+<section class="card decomposition"><h2>What changes between two answer pairs?</h2><p>Follow both routes across the grid, changing either the displayed choices or the scored tokens first. The average contribution of each change sums to the diagonal difference.</p>
+<div class="picks"><label>Starting pair<select id="start"></select></label><label>Ending pair<select id="end"></select></label></div>
+<div id="terms" aria-live="polite"></div><p id="interaction"></p></section>
+<div class="grid support"><section class="card"><h2>Do the two peaks survive omission?</h2>
+<div class="picks"><label>Native cut<select id="cut"></select></label><label>Bandwidth (calibration SD)<select id="width"></select></label></div>
+<p id="peak-result"></p><div class="table-wrap"><table id="omissions"><caption>Each cell removes the named format and paired clue together from the held-out noun anchors.</caption></table></div></section>
+<section class="card"><h2>Where does the fiber change the answer?</h2><p>Each entry compares equal-length opposite- and same-sense donor edits at the answer cue. Negative values lower the intended margin.</p><div class="table-wrap"><table id="donors"><thead><tr><th>Native cut</th><th>Mean (nats)</th><th>Joint omission range</th><th>Strict reversals¹</th></tr></thead><tbody></tbody></table></div><p class="legend">¹ Across the two donor arms on identical recipients. Each joint omission keeps one format and one paired clue.</p></section></div>
+<details><summary>Measurements and provenance</summary><p id="head-rank"></p><p>Each word has four held-out formats and four held-out clue pairs. The model sees both senses and both option orders for every combination. Each cell gives the intended-token logit minus the alternative-token logit in nats. Both off-diagonal logits come from the same recorded next-token output as the diagonal. Strict preference requires a positive difference. A tie has difference zero.</p><ul id="sources"></ul></details>
+</main><script type="application/json" id="dataset">__DATA__</script><script>__JS__</script></body></html>

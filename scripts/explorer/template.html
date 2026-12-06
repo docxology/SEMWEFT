@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SEMWEFT · Semantic field explorer</title>
+    <style>
+      __STYLE__
+    </style>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="brand">
+        <span class="brandmark" aria-hidden="true"></span>SEMWEFT
+      </div>
+      <a href="depth.html">Depth and replication atlas ↗</a> <a href="transfer.html">Cross-model interventions ↗</a>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <h1>Semantic field explorer</h1>
+          <p>
+            Follow the word <em>bank</em> through a local decoder. Compare where
+            its states travel with the meanings its output head favors.
+          </p>
+        </div>
+        <div class="model">
+          <span class="statusdot"></span>Qwen3-0.6B<br /><small
+            >1,024 hidden dimensions</small
+          >
+        </div>
+      </section>
+      <div class="modebar">
+        <nav aria-label="Analysis view">
+          <button id="field-tab" aria-pressed="true">Prefix fields</button
+          ><button id="fiber-tab" aria-pressed="false">Decoder fibers</button>
+        </nav>
+        <div class="totals" aria-live="polite">
+          <span><strong id="n-prompts"></strong> prompts</span
+          ><span><strong id="n-points"></strong> prefixes</span
+          ><span><strong id="n-steps"></strong> transitions</span>
+        </div>
+      </div>
+      <section class="workspace">
+        <aside class="settings" aria-label="Explorer controls">
+          <label for="cohort">Cohort</label
+          ><select id="cohort"></select>
+          <label for="dimension">Chart dimension</label
+          ><select id="dimension">
+            <option value="2">2D · first two components</option>
+            <option value="1">1D · first component</option>
+          </select>
+          <div id="field-controls">
+            <label for="bandwidth">Smoothing bandwidth</label
+            ><select id="bandwidth">
+              <option value="0">0.14 training SD</option>
+              <option value="1" selected>0.28 training SD</option>
+              <option value="2">0.56 training SD</option>
+            </select>
+            <label for="support">Minimum effective prefixes</label
+            ><select id="support">
+              <option>1</option>
+              <option selected>5</option>
+              <option>12</option>
+              <option>24</option>
+            </select>
+            <label for="family-support">Minimum effective families</label
+            ><select id="family-support">
+              <option value="1" selected>1 · prefix-only mask</option>
+              <option value="1.5">1.5 families</option>
+              <option value="2">2 · audit threshold</option>
+              <option value="3">3 families</option>
+            </select>
+            <label for="floor">Minimum relative density</label
+            ><select id="floor">
+              <option value="0">0%</option>
+              <option value=".02" selected>2% of cohort peak</option>
+              <option value=".10">10% of cohort peak</option>
+            </select>
+            <fieldset>
+              <legend>Map layers</legend>
+              <label class="check"
+                ><input type="checkbox" id="show-path" checked /> Selected
+                trajectory</label
+              >
+              <label class="check"
+                ><input type="checkbox" id="show-current" /> Directed
+                current</label
+              >
+            </fieldset>
+            <fieldset>
+              <legend>Viewport</legend>
+              <div class="zoom">
+                <button id="zoom-in" aria-label="Zoom in">+</button
+                ><button id="zoom-out" aria-label="Zoom out">−</button
+                ><button id="reset-view">Reset</button>
+              </div>
+              <p class="minor">
+                Drag or use arrow keys to pan after zooming. Click a cell or
+                press Enter for a reading at the center.
+              </p>
+            </fieldset>
+          </div>
+        </aside>
+        <div class="analysis">
+          <section id="field-view" aria-label="Prefix fields">
+            <div class="panes">
+              <figure>
+                <figcaption>
+                  <h2>Occupation</h2>
+                  <p id="occupation-desc">Prefix visits per unit area</p>
+                </figcaption>
+                <canvas
+                  id="occupation"
+                  tabindex="0"
+                  aria-label="Prefix occupation field. Arrow keys pan after zooming."
+                ></canvas>
+                <div class="color-key">
+                  <i class="gradient occupation"></i
+                  ><span id="density-range"></span>
+                </div>
+              </figure>
+              <figure>
+                <figcaption>
+                  <h2>Semantic intensity</h2>
+                  <p>Conditional mean log-odds · finance minus geography</p>
+                </figcaption>
+                <canvas
+                  id="intensity"
+                  tabindex="0"
+                  aria-label="Conditional semantic intensity. Arrow keys pan after zooming."
+                ></canvas>
+                <div class="color-key">
+                  <i class="gradient score"></i><span id="score-range"></span
+                  ><i class="mask"></i> masked
+                </div>
+              </figure>
+            </div>
+            <div id="coverage" class="coverage"></div>
+            <div class="readout">
+              <span class="indicator"></span
+              ><span id="cell-readout" aria-live="polite"
+                >Select a map location to inspect its support and value.</span
+              >
+            </div>
+          </section>
+          <section id="fiber-view" aria-label="Cue decomposition" hidden>
+            <div class="panes">
+              <figure>
+                <figcaption>
+                  <h2>Observed and displayed preference</h2>
+                  <p>One point per prompt at its terminal cue</p>
+                </figcaption>
+                <canvas
+                  id="scatter"
+                  aria-label="Cue log-odds by chart estimate, selectable by prompt menu"
+                  tabindex="0"
+                ></canvas>
+                <div class="legend">
+                  <i class="dot finance"></i>Finance contexts
+                  <i class="dot geography"></i>Geography contexts
+                </div>
+              </figure>
+              <figure>
+                <figcaption>
+                  <h2>Decoder contributions</h2>
+                  <p>Signed terms for the selected terminal cue, in nats</p>
+                </figcaption>
+                <div id="terms" class="terms"></div>
+                <div class="readout" id="closure"></div>
+              </figure>
+            </div>
+          </section>
+          <section class="inspector">
+            <div class="inspection-head">
+              <div>
+                <h2>Prompt inspector</h2>
+                <p id="selected-meta"></p>
+              </div>
+              <label
+                >Matched passage
+                <select id="prompt"></select
+              ></label>
+            </div>
+            <div id="token-controls">
+              <label for="token"
+                >Prefix position <output id="token-output"></output></label
+              ><input
+                id="token"
+                type="range"
+                min="0"
+                value="0"
+                aria-label="Prefix position"
+              />
+            </div>
+            <pre id="prompt-text"></pre>
+            <div id="prompt-detail" class="minor"></div>
+          </section>
+        </div>
+      </section>
+      <details>
+        <summary>Measurements and provenance</summary>
+        <p>
+          Bank-state and terminal-cue principal component axes were fitted
+          separately using the training families. Prefix maps use the bank-state
+          chart. Each visit has equal weight and segments join adjacent
+          positions within the same prompt. Arrows show the signed displacement
+          density per observed transition. Arrow lengths are scaled to the
+          largest visible supported vector in that map. The selected path ends
+          at the highlighted token.
+        </p>
+        <p>
+          Gaussian bandwidths multiply each training-prefix coordinate’s
+          standard deviation. The occupancy scale is shared across cohorts for
+          each dimension and bandwidth. The signed 2D intensity scale spans the
+          observed token-level contrasts. Support uses the Kish effective count
+          of kernel-weighted prefixes; prefixes within a prompt are correlated.
+          Family support aggregates those kernel weights within each prompt
+          family before computing its effective count. With two observed
+          families, an effective count of two requires equal local
+          contributions. The published family-aware audit uses the all-held-out
+          cohort, two effective families, five effective prefixes and a 2%
+          density floor on this same 81-node grid. Hatching marks cells excluded
+          by the selected thresholds. The decoder view uses the other chart and
+          the same two single-token continuations.
+        </p>
+        <p class="source" id="provenance"></p>
+      </details>
+    </main>
+    <script id="observations" type="application/json">
+      __DATA__
+    </script>
+    <script>
+      __SCRIPT__;
+    </script>
+  </body>
+</html>

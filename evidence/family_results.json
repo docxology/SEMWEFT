@@ -1,0 +1,378 @@
+{
+  "schema": 1,
+  "checkpoints": {
+    "base": {
+      "repo": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "stage": "pretraining",
+      "component": {
+        "cut": 30,
+        "blocks": 30,
+        "held": {
+          "n": 256,
+          "intended_wins": 119,
+          "ties": 0,
+          "mean_margin": -0.10545837879180908
+        },
+        "words": {
+          "seal": {
+            "terminal_peak": {
+              "full": true,
+              "joint_pass": 16,
+              "joint_n": 16,
+              "single_pass": 8,
+              "single_n": 8,
+              "anchor_prefixes": 32
+            },
+            "held": {
+              "n": 128,
+              "intended_wins": 57,
+              "ties": 0,
+              "mean_margin": -0.16968984156847
+            },
+            "donor_contrast": {
+              "whole": 0.33937968313694,
+              "chart_allocation": -1.2528732692201932,
+              "fiber_allocation": 1.5922529523571332,
+              "interaction": -0.004125833511352539
+            },
+            "donor_contrast_cases": 384,
+            "donor_joint_range": [
+              -0.0059764650132921,
+              0.5994140042199029
+            ],
+            "additive_failures": {
+              "same": {
+                "n": 384,
+                "strict_disagreement": 0,
+                "mean_abs_interaction": 0.006286432345708211
+              },
+              "opposite": {
+                "n": 384,
+                "strict_disagreement": 16,
+                "mean_abs_interaction": 0.09102048973242442
+              }
+            }
+          },
+          "bat": {
+            "terminal_peak": {
+              "full": true,
+              "joint_pass": 16,
+              "joint_n": 16,
+              "single_pass": 8,
+              "single_n": 8,
+              "anchor_prefixes": 32
+            },
+            "held": {
+              "n": 128,
+              "intended_wins": 62,
+              "ties": 0,
+              "mean_margin": -0.04122691601514816
+            },
+            "donor_contrast": {
+              "whole": 0.08245383203029633,
+              "chart_allocation": -0.896965188284715,
+              "fiber_allocation": 0.9794190203150114,
+              "interaction": -0.0011223008235295613
+            },
+            "donor_contrast_cases": 384,
+            "donor_joint_range": [
+              -0.26542263560824925,
+              0.4488813877105713
+            ],
+            "additive_failures": {
+              "same": {
+                "n": 384,
+                "strict_disagreement": 0,
+                "mean_abs_interaction": 0.007059906919797261
+              },
+              "opposite": {
+                "n": 384,
+                "strict_disagreement": 1,
+                "mean_abs_interaction": 0.024402136603991192
+              }
+            }
+          }
+        }
+      },
+      "factorial": {
+        "held": {
+          "n": 2048,
+          "correct": 1331,
+          "ties": 0
+        },
+        "order_flips": {
+          "n": 1024,
+          "count": 343,
+          "either_tied": 0,
+          "fraction": 0.3349609375
+        },
+        "terminal_primary_pass": [
+          "seal",
+          "bat",
+          "bank",
+          "crane",
+          "mouse",
+          "spring",
+          "club"
+        ],
+        "terminal_primary_all_omissions_pass": [
+          "seal",
+          "bat",
+          "bank",
+          "crane",
+          "spring",
+          "club"
+        ],
+        "fiber": [
+          {
+            "cut": 23,
+            "n": 256,
+            "opposite_minus_same_nats": -0.40641682781279087
+          },
+          {
+            "cut": 30,
+            "n": 256,
+            "opposite_minus_same_nats": -0.06961526721715927
+          }
+        ]
+      }
+    },
+    "instruct": {
+      "repo": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "stage": "pretraining, supervised fine-tuning and preference optimization",
+      "component": {
+        "cut": 30,
+        "blocks": 30,
+        "held": {
+          "n": 256,
+          "intended_wins": 126,
+          "ties": 0,
+          "mean_margin": -0.11243776232004166
+        },
+        "words": {
+          "seal": {
+            "terminal_peak": {
+              "full": true,
+              "joint_pass": 16,
+              "joint_n": 16,
+              "single_pass": 8,
+              "single_n": 8,
+              "anchor_prefixes": 32
+            },
+            "held": {
+              "n": 128,
+              "intended_wins": 62,
+              "ties": 0,
+              "mean_margin": -0.1190272867679596
+            },
+            "donor_contrast": {
+              "whole": 0.2380545735359192,
+              "chart_allocation": -0.5430050045251846,
+              "fiber_allocation": 0.7810595780611038,
+              "interaction": -0.003201077381769816
+            },
+            "donor_contrast_cases": 384,
+            "donor_joint_range": [
+              -0.08513222800360785,
+              0.5624168978797065
+            ],
+            "additive_failures": {
+              "same": {
+                "n": 384,
+                "strict_disagreement": 0,
+                "mean_abs_interaction": 0.011720597743988037
+              },
+              "opposite": {
+                "n": 384,
+                "strict_disagreement": 0,
+                "mean_abs_interaction": 0.042686015367507935
+              }
+            }
+          },
+          "bat": {
+            "terminal_peak": {
+              "full": true,
+              "joint_pass": 16,
+              "joint_n": 16,
+              "single_pass": 8,
+              "single_n": 8,
+              "anchor_prefixes": 32
+            },
+            "held": {
+              "n": 128,
+              "intended_wins": 64,
+              "ties": 0,
+              "mean_margin": -0.10584823787212372
+            },
+            "donor_contrast": {
+              "whole": 0.21169647574424744,
+              "chart_allocation": -0.4267326667904854,
+              "fiber_allocation": 0.6384291425347328,
+              "interaction": 0.0030782073736190796
+            },
+            "donor_contrast_cases": 384,
+            "donor_joint_range": [
+              0.05074501037597656,
+              0.3870859940846761
+            ],
+            "additive_failures": {
+              "same": {
+                "n": 384,
+                "strict_disagreement": 0,
+                "mean_abs_interaction": 0.005642270048459371
+              },
+              "opposite": {
+                "n": 384,
+                "strict_disagreement": 0,
+                "mean_abs_interaction": 0.012061312794685364
+              }
+            }
+          }
+        }
+      },
+      "factorial": {
+        "held": {
+          "n": 2048,
+          "correct": 1300,
+          "ties": 0
+        },
+        "order_flips": {
+          "n": 1024,
+          "count": 274,
+          "either_tied": 0,
+          "fraction": 0.267578125
+        },
+        "terminal_primary_pass": [
+          "seal",
+          "bat",
+          "bank",
+          "crane",
+          "mouse",
+          "spring"
+        ],
+        "terminal_primary_all_omissions_pass": [
+          "bank",
+          "crane",
+          "spring"
+        ],
+        "fiber": [
+          {
+            "cut": 23,
+            "n": 256,
+            "opposite_minus_same_nats": -0.5297877239063382
+          },
+          {
+            "cut": 30,
+            "n": 256,
+            "opposite_minus_same_nats": -0.3355802148580551
+          }
+        ]
+      }
+    }
+  },
+  "component_base_against_instruct": {
+    "all": {
+      "n": 256,
+      "mean_difference": -0.0069793835282325745,
+      "mean_abs_difference": 1.3216146379709244,
+      "both": 87,
+      "first_only": 32,
+      "second_only": 39,
+      "neither": 98,
+      "either_tied": 0,
+      "correlation": 0.7605450013907419
+    },
+    "words": {
+      "seal": {
+        "n": 128,
+        "mean_difference": 0.050662554800510406,
+        "mean_abs_difference": 1.2331754937767982,
+        "both": 38,
+        "first_only": 19,
+        "second_only": 24,
+        "neither": 47,
+        "either_tied": 0,
+        "correlation": 0.685409065033846
+      },
+      "bat": {
+        "n": 128,
+        "mean_difference": -0.06462132185697556,
+        "mean_abs_difference": 1.4100537821650505,
+        "both": 49,
+        "first_only": 13,
+        "second_only": 15,
+        "neither": 51,
+        "either_tied": 0,
+        "correlation": 0.8123609166311911
+      }
+    }
+  },
+  "factorial_base_against_instruct": {
+    "n": 2048,
+    "both_correct": 1201,
+    "first_only": 130,
+    "second_only": 99,
+    "neither_correct": 618
+  },
+  "chat": {
+    "held": {
+      "n": 256,
+      "intended_wins": 142,
+      "ties": 0,
+      "mean_margin": 0.2714621052145958
+    },
+    "chat_against_raw": {
+      "all": {
+        "n": 256,
+        "mean_difference": 0.38389986753463745,
+        "mean_abs_difference": 1.0815593749284744,
+        "both": 114,
+        "first_only": 12,
+        "second_only": 28,
+        "neither": 102,
+        "either_tied": 0,
+        "correlation": 0.8664466047535802
+      },
+      "words": {
+        "seal": {
+          "n": 128,
+          "mean_difference": 0.2525138258934021,
+          "mean_abs_difference": 1.305032804608345,
+          "both": 50,
+          "first_only": 12,
+          "second_only": 23,
+          "neither": 43,
+          "either_tied": 0,
+          "correlation": 0.6620048893585448
+        },
+        "bat": {
+          "n": 128,
+          "mean_difference": 0.5152859091758728,
+          "mean_abs_difference": 0.8580859452486038,
+          "both": 64,
+          "first_only": 0,
+          "second_only": 5,
+          "neither": 59,
+          "either_tied": 0,
+          "correlation": 0.9508056068525239
+        }
+      }
+    }
+  },
+  "inputs_sha256": {
+    "data/family_design.json": "107cd96bca8211d645e23a97a6ff4fc25541e5e5ef6ec3c41323945e05b7143b",
+    "evidence/family_registration.json": "b81b873c6d5ac1c6464ce227da021dfe41f4aff90ba9ef99a0d6b6580832018f",
+    "evidence/family_chat_instruct.npz": "ecbaaa910d589157267e8460b7fc2de93912f9695bb1c914a11aee003832d06a",
+    "evidence/family_component_receipt.json": "ca250738bb113c37f339bb08614e8f971589c823d2fae270891c25dbd764049c",
+    "evidence/family_factorial_receipt.json": "93ec30eb016defdbdc1ae8d08741fe14cb336c5b84c34feaf6d80753dc714ff8",
+    "evidence/component_smol.npz": "c43178b6c6470b592d6439eb8fb4369aca26c25c26922c1b6089d29dd4a80874",
+    "evidence/factorial_smol.npz": "bd3c526564cd5f2f358eb0355dad26e829a7f088477866e44bd89f9157a6ecea",
+    "evidence/family_component_instruct.npz": "9f61c2d4b27cc5ffe49382dc4a1dfdab8b6ad616bee5c29dffd8735b9c9f4bb7",
+    "evidence/family_factorial_instruct.npz": "6953d8105c767f0822e09746e5c652cf6b257097bae96a89b293f0a6af2a31b8",
+    "scripts/family_study.py": "27b540a2539fd93d18bca11b48194327856c5d189f1429b6161f4359ed7d96cb",
+    "scripts/stage_analyze.py": "24f2749da20b91673cb9f057dbb369a87da5e70bf550b9b53dd747b36918055f",
+    "scripts/factorial_analyze.py": "f094c465d812a878cd286871cea1fde6080e993059c23cf24dab6618afd36cdc"
+  }
+}

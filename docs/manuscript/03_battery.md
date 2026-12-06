@@ -1,0 +1,3 @@
+# The crossed answer-vocabulary battery {#sec:crossed-battery}
+
+This frozen-decoder experiment places a geometric result, a displayed choice and an intervention on common material. It relies on instruments that later chapters define in full. The peak rule asks whether the pooled density of held anchor states along a calibration-fitted coordinate has a qualifying maximum for each sense, and whether that outcome survives the removal of prompt blocks [@eq:peak-stability; @sec:peak-stability]. The option-order test reverses the offered answers within a fixed context [@eq:lexical-order]. The matched donor edit replaces the off-chart component of a cue state with that of another prompt and runs the remaining decoder [@def:matched-donor].

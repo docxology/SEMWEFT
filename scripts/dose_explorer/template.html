@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEMWEFT · Fiber dose response</title><style>__CSS__</style></head>
+<body><main><header><strong>SEMWEFT</strong><nav aria-label="Related studies"><a href="generalization.html#replication">Earlier replication</a><a href="factorial.html">Crossed answer tokens</a><a href="crossing.html">Format and clue origins</a><a href="context.html">New contexts and donor controls</a></nav></header>
+<h1>Fiber dose response</h1><p class="lead">How far can a hidden state move toward a donor before the decoder changes its answer? Follow the signed response at a chosen layer, compare it with an endpoint interpolation, then inspect the final logits on a single prompt.</p>
+<section id="controls" aria-label="Dose settings">
+<label>Checkpoint<select id="model"></select></label><label>Ambiguous word<select id="word"></select></label>
+<label>Intervention cut<select id="cut"></select></label><label>Edit fraction<select id="dose"></select></label></section>
+<section id="summary" aria-live="polite" aria-label="Selected dose"></section>
+<div class="panels"><figure><h2 id="titleEffect"></h2><div id="plotEffect"></div><figcaption id="captionEffect"></figcaption></figure>
+<figure><h2 id="titleDeparture"></h2><div id="plotDeparture"></div><figcaption id="captionDeparture"></figcaption></figure></div>
+<div class="panels"><section class="card"><h2>Omit a format and a clue</h2>
+<p id="omission-note"></p><div class="table-wrap"><table id="omissions"></table></div></section>
+<section class="card"><h2>Anchor peaks through depth</h2>
+<p id="peak-note"></p><div id="peak-strip" aria-hidden="true"></div><div id="peak-axis"></div>
+<div class="peak-key"><span class="undefined">Undefined</span><span class="fail">Full fails</span><span class="partial">Omission-sensitive</span><span class="pass">All pass</span></div>
+<label>Inspect native cut<select id="peakcut"></select></label>
+<p id="peak-result" role="status"></p><div class="table-wrap"><table id="peaks"></table></div></section></div>
+<section class="card reversal"><h2>When does the winner first change?</h2><div class="table-wrap"><table id="crossings"></table></div><p id="crossing-note"></p></section>
+<details class="data"><summary>Read or download the aggregate dose curve</summary><div class="table-wrap"><table id="aggregate"></table></div>
+<button type="button" id="download-aggregate">Download curve and omissions (CSV)</button></details>
+<section class="case"><h2>Trace a recipient and its donors</h2>
+<p>The same recipient is edited toward a donor of its intended sense and toward a donor of the other sense. Both edits use the same donor clue ID and matched displacement length before the remaining decoder runs.</p>
+<div class="case-controls">
+<label>Recipient format<select id="format"></select></label><label>Recipient clue ID<select id="clue"></select></label>
+<label>Intended sense<select id="sense"></select></label><label>Token contrast<select id="pair"></select></label>
+<label>Option order<select id="order"></select></label><label>Donor clue ID<select id="donor"></select></label></div>
+<blockquote id="prompt"></blockquote><details class="donor-text"><summary>Read the donor prompts</summary><div id="donor-prompts"></div></details>
+<div class="panels"><figure><h2 id="titleCase"></h2><div id="plotCase"></div><figcaption id="captionCase"></figcaption></figure>
+<section class="card"><h2>Final token logits</h2><p id="case-note"></p><div class="table-wrap"><table id="case-table"></table></div>
+<button type="button" id="download-case">Download this case at every dose (CSV)</button></section></div>
+<section id="ray-gate" class="card"><h2>Continuous terminal dose</h2><p>After the last residual cut, the decoder applies RMS normalization and a linear vocabulary head. This admits a continuous readout along each donor ray.</p><button type="button" id="go-terminal">Inspect the terminal cut</button></section>
+<section id="ray-panel" class="card"><h2>Continuous terminal dose</h2>
+<p>At the terminal cut a token’s numerator changes linearly with dose. RMS normalization divides it by the square root of a quadratic. Move the fraction to evaluate the frozen head between measured points.</p>
+<label for="fraction">Terminal edit fraction</label>
+<div class="slider"><input type="range" id="fraction" min="0" max="1" step="0.001" value="0.5"><output id="fraction-value" for="fraction"></output></div>
+<div class="panels"><figure><h2 id="titleRay"></h2><div id="plotRay"></div><figcaption id="captionRay"></figcaption></figure>
+<div><div class="table-wrap"><table id="ray-table"></table></div>
+<p id="ray-note" role="status"></p><button type="button" id="download-ray">Download coefficients and evaluation (CSV)</button></div></div>
+</section></section>
+<details class="data"><summary>Definitions and source hashes</summary>
+<p>Each margin subtracts the foil logit from the intended-token logit. Its natural logarithmic unit is the nat. The signed dose effect subtracts the same-sense donor margin from the opposite-sense donor margin, within a recipient and a specific donor clue. A strict reversal has opposite nonzero signs. Ties are counted in the denominator. The shaded range in the printed figure and the omission ranges here measure sensitivity to the finite held-out blocks.</p>
+<ul id="sources"></ul></details></main><script type="application/json" id="dataset">__DATA__</script><script>__JS__</script></body></html>

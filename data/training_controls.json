@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "question": "Does the accuracy advantage of field training depend on matching a target distribution, or on the particular assignment of classes to the corners of the target square?",
+  "seeds_source": "evidence/budget_results.json paired_counts: every seed of the six archived cohorts, with its archived endpoint counts for the ordinary, field, shuffled and classifier arms.",
+  "arms": {
+    "field": "Registered field objective, rerun as a replication check against the archived endpoint count of every seed.",
+    "center": "Squared distance of each chart state from its class center replaces the distribution-matching loss, at the same loss weight.",
+    "field_second": "Field objective with classes assigned to corners so that classes 0 and 2, and 1 and 3, are diagonal.",
+    "field_third": "Field objective with classes assigned to corners so that the two senses of each noun are diagonal."
+  },
+  "matching": "Every arm of a seed uses the registered decoder, corpus, optimizer, initial tensors and minibatch stream. The initial-tensor and minibatch digests must agree across the arms of a seed.",
+  "endpoint": 1024,
+  "estimands": {
+    "replication": "Number of seeds whose rerun field arm reproduces the archived endpoint correct-answer count.",
+    "center": "Per-seed endpoint difference in held-out correct answers, center minus field and center minus ordinary.",
+    "arrangement": "Per-seed endpoint difference in held-out correct answers, each alternative arrangement minus the registered arrangement."
+  },
+  "inference": "Descriptive paired differences over seeds with exact percentile intervals and the exact sign reference. The corpus and held-out cases are those of the archived cohorts, so these seeds add no new lexical material. No multiplicity claim.",
+  "omitted": "A learned classifier restricted to the two chart coordinates would add parameters and change the initial random stream, breaking the match to the archived arms. It was not run."
+}

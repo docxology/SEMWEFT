@@ -1,0 +1,62 @@
+{
+  "illustration": "Generated conceptual illustration",
+  "anchor": "bat",
+  "alt": "A trajectory projects onto a semantic field. The plots compare terminal anchor density for bat with matched opposite-minus-same natural-length fiber transfers across words. Qwen3-0.6B has 1 prominent maximum and a pooled terminal transfer effect of -1.227 nats. SmolLM2-135M has 2 prominent maxima and a pooled terminal transfer effect of -0.095 nats.",
+  "condition": "both",
+  "anchor_contexts": 32,
+  "bandwidth_training_sd": 0.35,
+  "models": {
+    "qwen": {
+      "terminal_modes": 1,
+      "checkpoint": "Qwen3-0.6B",
+      "depths": [
+        0,
+        7,
+        14,
+        21,
+        28
+      ],
+      "natural_fiber_effect_nats": [
+        0.0,
+        -0.006451696985297733,
+        -0.02012647853957282,
+        -0.6287796960936652,
+        -1.2268933268884818
+      ]
+    },
+    "smol": {
+      "terminal_modes": 2,
+      "checkpoint": "SmolLM2-135M",
+      "depths": [
+        0,
+        8,
+        15,
+        23,
+        30
+      ],
+      "natural_fiber_effect_nats": [
+        0.0,
+        0.006605883853303062,
+        0.013051432453923754,
+        -0.17002529402573904,
+        -0.09540504879421657
+      ]
+    }
+  },
+  "inputs_sha256": {
+    "artwork/semantic-weave.png": "91b529deff27077733fd8b7845651878f1157d5dd1006033fd7fb753a13e953b",
+    "data/lexical_design.json": "a23c66ee99f42fa8eb2f5f66ec26b26e3ad34f6fc01838942b0fa38710770d61",
+    "evidence/lexical_observations.npz": "8752b6d99204f1010127637ac2cdcc20f2d7c3b33c81b7511665b37f066a384f",
+    "evidence/lexical_results.json": "31c69d94da8244dc79dbc1a703a3f4767321c90fb012d334f424c2f4f8ef6dfe",
+    "evidence/pretrained_donor_results.json": "6f3369a575051f98b4d096c0328cc19e894bccfabd608ce5d1de97127e360021",
+    "data/visual_examples.toml": "75a8efa7a4808007ecca4890f3a0983d77a015498a3f7b655a163b626869a408",
+    "data/causal_protocol.json": "d344787bdca0dbf88d95501c629022c05f65eac5ec3dc536f2f87d3723486dcf",
+    "data/publication.yaml": "daa330e1c4f3b673188fd666e545c47ffcca011a1ccd6451666869436ee493a4",
+    "scripts/build_cover.py": "642d89e27cf22f4f84ab46dcc5c8f0030bdecb97a3f4448e12d4af970e3b2f03",
+    "scripts/paper_visual_values.py": "f537023229f2d73f92b726bf60dbe4cb4689223aea50199d376d27047f20beb1",
+    "scripts/paper_metadata_values.py": "a6b37482d4b821a3a8deda004e00c3fec3ccc69a1c71955e9b9dd99211137e7b",
+    "src/semweft/depth_statistics.py": "4bad403cbfdc0b362b8d625febd93419e5eac5e029bd1d7450df5651fb7f331d",
+    "src/semweft/lexical_design.py": "eace8b12f1c7d4c518c9f70223de1c5a729d5d46a56dadbb00e6d97608a476b5"
+  },
+  "cover_sha256": "1691b97737605784b29ac1110c06c24d4dd64cf649543384c90fe8fc8ef31ec4"
+}

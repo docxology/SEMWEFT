@@ -1,0 +1,26 @@
+# Fixed before fitting. Compare four consecutive seed cohorts on one held-out corpus.
+schema = 1
+original = [11, 23, 37, 53, 71]
+prior_extension = [83, 97, 113, 131, 151, 173, 197, 211, 227, 241, 257, 269, 283, 307, 331]
+fresh = [347, 359, 373, 389, 401, 419, 431, 449, 461, 479]
+arms = ["ordinary", "field", "classifier", "shuffled"]
+checkpoints = [0, 32, 128, 512, 1024]
+
+[analysis]
+split = "test"
+endpoint = 1024
+candidate = "field"
+references = ["ordinary", "shuffled", "classifier"]
+metrics = ["continuation_accuracy", "field_mmd2", "next_token_nll", "mean_continuation_margin"]
+primary_metric = "continuation_accuracy"
+primary_references = ["ordinary", "shuffled"]
+primary_cohort = "fresh"
+familywise_alpha = 0.05
+bootstrap_draws = 20000
+bootstrap_seed = 181805
+
+[synthesis]
+reference_cohorts = ["original", "replication", "interchange"]
+pooled_weight = "one vote per independent paired seed"
+sensitivity = "delete one entire cohort at a time"
+secondary = "held-out discrepancy and accuracy by family, pooled within seed; all checkpoints retained"

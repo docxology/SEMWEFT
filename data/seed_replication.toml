@@ -1,0 +1,18 @@
+schema = 1
+original = [11, 23, 37, 53, 71]
+fresh = [83, 97, 113, 131, 151, 173, 197]
+arms = ["ordinary", "field", "classifier", "shuffled"]
+checkpoints = [0, 32, 128, 512, 1024]
+
+[analysis]
+split = "test"
+endpoint = 1024
+candidate = "field"
+references = ["ordinary", "shuffled", "classifier"]
+metrics = ["continuation_accuracy", "field_mmd2", "next_token_nll", "mean_continuation_margin"]
+primary_metric = "continuation_accuracy"
+primary_references = ["ordinary", "shuffled"]
+primary_cohort = "fresh"
+familywise_alpha = 0.05
+bootstrap_draws = 20000
+bootstrap_seed = 180311

@@ -1,0 +1,10 @@
+schema = 1
+seeds = [1009, 1013, 1019, 1021, 1031, 1033, 1039, 1049, 1051, 1061]
+weights = [0.125, 0.5, 2.0]
+updates = [0, 32, 128, 512, 1024]
+panel_source = "data/training_transfer.toml"
+bootstrap_draws = 20000
+bootstrap_seed = 211029
+primary_panel = "new"
+primary = "Average target top-one accuracy by trapezoids over optimizer updates. For each seed and nonzero weight compute true-minus-shuffled accuracy over the same examples. The primary comparisons are the successive changes in this label-specific advantage, middle minus low and high minus middle, on the new held grammar panel. Estimate with paired whole-seed percentile intervals and two-sided exact whole-seed sign references under sign symmetry; apply Holm across these two adjacent contrasts. Legacy-panel trends and comparisons with the shared zero arm are descriptive. Hold inputs, geometry targets, optimizer, initialization, minibatches and within-batch shuffle stream fixed across weights."
+secondary = "Report each dose and zero arm on each held panel, endpoint versus integrated estimates, paired per-seed values and terminal true-label training field discrepancy. The latter is always evaluated with correct labels regardless of the training arm. The high weight is not an optimum estimate."

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "source": "Whitened lexical anchor plane and earlier/later held material crossing in v0.13.0.",
+  "estimate": "Equal-weight isotropic Gaussian KDE on unique held prefixes; center and scale stay fixed from calibration. Count distinct stationary candidates with negative definite log-density Hessian. A sense-matched pair additionally requires all observed starts assigned and each sense to have a strict majority in a different basin.",
+  "scope": "Full panel at every eligible native cut at the primary crossing bandwidth. All crossing bandwidths and joint format/clue deletions at the terminal cut.",
+  "solver": {
+    "grid_side": 7,
+    "step_tol": 1e-09,
+    "curvature_tol": 1e-07,
+    "merge_tol": 1e-05,
+    "max_steps": 4000
+  },
+  "audit": {
+    "grid_side": 13,
+    "rotation_degrees": 27,
+    "independent_grid_side": 151,
+    "position_tol": 2e-05,
+    "derivative_step": 0.0001,
+    "coarse_grid_side": 51
+  },
+  "units": "Whitened calibration SD per coordinate, density in inverse squared calibration SD."
+}

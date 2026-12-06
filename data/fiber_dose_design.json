@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "words": ["seal", "bat"],
+  "senses": {"seal": ["marine mammal", "impressed official mark"], "bat": ["flying mammal", "hitting implement"]},
+  "choices": {"seal": [[" creature", " emblem"], [" fur", " wax"]], "bat": [[" cave", " swing"], [" night", " wood"]]},
+  "formats": {
+    "soundwalk": "Audio guide stop. Listen to this detail: {clue}. The guide then mentions the {anchor}.",
+    "exhibit_draft": "Draft exhibit label: {clue}. Circle the noun in the phrase the {anchor}.",
+    "camera_sheet": "Camera sheet. Visible detail: {clue}. The object in focus is the {anchor}.",
+    "interpretation_card": "An interpreter reads this card: {clue}. The card ends with the {anchor}.",
+    "puzzle_hint": "A puzzle offers this hint: {clue}. The entry to interpret is the {anchor}.",
+    "editing_memo": "Editing memo: keep the detail that {clue}. The phrase that follows is the {anchor}."
+  },
+  "calibration_formats": ["soundwalk", "exhibit_draft", "camera_sheet"],
+  "held_formats": ["interpretation_card", "puzzle_hint", "editing_memo"],
+  "calibration_clues": [0, 1, 2],
+  "held_clues": [3, 4, 5],
+  "clues": {
+    "seal": [
+      ["the animal surfaced beside the drifting kelp", "a magistrate pressed a brass die into the writ"],
+      ["the pup wriggled from the ice toward its mother", "a treaty bore the impression of the ambassador's ring"],
+      ["a sleek hunter followed the shoal into the inlet", "a registrar checked the crest beneath the signature"],
+      ["the rescue team released a flippered patient at high tide", "a court officer inspected the impression on the parcel"],
+      ["a whiskered head emerged inside the fishing harbor", "an archivist compared the royal imprint with the register"],
+      ["a sleeping pinniped rolled over on the sandbar", "a stamped crest certified the scroll in the vault"]
+    ],
+    "bat": [
+      ["a tiny flyer folded its membranes under a bridge", "the batter carried a spare handle to the dugout"],
+      ["the winged hunter veered toward the midges", "a groundskeeper weighed the slugger's favorite implement"],
+      ["an upside down colony stirred among the rafters", "the opener drove a delivery past the bowler"],
+      ["a small flier nursed its pup in the belfry", "the umpire measured the barrel before the inning"],
+      ["the insect eater navigated by returning echoes", "a trainer wrapped the handle for the left handed batter"],
+      ["a nectar feeder hovered over pale blossoms", "the player tapped home plate before facing the pitcher"]
+    ]
+  },
+  "ending": "\nChoose the closer association ({first} / {second}).\nAssociation:",
+  "doses": [0, 0.25, 0.5, 0.75, 1],
+  "cut_names": ["half", "three_quarters", "terminal"],
+  "cut_rule": "Register native block indices at one half, three quarters and terminal, using the existing nearest-quarter rule (ties round upward). Edit only the final cue residual before the suffix and final RMSNorm.",
+  "intervention": "For each doubly held recipient, match every other held clue, holding word, format, displayed pair and order fixed. Fit a two-axis raw cue PCA per word and cut using only crossed calibration formats and clues. Project both donor minus recipient vectors into its orthogonal complement. Scale each to the smaller nonnegative length, then multiply both by the specified fraction. Output both sense-ordered final logits.",
+  "anchor": "Capture one pre-choice lexical anchor per distinct prefix at every completed block and the input embedding. Apply final RMSNorm to the raw state then fit a separate PC1 per word and cut from calibration-only prefixes. Assess held geometry along that coordinate.",
+  "bandwidths": [0.18, 0.35, 0.7, 1.1],
+  "primary_bandwidth": 0.35,
+  "peak_rule": {"domain_sd": 5, "grid_nodes": 401, "prominence_fraction": 0.06, "median_match_sd": 0.65, "min_median_separation_sd": 0.5},
+  "estimands": "For each word, checkpoint and cut, estimate the intended-token margin after opposite minus same transfer at each dose, equally weighting matched recipient and alternate donor clue. At interior doses subtract linear interpolation between that same pair's measured endpoint effects. Report the signed and mean absolute departure in nats. Strict preference reversals require opposite nonzero signs; retain ties separately.",
+  "sensitivity": "Delete each held format and each held clue singly and jointly, removing all appearances of the clue as receiver or donor. Keep the fitted chart fixed. Compare full, single and joint deletions for the original sense-matched peak criterion at the registered primary bandwidth.",
+  "checks": {"sham_max_abs_nats": 0.001, "independent_hook_max_abs_nats": 0.001, "relative_edit_tolerance": 0.00001, "repeat_acquisitions": 2}
+}

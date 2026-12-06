@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "selected_weight": 2.0,
+  "validation_specificity": {
+    "0.125": 0.0161865234375,
+    "0.5": 0.03211669921875,
+    "2.0": 0.075
+  },
+  "seeds": [
+    2003,
+    2011,
+    2017,
+    2027,
+    2029,
+    2039,
+    2053,
+    2063,
+    2069,
+    2081
+  ],
+  "panels": {
+    "test": {
+      "n": 128,
+      "arms": {
+        "ordinary": {
+          "mean_integrated": 0.46859130859375,
+          "mean_endpoint": 0.51328125
+        },
+        "field": {
+          "mean_integrated": 0.5816162109375,
+          "mean_endpoint": 0.69921875
+        },
+        "shuffled": {
+          "mean_integrated": 0.5265869140625,
+          "mean_endpoint": 0.6375
+        }
+      },
+      "contrasts": [
+        {
+          "reference": "shuffled",
+          "integrated": [
+            0.1048583984375,
+            0.039794921875,
+            0.1429443359375,
+            0.0330810546875,
+            0.063720703125,
+            0.086181640625,
+            -0.02392578125,
+            0.0653076171875,
+            0.02734375,
+            0.010986328125
+          ],
+          "mean": 0.055029296875,
+          "interval": [
+            0.02718505859375,
+            0.08389892578125
+          ],
+          "positive": 9,
+          "negative": 1,
+          "sign_reference": {
+            "extreme": 6,
+            "assignments": 1024,
+            "p_two_sided": 0.005859375
+          },
+          "endpoint_counts": [
+            13,
+            3,
+            32,
+            20,
+            6,
+            -3,
+            6,
+            -7,
+            12,
+            -3
+          ],
+          "endpoint": {
+            "interval": [
+              0.0109375,
+              0.11875
+            ],
+            "mean": 0.06171875,
+            "n": 10,
+            "level": 0.95,
+            "method": "exact lattice convolution",
+            "quantile": "inverse cumulative distribution",
+            "attainable_means": 354,
+            "equally_likely_resamples": "10000000000"
+          },
+          "endpoint_sign_reference": {
+            "extreme": 68,
+            "assignments": 1024,
+            "p_two_sided": 0.06640625
+          }
+        },
+        {
+          "reference": "ordinary",
+          "integrated": [
+            0.1279296875,
+            0.1751708984375,
+            0.1923828125,
+            -0.0042724609375,
+            0.061279296875,
+            0.1734619140625,
+            0.1331787109375,
+            0.1771240234375,
+            -0.0247802734375,
+            0.1187744140625
+          ],
+          "mean": 0.11302490234375,
+          "interval": [
+            0.0650146484375,
+            0.15540771484375
+          ],
+          "positive": 8,
+          "negative": 2,
+          "sign_reference": {
+            "extreme": 8,
+            "assignments": 1024,
+            "p_two_sided": 0.0078125
+          },
+          "endpoint_counts": [
+            28,
+            49,
+            44,
+            11,
+            9,
+            22,
+            42,
+            23,
+            -2,
+            12
+          ],
+          "endpoint": {
+            "interval": [
+              0.109375,
+              0.2640625
+            ],
+            "mean": 0.1859375,
+            "n": 10,
+            "level": 0.95,
+            "method": "exact lattice convolution",
+            "quantile": "inverse cumulative distribution",
+            "attainable_means": 475,
+            "equally_likely_resamples": "10000000000"
+          },
+          "endpoint_sign_reference": {
+            "extreme": 4,
+            "assignments": 1024,
+            "p_two_sided": 0.00390625
+          }
+        }
+      ]
+    },
+    "legacy": {
+      "n": 64,
+      "arms": {
+        "ordinary": {
+          "mean_integrated": 0.7026611328125,
+          "mean_endpoint": 0.8
+        },
+        "field": {
+          "mean_integrated": 0.732080078125,
+          "mean_endpoint": 0.8421875
+        },
+        "shuffled": {
+          "mean_integrated": 0.6611572265625,
+          "mean_endpoint": 0.796875
+        }
+      },
+      "contrasts": [
+        {
+          "reference": "shuffled",
+          "integrated": [
+            0.07958984375,
+            0.0419921875,
+            0.0908203125,
+            0.025390625,
+            0.0078125,
+            0.135009765625,
+            0.233154296875,
+            0.08447265625,
+            0.002197265625,
+            0.0087890625
+          ],
+          "mean": 0.0709228515625,
+          "interval": [
+            0.0328369140625,
+            0.1166259765625
+          ],
+          "positive": 10,
+          "negative": 0,
+          "sign_reference": {
+            "extreme": 2,
+            "assignments": 1024,
+            "p_two_sided": 0.001953125
+          },
+          "endpoint_counts": [
+            3,
+            2,
+            -1,
+            -1,
+            4,
+            5,
+            13,
+            2,
+            2,
+            0
+          ],
+          "endpoint": {
+            "interval": [
+              0.0140625,
+              0.0875
+            ],
+            "mean": 0.0453125,
+            "n": 10,
+            "level": 0.95,
+            "method": "exact lattice convolution",
+            "quantile": "inverse cumulative distribution",
+            "attainable_means": 132,
+            "equally_likely_resamples": "10000000000"
+          },
+          "endpoint_sign_reference": {
+            "extreme": 28,
+            "assignments": 1024,
+            "p_two_sided": 0.02734375
+          }
+        },
+        {
+          "reference": "ordinary",
+          "integrated": [
+            0.07470703125,
+            -0.0693359375,
+            0.1376953125,
+            -0.06494140625,
+            -0.003173828125,
+            0.112548828125,
+            0.16064453125,
+            0.08935546875,
+            -0.159423828125,
+            0.01611328125
+          ],
+          "mean": 0.0294189453125,
+          "interval": [
+            -0.033447265625,
+            0.0880859375
+          ],
+          "positive": 6,
+          "negative": 4,
+          "sign_reference": {
+            "extreme": 384,
+            "assignments": 1024,
+            "p_two_sided": 0.375
+          },
+          "endpoint_counts": [
+            5,
+            -1,
+            5,
+            -3,
+            -3,
+            3,
+            21,
+            7,
+            -12,
+            5
+          ],
+          "endpoint": {
+            "interval": [
+              -0.034375,
+              0.125
+            ],
+            "mean": 0.0421875,
+            "n": 10,
+            "level": 0.95,
+            "method": "exact lattice convolution",
+            "quantile": "inverse cumulative distribution",
+            "attainable_means": 283,
+            "equally_likely_resamples": "10000000000"
+          },
+          "endpoint_sign_reference": {
+            "extreme": 404,
+            "assignments": 1024,
+            "p_two_sided": 0.39453125
+          }
+        }
+      ]
+    }
+  },
+  "inputs_sha256": {
+    "data/validation_grammar.json": "0f6d097452dc7c3485323ed37b6c55b7d538ccd91e758571c3c2fd50c992f567",
+    "evidence/validation_grammar_registration.json": "50dfe3984a940f02767686c85fb49bbf520adb57894b8ebfbc25f076c66d81da",
+    "evidence/validation_grammar_runs.json": "d2a8c311afbbbd4a8cba3b1e14d5caa6e4b6d92158fd57e7c7a8437a9f80c9d2",
+    "scripts/validation_grammar.py": "a1f366b8abd16fdb5640bdeed0386a7c3b49bd29bad315f1b4ae4b5dc2caac3a"
+  }
+}

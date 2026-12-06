@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "method": "Independent raw-byte Gram eigensystems and float64 RMS-normalized selected checkpoint rows.",
+  "inputs_sha256": {
+    "data/crossing_design.json": "0a8359838dbc669e24314a4f4251be8635c9c481b75127a944e7838fa6544aca",
+    "evidence/crossing_registration.json": "51942ba16c10067d93b8c1fe861aeaa4931543a9e1b268b8961c5f9999433f7d",
+    "evidence/crossing_manifest.json": "0703fd52ba379051fe9cd0855fac155ee5d2d53cdd8e95f028e029734aa20948",
+    "data/causal_protocol.json": "d344787bdca0dbf88d95501c629022c05f65eac5ec3dc536f2f87d3723486dcf",
+    "scripts/crossing_raw_audit.py": "129acd9d5b3281b08519911152a09498ad3de02b87c99f1b8a45127929a63e03",
+    "scripts/fiber_dose_terminal.py": "67e277223f6e43e9a5d85464607caebdaf3adb04adec67396696d476d8535689",
+    "scripts/crossing_io.py": "3d1fc0e75404a9b275f12f1556a0eeacc53e7a40a0edc6525f8ffe7ff472ff75"
+  },
+  "models": {
+    "smol": {
+      "raw_sha256": "d9fd8a757ec6404d848fe0f18307d2d774eb8ae04507bd12e98b29d94675ea64",
+      "compact_sha256": "24bb31bda597d7fa04d2e074e64eb60b28ca187b0ee9c52542c9cbfc0992adfb",
+      "vocabulary_head": "model.embed_tokens.weight",
+      "weight_file_sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+      "values_reconstructed": {
+        "pc1": 17856,
+        "all_logits": 36864,
+        "terminal_logits": 36864,
+        "actual_norms": 4608
+      },
+      "max_absolute_errors": {
+        "pc1": 1.7053025658242404e-13,
+        "all_logits": 2.044675501444715e-05,
+        "terminal_logits": 1.7469130998648552e-05,
+        "actual_norms": 0.0
+      }
+    },
+    "qwen": {
+      "raw_sha256": "ea4a089a2dc753ba238c3707c797b7a9ba124713a342bc550c1a8189aaf4ab74",
+      "compact_sha256": "e746c81033cf014985e594450cf8c6a7c88917eac67941dd985b352d079d38c3",
+      "vocabulary_head": "lm_head.weight",
+      "weight_file_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+      "values_reconstructed": {
+        "pc1": 16704,
+        "all_logits": 36864,
+        "terminal_logits": 36864,
+        "actual_norms": 4608
+      },
+      "max_absolute_errors": {
+        "pc1": 4.707345624410664e-13,
+        "all_logits": 3.408020631212594e-05,
+        "terminal_logits": 3.019758013422802e-05,
+        "actual_norms": 0.0
+      }
+    }
+  }
+}

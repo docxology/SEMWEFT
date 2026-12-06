@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "baseline_protocol": "pretrained_donor.json",
+  "added_arms": [
+    "same_equal_norm_fiber",
+    "opposite_equal_norm_fiber"
+  ],
+  "part": "equal_norm_fiber",
+  "role": "Secondary matched-direction control fixed before donor execution or inspection of outcomes.",
+  "intervention": "For each receiver, other clue and cut, retain the recipient chart and add the respective same- and opposite-sense natural donor fiber displacements rescaled to their common smaller Euclidean length. If that length is zero both edits are identity. No extrapolation. Equalizing dose changes the counterfactual; signed mean compares directions conditional on this magnitude rule.",
+  "diagnostic": "Maximum absolute difference between the two realized float32 state displacement lengths, relative to max(1, requested length), must be below 1e-5."
+}

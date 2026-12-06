@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc 3.14">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="author" content="Daniel Ari Friedman">
+  <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
+  <title>SEMWEFT</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+
+
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+<style id="semweft-edition-layout">body{font-size:15px;max-width:52em;padding:1.4rem 22px;line-height:1.43}header#title-block-header h1.title{border-bottom:0}nav[data-edition-navigation]{display:flex;align-items:baseline;gap:.75em;flex-wrap:wrap}figure img{max-width:100%;height:auto} table{font-variant-numeric:tabular-nums}@media(max-width:600px){body{padding:1rem .8rem} table{display:block;overflow-x:auto} span.math.display{display:block;overflow-x:auto}}:root{--semweft-link:#9C1E28;--semweft-link-on-dark:#FFB6BC}
+body a[href]:any-link{color:var(--semweft-link);text-decoration-line:underline;text-decoration-thickness:.075em;text-underline-offset:.17em}
+body a[href]:hover{ text-decoration-thickness:.14em }
+body a[href]:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.dark-link-surface,body a.skip-link:any-link{--semweft-link:var(--semweft-link-on-dark)}
+#TOC a[href]:any-link{color:var(--semweft-link)}
+@media screen and (prefers-color-scheme:dark){:root{--semweft-link:var(--semweft-link-on-dark)}html,body,main,#TOC,.toc{color:var(--web-text);background-color:var(--web-bg)}h1,h2,h3,h4,h5,h6{color:var(--web-text)}th,td,tr:nth-child(even),blockquote,:not(pre)>code{color:var(--web-text);background-color:var(--web-surface)}}
+</style></head>
+<body>
+<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__02_theory.html">Previous section</a>  <a href="manuscript__02mz_uncertainty_plate.html">Next section</a>  <a href="evidence/index.html">Trace manuscript variables</a><a href="atlas/index.html">Explore the prefix fields</a><a href="atlas/depth.html">Explore layers and training seeds</a><a href="atlas/transfer.html">Compare models and residual edits</a><a href="atlas/prompts.html">Inspect individual token logits</a><a href="atlas/generalization.html">Test new clues and fiber donors</a><a href="atlas/factorial.html">Compare displayed and scored answer tokens</a><a href="atlas/dose.html">Trace fiber edits across doses</a><a href="atlas/crossing.html">Cross prompt formats and clue origins</a><a href="atlas/context.html">Test fiber and donor edits on new contexts</a><a href="atlas/angles.html">Rotate the lexical chart</a><a href="atlas/components.html">Separate chart and fiber edits</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h2 data-number="3.3" id="sec:uncertainty"><span class="header-section-number">3.3</span> How many observations support a
+comparison?</h2>
+<p>The examples in this section come from the single-token study, the
+training experiment and the edit fixtures, which are reported in their
+own chapters secs. <a href="manuscript__04_context.html#sec:context">5</a>, <a href="manuscript__09_training.html#sec:training">10</a>, <a href="manuscript__85_code.html#sec:code">14</a>. The semantic
+map of the single-token study records 428 held-out prefixes. They belong
+to 16 passages in 4 authored families. Adjacent prefixes share most of
+their input, and two passages built from one template share its syntax.
+Counting prefixes measures occupation with each observed visit weighted
+equally. Generalizing to a new template requires replication across
+templates. The unit changes again for the training intervention, where
+every checkpoint along a seed’s trajectory inherits its initialization
+and training data. This distinction between observations and
+experimental replication also arises in the design of field experiments
+<span class="citation" data-cites="hurlbert1984">(<a href="index.html#ref-hurlbert1984" role="doc-biblioref">Hurlbert 1984</a>)</span>.
+We retain each family, seed and edit fixture as a block in the
+comparisons below.</p>
+<p>For the <em>bank</em> probe, the counts of correct anchor probes,
+correct terminal decisions and held-out passages are reported here in
+that order for each family (python comment 4/2/4, python doc 4/2/4,
+repair 4/3/4, request 4/2/4). The mean within-family gap between
+anchor-probe accuracy and terminal-decision accuracy was 43.75
+percentage points. Dropping one entire family gives gaps from 41.67 to
+50.00 points. These values compare two readouts at their specified token
+positions on the authored task. For the <code>python_doc</code> family,
+the mean absolute hidden contribution to the cue log-odds was 1.048 nats
+on the leading axis and 1.462 nats on the plane. The
+<em>finance</em>-minus-<em>geography</em> readout has signed
+contributions, so loss of cancellation can increase an individual
+residual.</p>
+<h3 data-number="3.3.1" id="matched-training-runs-and-deterministic-edit-fixtures"><span class="header-section-number">3.3.1</span> Matched training runs and
+deterministic edit fixtures</h3>
+<p>For each comparison let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>g</mi></msub><annotation encoding="application/x-tex">d_g</annotation></semantics></math></span>
+denote the candidate outcome minus the reference outcome on block <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math></span> of the block set <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math></span>. The two-sided sign reference counts
+every assignment of signs to the observed magnitudes, including ties at
+the observed statistic,</p>
+<p><span id="eq:paired-sign"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mo>±</mo></msub><mo>=</mo><msup><mn>2</mn><mrow><mi>−</mi><mo stretchy="false" form="prefix">|</mo><mi>G</mi><mo stretchy="false" form="postfix">|</mo></mrow></msup><munder><mo>∑</mo><mrow><msup><mi>G</mi><mo>′</mo></msup><mo>⊆</mo><mi>G</mi></mrow></munder><mn mathvariant="bold">𝟏</mn><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">{</mo><mrow><mo stretchy="true" form="prefix">|</mo><munder><mo>∑</mo><mrow><mi>g</mi><mo>∈</mo><mi>G</mi><mo>\</mo><msup><mi>G</mi><mo>′</mo></msup></mrow></munder><msub><mi>d</mi><mi>g</mi></msub><mo>−</mo><munder><mo>∑</mo><mrow><mi>g</mi><mo>∈</mo><msup><mi>G</mi><mo>′</mo></msup></mrow></munder><msub><mi>d</mi><mi>g</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mrow><mo stretchy="true" form="prefix">|</mo><munder><mo>∑</mo><mrow><mi>g</mi><mo>∈</mo><mi>G</mi></mrow></munder><msub><mi>d</mi><mi>g</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">}</mo></mrow><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_{\pm}=2^{-\lvert G\rvert}\sum_{G'\subseteq
+G}
+\mathbf{1}\!\left\{\left|\sum_{g\in G\setminus G'}d_g-\sum_{g\in
+G'}d_g\right|
+\geq \left|\sum_{g\in
+G}d_g\right|\right\}.\qquad{(5)}</annotation></semantics></math></span></span></p>
+<p>The fraction in eq. <a href="#eq:paired-sign">5</a> gives a null
+probability when the paired differences have a joint null distribution
+invariant to independent sign changes, as under independent, symmetric,
+zero-centered differences <span class="citation" data-cites="winkler2014">(<a href="index.html#ref-winkler2014" role="doc-biblioref">Winkler et al. 2014</a>)</span>. The experiments
+used fixed arm definitions and evaluated both arms within each block. We
+report this fraction as a sensitivity reference conditional on the
+observed magnitudes. A deletion range answers a separate question by
+recomputing the arithmetic mean after dropping each block in turn. It
+measures dependence on the included blocks and has no nominal confidence
+level.</p>
+<p>At step 1,024, the field-minus-ordinary difference in mean held-out
+continuation accuracy was 16.25 percentage points. Leaving out each seed
+gave a range of 13.67 to 22.27 points. 4 of the 32 possible sign
+assignments gave an absolute contrast at least as large. Against
+shuffled training, the mean difference was 2.50 points, with a deletion
+range of -0.78 to 9.38 and a sign reference of 24/32. For the same
+field-minus-shuffled comparison, the difference was -0.316 in the field
+discrepancy eq. <a href="manuscript__09_training.html#eq:training_mmd">37</a> and 0.073 nats in
+all-token negative log likelihood. Directional agreement between target
+geometry, continuation accuracy and overall predictive loss therefore
+depends on the endpoint. With 5 seeds, the two-sided reference has a
+minimum attainable fraction of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>32</mn></mrow><annotation encoding="application/x-tex">2/32</annotation></semantics></math></span>
+in the absence of ties. The 12 recorded comparisons share runs and
+endpoints. We report all of them descriptively, with no
+multiplicity-adjusted discovery claim. The source records’
+seed-bootstrap intervals resample the same 5 whole pairs and also
+condition on this corpus.</p>
+<p>For the 12 edit fixtures, the apply-minus-suppress contrast used the
+same correct and foil letter within each pair. Its mean was <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.0442</mn></mrow><annotation encoding="application/x-tex">+0.0442</annotation></semantics></math></span> nats, with 1,282/4,096 sign
+assignments at least as extreme and a leave-one-fixture-out range of
++0.0165 to +0.0585 nats. Applying the first edit changed final contract
+failure to success in 2 fixtures and success to failure in 3. The paired
+difference in success was thus <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">-1/12</annotation></semantics></math></span>. The finite fixture effects can be
+observed directly because both counterfactual files were evaluated. A
+population statement about new repositories would need a sampling design
+covering those repositories.</p>
+<h3 data-number="3.3.2" id="one-interval-for-each-seed-level-contrast"><span class="header-section-number">3.3.2</span> One interval for each
+seed-level contrast</h3>
+<p>A percentile bootstrap of the <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>G</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert
+G\rvert</annotation></semantics></math></span> paired differences resamples whole blocks with
+replacement and takes quantiles of the resampled mean. Its target is a
+finite distribution over the <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>G</mi><msup><mo stretchy="false" form="postfix">|</mo><mrow><mo stretchy="false" form="prefix">|</mo><mi>G</mi><mo stretchy="false" form="postfix">|</mo></mrow></msup></mrow><annotation encoding="application/x-tex">\lvert
+G\rvert^{\lvert G\rvert}</annotation></semantics></math></span> equally likely ordered resamples.
+Simulations with different random streams print different endpoints for
+an identical contrast. We compute the distribution itself. For count
+differences on a common test set the resampled sum lies on an integer
+lattice. Convolving the empirical distribution with itself <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>G</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert G\rvert</annotation></semantics></math></span> times gives every
+attainable mean an exact integer weight. For real-valued differences
+from at most 12 blocks we enumerate each multiplicity vector with its
+multinomial weight. A cohort of seven seeds has 1,716 such vectors and a
+cohort of eight has 6,435.</p>
+<div id="def:exact-interval" class="definition" title="Exact percentile interval">
+<p><strong>Definition 2 (Exact percentile interval).</strong> Let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math></span> be the cumulative distribution of
+the resampled mean over all ordered resamples of whole blocks. The
+interval at level <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">1-\alpha</annotation></semantics></math></span> has
+endpoints <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>:</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\min\{x:\Phi(x)\geq\alpha/2\}</annotation></semantics></math></span> and <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>:</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\min\{x:\Phi(x)\geq1-\alpha/2\}</annotation></semantics></math></span>.</p>
+</div>
+<p>Every endpoint accuracy contrast between matched training arms uses
+<a href="#def:exact-interval">Definition 2</a> at level <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi><mo>=</mo><mn>0.95</mn></mrow><annotation encoding="application/x-tex">1-\alpha=0.95</annotation></semantics></math></span>. Each is computed from the
+paired correct-answer counts of its cohort and reused wherever that
+cohort appears tbls. <a href="manuscript__93_supplement_training.html#tbl:seed-replication">15</a>, <a href="manuscript__93_supplement_training.html#tbl:four-cohorts">18</a>, <a href="manuscript__95_supplement_dose.html#tbl:confirmation-seeds">22</a>. The seed-level interchange
+effects in nats use the same definition tbl. <a href="manuscript__93_supplement_training.html#tbl:causal-seed-donors">17</a>. Removing simulation error leaves
+a larger approximation in place. With few seeds the empirical
+distribution is a coarse substitute for the distribution of seeds, and
+percentile endpoints tend to be too narrow <span class="citation" data-cites="hesterberg2015">(<a href="index.html#ref-hesterberg2015" role="doc-biblioref">Hesterberg 2015</a>)</span>. We show the individual
+seed differences beside each interval fig. <a href="manuscript__09g_seed_series_plate.html#fig:seed-series">28</a>. The update-integrated, grammar-transfer
+and field-weight contrasts keep the seeded Monte Carlo percentile
+intervals of their registered analyses. Each of those is printed from a
+single record.</p>
+<p>Each uncertainty display has its own target. A seed contrast on a
+fixed corpus describes variation over initialization and minibatch order
+under the specified training procedure. A crossed format-by-clue
+bootstrap reweights the observed formats and clue pairs in a fixed
+coordinate frame. A deletion range has no nominal coverage. The sign
+reference is conditional on sign symmetry. The seed lists and authored
+fixtures were fixed in advance and were never randomized. A percentile
+interval can exclude zero while a Holm-adjusted sign reference stays
+large, because the interval and the reference use different
+distributions and only the reference is adjusted for its family of tests
+tbl. <a href="manuscript__98_supplement_training_transfer.html#tbl:training-transfer">30</a>.</p>
+<h3 data-number="3.3.3" id="which-portion-of-a-heatmap-has-support-from-multiple-families"><span class="header-section-number">3.3.3</span> Which portion of a heatmap
+has support from multiple families?</h3>
+<p>At location <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math></span> normalize each
+held-out prefix’s Gaussian weight to <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w_i(u)</annotation></semantics></math></span>. A family with many visits near
+<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math></span> can contribute most of the local
+mass. Summing weights within families gives a second, coarser
+concentration measure,</p>
+<p><span id="eq:family-support"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>g</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>g</mi></mrow></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">P</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">F</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><munder><mo>∑</mo><mi>g</mi></munder><msub><mi>w</mi><mi>g</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w_g(u)=\sum_{i\in g}w_i(u),\qquad
+n_{\mathrm{eff,P}}(u)=\frac{1}{\sum_i w_i(u)^2},\qquad
+n_{\mathrm{eff,F}}(u)=\frac{1}{\sum_g
+w_g(u)^2}.\qquad{(6)}</annotation></semantics></math></span></span></p>
+<p>With equally weighted families, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">F</mi></mrow></msub><annotation encoding="application/x-tex">n_{\mathrm{eff,F}}</annotation></semantics></math></span> equals their count. It
+approaches one when one family dominates. The effective counts in eq. <a href="#eq:family-support">6</a> describe the composition of kernel
+weights. Serial dependence remains within each prefix path. We retain
+cells with at least 5 effective prefixes, 2 effective families and at
+least 2% of the peak grid density. We used bandwidth multipliers of
+0.14, 0.28, 0.56 relative to the training-prefix standard deviation on
+each retained axis. All widths share the same training-derived domain,
+padded by 0.28 standard deviations at each end. All 2 grid resolutions
+use cell centers on that domain. We average squared changes in local
+intensity over 4 whole-family deletions and over the originally
+supported cells, weighting cells by original density, then take the
+square root. This reports instability in nats on the part of the map
+being interpreted.</p>
+<p>At 81 cells per axis, bandwidth 0.28 supported 67.9% of the
+one-dimensional interval and 98.9% of its in-domain mass. On the planar
+chart it supported 13.0% of the area and 89.5% of the mass.
+Corresponding family-deletion root-mean-square (RMS) changes were 0.291
+and 0.401 nats. Refining the grid from 41 to 81 cells per axis changed
+the reference planar area fraction by 0.27 percentage points.</p>
+<p>Smoothing extends the influence of observed visits across more of the
+domain. A smooth color can coexist with little evidence for
+extrapolation. The full bandwidth sweep gives both the supported area
+and its share of in-domain mass tbl. <a href="manuscript__91_supplement_fields.html#tbl:family_support">3</a>. The contrasts and coverage measures
+appear together in fig. <a href="manuscript__02mz_uncertainty_plate.html#fig:uncertainty">2</a>.</p>
+</main>
+</body>
+</html>

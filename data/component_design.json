@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "words": [
+    "seal",
+    "bat"
+  ],
+  "senses": {
+    "seal": [
+      "marine mammal",
+      "impressed official mark"
+    ],
+    "bat": [
+      "flying mammal",
+      "hitting implement"
+    ]
+  },
+  "formats": {
+    "archive_list": "Archive list. It records that {clue}. The relevant entry concerns the {anchor}.",
+    "collection_tag": "Collection tag. The tag explains that {clue}. Its subject is the {anchor}.",
+    "reference_card": "A reference card says that {clue}. Filed under the {anchor}.",
+    "audio_index": "The audio index reports that {clue}. Its heading names the {anchor}.",
+    "column_note": "In a column note, we learn that {clue}. The note describes the {anchor}.",
+    "postscript": "As a postscript, we read that {clue}. The subject of that addition was the {anchor}.",
+    "catalog_correction": "A catalog correction now says that {clue}. The corrected heading refers to the {anchor}.",
+    "reference_reply": "A reference reply confirms that {clue}. The question concerned the {anchor}."
+  },
+  "calibration_formats": [
+    "archive_list",
+    "collection_tag",
+    "reference_card",
+    "audio_index"
+  ],
+  "held_formats": [
+    "column_note",
+    "postscript",
+    "catalog_correction",
+    "reference_reply"
+  ],
+  "calibration_clues": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "held_clues": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "clues": {
+    "seal": [
+      [
+        "the keeper counted whiskers on a rescued swimmer",
+        "the envoy pressed a family crest into vermilion wax"
+      ],
+      [
+        "a sleek body slipped from the rocks into the inlet",
+        "a wax impression authenticated the folded treaty"
+      ],
+      [
+        "a nursing pup found its mother beside the ice shelf",
+        "a registrar compared the raised impression with a royal pattern"
+      ],
+      [
+        "the aquarium vet inspected a saltwater mammal",
+        "the court archivist matched a ring impression to a writ"
+      ],
+      [
+        "a whiskered swimmer followed the salmon into the sound",
+        "the signet left a design at the bottom of the license"
+      ],
+      [
+        "a flippered juvenile dozed on a sheltered shingle bank",
+        "the notary checked a stamped emblem on the deed"
+      ],
+      [
+        "the spotted pup surfaced to breathe under the pier",
+        "the monarch authenticated the orders with an engraved ring"
+      ],
+      [
+        "the rescued mammal took a herring from the keeper",
+        "the wax crest certified the council appointment"
+      ]
+    ],
+    "bat": [
+      [
+        "a fruit eater hung by its feet beneath a palm",
+        "the captain wrapped a new grip around the striking handle"
+      ],
+      [
+        "a nocturnal pollinator tipped the pale trumpet flower",
+        "the hitter carried a sanded maple club to the field"
+      ],
+      [
+        "a cave nursery stirred as its winged mothers returned",
+        "a fielder examined the broken wooden blade after the hit"
+      ],
+      [
+        "the little flier emitted calls beyond human hearing",
+        "the opener selected a willow blade for the match"
+      ],
+      [
+        "a hushed cluster of winged sleepers lined the mine shaft",
+        "the player knocked mud off the hitting tool with a rag"
+      ],
+      [
+        "a nectar hunter beat thin wings above the banana grove",
+        "the coach checked a junior slugger’s wooden barrel"
+      ],
+      [
+        "the cave dweller caught a gnat in a tail membrane",
+        "the cricketer tapped the ball with a carefully oiled blade"
+      ],
+      [
+        "a colony hung from the rafters until the insects emerged",
+        "the batter replaced the splintered club at the plate"
+      ]
+    ]
+  },
+  "choices": {
+    "seal": [
+      [
+        " pup",
+        " crown"
+      ],
+      [
+        " ocean",
+        " decree"
+      ]
+    ],
+    "bat": [
+      [
+        " wing",
+        " glove"
+      ],
+      [
+        " insect",
+        " stadium"
+      ]
+    ]
+  },
+  "pair_ids": [
+    "association_a",
+    "association_b"
+  ],
+  "ending": "\nWhich association better fits: {first} or {second}?\nAssociation chosen:",
+  "bandwidths": [
+    0.18,
+    0.35,
+    0.7,
+    1.1
+  ],
+  "primary_bandwidth": 0.35,
+  "peak_rule": {
+    "domain_sd": 5,
+    "grid_nodes": 401,
+    "prominence_fraction": 0.06,
+    "median_match_sd": 0.65,
+    "min_median_separation_sd": 0.5
+  },
+  "checks": {
+    "sham_max_abs_nats": 0.001,
+    "independent_hook_max_abs_nats": 0.001,
+    "relative_edit_tolerance": 1e-05,
+    "repeat_acquisitions": 2
+  },
+  "arms": [
+    "chart_same",
+    "chart_opposite",
+    "fiber_same",
+    "fiber_opposite",
+    "whole_same",
+    "whole_opposite"
+  ],
+  "cuts": "Quarter, half, three quarters and terminal. For j=1..4 use floor((j*blocks+2)/4).",
+  "anchor": "Apply the frozen final RMS transform at each native cut and fit the lexical PC1 using only calibration formats crossed with calibration clues, both senses equally weighted. Evaluate the fixed sense-median peak rule over the double holdout. No option ending contributes an additional anchor.",
+  "interventions": "For each held recipient and distinct held clue, use the registered same-sense and opposite-sense donors. In a shared cue plane fitted exclusively on calibration cues, project the natural donor-minus-receiver displacement. Score the receiver baseline, the receiver plus its parallel or orthogonal component, and the intact donor at its full original displacement. The receiver prefix stays fixed. Retain true displacement lengths and the terminal RMS denominators for all four states. All four cells use one donor. No rescaling or clipping.",
+  "estimands": "Primary finite interaction per donor equals whole minus chart minus fiber plus receiver on intended-minus-alternative margin. Report signed mean and mean absolute interaction separately for same- and opposite-sense donors plus the paired opposite-minus-same signed interaction, half-split symmetric chart and fiber allocation and total donor contrast. Report format–clue joint omission range, removing each omitted clue in both roles, and disaggregate by displayed pair. No population test. Analyze every native lexical cut with the same peak rule as the previous prospective study; repeated suffixes do not add lexical observations.",
+  "material_origin": "All format sentences, clues, candidate pairings and answer scaffold were authored for the four-corner follow-up. The two historical sense definitions and decision cutoffs remain fixed."
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "method": "Raw calibration Gram eigenvectors, exact frozen tied head rows and RMS gain; float64 matched rays before terminal RMSNorm.",
+  "scope": "Independent computational validation after primary registration.",
+  "max_abs_tolerance_nats": 0.001,
+  "inputs_sha256": {
+    "scripts/fiber_dose_terminal.py": "67e277223f6e43e9a5d85464607caebdaf3adb04adec67396696d476d8535689",
+    "src/semweft/fiber_dose_ray.py": "03c33607e93443cfedecd77e5a22123d43043167121b600c66c22d36c09cf4da",
+    "data/fiber_dose_design.json": "24f6fb9fa2aef4aa7d7acaccd7003ea6e5bd4a53580c8bd2199fc3c5e7dc6786",
+    "evidence/fiber_dose_registration.json": "c14878e3a12573b0f1b62b6f2e907936128e6a5fa253cc5cdfc353c8cc75bf5b",
+    "evidence/fiber_dose_manifest.json": "a39cd63fbf703042e40e4d29376ce3f964a9a77c87b1acbb6f30fa13f893c212"
+  },
+  "models": {
+    "smol": {
+      "head_tensor": "model.embed_tokens.weight",
+      "rms_gain_tensor": "model.norm.weight",
+      "rms_epsilon": 1e-05,
+      "relative_norm_error": 5.889685724608963e-08,
+      "raw_sha256": "236226540285296289b7fa44b136d537c9852d5bf9d89fafc733daf7cab8c76d",
+      "compact_sha256": "c4c28ca8624b48c457838ceef8089c6d920bc4c68e48e4bbf1cb37b9a0314553",
+      "weight_file_sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+      "max_abs_logit_error": 2.044675501444715e-05,
+      "mean_abs_logit_error": 2.991122686519305e-06,
+      "logits_checked": 5760,
+      "rays": 576,
+      "ray_sha256": "09bdd38cd210fba1b217a365fdc76835cc17033956f949fd8999aed0055249d1"
+    },
+    "qwen": {
+      "head_tensor": "lm_head.weight",
+      "rms_gain_tensor": "model.norm.weight",
+      "rms_epsilon": 1e-06,
+      "relative_norm_error": 3.669921017031423e-08,
+      "raw_sha256": "9b8e963ae4f80f25974c6722f19cfe3cdbf6ed6a8baea3b56c03713c7eabb46a",
+      "compact_sha256": "bfb80393e3bc80642ee47740be011624f0a40f351ec142be63384ba50585f5e3",
+      "weight_file_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+      "max_abs_logit_error": 2.7583152023780144e-05,
+      "mean_abs_logit_error": 6.10061362734609e-06,
+      "logits_checked": 5760,
+      "rays": 576,
+      "ray_sha256": "159e46237fa4e7778594ee8935e529e09207760cb67c19022ca15828ce04c637"
+    }
+  }
+}

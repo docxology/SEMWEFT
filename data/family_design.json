@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "question": "Does post-training change the response to an off-chart edit in a second model family, as it did for Qwen3-0.6B? Replay the component and crossed answer-vocabulary batteries, unchanged, on SmolLM2-135M-Instruct and compare it with its archived base checkpoint.",
+  "checkpoints": {
+    "base": {"repo": "HuggingFaceTB/SmolLM2-135M", "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2", "stage": "pretraining",
+             "component": "evidence/component_smol.npz", "factorial": "evidence/factorial_smol.npz"},
+    "instruct": {"repo": "HuggingFaceTB/SmolLM2-135M-Instruct", "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+                 "stage": "pretraining, supervised fine-tuning and preference optimization",
+                 "component": "evidence/family_component_instruct.npz", "factorial": "evidence/family_factorial_instruct.npz"}
+  },
+  "token_key": "smol",
+  "interface": "Raw completion prompts for both captures. A separate intact pass presents the component battery to the instruct checkpoint through its chat template, with the question in the user turn and the answer cue prefilled in the assistant turn.",
+  "estimands": {
+    "component": "Terminal peak outcomes, held intended-token wins and margins, and opposite-minus-same donor contrasts with order-averaged chart and fiber allocations, by word.",
+    "factorial": "Nouns passing the terminal peak rule, held intended-token wins, option-order reversals and the terminal equal-length fiber effect.",
+    "paired": "Base-against-instruct paired win tables on identical endings."
+  },
+  "prior_knowledge": "The Qwen base-against-post-trained comparisons on both batteries had been inspected before this study was registered.",
+  "inference": "Descriptive. One pair of releases, deterministic decoders, authored batteries.",
+  "departures": "Captures run through the registered capture functions directly, without the macOS offline launcher."
+}

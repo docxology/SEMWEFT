@@ -1,0 +1,65 @@
+# Freeze the transfer panel and both primary contrasts before the first fresh fit.
+schema = 1
+original = [11, 23, 37, 53, 71]
+fresh = [809, 823, 839, 853, 877, 881, 907, 929, 947, 971]
+arms = ["ordinary", "field", "classifier", "shuffled"]
+checkpoints = [0, 32, 128, 512, 1024]
+
+[analysis]
+split = "test"
+endpoint = 1024
+candidate = "field"
+references = ["ordinary", "shuffled", "classifier"]
+metrics = ["change_in_integrated_accuracy_advantage", "continuation_accuracy"]
+primary_metric = "change_in_integrated_accuracy_advantage"
+primary_references = ["ordinary", "shuffled"]
+primary_cohort = "fresh"
+familywise_alpha = 0.05
+bootstrap_draws = 20000
+bootstrap_seed = 81127
+
+[transfer]
+materials = "Cross every legacy sense and all its cues with each of the new families below. Use the unchanged closed vocabulary and count actual full-vocabulary top-one decisions at the pre-continuation position."
+primary = "Average within each panel over its families and cases. Compute field-minus-reference accuracy at each saved update on new and legacy held materials, then new minus legacy within the same trained seed. Integrate the paired shift by trapezoids over optimizer updates, divide by total update span, weight seeds equally. Two-sided whole-seed sign enumeration, Holm across ordinary and shuffled, percentile intervals from paired whole-seed resampling."
+secondary = "Report each panel separately, the last update, all arm accuracies, average by grammar genre and leave-one-new-family-out sensitivity. No inference over hypothetical families. Fixed controls share labels, lexical cues, vocabulary, batch schedules, architecture and saved updates."
+historical_result = "evidence/budget_results.json"
+
+[[transfer.families]]
+name = "lead_here"
+genre = "english"
+prefix = "here the clue is {cue} . in this context {word} means"
+
+[[transfer.families]]
+name = "qualified_word"
+genre = "english"
+prefix = "in a {cue} context the word {word} means"
+
+[[transfer.families]]
+name = "context_declaration"
+genre = "english"
+prefix = "the context is {cue} . the word {word} means"
+
+[[transfer.families]]
+name = "word_in_context"
+genre = "english"
+prefix = "here the word {word} in a {cue} context means"
+
+[[transfer.families]]
+name = "nested_word"
+genre = "python"
+prefix = 'lex [ "{word}" ] [ "{cue}" ] = "'
+
+[[transfer.families]]
+name = "nested_clue"
+genre = "python"
+prefix = 'lex [ "{cue}" ] [ "{word}" ] = "'
+
+[[transfer.families]]
+name = "literal_condition"
+genre = "python"
+prefix = "if \"{cue}\" == clue and \"{word}\" == word :\n    sense = \""
+
+[[transfer.families]]
+name = "context_argument"
+genre = "python"
+prefix = "def {word} ( context = \"{cue}\" ) :\n    return \""

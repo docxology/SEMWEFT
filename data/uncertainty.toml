@@ -1,0 +1,16 @@
+# Fractions and counts refer to prefix occupation on the fixed training domain.
+[smoothing]
+dimensions = [1, 2]
+bandwidth_scales = [0.14, 0.28, 0.56]
+grid_sizes = [41, 81]
+domain_padding_sd = 0.28
+min_relative_density = 0.02
+min_effective_prefixes = 5
+min_effective_families = 2
+
+[training]
+candidate = "field"
+references = ["ordinary", "classifier", "shuffled"]
+metrics = ["continuation_accuracy", "field_mmd2", "next_token_nll", "mean_continuation_margin"]
+split = "test"
+step = 1024

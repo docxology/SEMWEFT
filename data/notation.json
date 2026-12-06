@@ -1,0 +1,332 @@
+[
+  [
+    "$h, x$",
+    "Hidden state and head input",
+    "Raw residual vector; the same state after the final normalization",
+    "One vector per observed prefix; $x$ is what the vocabulary head reads"
+  ],
+  [
+    "$V, P, b, \\bar h$",
+    "Display frame, its projector, point and center",
+    "Orthonormal columns $V$ with projector $P=VV^\\top$; coordinates in model units; a subscript on $P$ names rank, cut or fixed frame",
+    "Center on the training mean $\\bar h$, then project"
+  ],
+  [
+    "$F_b$",
+    "Affine fiber",
+    "Inverse image of a fixed display point",
+    "A residual specifies a particular hidden lift within the fiber"
+  ],
+  [
+    "$\\rho_\\ell(u)$",
+    "Occupation density",
+    "Probability per unit length or area",
+    "Normalized kernel estimate at bandwidth $\\ell$"
+  ],
+  [
+    "$s_\\ell(u)$",
+    "Semantic intensity",
+    "Natural log-odds",
+    "Kernel average of a named continuation contrast"
+  ],
+  [
+    "$J_\\ell(u)$",
+    "Directed current",
+    "Displacement per unit time and chart volume",
+    "Kernel-weighted segment displacement divided by total duration"
+  ],
+  [
+    "$a,\\sigma,\\ell$",
+    "Mixture scale",
+    "Coordinates of the calibrated field",
+    "Half the component separation, within-component SD, kernel SD"
+  ],
+  [
+    "$O_i$",
+    "Frame change",
+    "Orthogonal matrix on patch $i$",
+    "Change both coordinates and readout coefficients"
+  ],
+  [
+    "$R_{ie}$",
+    "Restriction",
+    "Linear map into an overlap space",
+    "Compare two incident patches in a common stalk"
+  ],
+  [
+    "$\\delta s$",
+    "Gluing residual",
+    "Difference of restricted measurements",
+    "Zero for a compatible assignment"
+  ],
+  [
+    "$t$",
+    "Prefix position",
+    "Token index in a fixed input",
+    "Teacher-forced prefix with exact token ID"
+  ],
+  [
+    "$\\tau$",
+    "Training time",
+    "Completed optimizer updates",
+    "Same held-out probes at each checkpoint"
+  ],
+  [
+    "$j$",
+    "Edit decision",
+    "Step in a prospective fixture",
+    "Current file, chosen patch, updated file"
+  ],
+  [
+    "$c$",
+    "Historical revision",
+    "First-parent integration event",
+    "Frozen function source and persistent token spans"
+  ],
+  [
+    "$\\nu^X_d, \\nu^w_d$",
+    "State variance and readout alignment",
+    "Dimensionless fractions",
+    "Training-state energy and squared readout norm preserved by the same projector"
+  ],
+  [
+    "$R_d^2$",
+    "Held-out coefficient of determination",
+    "Dimensionless, at most one",
+    "Evaluate the fixed chart prediction against measured decoder contrasts on held-out cues"
+  ],
+  [
+    "$d_g$",
+    "Paired block difference",
+    "Natural units of the endpoint",
+    "Subtract the reference arm within the same seed, family or fixture"
+  ],
+  [
+    "$n_{\\mathrm{eff,F}}(u)$",
+    "Local family support",
+    "Effective number of prompt families",
+    "Inverse concentration of the normalized kernel mass across families at a chart location"
+  ],
+  [
+    "$h_{itk}$",
+    "Residual state",
+    "Prompt × prefix × completed block",
+    "Embedding at depth zero, residual output after subsequent blocks"
+  ],
+  [
+    "$\\operatorname{norm}, x_{itk}$",
+    "Final normalization and lens state",
+    "Original normalized decoder coordinates",
+    "Apply the same learned final normalization at every observed residual cut"
+  ],
+  [
+    "$A, F$",
+    "Chart score and fiber term",
+    "Pairwise log-odds in nats",
+    "Signed displayed estimate including the intercept, and its complementary contribution"
+  ],
+  [
+    "$\\beta$",
+    "Pair bias difference",
+    "Nats",
+    "Subtract the two vocabulary-head biases of the scored token pair"
+  ],
+  [
+    "$P_*, M(P_*)$",
+    "Fixed frame and visible motion",
+    "Orthogonal projector and dimensionless fraction",
+    "Compare successive normalized states in one terminal training frame"
+  ],
+  [
+    "$R_{k,c}(\\ell)$",
+    "Peak survival",
+    "Binary decision for a layer, contrast and bandwidth",
+    "Require two sense-matched prominent maxima before and after every family deletion"
+  ],
+  [
+    "$I(\\mathcal S), R_{\\mathcal F\\mathcal C}$",
+    "Peak detection and deletion sensitivity",
+    "Binary decision and dimensionless fraction, undefined on a constant calibration chart",
+    "Check a retained anchor sample, then count the fraction of format–clue deletions that pass"
+  ],
+  [
+    "$G, g, a$",
+    "Block set, block and arm",
+    "Whole prompt families or paired seeds",
+    "Delete or resample whole blocks; keep each initialization and minibatch schedule together when comparing objectives"
+  ],
+  [
+    "$I_{mc}(G',\\ell), R_c(\\ell)$",
+    "Single-model and joint peak criteria",
+    "Binary outcome on matched family sets",
+    "Test each map within its own frame and preserve the pairing of model observations"
+  ],
+  [
+    "$H_k[h\\leftarrow r]$",
+    "Residual-row replacement",
+    "Sequence state at a completed block",
+    "Change the cue row while retaining the other positions"
+  ],
+  [
+    "$L_{m,k},\\delta^F_{imk}$",
+    "Downstream score and intervention effect",
+    "Final logit difference in nats",
+    "Run the remaining decoder from the intact and edited states"
+  ],
+  [
+    "$\\bar a_{mg}$",
+    "Integrated absolute effect",
+    "Nats (average over the dimensionless normalized depth span)",
+    "Trapezoidal depth average for one model and one prompt family"
+  ],
+  [
+    "$T_F, T_C$",
+    "Matched donor operators",
+    "Edited raw cue residual",
+    "Exchange the fiber or the chart between a donor and a recipient"
+  ],
+  [
+    "$b_-, b_+$",
+    "Matched sense coordinates",
+    "One coordinate per sense on the frozen training axis",
+    "Pair by prompt format and clue index before marginalizing"
+  ],
+  [
+    "$D_{iB}$",
+    "Matched donor specificity",
+    "Final intended-token logit difference in nats",
+    "Compare opposite and same donor senses from one alternative clue under the same component transfer"
+  ],
+  [
+    "$q$",
+    "Paired fiber displacement length",
+    "Euclidean norm in model residual units",
+    "Scale both donor displacements to the shorter observed length"
+  ],
+  [
+    "$n_j(y)$",
+    "Sign-assignment multiplicity",
+    "Integer count indexed by signed total and number of seeds",
+    "Propagate each assignment to both signs of the next paired count difference"
+  ],
+  [
+    "$D_{ab}$",
+    "Displayed and scored margin",
+    "Final intended-minus-alternative logit, nats",
+    "Show pair a and score pair b with word, sense, prefix and sense order fixed"
+  ],
+  [
+    "$S_{ij},W_{ij}$",
+    "Display and readout contributions",
+    "Signed changes in margin, nats",
+    "Average the two orders of substitution from pair i to pair j"
+  ],
+  [
+    "$\\zeta_{ij}$",
+    "Display by readout interaction",
+    "Difference of paired effects, nats",
+    "Subtract the display effect at the old scoring pair from that at the new pair"
+  ],
+  [
+    "$n_{\\mathcal F},n_{\\mathcal C}$",
+    "Crossed material counts",
+    "Distinct formats and within-word clue pairs",
+    "Average repeated sense and answer conditions within each cell"
+  ],
+  [
+    "$U,\\eta_2$",
+    "Multi-contrast readout and omitted norm",
+    "Matrix of head-weight differences and dimensionless fraction",
+    "Find the best plane for the vocabulary contrasts and measure squared weight norm outside it"
+  ],
+  [
+    "$\\xi, q$",
+    "Dose and matched edit length",
+    "Dimensionless fraction and residual-state units",
+    "Multiply the common available fiber length by the dose in each donor direction"
+  ],
+  [
+    "$D_{ij}(\\xi),E_{ij}(\\xi)$",
+    "Paired contrast and chord departure",
+    "Logit difference or interpolation residual in nats",
+    "Keep recipient, alternate clue, display, sense and cue fixed across doses"
+  ],
+  [
+    "$g,\\epsilon$",
+    "RMS gain and stabilizer",
+    "Learned featurewise gain and stabilizer in squared-state units",
+    "Apply the checkpoint's final normalizer before reading the target vocabulary rows"
+  ],
+  [
+    "$\\mu_{fc},\\Delta_{\\mathcal F\\times\\mathcal C}$",
+    "Material cell mean and interaction",
+    "Units of the selected outcome",
+    "Cross the format source with the clue source on the same calibrated chart"
+  ],
+  [
+    "$\\mathcal W,\\lvert\\mathcal W\\rvert$",
+    "Disagreement interval and its length",
+    "Unit-dose coordinate and dimensionless fraction",
+    "Find where the strict token winners differ between paired donor arms"
+  ],
+  [
+    "$\\Gamma_i$",
+    "Mean gain over the optimizer budget",
+    "Held-out accuracy fraction",
+    "Integrate paired checkpoint differences linearly over the saved update spacing"
+  ],
+  [
+    "$\\bar I_\\ell(\\Theta)$",
+    "Incidence of sense-matched modes across viewing directions",
+    "Fraction of sampled unoriented lines",
+    "Project the calibrated planar observations on each line and count passing peak decisions"
+  ],
+  [
+    "$D^a_{r,k}$",
+    "Final margin difference between paired donor arms",
+    "Nats",
+    "Run the same receiver suffix for opposite-sense and same-sense cue interventions"
+  ],
+  [
+    "$\\Theta$",
+    "Grid of lexical viewing directions",
+    "Angles in the whitened plane",
+    "The sensitivity grid offsets each line from its primary angle"
+  ],
+  [
+    "$T_r$",
+    "Change in field advantage across evaluation panels",
+    "Difference of held-out accuracy fractions",
+    "Subtract the legacy gain from the new gain within each seed, then average the update-integrated contrasts"
+  ],
+  [
+    "$\\gamma_j$",
+    "Reciprocal terminal RMS at intervention corner $j$",
+    "Inverse residual-stream units",
+    "Compute from the native input norm and the checkpoint normalization constant"
+  ],
+  [
+    "$\\tilde m_j$",
+    "Effective token-head numerator",
+    "Nats times residual-stream units",
+    "Multiply the observed token margin by the measured RMS denominator"
+  ],
+  [
+    "$\\Delta m$",
+    "Chart–fiber interaction",
+    "Natural-log odds (nats)",
+    "Whole donor minus chart only minus fiber only plus receiver, within a matched donor"
+  ],
+  [
+    "$\\mathcal L,\\kappa$",
+    "Field loss and its kernel",
+    "Field discrepancy; unit-diagonal Gaussian kernel",
+    "Average over classes the discrepancy between the empirical and target chart distributions"
+  ],
+  [
+    "$\\lambda$",
+    "Auxiliary field weight",
+    "Loss conversion coefficient",
+    "Scale the field discrepancy before adding it to the token loss"
+  ]
+]

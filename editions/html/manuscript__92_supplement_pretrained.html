@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc 3.14">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="author" content="Daniel Ari Friedman">
+  <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
+  <title>SEMWEFT</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+
+
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+<style id="semweft-edition-layout">body{font-size:15px;max-width:52em;padding:1.4rem 22px;line-height:1.43}header#title-block-header h1.title{border-bottom:0}nav[data-edition-navigation]{display:flex;align-items:baseline;gap:.75em;flex-wrap:wrap}figure img{max-width:100%;height:auto} table{font-variant-numeric:tabular-nums}@media(max-width:600px){body{padding:1rem .8rem} table{display:block;overflow-x:auto} span.math.display{display:block;overflow-x:auto}}:root{--semweft-link:#9C1E28;--semweft-link-on-dark:#FFB6BC}
+body a[href]:any-link{color:var(--semweft-link);text-decoration-line:underline;text-decoration-thickness:.075em;text-underline-offset:.17em}
+body a[href]:hover{ text-decoration-thickness:.14em }
+body a[href]:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.dark-link-surface,body a.skip-link:any-link{--semweft-link:var(--semweft-link-on-dark)}
+#TOC a[href]:any-link{color:var(--semweft-link)}
+@media screen and (prefers-color-scheme:dark){:root{--semweft-link:var(--semweft-link-on-dark)}html,body,main,#TOC,.toc{color:var(--web-text);background-color:var(--web-bg)}h1,h2,h3,h4,h5,h6{color:var(--web-text)}th,td,tr:nth-child(even),blockquote,:not(pre)>code{color:var(--web-text);background-color:var(--web-surface)}}
+</style></head>
+<body>
+<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__91_supplement_fields.html">Previous section</a>  <a href="manuscript__93_supplement_training.html">Next section</a>  <a href="evidence/index.html">Trace manuscript variables</a><a href="atlas/index.html">Explore the prefix fields</a><a href="atlas/depth.html">Explore layers and training seeds</a><a href="atlas/transfer.html">Compare models and residual edits</a><a href="atlas/prompts.html">Inspect individual token logits</a><a href="atlas/generalization.html">Test new clues and fiber donors</a><a href="atlas/factorial.html">Compare displayed and scored answer tokens</a><a href="atlas/dose.html">Trace fiber edits across doses</a><a href="atlas/crossing.html">Cross prompt formats and clue origins</a><a href="atlas/context.html">Test fiber and donor edits on new contexts</a><a href="atlas/angles.html">Rotate the lexical chart</a><a href="atlas/components.html">Separate chart and fiber edits</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h2 data-number="15.3" id="sec:supplement-pretrained"><span class="header-section-number">15.3</span> Pretrained model
+measurements</h2>
+<p>The anchor map measures geometry at the ambiguous word. A later cue
+supplies the scores for the two named continuation tokens. The Qwen
+depth study, the paired-decoder study and the crossed lexical panels
+each use their own held-out prompts and training frames.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 5: Qwen terminal decision cues on held-out prompt families. Full and chart columns count correct pair preferenc…"><table id="tbl:depth-fiber" style="width:99%;" data-responsive-table="true">
+<caption>Table 5: Qwen terminal decision cues on held-out prompt
+families. Full and chart columns count correct pair preferences. The
+chart uses 2 principal directions fitted on training families. The
+signed score is the logit for the first listed token minus the logit for
+the second. The fiber RMS gives the typical magnitude of the
+complementary score in nats.</caption>
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Anchor</th>
+<th style="text-align: left;">Two continuation tokens</th>
+<th style="text-align: right;">Full correct</th>
+<th style="text-align: right;">Chart correct</th>
+<th style="text-align: right;">Held-out <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math></span></th>
+<th style="text-align: right;">Fiber RMS (nats)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><em>bank</em></td>
+<td style="text-align: left;">finance / geography</td>
+<td style="text-align: right;">29/32</td>
+<td style="text-align: right;">32/32</td>
+<td style="text-align: right;">0.882</td>
+<td style="text-align: right;">1.13</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">animal / sport</td>
+<td style="text-align: right;">31/32</td>
+<td style="text-align: right;">28/32</td>
+<td style="text-align: right;">0.820</td>
+<td style="text-align: right;">1.09</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>crane</em></td>
+<td style="text-align: left;">bird / machine</td>
+<td style="text-align: right;">27/32</td>
+<td style="text-align: right;">31/32</td>
+<td style="text-align: right;">0.871</td>
+<td style="text-align: right;">1.05</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>pitch</em></td>
+<td style="text-align: left;">music / baseball</td>
+<td style="text-align: right;">32/32</td>
+<td style="text-align: right;">31/32</td>
+<td style="text-align: right;">0.874</td>
+<td style="text-align: right;">1.25</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 6: Terminal anchor peaks and cue interventions in Qwen and SmolLM2, in that order. The bootstrap column gives t…"><table id="tbl:matched-terminal" style="width:99%;" data-responsive-table="true">
+<caption>Table 6: Terminal anchor peaks and cue interventions in Qwen
+and SmolLM2, in that order. The bootstrap column gives the fraction of
+paired whole-family resamples passing the joint peak rule. Shift is the
+mean absolute change in the final pairwise logit difference, in nats,
+after removing the cue fiber. Parentheses count changed preferences
+among held-out prompts for that word.</caption>
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Anchor</th>
+<th style="text-align: left;">Cohort</th>
+<th style="text-align: right;">Peak counts at 0.7 SD</th>
+<th style="text-align: right;">Joint bootstrap at 0.35 SD</th>
+<th style="text-align: right;">Qwen shift (flips)</th>
+<th style="text-align: right;">SmolLM2 shift (flips)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Bank</td>
+<td style="text-align: left;">repeat</td>
+<td style="text-align: right;">2 / 2</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">1.39 (0/24)</td>
+<td style="text-align: right;">0.77 (1/24)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bat</td>
+<td style="text-align: left;">repeat</td>
+<td style="text-align: right;">1 / 2</td>
+<td style="text-align: right;">89.40%</td>
+<td style="text-align: right;">1.38 (12/24)</td>
+<td style="text-align: right;">0.99 (9/24)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Crane</td>
+<td style="text-align: left;">repeat</td>
+<td style="text-align: right;">2 / 2</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">0.91 (3/24)</td>
+<td style="text-align: right;">1.11 (6/24)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Pitch</td>
+<td style="text-align: left;">repeat</td>
+<td style="text-align: right;">2 / 1</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">0.74 (0/24)</td>
+<td style="text-align: right;">0.81 (2/24)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bass</td>
+<td style="text-align: left;">extension</td>
+<td style="text-align: right;">2 / 1</td>
+<td style="text-align: right;">99.46%</td>
+<td style="text-align: right;">1.35 (3/24)</td>
+<td style="text-align: right;">0.38 (3/24)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mouse</td>
+<td style="text-align: left;">extension</td>
+<td style="text-align: right;">2 / 2</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">1.18 (5/24)</td>
+<td style="text-align: right;">0.71 (3/24)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 7: Mean absolute change in the final token-pair logit difference, averaged over normalized depth with the trape…"><table id="tbl:transport-area" style="width:99%;" data-responsive-table="true">
+<caption>Table 7: Mean absolute change in the final token-pair logit
+difference, averaged over normalized depth with the trapezoidal rule.
+All estimates are in nats. The last column gives the range of the paired
+fiber-minus-norm-control mean after omitting each held-out family in
+turn.</caption>
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Decoder</th>
+<th style="text-align: right;">Fiber</th>
+<th style="text-align: right;">Chart</th>
+<th style="text-align: right;">Norm control</th>
+<th style="text-align: right;">Fiber minus norm control</th>
+<th style="text-align: right;">Delete-one range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Qwen3-0.6B</td>
+<td style="text-align: right;">0.484</td>
+<td style="text-align: right;">0.441</td>
+<td style="text-align: right;">0.328</td>
+<td style="text-align: right;">+0.155</td>
+<td style="text-align: right;">+0.146 to +0.172</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2-135M</td>
+<td style="text-align: right;">0.253</td>
+<td style="text-align: right;">0.195</td>
+<td style="text-align: right;">0.168</td>
+<td style="text-align: right;">+0.085</td>
+<td style="text-align: right;">+0.078 to +0.093</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 8: Terminal peak recovery and answer-order sensitivity by format and clue split. Robust counts give the words t…"><table id="tbl:lexical-crossing" data-responsive-table="true">
+<caption>Table 8: Terminal peak recovery and answer-order sensitivity by
+format and clue split. Robust counts give the words that pass the
+registered peak and deletion rule within each decoder. Flip counts
+compare two orders of the same alternatives on identical base texts. The
+fitted-format, fitted-clue cell reuses the calibration
+prompts.</caption>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Format / clue</th>
+<th style="text-align: right;">Qwen passes</th>
+<th style="text-align: right;">SmolLM2 passes</th>
+<th style="text-align: right;">Qwen order flips</th>
+<th style="text-align: right;">SmolLM2 order flips</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Fitted / fitted</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">11/192</td>
+<td style="text-align: right;">75/192</td>
+</tr>
+<tr>
+<td style="text-align: left;">New / fitted</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">5/192</td>
+<td style="text-align: right;">50/192</td>
+</tr>
+<tr>
+<td style="text-align: left;">Fitted / new</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">12/192</td>
+<td style="text-align: right;">78/192</td>
+</tr>
+<tr>
+<td style="text-align: left;">New / new</td>
+<td style="text-align: right;">5/6</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">8/192</td>
+<td style="text-align: right;">62/192</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 9: Change in final intended-token margin, in nats, for an opposite-sense donor relative to a same-sense donor.…"><table id="tbl:pretrained-donors" style="width:99%;" data-responsive-table="true">
+<caption>Table 9: Change in final intended-token margin, in nats, for an
+opposite-sense donor relative to a same-sense donor. Negative values
+indicate greater suppression by the opposite-sense donor. The last
+columns give the range of terminal means after deleting one entire
+format or one clue index. The latter removes that clue wherever it
+occurs as receiver or donor.</caption>
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Decoder</th>
+<th style="text-align: left;">Component</th>
+<th style="text-align: right;">Midpoint (nats)</th>
+<th style="text-align: right;">Terminal (nats)</th>
+<th style="text-align: right;">Delete one family</th>
+<th style="text-align: right;">Delete one clue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Qwen3-0.6B</td>
+<td style="text-align: left;">Natural fiber</td>
+<td style="text-align: right;">-0.020</td>
+<td style="text-align: right;">-1.227</td>
+<td style="text-align: right;">-1.359 to -1.052</td>
+<td style="text-align: right;">-1.367 to -1.115</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen3-0.6B</td>
+<td style="text-align: left;">Equal-length fiber</td>
+<td style="text-align: right;">-0.011</td>
+<td style="text-align: right;">-1.062</td>
+<td style="text-align: right;">-1.173 to -0.923</td>
+<td style="text-align: right;">-1.192 to -0.963</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen3-0.6B</td>
+<td style="text-align: left;">Chart</td>
+<td style="text-align: right;">-0.004</td>
+<td style="text-align: right;">-3.637</td>
+<td style="text-align: right;">-3.859 to -3.330</td>
+<td style="text-align: right;">-3.699 to -3.522</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen3-0.6B</td>
+<td style="text-align: left;">Whole state</td>
+<td style="text-align: right;">-0.026</td>
+<td style="text-align: right;">-4.864</td>
+<td style="text-align: right;">-5.216 to -4.379</td>
+<td style="text-align: right;">-5.055 to -4.693</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2-135M</td>
+<td style="text-align: left;">Natural fiber</td>
+<td style="text-align: right;">+0.013</td>
+<td style="text-align: right;">-0.095</td>
+<td style="text-align: right;">-0.197 to +0.046</td>
+<td style="text-align: right;">-0.119 to -0.072</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2-135M</td>
+<td style="text-align: left;">Equal-length fiber</td>
+<td style="text-align: right;">+0.013</td>
+<td style="text-align: right;">-0.066</td>
+<td style="text-align: right;">-0.156 to +0.056</td>
+<td style="text-align: right;">-0.077 to -0.055</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2-135M</td>
+<td style="text-align: left;">Chart</td>
+<td style="text-align: right;">-0.011</td>
+<td style="text-align: right;">-1.775</td>
+<td style="text-align: right;">-1.841 to -1.675</td>
+<td style="text-align: right;">-1.809 to -1.746</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2-135M</td>
+<td style="text-align: left;">Whole state</td>
+<td style="text-align: right;">+0.002</td>
+<td style="text-align: right;">-1.872</td>
+<td style="text-align: right;">-2.040 to -1.630</td>
+<td style="text-align: right;">-1.930 to -1.838</td>
+</tr>
+</tbody>
+</table></div>
+<p>The original lexical crossing evaluated 6 anchors. For <em>bat</em>
+in its joint format and clue holdout, reversing the displayed
+continuations changed 4 of 32 preferences in Qwen and 18 of 32 in
+SmolLM2. On these same recipients, the terminal equal-length fiber
+estimate for opposite-sense minus same-sense donors was -0.616 and
++0.030 nats, respectively. tbls. <a href="#tbl:lexical-crossing">8</a>,
+<a href="#tbl:matched-geometry-donor">10</a></p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 10: Terminal anchor modes and donor specificity on the same doubly held-out prompts in Qwen and SmolLM2, in tha…"><table id="tbl:matched-geometry-donor" data-responsive-table="true">
+<caption>Table 10: Terminal anchor modes and donor specificity on the
+same doubly held-out prompts in Qwen and SmolLM2, in that order. The
+last two columns give the mean opposite-minus-same donor change in the
+recipient’s intended-token margin, in nats. The mode count uses the
+ambiguous anchor token. The transfer acts on the later answer
+cue.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Anchor</th>
+<th style="text-align: center;">Modes</th>
+<th style="text-align: right;">Natural fiber</th>
+<th style="text-align: right;">Equal-length fiber</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Bank</td>
+<td style="text-align: center;">2 / 2</td>
+<td style="text-align: right;">-1.12 / +0.08</td>
+<td style="text-align: right;">-0.98 / +0.07</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bat</td>
+<td style="text-align: center;">1 / 2</td>
+<td style="text-align: right;">-0.67 / +0.01</td>
+<td style="text-align: right;">-0.62 / +0.03</td>
+</tr>
+<tr>
+<td style="text-align: left;">Crane</td>
+<td style="text-align: center;">2 / 2</td>
+<td style="text-align: right;">-0.93 / +0.06</td>
+<td style="text-align: right;">-0.78 / +0.05</td>
+</tr>
+<tr>
+<td style="text-align: left;">Pitch</td>
+<td style="text-align: center;">2 / 2</td>
+<td style="text-align: right;">-1.39 / -0.68</td>
+<td style="text-align: right;">-1.20 / -0.54</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bass</td>
+<td style="text-align: center;">2 / 2</td>
+<td style="text-align: right;">-1.26 / +0.04</td>
+<td style="text-align: right;">-1.12 / +0.06</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mouse</td>
+<td style="text-align: center;">2 / 2</td>
+<td style="text-align: right;">-1.98 / -0.09</td>
+<td style="text-align: right;">-1.68 / -0.07</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 11: Doubly held-out results for the new continuation pairs. The terminal mean paired gap and its crossed format…"><table id="tbl:fresh-targets" data-responsive-table="true">
+<caption>Table 11: Doubly held-out results for the new continuation
+pairs. The terminal mean paired gap and its crossed format-by-clue
+bootstrap interval use calibration standard deviations. Cuts give the
+uninterrupted run of sense-associated two-mode detections ending at the
+final block, before deletion tests. Flips count base prompts whose
+preferred continuation changed after exchanging the options. Correct
+counts each option ordering separately.</caption>
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 20%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Checkpoint</th>
+<th style="text-align: left;">Anchor</th>
+<th style="text-align: left;">Gap [95% interval]</th>
+<th style="text-align: center;">Cuts</th>
+<th style="text-align: right;">Order flips</th>
+<th style="text-align: right;">Correct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">2.08 [1.76, 2.34]</td>
+<td style="text-align: center;">4–28</td>
+<td style="text-align: right;">5/32</td>
+<td style="text-align: right;">37/64</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>spring</em></td>
+<td style="text-align: left;">1.81 [1.69, 1.91]</td>
+<td style="text-align: center;">1–28</td>
+<td style="text-align: right;">4/32</td>
+<td style="text-align: right;">56/64</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">1.83 [1.58, 2.09]</td>
+<td style="text-align: center;">5–30</td>
+<td style="text-align: right;">0/32</td>
+<td style="text-align: right;">32/64</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>spring</em></td>
+<td style="text-align: left;">1.91 [1.76, 2.05]</td>
+<td style="text-align: center;">5–30</td>
+<td style="text-align: right;">16/32</td>
+<td style="text-align: right;">46/64</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 12: Terminal peak results for the repeated words. “Full” applies the two-sense mode rule to the intact held-out…"><table id="tbl:seal-bat-peaks" data-responsive-table="true">
+<caption>Table 12: Terminal peak results for the repeated words. “Full”
+applies the two-sense mode rule to the intact held-out panel. “Single”
+gives passing format and clue omissions over all single omissions.
+“Joint” gives passing format–clue omissions over all joint omissions.
+Each width uses that study’s calibration scale. Fresh families and clues
+have different identities from their predecessors.</caption>
+<colgroup>
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 14%">
+<col style="width: 11%">
+<col style="width: 14%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Decoder</th>
+<th style="text-align: left;">Word</th>
+<th style="text-align: right;">Width (SD)</th>
+<th style="text-align: center;">Prior full</th>
+<th style="text-align: right;">Prior joint</th>
+<th style="text-align: center;">Fresh full</th>
+<th style="text-align: right;">Fresh single</th>
+<th style="text-align: right;">Fresh joint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: right;">16/16</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">16/16</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: right;">0.70</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: right;">16/16</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">12/16</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: right;">8/16</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">16/16</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: right;">0.70</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: right;">0/16</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: right;">0/8</td>
+<td style="text-align: right;">0/16</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: right;">16/16</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">16/16</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: right;">0.70</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: right;">15/16</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: right;">4/8</td>
+<td style="text-align: right;">8/16</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: right;">16/16</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">16/16</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: right;">0.70</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: right;">8/16</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: right;">0/8</td>
+<td style="text-align: right;">2/16</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 13: Equal-length fiber transfer. At each native cut the entry is the mean final intended-minus-alternative marg…"><table id="tbl:seal-bat-fiber" data-responsive-table="true">
+<caption>Table 13: Equal-length fiber transfer. At each native cut the
+entry is the mean final intended-minus-alternative margin under
+opposite-sense transfer minus that under same-sense transfer, in nats.
+The last column counts terminal opposite-sense transfers that change the
+intact preference, one observation per recipient and alternative donor
+clue.</caption>
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Decoder</th>
+<th style="text-align: left;">Word</th>
+<th style="text-align: right;">Embedding</th>
+<th style="text-align: right;">1/4 depth</th>
+<th style="text-align: right;">1/2 depth</th>
+<th style="text-align: right;">3/4 depth</th>
+<th style="text-align: right;">Terminal</th>
+<th style="text-align: right;">Flips</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">-0.012</td>
+<td style="text-align: right;">-0.022</td>
+<td style="text-align: right;">-1.359</td>
+<td style="text-align: right;">-0.417</td>
+<td style="text-align: right;">18/192</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">-0.024</td>
+<td style="text-align: right;">-0.117</td>
+<td style="text-align: right;">-0.536</td>
+<td style="text-align: right;">-0.089</td>
+<td style="text-align: right;">20/192</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">-0.015</td>
+<td style="text-align: right;">+0.015</td>
+<td style="text-align: right;">+0.183</td>
+<td style="text-align: right;">+0.184</td>
+<td style="text-align: right;">10/192</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">-0.006</td>
+<td style="text-align: right;">+0.027</td>
+<td style="text-align: right;">-0.423</td>
+<td style="text-align: right;">-0.298</td>
+<td style="text-align: right;">10/192</td>
+</tr>
+</tbody>
+</table></div>
+</main>
+</body>
+</html>

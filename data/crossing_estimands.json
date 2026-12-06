@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "origins": ["earlier", "later"],
+  "primary_cut": "last native decoder cut",
+  "primary_bandwidth_train_sd": 0.35,
+  "secondary_bandwidths_train_sd": [0.18, 0.7, 1.1],
+  "peak_rule": {"domain_sd": 5.0, "grid_nodes": 401, "prominence_fraction": 0.06, "median_match_sd": 0.65, "min_median_separation_sd": 0.5},
+  "anchor": "Fit one calibration-only PC1 per model, word, and native cut, shared across all four held material cells. Keep one coordinate per distinct pre-option prefix. Apply the previous sense-matched interior KDE-peak rule at each width and after each whole format, clue, or joint omission. Report full and every-omission pass separately.",
+  "gap": "For every matched format and paired clue, subtract sense-0 PC1 coordinate from sense-1, orient by the sign of the corresponding calibration mean difference and divide by calibration population SD. Undefined when scale is degenerate or calibration mean direction is zero. Average over matched slots within cell.",
+  "decision": "At the final answer cue subtract the alternative logit from the intended logit in natural-log units. The primary cue outcome averages equally over displayed-pair matches with the scored pair, orders, senses, format and clue slots. Also retain each display-by-scored pair. Count strictly positive margins as correct; retain ties in the denominator and count them separately.",
+  "calibrated_decision": "Within each word, displayed pair, order and scored pair compute the mean sense-0 minus sense-1 token logit difference on the balanced disjoint calibration roster. Subtract that fixed bias from held logit differences before applying intended sign and strict correctness. Distinguish the actual decoder decision from this diagnostic centering.",
+  "factorial": "For cue margin (nats), cue strict accuracy before and after centering (fraction), and anchor paired gap (calibration SD), compute cell means once per format/clue slot. The format-origin and clue-origin main effects are later minus earlier, averaged equally over the other origin. Interaction is the difference of the format effect with later clues minus the format effect with earlier clues.",
+  "deletions": "Retain the complete two-by-two crossing. Omit the same format slot across both format origins and the same clue slot across both clue origins. Record every joint reduced contrast and its finite range, with the registered per-origin order pairing the slots. Reuse calibration and bias at all deletions. These ranges and passing fractions describe sensitivity within this fixed material roster.",
+  "scope": "Models are fixed checkpoints. Material sources are fixed lists. Repeated executions establish numerical repeatability. No population p-values or across-item standard errors. Exact prompts, response tokens, and chart calibration delimit the reported comparisons."
+}

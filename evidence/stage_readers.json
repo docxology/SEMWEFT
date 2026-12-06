@@ -1,0 +1,1407 @@
+{
+  "schema": 1,
+  "components": 16,
+  "ridge_grid": [
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "bandwidth_grid": [
+    0.25,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "checkpoints": {
+    "post": {
+      "seal": {
+        "readers": {
+          "frozen_head_through_plane": {
+            "setting": null,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  1.501076981919216,
+                  1.166262455488373
+                ],
+                "sign_agreement_per_contrast": [
+                  0.75,
+                  0.7734375
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  1.7495381903772347,
+                  1.283517777442964
+                ],
+                "sign_agreement_per_contrast": [
+                  0.7265625,
+                  0.765625
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.6176961416078075,
+                  1.3065550737294762
+                ],
+                "sign_agreement_per_contrast": [
+                  0.7578125,
+                  0.734375
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "linear_on_plane": {
+            "setting": 100.0,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  1.5009272562357747,
+                  1.1685853300773037
+                ],
+                "sign_agreement_per_contrast": [
+                  0.7578125,
+                  0.7734375
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  1.7510432920943813,
+                  1.2855269904254307
+                ],
+                "sign_agreement_per_contrast": [
+                  0.7265625,
+                  0.7578125
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.6189007325400104,
+                  1.3096310510740583
+                ],
+                "sign_agreement_per_contrast": [
+                  0.7578125,
+                  0.734375
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "local_constant_on_plane": {
+            "setting": 0.5,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  1.3191494072485908,
+                  1.0957744584604145
+                ],
+                "sign_agreement_per_contrast": [
+                  0.7421875,
+                  0.8984375
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  1.7338601093204267,
+                  1.2340762349281627
+                ],
+                "sign_agreement_per_contrast": [
+                  0.71875,
+                  0.8046875
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.563819804009307,
+                  1.2459892611514904
+                ],
+                "sign_agreement_per_contrast": [
+                  0.796875,
+                  0.828125
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "ridge_on_leading_components": {
+            "setting": 100.0,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  0.90349066626343,
+                  0.49015092696316487
+                ],
+                "sign_agreement_per_contrast": [
+                  0.9453125,
+                  0.9140625
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  0.7909699814983092,
+                  0.691726686528615
+                ],
+                "sign_agreement_per_contrast": [
+                  0.921875,
+                  0.8828125
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.1401530725375006,
+                  0.8098187023301672
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8828125,
+                  0.890625
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "reduced_rank_one": {
+            "setting": 100.0,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  1.1983283854866098,
+                  1.1750921662745868
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8828125,
+                  0.8203125
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  1.0867196862495407,
+                  1.2642993696172289
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8671875,
+                  0.8203125
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.1861421460622665,
+                  1.4178679496047317
+                ],
+                "sign_agreement_per_contrast": [
+                  0.875,
+                  0.78125
+                ],
+                "observations": 128
+              }
+            }
+          }
+        },
+        "baseline": {
+          "held_format": {
+            "margin_rms_per_contrast": [
+              2.5115653707618417,
+              2.0418851819493726
+            ],
+            "calibration_mean_rmse_per_contrast": [
+              2.234740678375219,
+              2.023167814016281
+            ]
+          },
+          "held_clue": {
+            "margin_rms_per_contrast": [
+              2.4675169102697323,
+              2.0658089299279183
+            ],
+            "calibration_mean_rmse_per_contrast": [
+              2.3729749057373257,
+              2.096482042396391
+            ]
+          },
+          "both_held": {
+            "margin_rms_per_contrast": [
+              2.5042430322620053,
+              2.08127697755558
+            ],
+            "calibration_mean_rmse_per_contrast": [
+              2.385997404747813,
+              2.098933350790962
+            ]
+          }
+        },
+        "calibration_observations": 128
+      },
+      "bat": {
+        "readers": {
+          "frozen_head_through_plane": {
+            "setting": null,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  1.1445024806312707,
+                  1.6162173260212052
+                ],
+                "sign_agreement_per_contrast": [
+                  0.828125,
+                  0.875
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  1.4706281375053678,
+                  1.4555308225450432
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8046875,
+                  0.875
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.3215016362651135,
+                  1.3534761732723621
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8359375,
+                  0.859375
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "linear_on_plane": {
+            "setting": 100.0,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  1.1440474874378437,
+                  1.6168886587706983
+                ],
+                "sign_agreement_per_contrast": [
+                  0.828125,
+                  0.875
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  1.4720151206015644,
+                  1.457279765795859
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8046875,
+                  0.875
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.3227155951755099,
+                  1.3549442425292924
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8359375,
+                  0.859375
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "local_constant_on_plane": {
+            "setting": 0.25,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  1.1095712329933731,
+                  1.5266456974081126
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8828125,
+                  0.8828125
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  1.5627148429600481,
+                  1.3946509120794586
+                ],
+                "sign_agreement_per_contrast": [
+                  0.859375,
+                  0.8515625
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.4537213234357063,
+                  1.3200553175798269
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8515625,
+                  0.875
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "ridge_on_leading_components": {
+            "setting": 100.0,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  0.6122380642824055,
+                  0.5627901245179632
+                ],
+                "sign_agreement_per_contrast": [
+                  0.921875,
+                  0.9765625
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  1.1172878995876752,
+                  0.45380689288929266
+                ],
+                "sign_agreement_per_contrast": [
+                  0.9453125,
+                  0.96875
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.1510774483843986,
+                  0.5361966580785283
+                ],
+                "sign_agreement_per_contrast": [
+                  0.875,
+                  0.9921875
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "reduced_rank_one": {
+            "setting": 100.0,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  1.3264814282711728,
+                  1.6023853518732014
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8515625,
+                  0.9453125
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  1.7645555156959847,
+                  1.4132722012749324
+                ],
+                "sign_agreement_per_contrast": [
+                  0.84375,
+                  0.9140625
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.5252369293657262,
+                  1.267477453044427
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8203125,
+                  0.9140625
+                ],
+                "observations": 128
+              }
+            }
+          }
+        },
+        "baseline": {
+          "held_format": {
+            "margin_rms_per_contrast": [
+              3.748322451720264,
+              3.96213825669408
+            ],
+            "calibration_mean_rmse_per_contrast": [
+              3.0843310509323625,
+              2.94605445387539
+            ]
+          },
+          "held_clue": {
+            "margin_rms_per_contrast": [
+              4.091338710964066,
+              3.6936442587076446
+            ],
+            "calibration_mean_rmse_per_contrast": [
+              3.365437306984281,
+              2.893405733957126
+            ]
+          },
+          "both_held": {
+            "margin_rms_per_contrast": [
+              4.268334801106799,
+              3.6780165195353614
+            ],
+            "calibration_mean_rmse_per_contrast": [
+              3.5135244662465435,
+              2.901542917037507
+            ]
+          }
+        },
+        "calibration_observations": 128
+      }
+    },
+    "base": {
+      "seal": {
+        "readers": {
+          "frozen_head_through_plane": {
+            "setting": null,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  1.4056341965707748,
+                  1.1733014854547765
+                ],
+                "sign_agreement_per_contrast": [
+                  0.78125,
+                  0.8046875
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  1.4072328210167868,
+                  1.2202214459803964
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8203125,
+                  0.8984375
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.425439366930957,
+                  1.1706077430483763
+                ],
+                "sign_agreement_per_contrast": [
+                  0.828125,
+                  0.859375
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "linear_on_plane": {
+            "setting": 100.0,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  1.4059984386335653,
+                  1.172374459420252
+                ],
+                "sign_agreement_per_contrast": [
+                  0.78125,
+                  0.8046875
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  1.4069939448636735,
+                  1.2218565600459175
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8203125,
+                  0.8984375
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.425942420116104,
+                  1.1727981026416605
+                ],
+                "sign_agreement_per_contrast": [
+                  0.828125,
+                  0.859375
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "local_constant_on_plane": {
+            "setting": 0.25,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  1.2158033492053237,
+                  0.8692399003517172
+                ],
+                "sign_agreement_per_contrast": [
+                  0.734375,
+                  0.890625
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  1.3915474808250612,
+                  1.0752915631600677
+                ],
+                "sign_agreement_per_contrast": [
+                  0.796875,
+                  0.9296875
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.3764311681783454,
+                  0.9143642597853834
+                ],
+                "sign_agreement_per_contrast": [
+                  0.84375,
+                  0.9296875
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "ridge_on_leading_components": {
+            "setting": 100.0,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  0.8288836802222951,
+                  0.420511524873128
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8671875,
+                  0.984375
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  1.0912593738598388,
+                  0.7864186602452906
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8671875,
+                  0.8828125
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.4434724293203032,
+                  0.8145347613402812
+                ],
+                "sign_agreement_per_contrast": [
+                  0.734375,
+                  0.8984375
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "reduced_rank_one": {
+            "setting": 100.0,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  1.06535667897808,
+                  1.1429680959642219
+                ],
+                "sign_agreement_per_contrast": [
+                  0.84375,
+                  0.8125
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  1.0211491418952199,
+                  1.5753344339412594
+                ],
+                "sign_agreement_per_contrast": [
+                  0.9140625,
+                  0.7421875
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.2283826181635558,
+                  1.582610887293452
+                ],
+                "sign_agreement_per_contrast": [
+                  0.859375,
+                  0.796875
+                ],
+                "observations": 128
+              }
+            }
+          }
+        },
+        "baseline": {
+          "held_format": {
+            "margin_rms_per_contrast": [
+              3.1230555463216687,
+              2.0639861750599646
+            ],
+            "calibration_mean_rmse_per_contrast": [
+              2.6307701867623554,
+              2.0359489991463344
+            ]
+          },
+          "held_clue": {
+            "margin_rms_per_contrast": [
+              2.7555397564463684,
+              2.259954279989137
+            ],
+            "calibration_mean_rmse_per_contrast": [
+              2.485431515729751,
+              2.270494836936721
+            ]
+          },
+          "both_held": {
+            "margin_rms_per_contrast": [
+              2.9138831782301575,
+              2.330913086302625
+            ],
+            "calibration_mean_rmse_per_contrast": [
+              2.685597260157769,
+              2.3315041389328672
+            ]
+          }
+        },
+        "calibration_observations": 128
+      },
+      "bat": {
+        "readers": {
+          "frozen_head_through_plane": {
+            "setting": null,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  0.6788440626741477,
+                  1.1973914259969276
+                ],
+                "sign_agreement_per_contrast": [
+                  0.828125,
+                  0.75
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  0.7698004288067868,
+                  1.3300749186406118
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8828125,
+                  0.6328125
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  0.8918607196097323,
+                  1.2592350461573838
+                ],
+                "sign_agreement_per_contrast": [
+                  0.828125,
+                  0.7109375
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "linear_on_plane": {
+            "setting": 100.0,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  0.6794051172425695,
+                  1.1975451701963487
+                ],
+                "sign_agreement_per_contrast": [
+                  0.828125,
+                  0.75
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  0.7704428275495834,
+                  1.3311624288126684
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8828125,
+                  0.6328125
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  0.8928571614586372,
+                  1.2603237915942107
+                ],
+                "sign_agreement_per_contrast": [
+                  0.828125,
+                  0.7109375
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "local_constant_on_plane": {
+            "setting": 0.25,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  0.6295574140449207,
+                  0.7835236733699207
+                ],
+                "sign_agreement_per_contrast": [
+                  0.890625,
+                  0.796875
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  0.7344940646133243,
+                  0.8290678215296963
+                ],
+                "sign_agreement_per_contrast": [
+                  0.890625,
+                  0.6640625
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  0.8632735459493394,
+                  0.7090852908210981
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8203125,
+                  0.7109375
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "ridge_on_leading_components": {
+            "setting": 100.0,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  0.5792993361174812,
+                  0.4225821685678474
+                ],
+                "sign_agreement_per_contrast": [
+                  0.890625,
+                  0.875
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  0.6578402456352852,
+                  0.45592220068597605
+                ],
+                "sign_agreement_per_contrast": [
+                  0.921875,
+                  0.90625
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  0.8236216494029788,
+                  0.5440142888376638
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8359375,
+                  0.8515625
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "reduced_rank_one": {
+            "setting": 100.0,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  1.2720419113666048,
+                  0.9061394848705807
+                ],
+                "sign_agreement_per_contrast": [
+                  0.7578125,
+                  0.8359375
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  1.3743722546473436,
+                  0.8797022989795339
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8828125,
+                  0.6953125
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.44383066704812,
+                  0.9363733789690389
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8125,
+                  0.765625
+                ],
+                "observations": 128
+              }
+            }
+          }
+        },
+        "baseline": {
+          "held_format": {
+            "margin_rms_per_contrast": [
+              3.054224340398681,
+              2.8007737803837025
+            ],
+            "calibration_mean_rmse_per_contrast": [
+              2.0238053498373785,
+              2.289303562426942
+            ]
+          },
+          "held_clue": {
+            "margin_rms_per_contrast": [
+              3.085474477762028,
+              2.756939565854349
+            ],
+            "calibration_mean_rmse_per_contrast": [
+              2.01710410259235,
+              2.5039531058399147
+            ]
+          },
+          "both_held": {
+            "margin_rms_per_contrast": [
+              3.216423041038409,
+              2.8569999694120574
+            ],
+            "calibration_mean_rmse_per_contrast": [
+              2.198979991577648,
+              2.462448723402741
+            ]
+          }
+        },
+        "calibration_observations": 128
+      }
+    },
+    "small": {
+      "seal": {
+        "readers": {
+          "frozen_head_through_plane": {
+            "setting": null,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  1.6597029604828186,
+                  1.4638452593425435
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8828125,
+                  0.578125
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  1.6475514714622206,
+                  1.3739245809744571
+                ],
+                "sign_agreement_per_contrast": [
+                  0.84375,
+                  0.71875
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.76861243578539,
+                  1.3784425055524807
+                ],
+                "sign_agreement_per_contrast": [
+                  0.828125,
+                  0.6015625
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "linear_on_plane": {
+            "setting": 10.0,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  1.6597376436697922,
+                  1.4636866865098015
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8828125,
+                  0.578125
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  1.6475960315170532,
+                  1.3745677365182631
+                ],
+                "sign_agreement_per_contrast": [
+                  0.84375,
+                  0.71875
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.768590908472164,
+                  1.3790509080567481
+                ],
+                "sign_agreement_per_contrast": [
+                  0.828125,
+                  0.6015625
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "local_constant_on_plane": {
+            "setting": 0.5,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  1.4549707679402217,
+                  1.0808735328065724
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8828125,
+                  0.609375
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  1.4890201550673783,
+                  1.1631542285676018
+                ],
+                "sign_agreement_per_contrast": [
+                  0.84375,
+                  0.765625
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.5887447327672977,
+                  1.0536354638056795
+                ],
+                "sign_agreement_per_contrast": [
+                  0.828125,
+                  0.65625
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "ridge_on_leading_components": {
+            "setting": 100.0,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  0.7415913982783834,
+                  0.5917984137502158
+                ],
+                "sign_agreement_per_contrast": [
+                  0.890625,
+                  0.8359375
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  0.6660404003203441,
+                  0.7611605347039948
+                ],
+                "sign_agreement_per_contrast": [
+                  0.890625,
+                  0.796875
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  0.8496336842333729,
+                  0.8097038750750877
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8515625,
+                  0.78125
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "reduced_rank_one": {
+            "setting": 100.0,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  1.6442681399704693,
+                  1.181103355565766
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8828125,
+                  0.7421875
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  1.527441873730025,
+                  1.2949585469614204
+                ],
+                "sign_agreement_per_contrast": [
+                  0.84375,
+                  0.7734375
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.7235935943534055,
+                  1.311091626449515
+                ],
+                "sign_agreement_per_contrast": [
+                  0.828125,
+                  0.71875
+                ],
+                "observations": 128
+              }
+            }
+          }
+        },
+        "baseline": {
+          "held_format": {
+            "margin_rms_per_contrast": [
+              3.5037305206223768,
+              2.404005358587847
+            ],
+            "calibration_mean_rmse_per_contrast": [
+              1.9849834909794113,
+              2.093253653028425
+            ]
+          },
+          "held_clue": {
+            "margin_rms_per_contrast": [
+              3.386823804266496,
+              2.555869415571046
+            ],
+            "calibration_mean_rmse_per_contrast": [
+              2.020231600909186,
+              2.0066907206016475
+            ]
+          },
+          "both_held": {
+            "margin_rms_per_contrast": [
+              3.3346419914519227,
+              2.476927281936544
+            ],
+            "calibration_mean_rmse_per_contrast": [
+              2.1066862607279497,
+              2.086576488913785
+            ]
+          }
+        },
+        "calibration_observations": 128
+      },
+      "bat": {
+        "readers": {
+          "frozen_head_through_plane": {
+            "setting": null,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  1.4391948684060154,
+                  1.5928196582829406
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8359375,
+                  0.8125
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  1.5307985409574885,
+                  1.5957445726909811
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8203125,
+                  0.78125
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.5289828838110895,
+                  1.7043995157602716
+                ],
+                "sign_agreement_per_contrast": [
+                  0.828125,
+                  0.7890625
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "linear_on_plane": {
+            "setting": 10.0,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  1.4391712857110552,
+                  1.592729440899024
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8359375,
+                  0.8125
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  1.5309345577386373,
+                  1.5976902893395222
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8203125,
+                  0.78125
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.5290774495474269,
+                  1.7060620051857434
+                ],
+                "sign_agreement_per_contrast": [
+                  0.828125,
+                  0.7890625
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "local_constant_on_plane": {
+            "setting": 0.25,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  1.3518812469409756,
+                  1.118488292472784
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8359375,
+                  0.8515625
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  1.500167984810607,
+                  1.2734421321777734
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8203125,
+                  0.890625
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.4901245143019275,
+                  1.295018394060261
+                ],
+                "sign_agreement_per_contrast": [
+                  0.828125,
+                  0.921875
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "ridge_on_leading_components": {
+            "setting": 10.0,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  0.40181893749784386,
+                  0.3644811856458381
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8984375,
+                  0.96875
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  0.5436079179763992,
+                  0.4662273105035082
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8125,
+                  0.96875
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  0.6327404716154911,
+                  0.5167836751349376
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8515625,
+                  0.9609375
+                ],
+                "observations": 128
+              }
+            }
+          },
+          "reduced_rank_one": {
+            "setting": 10.0,
+            "splits": {
+              "held_format": {
+                "rmse_per_contrast": [
+                  1.4717411385520884,
+                  0.9687355108934848
+                ],
+                "sign_agreement_per_contrast": [
+                  0.7578125,
+                  0.859375
+                ],
+                "observations": 128
+              },
+              "held_clue": {
+                "rmse_per_contrast": [
+                  1.7644786664656698,
+                  1.163921376753675
+                ],
+                "sign_agreement_per_contrast": [
+                  0.7734375,
+                  0.8515625
+                ],
+                "observations": 128
+              },
+              "both_held": {
+                "rmse_per_contrast": [
+                  1.6693890333586556,
+                  1.168914523052725
+                ],
+                "sign_agreement_per_contrast": [
+                  0.8046875,
+                  0.859375
+                ],
+                "observations": 128
+              }
+            }
+          }
+        },
+        "baseline": {
+          "held_format": {
+            "margin_rms_per_contrast": [
+              2.0892672452374628,
+              2.801715655385324
+            ],
+            "calibration_mean_rmse_per_contrast": [
+              2.0723333752409148,
+              2.797065984584609
+            ]
+          },
+          "held_clue": {
+            "margin_rms_per_contrast": [
+              2.2431627711197977,
+              2.8604678169749973
+            ],
+            "calibration_mean_rmse_per_contrast": [
+              2.2412016689505903,
+              2.8714969563933312
+            ]
+          },
+          "both_held": {
+            "margin_rms_per_contrast": [
+              2.1996516023897374,
+              2.978001715055278
+            ],
+            "calibration_mean_rmse_per_contrast": [
+              2.2256901971333383,
+              2.994265972620698
+            ]
+          }
+        },
+        "calibration_observations": 128
+      }
+    }
+  },
+  "bulk_sha256": {
+    "post": {
+      "raw.npz": "2c5e8490b76d92101e178deaca296ad016b585ba753108cbd2eb9a5d4fa0e89e",
+      "head.npz": "deed72782279d2b7ee88d37efbad0152d49abc9cdbc9f8a65ca063258f26770c"
+    },
+    "base": {
+      "raw.npz": "a47950f3077c6912006a67ef81d55171ab0c1596b47d596af6c5f7265c61b5fb",
+      "head.npz": "0d9e56895b458fa16296032615fab2e3838e70b4830c2e76d814132250fecdbc"
+    },
+    "small": {
+      "raw.npz": "ae52a24ec880d79fe3b97ed8f83447ee3529df7425bae57993171c75bf725faa",
+      "head.npz": "a8bde97e70fb47572390edfe5cfd7cbf59ef67dd09976a93cd8068383b4c35d4"
+    }
+  },
+  "inputs_sha256": {
+    "data/stage_design.json": "226b97ee838693c73053e13019b667d67f503ed1a91b9e401dccf97b4f60b302",
+    "data/component_design.json": "5faf05d57b0fe3341e16fff5a7007e6c95d5a33b322eba3787ba86f8633ee6a8",
+    "scripts/stage_readers.py": "68ed246ba75126b62285ef80dab6e137f72f6bdce238481f2d52b068a5adb2b4"
+  }
+}

@@ -1,0 +1,485 @@
+{
+  "release": "0.5.0",
+  "date": "2026-11-18",
+  "parent_commit": "44ed49aadf02ab9242efa7c6da2d42d6a206ad59",
+  "renderer": {
+    "repository": "docxology/template",
+    "commit": "f89c4cf959d42854e09dfb46c2fdf3340b4dcdfd"
+  },
+  "scope": {
+    "primary": "Six authored ambiguous words, two pinned pretrained checkpoints, four held-out formats and four held-out clue pairs per word. Both orderings enter the real output evaluation.",
+    "additional_targets": "A separately registered two-word panel. This panel has its own family and clue roster. Donor interventions use the six primary words.",
+    "donor_control": "The natural donor contrast was fixed before execution. The equal-length comparison was fixed after a preliminary primary-only calculation started and before donor outcome inspection. All four accepted augmented runs began afterward.",
+    "training": "Thirty paired initializations across four cohorts share one architecture and corpus. The ten-seed cohort and two primary references were fixed before fitting."
+  },
+  "scientific_reproduction": {
+    "fresh_token_panel_checked": true,
+    "crossed_lexical_and_option_order_results": true,
+    "paired_pretrained_donor_logits": true,
+    "four_cohort_seed_synthesis": true,
+    "cross_model_peaks_and_family_resampling": true,
+    "propagated_logit_effects": true,
+    "donor_interchange_and_training_seed_effects": true,
+    "integrated_family_contrasts": true,
+    "layer_results_recomputed": true,
+    "seed_contrasts_recomputed": true,
+    "checkpoint_depth_summary_checked": true,
+    "joint_peak_fiber_counts_checked": true,
+    "manuscript_variables_checked": true,
+    "generic_qwen_profile_checked": true,
+    "readout_sweep_checked": true,
+    "block_sensitivity_checked": true,
+    "qwen_prompts": 32,
+    "public_history_revisions": 12,
+    "paired_edit_fixtures": 12,
+    "file_backed_branches": 60,
+    "training_checkpoints": 100,
+    "sample_sizes": 5,
+    "external_bytes_checked": true,
+    "public_git_objects_checked": true,
+    "frozen_model_bytes_checked": true
+  },
+  "independent_audits": {
+    "lexical": {
+      "terminal_cells": 48,
+      "deletions": 384,
+      "maximum_grid_error": 5.995204332975845e-15
+    },
+    "fresh_tokens": [
+      {
+        "model": "qwen",
+        "word": "seal",
+        "verified_n_modes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "ordered_pairs": 16,
+        "order_flips": 5,
+        "correct": 37,
+        "candidate_wins": 59
+      },
+      {
+        "model": "qwen",
+        "word": "spring",
+        "verified_n_modes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "ordered_pairs": 16,
+        "order_flips": 4,
+        "correct": 56,
+        "candidate_wins": 40
+      },
+      {
+        "model": "smol",
+        "word": "seal",
+        "verified_n_modes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "ordered_pairs": 16,
+        "order_flips": 0,
+        "correct": 32,
+        "candidate_wins": 64
+      },
+      {
+        "model": "smol",
+        "word": "spring",
+        "verified_n_modes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "ordered_pairs": 16,
+        "order_flips": 16,
+        "correct": 46,
+        "candidate_wins": 48
+      }
+    ],
+    "fresh_figure": {
+      "registered_png_sha256": "b4995f67601e50f2f2d078acb4a4fa4322ee814056a4d85a9c8069aedb8557b0",
+      "dimensions": [
+        1980,
+        1188
+      ],
+      "mixtures": 4,
+      "sense_curves": 8,
+      "rug_points": 128,
+      "depth_gaps": 116,
+      "depth_classifications": 120
+    },
+    "terminal_densities": {
+      "curves": 256,
+      "grid_densities": 102656,
+      "largest_absolute_difference": 3.3306690738754696e-16,
+      "maxima": 434
+    },
+    "donor": [
+      {
+        "model": "qwen",
+        "specificity_rows": 140,
+        "crossed_deletions": 2240
+      },
+      {
+        "model": "smol",
+        "specificity_rows": 140,
+        "crossed_deletions": 2240
+      }
+    ],
+    "training": {
+      "raw_pair_table_sha256": "f07235815a864b844ea584828bd147dce5c583838b50481a5541bd7a8c68288e",
+      "cohort_checks": {
+        "ordinary": {
+          "cohort_plus_pooled": 5,
+          "pooled": {
+            "assignments": 1073741824,
+            "extreme": 18872,
+            "p_two_sided": 1.757591962814331e-05
+          },
+          "fresh_geometry_improved": 10
+        },
+        "shuffled": {
+          "cohort_plus_pooled": 5,
+          "pooled": {
+            "assignments": 1073741824,
+            "extreme": 23905824,
+            "p_two_sided": 0.022264033555984497
+          },
+          "fresh_geometry_improved": 10
+        }
+      },
+      "varied_installed_api_inputs": 12,
+      "pooled_seeds": 30
+    }
+  },
+  "software": {
+    "tests_passed": 127,
+    "installed_wheel": {
+      "wheel": "semweft-0.5.0-py3-none-any.whl",
+      "sha256": "542682e57db7f74f1da07585309202e94428f96b906326ce36063d4621f566c1",
+      "checked_source_modules": 58,
+      "installed_comparisons": {
+        "ordinary": {
+          "seeds": 30,
+          "gain": 0.18645833333333334
+        },
+        "shuffled": {
+          "seeds": 30,
+          "gain": 0.07135416666666666
+        }
+      },
+      "example_output_sha256": "1eec63fa2930ea0a5d485c0a91977c06c444beb3c786ce97d0aaf3c0ea1044c4"
+    }
+  },
+  "publication": {
+    "editions": {
+      "sha256_files": 70,
+      "equations": 28,
+      "tables": 16,
+      "formalisms": 18,
+      "references": 31,
+      "html": {
+        "pages": 42,
+        "native_math_expressions": 282
+      },
+      "docx": {
+        "embedded_figures": 18,
+        "native_math_paragraphs": 135
+      },
+      "pdf": {
+        "pages": 41,
+        "embedded_figures": 18,
+        "heading_and_plate_pages": [
+          4,
+          7,
+          8,
+          10,
+          12,
+          14,
+          17,
+          18,
+          24,
+          25,
+          26,
+          30,
+          31,
+          32,
+          36,
+          37,
+          38,
+          39
+        ]
+      }
+    },
+    "physical_page_review": {
+      "visual_review": "Inspected all 41 PDF and 35 LibreOffice-rendered Word pages. The PDF contents fit one page. Word bibliography entries remain together with distinct paragraph spacing. All new formulas, tables, figures and captions fit within the intended page geometry. The 18 ordered captions are on the same page as their images in both editions.",
+      "bundled_word_renderer": "LibreOfficeDev.app headless, Codex primary runtime 26.1117.12345",
+      "pdf": {
+        "pages": 41,
+        "rasterized_sha256": "c4cfd3cd515edeccd391deda7a2185801130580af0eee36721c6c2d0af51c6eb",
+        "font_sizes_by_character_count": [
+          [
+            "8.97",
+            97999
+          ],
+          [
+            "7.97",
+            4514
+          ],
+          [
+            "9.96",
+            1684
+          ]
+        ],
+        "minimum_ink_margin_across_pages_pt": [
+          47.75,
+          48.99,
+          48.38,
+          19.47
+        ]
+      },
+      "word": {
+        "pages": 35,
+        "rasterized_sha256": "a054b8d2943c54f3f88124c130a494cdc34dc5a5a47427a8b57c1a17ec896f0b",
+        "font_sizes_by_character_count": [
+          [
+            "9.0",
+            111406
+          ],
+          [
+            "16.0",
+            1708
+          ],
+          [
+            "12.0",
+            1147
+          ]
+        ],
+        "minimum_ink_margin_across_pages_pt": [
+          43.52,
+          49.45,
+          49.05,
+          51.82
+        ]
+      },
+      "word_input_sha256": "87de23f3ab6c2de26c528ba8d20537af7c2317b5ff3de2844e828af660acf48f",
+      "native_word_math": 282,
+      "plate_png_count": 18,
+      "plate_width_pixel_range": [
+        1803,
+        1980
+      ],
+      "input_hashes": {
+        "editions/figure_registry.json": "4f13a8ff1405d8f4be7b0fb32853b76036e1f62cc85b8e5bb60a4d70a3a7b8ed",
+        "evidence/manuscript_bindings.json": "c2c9c6d7db6cb687bfa99bf78afbee0354e63adef6e987d3c1c9ee18a98a8add",
+        "manuscript/config.yaml": "a8c1f11447dc364b1e25d22e63b72b1de1b026be88ecbdf071b08dcc57c761d5"
+      },
+      "all_figures_with_caption_on_same_page": {
+        "pdf": 18,
+        "word": 18
+      },
+      "fresh_target_plate_audit": {
+        "registered_png_sha256": "b4995f67601e50f2f2d078acb4a4fa4322ee814056a4d85a9c8069aedb8557b0",
+        "dimensions": [
+          1980,
+          1188
+        ],
+        "mixtures": 4,
+        "sense_curves": 8,
+        "rug_points": 128,
+        "depth_gaps": 116,
+        "depth_classifications": 120
+      },
+      "crossed_and_donor_plate_audit": {
+        "checked_cells_series_and_bars": 126,
+        "raster_sizes": {
+          "lexical_generalization": [
+            1881,
+            1265
+          ],
+          "donor_specificity": [
+            1881,
+            1265
+          ]
+        },
+        "text_within_page": true,
+        "registered_inputs_and_figures_verified": true
+      }
+    },
+    "offline_chromium": {
+      "version": "157.0.8103.79",
+      "pages": 42,
+      "combined_native_math": 282,
+      "combined_figures": 18,
+      "network_requests": 0,
+      "atlas_checks": 23,
+      "atlas_layouts": 15,
+      "atlas_sha256": "0a3599d221101678fc85571404ed1ffb84b143101c1124728cde00413c3bd926"
+    },
+    "figures": 18,
+    "atlas_pages": 5,
+    "injected_quantities": 497,
+    "injected_occurrences": 584
+  },
+  "input_and_artifact_sha256": {
+    "atlas/depth.html": "dcf4435d5eb34d6899d3708ac9d48cc33dc9e55ea132277a190bfa1e38db9189",
+    "atlas/generalization.html": "0a3599d221101678fc85571404ed1ffb84b143101c1124728cde00413c3bd926",
+    "atlas/index.html": "f7559f84d3e4388cb8b242d272867dfbc42315d6f0150a90853bafa9f8770a47",
+    "atlas/prompts.html": "5c78af447ddbec2c1ede59ff4e50a8c547eb005afcbcce4c66512738f21a6f77",
+    "atlas/transfer.html": "b116652404228da9ca20b93ba26ba795740efbf5eec7b28e97f0d0d93797430c",
+    "data/atlas_pages.toml": "d8f6750d8517b51425076f242edde10ce1dbb905464fe25c8fafe2b6ed43f4a8",
+    "data/causal_protocol.json": "d344787bdca0dbf88d95501c629022c05f65eac5ec3dc536f2f87d3723486dcf",
+    "data/causal_seed.toml": "469c7138f6633465971419a63a952f2ee0190f8df7ce75239ee1f2674360f33c",
+    "data/cross_design.json": "e7a70a251b3ffc27f716e0fb6e8843efe7d9fd93b58c800bc4e7060a87bb7411",
+    "data/depth_design.json": "98736656aad3a596ace581a7b3fc3c889642a64a2280fa56e11528442337c156",
+    "data/fresh_targets.json": "0b7767dae56b0d69a8b0269038fcd491a3fa326e792972a46e0f8170691d99f2",
+    "data/history.json": "a3c1d77eb94c06d63a728a950b60520063d0ec10a4f42fe6b60bb287f4ebd739",
+    "data/lexical_design.json": "a23c66ee99f42fa8eb2f5f66ec26b26e3ad34f6fc01838942b0fa38710770d61",
+    "data/notation.json": "8a75e597e6d6d75cebd66e89f92ffaa3b6be226150426fc4c0fdac8eae850d2d",
+    "data/pretrained_donor.json": "0ab4123f5f4465ff0f6739edb7fcf2e995a1e960042a1fa468035112ca5f8bdc",
+    "data/pretrained_donor_dose.json": "0fa5644a07a2baf6b5206f90e42c53ff2d0d3922508df6c21b4cc7c80e708c55",
+    "data/seed_replication.toml": "eae094dc4e2dfd69f8aef04f9919c36227764ab119cbaf6f2ea8ee9a1d8ac882",
+    "data/seed_series.toml": "0754d75566666a1d74f475a9c8df473a5fead5b6cea6164c44c54e2ce0eedb44",
+    "data/seed_trace.toml": "6ed520552c733dcc368a838963a412dc8937a28d230000b61bb438b3a34f030b",
+    "data/transport.toml": "252567c90cf55ed8251441eb753f71646c49da63e380200afdecc047d7aef3ac",
+    "data/uncertainty.toml": "f7223d735809ddd66d6416eec1e3fb50d9d1e60657d7799acff2be6a3248f4cb",
+    "data/web_layout.toml": "029bfb6a760b330b204f4b7ee16ed7fc5a0ec83f0b24a7d94b4a7b49da412c29",
+    "distribution/semweft-0.5.0-py3-none-any.whl": "542682e57db7f74f1da07585309202e94428f96b906326ce36063d4621f566c1",
+    "editions/SEMWEFT.docx": "87de23f3ab6c2de26c528ba8d20537af7c2317b5ff3de2844e828af660acf48f",
+    "editions/SEMWEFT.pdf": "c4cfd3cd515edeccd391deda7a2185801130580af0eee36721c6c2d0af51c6eb",
+    "editions/SHA256SUMS": "7f5b7d294a5a0e8b9a920274f7aaeab853e1ba14317e7f8af1093b072393a8b1",
+    "editions/figure_registry.json": "4f13a8ff1405d8f4be7b0fb32853b76036e1f62cc85b8e5bb60a4d70a3a7b8ed",
+    "editions/html/index.html": "6e3f027023bee123277b4ba6d9343aa3f41c6210f3df90ee8e689cd1d8d2d7df",
+    "evidence/causal_manifest.json": "c2ca278ae0405c96092f61af8053290d1ecb3fabd8b34e23abc81d59f733b6a1",
+    "evidence/causal_qwen_logits.npz": "0b067573b30737ffdfaba263bc47b3157c0d7bca08b274f4ef29a5cd34a855bf",
+    "evidence/causal_results.json": "58f6e0095b9cf842bb535afb67d8fef4a9047e3dd02f349654578be119becb8f",
+    "evidence/causal_seed_index.json": "42ec388bb2587633810d58d150f52dd6cf969af5b23c41a9a520f2e6ff5e51fb",
+    "evidence/causal_seed_observations.npz": "4957b49889cbf31da4eaa30d463ac7450165072445322ce1ae952e8351e04f78",
+    "evidence/causal_seed_receipt.json": "493b01251fc2fd57bfeead074175e2681032cff480b0d12c265e79ebfd1e9625",
+    "evidence/causal_seed_results.json": "9aab6ba84ebd159452e3601b337f4244cf204cdd4a2babc160eeef4bf832e78a",
+    "evidence/causal_smol_logits.npz": "d1201c26514f7a78cb476cc9a9d48f80e3a46f74b0cd324784efcaf4ad303629",
+    "evidence/cross_capture.json": "db797baf0c7732211b56d04fbe74a9dd2b1497864ded4622795ede137dccca98",
+    "evidence/cross_coordinates.npz": "42946633bae40ddd7e033852dcacaaa6024b1f174c7bb04bcf9f8123ec850562",
+    "evidence/cross_peaks.json": "7f3f526ba09a37e8cfef9792dfc98cd5f3b2908717c06111947a28183aea9bb6",
+    "evidence/depth_capture.json": "1d6b29de76b51db154104347bf1845f297d67546e4dfc8a7f021666ee71bc3fc",
+    "evidence/depth_observations.npz": "e2d182c069debacb0bb062fe4852fcd8734dc7553ceac22f4031d594183e0a5e",
+    "evidence/depth_results.json": "b14b6a9bc02d06c318530435e7aa365dda163a654c98b1658d4ae24f484c159e",
+    "evidence/field_decisions.json": "f744b14ad001c475cf3de9571a154201f60776f18b0a212f0b140fc44c70ec15",
+    "evidence/fresh_targets_manifest.json": "88aff7c4d26f82d4ccebe34ebe41e60c6460e1854df970c5bd4e51cc2dcaea74",
+    "evidence/fresh_targets_observations.npz": "dc6f3f32521fff4693cad052e1ed5356f22e528f7cef9b510eea3f482b634b74",
+    "evidence/fresh_targets_registration.json": "b1db194fad1518db8d2548fad2ec0458fb7c182f4cca124c10a5b02056aedc76",
+    "evidence/fresh_targets_results.json": "f43222f0327ec9520af4cce6bf2c7d8fd207080ae43a9f7fd256c05b2a2dbb31",
+    "evidence/history_trajectory.json": "685840901992b0f1383cff41e7a180a716189fc84d4910fb515568f48be01de1",
+    "evidence/lexical_manifest.json": "2f60c8ec30d6adfafcfbfa0d1132047e250a83df73e59c419a6539b4d84f058a",
+    "evidence/lexical_observations.npz": "8752b6d99204f1010127637ac2cdcc20f2d7c3b33c81b7511665b37f066a384f",
+    "evidence/lexical_registration.json": "adb29f3d5b9110c688c5be1f4d317d63fef7672293766165d77b323da255fa2b",
+    "evidence/lexical_results.json": "31c69d94da8244dc79dbc1a703a3f4767321c90fb012d334f424c2f4f8ef6dfe",
+    "evidence/manuscript_bindings.json": "c2c9c6d7db6cb687bfa99bf78afbee0354e63adef6e987d3c1c9ee18a98a8add",
+    "evidence/niche_files.json": "325bd0ef8ae8ea02965aef65b62b2b98f6bc1c5ae50849c93582b6e5f258ae31",
+    "evidence/niche_pairs.json": "c94dac0a947aeb1aee4b3d3c1d35cf5d66cbffb5fe32a1f9367c0d2574f142f2",
+    "evidence/prefix_profile.json": "66d48720955c47d750ed130ab9bef4e41752fbe7780cca4d85092ef6953bb59c",
+    "evidence/pretrained_donor_manifest.json": "6d06ece8f15f4923b887d9d5ae9f9bafc8960e7bdbf4c5aa13496f7267fc13ec",
+    "evidence/pretrained_donor_qwen.npz": "e8188bc042ad1ed84372874af2f68057592e74efe8cde5a7f291132ace5a4d3a",
+    "evidence/pretrained_donor_qwen_audit.json": "3a90e0d13b73721dc3364a7d3ec8a07c57764c59d1e7a8e57ec058497e8c6521",
+    "evidence/pretrained_donor_registration.json": "47da20dff01c9bec6c160606a8f740ff728ec96328a5c0cffed6acbe968b87d5",
+    "evidence/pretrained_donor_results.json": "6f3369a575051f98b4d096c0328cc19e894bccfabd608ce5d1de97127e360021",
+    "evidence/pretrained_donor_smol.npz": "fa424054dca3d6c3263b0b33eebb91fda302d78f6ab23b5a76806e2cf89cad06",
+    "evidence/pretrained_donor_smol_audit.json": "147ba011d1fdd2cefb685008fda24eefa5a83a4d5d0e379852d4b82e2823d5a9",
+    "evidence/process_checks.json": "47eb8396fbc86ced54bbdba6e0be7e7d1eb0128bdd2aaa3d818bfd8af8252097",
+    "evidence/qwen_fields.json": "dc6ed9a5b1768f404f4cb4154f031644546c7084889435a957e4a1bb1a97d325",
+    "evidence/readout_audit.json": "3a0a1355e48a96b7d06a7ea4807ce2988c8dc774fdc8014af2a0a6747fa7c779",
+    "evidence/seed_depth.json": "7619079ebcc0e0f61f9114a3916248f5c1c56cbaf75945d24cce8fb3d1b1c5e5",
+    "evidence/seed_replication.json": "1f3bedffdf6c187695fd6e142c9002fbd3cf4b10f795fd09a1812efbfd3dea9e",
+    "evidence/seed_series_pairs.json": "f07235815a864b844ea584828bd147dce5c583838b50481a5541bd7a8c68288e",
+    "evidence/seed_series_receipt.json": "032b2980d737dde46ce12f5ecf0b42fb0624732e2d15d3998e165941eaabf8ac",
+    "evidence/seed_series_results.json": "3b304f01f494a518ebfa1fdf5853f29c0d10cebb960be11fb18e8f4f5ec9600f",
+    "evidence/series_runs/classifier-347.json": "71756ffcdb47973d4a0ee608ae63a4c4c412cc2cf67d767e22eb2402c7cf7bef",
+    "evidence/series_runs/classifier-359.json": "c2082c12bb588cc3aca33200e2ed633f71d4b96f2b0f328d4ed9712b1086c46f",
+    "evidence/series_runs/classifier-373.json": "673ef2cf2bf707bd5276895600a0d8623e055bba48b65630e7715d9bfcc19bd4",
+    "evidence/series_runs/classifier-389.json": "04114240461dafbe9bde44511d7c0b03a025381fc9cc950a68bb8bf2d55b3703",
+    "evidence/series_runs/classifier-401.json": "7fba3b17fdfe036859e341e1a5c49c18e5eb05de5f0b644e64389295090b6340",
+    "evidence/series_runs/classifier-419.json": "3fe2c68fb702a0d70e0925df210e0fc65ee4d0d2d00d12697c5495ec46e8c5fc",
+    "evidence/series_runs/classifier-431.json": "7d280c6fb4e277ec6353d2e5faf1ea9343d317a0ff10ce146a3f0b67a7ca78a4",
+    "evidence/series_runs/classifier-449.json": "c97cf41cd9df31d78e6a78bada7ea914919dbf52ae902cadb41b672aee5de905",
+    "evidence/series_runs/classifier-461.json": "eb200a43d139764a964914829adeacc3bf0b0e5b7297a77faf8a8c35bfe6a3fb",
+    "evidence/series_runs/classifier-479.json": "93b3caeb0d4ea2d1a8ab58262d95e5c320b0a0131bccc1811131cf487a404eb2",
+    "evidence/series_runs/field-347.json": "62915dfd0fe9afd74398f3f19bdad1d5c1bfcd47dc3898e8efbfddab99b7ee1c",
+    "evidence/series_runs/field-359.json": "b2db8e1afa915035106c62486fa2601720033c1e425b14cd2358ba36beae7350",
+    "evidence/series_runs/field-373.json": "b655d1cb934179f6fc9fad9ff25bbedf11e0f9b9350e6fa78116234620182801",
+    "evidence/series_runs/field-389.json": "b491a34b2ebb170479be5758d65047d3a29b437e687a3682157d7ab87490c17e",
+    "evidence/series_runs/field-401.json": "9e647243ac775b8482fe43d74a792b4078c86fa1831d33a68b6caa71f8925781",
+    "evidence/series_runs/field-419.json": "7030cd1826f9508e6aa3fb39fe842ac215850d351cda33170c728fe51f38e673",
+    "evidence/series_runs/field-431.json": "e0b9b39ac5710e6d962e7d104dd69b754e5a3d37cc84de233844942c77d5b5d1",
+    "evidence/series_runs/field-449.json": "64d2ba09e8969c8ce5183b2e5994afcd19784cf7012a9efd2cf4057f2104024d",
+    "evidence/series_runs/field-461.json": "ab72c306a35c2cd6eae18f7a35802e908cc82078e4000ca150a90936be920314",
+    "evidence/series_runs/field-479.json": "14a73a7ea92950a4b1480a200cbd801013685c9d63cf47ac8f972d3dcc480b84",
+    "evidence/series_runs/ordinary-347.json": "39284fe257600bf193f37ecb38a141136ff387f13f2f41a149349819f88246f4",
+    "evidence/series_runs/ordinary-359.json": "e72fa9430a2a1013b7bd1774408cc39f9e29ee042406d6a02feca3e42d6db347",
+    "evidence/series_runs/ordinary-373.json": "76f99065b76c4c6061d5ee1554d01de22364e8521fe2c3e677c557f45ab2d20b",
+    "evidence/series_runs/ordinary-389.json": "992b452f9879d11d9b0f8de4c6a592baa0169f7e39edd7be46c3a572b91f361c",
+    "evidence/series_runs/ordinary-401.json": "6def8cf02c23d09f429e3bb9e4aaec2cd7e6dd8d149c81cfcaae5820c7c4b90b",
+    "evidence/series_runs/ordinary-419.json": "9afcaed0f41649c64631c0ab7e48e9c635ad2772f7dc23c30ee50fb3ff5f4802",
+    "evidence/series_runs/ordinary-431.json": "86edd9f131a74ef26d15bfb6dcbdea9f9241c4451cf6daa6070782c16ab798d8",
+    "evidence/series_runs/ordinary-449.json": "3f9f880813091448aac8a72189286f77cc8f56e3ffa391abd51db9f5006d04a2",
+    "evidence/series_runs/ordinary-461.json": "c37f7dd804407aded9082227855327fb549d68520a5c9bb045897a62d38ba5c2",
+    "evidence/series_runs/ordinary-479.json": "6238c6028be52d2ea12cb77b2f2aa043c11a8bb84ca9fcde36c3b43e20f588c0",
+    "evidence/series_runs/shuffled-347.json": "00b99b770c6141a2976fca95c66718fd8d00f900021ab95d797e0b0124f799bd",
+    "evidence/series_runs/shuffled-359.json": "3f64b28e7b51ecc66f02446966f083fe50c5402014f5d35753776f06445c6a90",
+    "evidence/series_runs/shuffled-373.json": "eb830d2ce37a49de20cad7b9b02c5a5027cbcd2df6a87749e3893b9d52928166",
+    "evidence/series_runs/shuffled-389.json": "9ef61da2d0e1317c6f262c71c3cf75f1d5170dde89812f52f0bb41abe981c5cc",
+    "evidence/series_runs/shuffled-401.json": "7d8d2752676614d50580749d9923b07fc369f25846289e37121e005b125a169d",
+    "evidence/series_runs/shuffled-419.json": "c7767f6cd09a38182b7fb18108910fa152c2ad69517d943db08d744a5d291dad",
+    "evidence/series_runs/shuffled-431.json": "55e6f21ad91611a48d9859d0c63b447621796f1a1bf5de4e491cbd944cf369c1",
+    "evidence/series_runs/shuffled-449.json": "aca4da8e200f50c0b2ad1f267352fc89772a3f08f4cf01f645424e168028c6d4",
+    "evidence/series_runs/shuffled-461.json": "4500e701134906a562b5c4da490e0f69f8053c09e6df9d2c494f451ceff9049d",
+    "evidence/series_runs/shuffled-479.json": "3a544534b2d2a1662498288477876b12919a0f7850ceb767b3436c3a8dd1a3c7",
+    "evidence/synthetic_summary.json": "99ceac6503de032fbb557c7e20a2a2e19f53d760bb8a73a5c4364853d194de0a",
+    "evidence/training/ordinary-11.json": "761c3e2e4ecae8c6e66d47c95e936a20ef585a38aa1372e4e27f3dd499abe48a",
+    "evidence/training/summary.json": "fa764d38e1d38fc4f75b3f8604e65a5207575e819cbdbb90af49a909a7bf8cae",
+    "evidence/transport_integrals.json": "7b2d6015060f1cefd3ff08e159e11cc4b9d6d4163bdf96ee48e824d7b5df6789",
+    "evidence/uncertainty.json": "10a060d33d185c647fc2adc69c15e4920764c9dd3e7eceeabc6613b6838b1b37",
+    "manuscript/config.yaml": "a8c1f11447dc364b1e25d22e63b72b1de1b026be88ecbdf071b08dcc57c761d5",
+    "manuscript/preamble.md": "bcff237b680262b7aa08d5d648dd4e94389fff8d36023c32f50b0383a3fbf2a3",
+    "manuscript/references.bib": "9ae048eb6d301507dbfb6f835c2dc62900a255c9c95389bff4f1eea3ab853466",
+    "output/figures/figure_registry.json": "4f13a8ff1405d8f4be7b0fb32853b76036e1f62cc85b8e5bb60a4d70a3a7b8ed",
+    "scripts/atlas_pages.py": "f163fdad48c14e38bf5b98db4b523527df6bc787a0a5996fad9b8fd45495d14e",
+    "scripts/build_generalization_atlas.py": "ff9a2ded97281d89f8bfdf2c4c1fea2faa68809cbfbe4461d861a6b3bd46aac2",
+    "scripts/edition_layout.py": "eb469c1c5f865b58089a44bf59e367f9ba8604c37613c60e32a0099c3097ad37",
+    "scripts/fresh_targets_analyze.py": "4577b6f451fd39273a291b115b094dcd918c7a81981847bc67a4674e6133ca60",
+    "scripts/lexical_analyze.py": "888745d9ade0cb431791c5bc962ac32209f5508303ff8de688672638fa6325f5",
+    "scripts/paper_bindings.py": "b7439d1893629dde36086aff82bc0ade6107e6e617a94c890705fb82f47e564b",
+    "scripts/pretrained_donor_analyze.py": "1d565485ef375af2764356b24ad925461a274d81db83d1b0f71fdc1e12cd8df1",
+    "scripts/render.py": "9036f82622bf894dd5dfa246dfafc7701dd58e1901fd82ad462de037e6acc8da",
+    "scripts/seed_series.py": "349f21b0c01f1f871228cfb47d63888d380e2fc81a5f79c8b47dc0c2e0739c75",
+    "scripts/verify_editions.py": "ccde7e2c669bd7db39222ee5d7f28322273d41a0b3c5f603da187b7ea4ce2610",
+    "scripts/verify_evidence.py": "50d334a5bd7839d1e9487d6eb59de0fd37d95d3d9653d4472c4c1449f45b0dfb",
+    "src/semweft/cohorts.py": "a64c5ebeeb0ca801962833a57a31c5c5c9e4ff1e8aaa9c717413f762c94fa607"
+  }
+}

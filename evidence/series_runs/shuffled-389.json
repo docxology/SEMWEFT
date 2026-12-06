@@ -1,0 +1,713 @@
+{
+  "arm": "shuffled",
+  "checkpoints": [
+    {
+      "bytes": 1138447,
+      "path": "shuffled-389/step-0000.pt",
+      "sha256": "31bd3c92d1c5356ef42ad26c28d1097b9a7d9e5c20a12749bff158bbe5481359",
+      "step": 0
+    },
+    {
+      "bytes": 1138447,
+      "path": "shuffled-389/step-0032.pt",
+      "sha256": "ef458c3fcbf12ace7a5492dbdabf9147aafabfcf4606c5bda59676be3800b486",
+      "step": 32
+    },
+    {
+      "bytes": 1138447,
+      "path": "shuffled-389/step-0128.pt",
+      "sha256": "237104383291e055b947375a4057868359aea42f158dc32caab9cb96a128075d",
+      "step": 128
+    },
+    {
+      "bytes": 1138511,
+      "path": "shuffled-389/step-0512.pt",
+      "sha256": "0ceb0025545c6f7e9f903830a9783967d99abe1be6a828e880690a8372983328",
+      "step": 512
+    },
+    {
+      "bytes": 1138511,
+      "path": "shuffled-389/step-1024.pt",
+      "sha256": "7974b6d65c1b8aa5c83c5d39ab130ec466efd04eb8624f791f93a8cba3d7a383",
+      "step": 1024
+    }
+  ],
+  "corpus_sha256": "90643edbc11832deb0e670216cbd9cc1a13cea834764bb7637ddb0f8536c5ea0",
+  "metrics": [
+    {
+      "batch_schedule_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "step": 0,
+      "test": {
+        "classes": [
+          {
+            "label": 0,
+            "mean_continuation_margin": -0.1819046437740326,
+            "mean_xy": [
+              0.11037609726190567,
+              -0.04122801125049591
+            ],
+            "sd_xy": [
+              0.5154980421066284,
+              1.6986987590789795
+            ]
+          },
+          {
+            "label": 1,
+            "mean_continuation_margin": 0.18551501631736755,
+            "mean_xy": [
+              0.11490972340106964,
+              -0.04521389305591583
+            ],
+            "sd_xy": [
+              0.5126753449440002,
+              1.699922800064087
+            ]
+          },
+          {
+            "label": 2,
+            "mean_continuation_margin": -0.6559810638427734,
+            "mean_xy": [
+              0.08038023114204407,
+              -0.07205821573734283
+            ],
+            "sd_xy": [
+              0.523088276386261,
+              1.704725742340088
+            ]
+          },
+          {
+            "label": 3,
+            "mean_continuation_margin": 0.6528531312942505,
+            "mean_xy": [
+              0.07447132468223572,
+              -0.07405257225036621
+            ],
+            "sd_xy": [
+              0.525978684425354,
+              1.7060885429382324
+            ]
+          }
+        ],
+        "continuation_accuracy": 0.0,
+        "examples": 64,
+        "family_accuracy": {
+          "clue_first": 0.0,
+          "reversed_condition": 0.0,
+          "reversed_key": 0.0,
+          "word_first": 0.0
+        },
+        "field_mmd2": 0.856277585029602,
+        "mean_continuation_margin": 0.000120602548122406,
+        "next_token_nll": 4.189113616943359,
+        "target_tokens": 1024
+      },
+      "train": {
+        "classes": [
+          {
+            "label": 0,
+            "mean_continuation_margin": -0.292059987783432,
+            "mean_xy": [
+              0.5246181488037109,
+              -0.002094189403578639
+            ],
+            "sd_xy": [
+              0.6722583770751953,
+              1.357177734375
+            ]
+          },
+          {
+            "label": 1,
+            "mean_continuation_margin": 0.2999413013458252,
+            "mean_xy": [
+              0.5217089653015137,
+              -0.008855720050632954
+            ],
+            "sd_xy": [
+              0.6720051765441895,
+              1.358985185623169
+            ]
+          },
+          {
+            "label": 2,
+            "mean_continuation_margin": -0.662771463394165,
+            "mean_xy": [
+              0.4706914722919464,
+              -0.03962414339184761
+            ],
+            "sd_xy": [
+              0.6852242350578308,
+              1.3690986633300781
+            ]
+          },
+          {
+            "label": 3,
+            "mean_continuation_margin": 0.6573074460029602,
+            "mean_xy": [
+              0.4634556770324707,
+              -0.04109947010874748
+            ],
+            "sd_xy": [
+              0.6864296793937683,
+              1.3691920042037964
+            ]
+          }
+        ],
+        "continuation_accuracy": 0.0,
+        "examples": 96,
+        "family_accuracy": {
+          "clue": 0.0,
+          "conditional": 0.0,
+          "context_first": 0.0,
+          "definition": 0.0,
+          "dictionary": 0.0,
+          "keyword": 0.0
+        },
+        "field_mmd2": 0.7980512380599976,
+        "mean_continuation_margin": 0.0006043289904482663,
+        "next_token_nll": 4.180578231811523,
+        "target_tokens": 1360
+      }
+    },
+    {
+      "batch_schedule_sha256": "b9ed11ed8abdd681981efc8e6638b58be645b4026443fa78c06cc1f507b411a2",
+      "step": 32,
+      "test": {
+        "classes": [
+          {
+            "label": 0,
+            "mean_continuation_margin": -0.2784231901168823,
+            "mean_xy": [
+              -0.4449690580368042,
+              -0.010858744382858276
+            ],
+            "sd_xy": [
+              1.6539764404296875,
+              1.7444483041763306
+            ]
+          },
+          {
+            "label": 1,
+            "mean_continuation_margin": 0.29189562797546387,
+            "mean_xy": [
+              -0.43533647060394287,
+              -0.010607108473777771
+            ],
+            "sd_xy": [
+              1.649874210357666,
+              1.738264799118042
+            ]
+          },
+          {
+            "label": 2,
+            "mean_continuation_margin": -0.4099929928779602,
+            "mean_xy": [
+              -0.4892897605895996,
+              -0.015498287975788116
+            ],
+            "sd_xy": [
+              1.6290459632873535,
+              1.765304684638977
+            ]
+          },
+          {
+            "label": 3,
+            "mean_continuation_margin": 0.4181731045246124,
+            "mean_xy": [
+              -0.4979161024093628,
+              -0.009672462940216064
+            ],
+            "sd_xy": [
+              1.630616545677185,
+              1.7582441568374634
+            ]
+          }
+        ],
+        "continuation_accuracy": 0.0625,
+        "examples": 64,
+        "family_accuracy": {
+          "clue_first": 0.0,
+          "reversed_condition": 0.0,
+          "reversed_key": 0.0,
+          "word_first": 0.25
+        },
+        "field_mmd2": 0.7212570905685425,
+        "mean_continuation_margin": 0.0054131485521793365,
+        "next_token_nll": 1.8229414224624634,
+        "target_tokens": 1024
+      },
+      "train": {
+        "classes": [
+          {
+            "label": 0,
+            "mean_continuation_margin": -0.26480743288993835,
+            "mean_xy": [
+              0.013859868049621582,
+              -0.00648316228762269
+            ],
+            "sd_xy": [
+              1.5626600980758667,
+              1.5595283508300781
+            ]
+          },
+          {
+            "label": 1,
+            "mean_continuation_margin": 0.29092511534690857,
+            "mean_xy": [
+              0.025795072317123413,
+              0.005311076994985342
+            ],
+            "sd_xy": [
+              1.5648647546768188,
+              1.548888921737671
+            ]
+          },
+          {
+            "label": 2,
+            "mean_continuation_margin": -0.46008673310279846,
+            "mean_xy": [
+              -0.044109392911195755,
+              -0.017015868797898293
+            ],
+            "sd_xy": [
+              1.5871949195861816,
+              1.5480719804763794
+            ]
+          },
+          {
+            "label": 3,
+            "mean_continuation_margin": 0.46713748574256897,
+            "mean_xy": [
+              -0.04682639241218567,
+              -0.0159937534481287
+            ],
+            "sd_xy": [
+              1.5846627950668335,
+              1.5443414449691772
+            ]
+          }
+        ],
+        "continuation_accuracy": 0.125,
+        "examples": 96,
+        "family_accuracy": {
+          "clue": 0.25,
+          "conditional": 0.0,
+          "context_first": 0.25,
+          "definition": 0.0,
+          "dictionary": 0.0,
+          "keyword": 0.25
+        },
+        "field_mmd2": 0.6199540495872498,
+        "mean_continuation_margin": 0.00829209666699171,
+        "next_token_nll": 1.038578987121582,
+        "target_tokens": 1360
+      }
+    },
+    {
+      "batch_schedule_sha256": "22c6c263110e51903070f110aeb61843c7a1c70dd9fd2b870a53588d0e148d81",
+      "step": 128,
+      "test": {
+        "classes": [
+          {
+            "label": 0,
+            "mean_continuation_margin": 0.011583775281906128,
+            "mean_xy": [
+              0.38477128744125366,
+              0.08300692588090897
+            ],
+            "sd_xy": [
+              1.3316152095794678,
+              1.5388599634170532
+            ]
+          },
+          {
+            "label": 1,
+            "mean_continuation_margin": 0.090905100107193,
+            "mean_xy": [
+              0.3978712260723114,
+              0.08641975373029709
+            ],
+            "sd_xy": [
+              1.317850947380066,
+              1.5302424430847168
+            ]
+          },
+          {
+            "label": 2,
+            "mean_continuation_margin": -0.08922946453094482,
+            "mean_xy": [
+              -0.9056246280670166,
+              0.13320834934711456
+            ],
+            "sd_xy": [
+              1.4397284984588623,
+              1.7063400745391846
+            ]
+          },
+          {
+            "label": 3,
+            "mean_continuation_margin": 0.15449437499046326,
+            "mean_xy": [
+              -0.8991844654083252,
+              0.12684929370880127
+            ],
+            "sd_xy": [
+              1.4576917886734009,
+              1.7090015411376953
+            ]
+          }
+        ],
+        "continuation_accuracy": 0.59375,
+        "examples": 64,
+        "family_accuracy": {
+          "clue_first": 0.5,
+          "reversed_condition": 0.5,
+          "reversed_key": 0.875,
+          "word_first": 0.5
+        },
+        "field_mmd2": 0.8602689504623413,
+        "mean_continuation_margin": 0.04193844646215439,
+        "next_token_nll": 1.8496520519256592,
+        "target_tokens": 1024
+      },
+      "train": {
+        "classes": [
+          {
+            "label": 0,
+            "mean_continuation_margin": 0.12029103189706802,
+            "mean_xy": [
+              1.0392627716064453,
+              0.10582586377859116
+            ],
+            "sd_xy": [
+              1.2823781967163086,
+              1.4923121929168701
+            ]
+          },
+          {
+            "label": 1,
+            "mean_continuation_margin": 0.00598520040512085,
+            "mean_xy": [
+              1.0418405532836914,
+              0.11770087480545044
+            ],
+            "sd_xy": [
+              1.2657097578048706,
+              1.4777133464813232
+            ]
+          },
+          {
+            "label": 2,
+            "mean_continuation_margin": 0.04575856402516365,
+            "mean_xy": [
+              -0.6478295922279358,
+              -0.016199147328734398
+            ],
+            "sd_xy": [
+              1.9572017192840576,
+              1.7286750078201294
+            ]
+          },
+          {
+            "label": 3,
+            "mean_continuation_margin": 0.021461287513375282,
+            "mean_xy": [
+              -0.6639589667320251,
+              -0.010918100364506245
+            ],
+            "sd_xy": [
+              1.9545623064041138,
+              1.719325065612793
+            ]
+          }
+        ],
+        "continuation_accuracy": 0.65625,
+        "examples": 96,
+        "family_accuracy": {
+          "clue": 0.6875,
+          "conditional": 0.8125,
+          "context_first": 0.75,
+          "definition": 0.5,
+          "dictionary": 0.6875,
+          "keyword": 0.5
+        },
+        "field_mmd2": 0.8226113319396973,
+        "mean_continuation_margin": 0.04837402328848839,
+        "next_token_nll": 0.4284520447254181,
+        "target_tokens": 1360
+      }
+    },
+    {
+      "batch_schedule_sha256": "e7f23d6203248ba61170a732c67c73e7d4a6c162521fbbe27faf5bcbc86e89de",
+      "step": 512,
+      "test": {
+        "classes": [
+          {
+            "label": 0,
+            "mean_continuation_margin": 0.3516896963119507,
+            "mean_xy": [
+              1.4153138399124146,
+              -0.43604373931884766
+            ],
+            "sd_xy": [
+              0.7168687582015991,
+              1.41214919090271
+            ]
+          },
+          {
+            "label": 1,
+            "mean_continuation_margin": 1.1996785402297974,
+            "mean_xy": [
+              1.4178118705749512,
+              -0.36328259110450745
+            ],
+            "sd_xy": [
+              0.6723554134368896,
+              1.3813328742980957
+            ]
+          },
+          {
+            "label": 2,
+            "mean_continuation_margin": 0.6856205463409424,
+            "mean_xy": [
+              -1.0696285963058472,
+              -0.013341337442398071
+            ],
+            "sd_xy": [
+              0.5347485542297363,
+              1.4220613241195679
+            ]
+          },
+          {
+            "label": 3,
+            "mean_continuation_margin": 0.7219581007957458,
+            "mean_xy": [
+              -1.056836724281311,
+              0.007223092019557953
+            ],
+            "sd_xy": [
+              0.54627925157547,
+              1.4444878101348877
+            ]
+          }
+        ],
+        "continuation_accuracy": 0.71875,
+        "examples": 64,
+        "family_accuracy": {
+          "clue_first": 1.0,
+          "reversed_condition": 0.75,
+          "reversed_key": 0.5,
+          "word_first": 0.625
+        },
+        "field_mmd2": 1.1522924900054932,
+        "mean_continuation_margin": 0.7397367358207703,
+        "next_token_nll": 2.185819625854492,
+        "target_tokens": 1024
+      },
+      "train": {
+        "classes": [
+          {
+            "label": 0,
+            "mean_continuation_margin": 5.664797306060791,
+            "mean_xy": [
+              1.3946518898010254,
+              -0.7313713431358337
+            ],
+            "sd_xy": [
+              0.17793606221675873,
+              1.245343804359436
+            ]
+          },
+          {
+            "label": 1,
+            "mean_continuation_margin": 4.741832733154297,
+            "mean_xy": [
+              1.5250848531723022,
+              -0.014968708157539368
+            ],
+            "sd_xy": [
+              0.3745451271533966,
+              1.1478803157806396
+            ]
+          },
+          {
+            "label": 2,
+            "mean_continuation_margin": 5.405888080596924,
+            "mean_xy": [
+              -1.1008771657943726,
+              0.13812220096588135
+            ],
+            "sd_xy": [
+              0.9104869961738586,
+              1.5233242511749268
+            ]
+          },
+          {
+            "label": 3,
+            "mean_continuation_margin": 5.7782440185546875,
+            "mean_xy": [
+              -0.804131031036377,
+              0.43493080139160156
+            ],
+            "sd_xy": [
+              1.2168163061141968,
+              1.7725096940994263
+            ]
+          }
+        ],
+        "continuation_accuracy": 1.0,
+        "examples": 96,
+        "family_accuracy": {
+          "clue": 1.0,
+          "conditional": 1.0,
+          "context_first": 1.0,
+          "definition": 1.0,
+          "dictionary": 1.0,
+          "keyword": 1.0
+        },
+        "field_mmd2": 1.1781338453292847,
+        "mean_continuation_margin": 5.397690296173096,
+        "next_token_nll": 0.33755815029144287,
+        "target_tokens": 1360
+      }
+    },
+    {
+      "batch_schedule_sha256": "3d4a653c3c35293d16bbf28824b84e98fde2bb8401ef40b2be96859bfda986ea",
+      "step": 1024,
+      "test": {
+        "classes": [
+          {
+            "label": 0,
+            "mean_continuation_margin": -0.5379018783569336,
+            "mean_xy": [
+              1.3672425746917725,
+              0.05299435555934906
+            ],
+            "sd_xy": [
+              0.07600367814302444,
+              1.678666114807129
+            ]
+          },
+          {
+            "label": 1,
+            "mean_continuation_margin": 1.9419188499450684,
+            "mean_xy": [
+              1.3858635425567627,
+              0.08475103974342346
+            ],
+            "sd_xy": [
+              0.08551332354545593,
+              1.649808406829834
+            ]
+          },
+          {
+            "label": 2,
+            "mean_continuation_margin": -2.5767524242401123,
+            "mean_xy": [
+              -1.6841654777526855,
+              -0.014974892139434814
+            ],
+            "sd_xy": [
+              0.2434845119714737,
+              1.577463150024414
+            ]
+          },
+          {
+            "label": 3,
+            "mean_continuation_margin": 3.4474077224731445,
+            "mean_xy": [
+              -1.689218521118164,
+              -0.0653085932135582
+            ],
+            "sd_xy": [
+              0.24569129943847656,
+              1.5479153394699097
+            ]
+          }
+        ],
+        "continuation_accuracy": 0.578125,
+        "examples": 64,
+        "family_accuracy": {
+          "clue_first": 0.8125,
+          "reversed_condition": 0.5,
+          "reversed_key": 0.5,
+          "word_first": 0.5
+        },
+        "field_mmd2": 1.2598412036895752,
+        "mean_continuation_margin": 0.568668007850647,
+        "next_token_nll": 2.376453399658203,
+        "target_tokens": 1024
+      },
+      "train": {
+        "classes": [
+          {
+            "label": 0,
+            "mean_continuation_margin": 7.614325046539307,
+            "mean_xy": [
+              1.4473685026168823,
+              0.2968480587005615
+            ],
+            "sd_xy": [
+              0.14377014338970184,
+              1.5980418920516968
+            ]
+          },
+          {
+            "label": 1,
+            "mean_continuation_margin": 7.782403469085693,
+            "mean_xy": [
+              1.5438448190689087,
+              -0.2624169886112213
+            ],
+            "sd_xy": [
+              0.08735246956348419,
+              1.5098085403442383
+            ]
+          },
+          {
+            "label": 2,
+            "mean_continuation_margin": 6.275964736938477,
+            "mean_xy": [
+              -1.563591480255127,
+              0.15190960466861725
+            ],
+            "sd_xy": [
+              0.08114688098430634,
+              1.4872605800628662
+            ]
+          },
+          {
+            "label": 3,
+            "mean_continuation_margin": 8.013447761535645,
+            "mean_xy": [
+              -1.4783307313919067,
+              -0.19519738852977753
+            ],
+            "sd_xy": [
+              0.10589078813791275,
+              1.6268190145492554
+            ]
+          }
+        ],
+        "continuation_accuracy": 1.0,
+        "examples": 96,
+        "family_accuracy": {
+          "clue": 1.0,
+          "conditional": 1.0,
+          "context_first": 1.0,
+          "definition": 1.0,
+          "dictionary": 1.0,
+          "keyword": 1.0
+        },
+        "field_mmd2": 1.2688266038894653,
+        "mean_continuation_margin": 7.421535491943359,
+        "next_token_nll": 0.33101141452789307,
+        "target_tokens": 1360
+      }
+    }
+  ],
+  "model_parameters": 281656,
+  "schema": 1,
+  "seed": 389,
+  "steps": 1024,
+  "torch_version": "2.8.0"
+}

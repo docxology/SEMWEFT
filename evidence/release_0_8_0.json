@@ -1,0 +1,1278 @@
+{
+  "version": "0.8.0",
+  "tag": "v0.8.0",
+  "author": "Daniel Ari Friedman",
+  "previous_main": "9ea29eee583b70cea154b0779655aa930dc24a61",
+  "template_commit": "f89c4cf959d42854e09dfb46c2fdf3340b4dcdfd",
+  "scope": "Prospective fresh-material replication of seal and bat in two frozen pretrained language models.",
+  "registration_utc": "2026-11-19T00:36:00.498581+00:00",
+  "prompts_per_checkpoint": 512,
+  "baseline_replays_per_model": 2,
+  "donor_replays_per_model": 2,
+  "model_revisions": {
+    "qwen": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "smol": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+  },
+  "token_ids": {
+    "qwen": {
+      "seal": [
+        28591,
+        5777
+      ],
+      "bat": [
+        10971,
+        7096
+      ]
+    },
+    "smol": {
+      "seal": [
+        6562,
+        3425
+      ],
+      "bat": [
+        6688,
+        3813
+      ]
+    }
+  },
+  "primary_and_secondary": [
+    {
+      "bandwidth": 0.35,
+      "contrast": "seal",
+      "current": {
+        "drop_clue": 4,
+        "drop_family": 4,
+        "drop_joint": 16,
+        "full": true
+      },
+      "matches": {
+        "drop_clue": true,
+        "drop_family": true,
+        "drop_joint": true,
+        "full": true
+      },
+      "model": "qwen",
+      "previous": {
+        "drop_clue": 4,
+        "drop_family": 4,
+        "drop_joint": 16,
+        "full": true
+      }
+    },
+    {
+      "bandwidth": 0.35,
+      "contrast": "bat",
+      "current": {
+        "drop_clue": 4,
+        "drop_family": 4,
+        "drop_joint": 16,
+        "full": true
+      },
+      "matches": {
+        "drop_clue": false,
+        "drop_family": false,
+        "drop_joint": false,
+        "full": false
+      },
+      "model": "qwen",
+      "previous": {
+        "drop_clue": 3,
+        "drop_family": 2,
+        "drop_joint": 8,
+        "full": false
+      }
+    },
+    {
+      "bandwidth": 0.35,
+      "contrast": "seal",
+      "current": {
+        "drop_clue": 4,
+        "drop_family": 4,
+        "drop_joint": 16,
+        "full": true
+      },
+      "matches": {
+        "drop_clue": true,
+        "drop_family": true,
+        "drop_joint": true,
+        "full": true
+      },
+      "model": "smol",
+      "previous": {
+        "drop_clue": 4,
+        "drop_family": 4,
+        "drop_joint": 16,
+        "full": true
+      }
+    },
+    {
+      "bandwidth": 0.7,
+      "contrast": "seal",
+      "current": {
+        "drop_clue": 3,
+        "drop_family": 1,
+        "drop_joint": 8,
+        "full": true
+      },
+      "matches": {
+        "drop_clue": false,
+        "drop_family": false,
+        "drop_joint": false,
+        "full": true
+      },
+      "model": "smol",
+      "previous": {
+        "drop_clue": 4,
+        "drop_family": 4,
+        "drop_joint": 15,
+        "full": true
+      }
+    },
+    {
+      "bandwidth": 0.35,
+      "contrast": "bat",
+      "current": {
+        "drop_clue": 4,
+        "drop_family": 4,
+        "drop_joint": 16,
+        "full": true
+      },
+      "matches": {
+        "drop_clue": true,
+        "drop_family": true,
+        "drop_joint": true,
+        "full": true
+      },
+      "model": "smol",
+      "previous": {
+        "drop_clue": 4,
+        "drop_family": 4,
+        "drop_joint": 16,
+        "full": true
+      }
+    }
+  ],
+  "independent_peak_check": {
+    "cells": 480,
+    "decisions": {
+      "None": 400,
+      "False": 5968,
+      "True": 5632
+    },
+    "primary": {
+      "qwen_bat": {
+        "prompts": 64,
+        "correct": 38,
+        "terminal": {
+          "0.18": {
+            "full": true,
+            "family": 3,
+            "clue": 1,
+            "joint": 9
+          },
+          "0.35": {
+            "full": true,
+            "family": 4,
+            "clue": 4,
+            "joint": 16
+          },
+          "0.7": {
+            "full": false,
+            "family": 0,
+            "clue": 0,
+            "joint": 0
+          },
+          "1.1": {
+            "full": false,
+            "family": 0,
+            "clue": 0,
+            "joint": 0
+          }
+        }
+      },
+      "qwen_seal": {
+        "prompts": 64,
+        "correct": 60,
+        "terminal": {
+          "0.18": {
+            "full": true,
+            "family": 4,
+            "clue": 4,
+            "joint": 13
+          },
+          "0.35": {
+            "full": true,
+            "family": 4,
+            "clue": 4,
+            "joint": 16
+          },
+          "0.7": {
+            "full": true,
+            "family": 4,
+            "clue": 4,
+            "joint": 12
+          },
+          "1.1": {
+            "full": false,
+            "family": 0,
+            "clue": 0,
+            "joint": 0
+          }
+        }
+      },
+      "smol_bat": {
+        "prompts": 64,
+        "correct": 36,
+        "terminal": {
+          "0.18": {
+            "full": true,
+            "family": 1,
+            "clue": 2,
+            "joint": 6
+          },
+          "0.35": {
+            "full": true,
+            "family": 4,
+            "clue": 4,
+            "joint": 16
+          },
+          "0.7": {
+            "full": false,
+            "family": 0,
+            "clue": 0,
+            "joint": 2
+          },
+          "1.1": {
+            "full": false,
+            "family": 0,
+            "clue": 0,
+            "joint": 0
+          }
+        }
+      },
+      "smol_seal": {
+        "prompts": 64,
+        "correct": 42,
+        "terminal": {
+          "0.18": {
+            "full": true,
+            "family": 4,
+            "clue": 4,
+            "joint": 16
+          },
+          "0.35": {
+            "full": true,
+            "family": 4,
+            "clue": 4,
+            "joint": 16
+          },
+          "0.7": {
+            "full": true,
+            "family": 1,
+            "clue": 3,
+            "joint": 8
+          },
+          "1.1": {
+            "full": false,
+            "family": 0,
+            "clue": 0,
+            "joint": 0
+          }
+        }
+      }
+    },
+    "method": "Read independent raw captures, recompute RMSNorm PC1 with a calibration Gram eigendecomposition, and apply direct grid maxima and prominence tests on each retained subset."
+  },
+  "independent_donor_check": {
+    "totals": {
+      "final_logits": 64000,
+      "compared_means": 2000,
+      "flip_counts_verified": 80
+    },
+    "max_abs_numerical_difference": 0.0,
+    "profiles": {
+      "qwen_seal": [
+        {
+          "depth": 0,
+          "mean": 0.0,
+          "joint_omit_range": [
+            0.0,
+            0.0
+          ],
+          "flips": 0
+        },
+        {
+          "depth": 7,
+          "mean": -0.011539605756600698,
+          "joint_omit_range": [
+            -0.08659629027048747,
+            0.04267658127678765
+          ],
+          "flips": 4
+        },
+        {
+          "depth": 14,
+          "mean": -0.022158220410346985,
+          "joint_omit_range": [
+            -0.11890594164530437,
+            0.041379200087653265
+          ],
+          "flips": 0
+        },
+        {
+          "depth": 21,
+          "mean": -1.3585538615783055,
+          "joint_omit_range": [
+            -1.5002799696392484,
+            -1.16388828224606
+          ],
+          "flips": 31
+        },
+        {
+          "depth": 28,
+          "mean": -0.41733455657958984,
+          "joint_omit_range": [
+            -1.0749614967240229,
+            0.08886190917756823
+          ],
+          "flips": 18
+        }
+      ],
+      "qwen_bat": [
+        {
+          "depth": 0,
+          "mean": 0.0,
+          "joint_omit_range": [
+            0.0,
+            0.0
+          ],
+          "flips": 0
+        },
+        {
+          "depth": 7,
+          "mean": -0.024497715135415394,
+          "joint_omit_range": [
+            -0.05856037802166409,
+            0.016049073802100286
+          ],
+          "flips": 1
+        },
+        {
+          "depth": 14,
+          "mean": -0.11749674876530965,
+          "joint_omit_range": [
+            -0.22579699754714966,
+            -0.03507269753350152
+          ],
+          "flips": 5
+        },
+        {
+          "depth": 21,
+          "mean": -0.5355603396892548,
+          "joint_omit_range": [
+            -0.7491259111298455,
+            -0.3584879967901442
+          ],
+          "flips": 18
+        },
+        {
+          "depth": 28,
+          "mean": -0.08861173937718074,
+          "joint_omit_range": [
+            -0.49771930111779106,
+            0.20976085133022732
+          ],
+          "flips": 20
+        }
+      ],
+      "smol_seal": [
+        {
+          "depth": 0,
+          "mean": 0.0,
+          "joint_omit_range": [
+            0.0,
+            0.0
+          ],
+          "flips": 0
+        },
+        {
+          "depth": 8,
+          "mean": -0.0151863694190979,
+          "joint_omit_range": [
+            -0.031036681599087186,
+            -9.59369871351454e-05
+          ],
+          "flips": 1
+        },
+        {
+          "depth": 15,
+          "mean": 0.015305350224177042,
+          "joint_omit_range": [
+            -0.022618717617458768,
+            0.03373445404900445
+          ],
+          "flips": 3
+        },
+        {
+          "depth": 23,
+          "mean": 0.1827149341503779,
+          "joint_omit_range": [
+            0.10272546609242757,
+            0.266329566637675
+          ],
+          "flips": 8
+        },
+        {
+          "depth": 30,
+          "mean": 0.1839461624622345,
+          "joint_omit_range": [
+            -0.05897654427422418,
+            0.45296431912316215
+          ],
+          "flips": 10
+        }
+      ],
+      "smol_bat": [
+        {
+          "depth": 0,
+          "mean": 0.0,
+          "joint_omit_range": [
+            0.0,
+            0.0
+          ],
+          "flips": 0
+        },
+        {
+          "depth": 8,
+          "mean": -0.005529483159383138,
+          "joint_omit_range": [
+            -0.016245404879252117,
+            0.003056049346923828
+          ],
+          "flips": 0
+        },
+        {
+          "depth": 15,
+          "mean": 0.026829722026983898,
+          "joint_omit_range": [
+            -0.008186744319068061,
+            0.05431454711490207
+          ],
+          "flips": 3
+        },
+        {
+          "depth": 23,
+          "mean": -0.423005407055219,
+          "joint_omit_range": [
+            -0.6798303524653116,
+            -0.22102365228864881
+          ],
+          "flips": 5
+        },
+        {
+          "depth": 30,
+          "mean": -0.29760129749774933,
+          "joint_omit_range": [
+            -0.6146535873413086,
+            -0.0542323456870185
+          ],
+          "flips": 10
+        }
+      ]
+    }
+  },
+  "independent_pooled_and_word_specific_means": 3000,
+  "donor_controls": {
+    "qwen": {
+      "full_donor_max_abs": 0.0,
+      "full_hook_logits_checked": 500,
+      "full_hook_max_abs": 2.956390380859375e-05,
+      "max_relative_dose_error": 1.688966520631477e-07,
+      "replay_matches": 2,
+      "sham_max_abs": 3.4332275390625e-05,
+      "unique_edits": 16000
+    },
+    "smol": {
+      "full_donor_max_abs": 0.0,
+      "full_hook_logits_checked": 500,
+      "full_hook_max_abs": 1.621246337890625e-05,
+      "max_relative_dose_error": 2.692974192707275e-07,
+      "replay_matches": 2,
+      "sham_max_abs": 2.09808349609375e-05,
+      "unique_edits": 16000
+    }
+  },
+  "documented_raw_replay_files": {
+    "seal_bat_donor_manifest.json": "2cc16f1fb9540fac05d5231679f6943a5939c036fb8faad4143408426ba7bfa3",
+    "seal_bat_donor_qwen.npz": "94b9b9c5b4109cd4c81cbe97d63f970a8a4518e282cb3511b0f94afbfbbfde8f",
+    "seal_bat_donor_qwen_audit.json": "0c0f1c5955f7a4bbebcd88e3655fb5e238ef285b3ba0011474c17ed31615faa7",
+    "seal_bat_donor_results.json": "3ef3e99e8b8649cadeccbe61bd4c09fa5610b2ee450a938b2984d4c4b8cbd5de",
+    "seal_bat_donor_smol.npz": "7a95a921a9fec936772d930453948cad02f396756e05a0be863550f84e291db7",
+    "seal_bat_donor_smol_audit.json": "a5611f2b468c36fb6a52d529618cb565f6f26b44b12ed000059fed65138d7134",
+    "seal_bat_manifest.json": "00b5fc97731dbea9e3085f6b65ba2a4da5c95bf6d25d99596b0f5e774990c79d",
+    "seal_bat_observations.npz": "908029ce9ec8549b27eb57f56d84c7335fe5ff3149086fbf3019c77512b220cb",
+    "seal_bat_peaks.json": "873b11e463c266da5ad163bd6bbd024f55f9c547607d1db7991b946b9be76b69"
+  },
+  "editions": {
+    "hypertext": {
+      "print_rgb": "#9C1E28",
+      "word": {
+        "internal": 160,
+        "external": 41,
+        "matched_reference_targets": 120
+      },
+      "pdf": {
+        "annotations": {
+          "/URI": 33,
+          "/GoTo": 285
+        },
+        "colored_link_spans": {
+          "external": 33,
+          "internal": 336
+        }
+      }
+    },
+    "sha256_files": 87,
+    "equations": 29,
+    "tables": 18,
+    "formalisms": 19,
+    "references": 37,
+    "html": {
+      "pages": 50,
+      "graphical_abstracts": 3,
+      "native_math_expressions": 302
+    },
+    "docx": {
+      "cover_verified": true,
+      "graphical_abstracts": 3,
+      "embedded_figures": 21,
+      "native_math_paragraphs": 149
+    },
+    "pdf": {
+      "pages": 50,
+      "cover_verified": true,
+      "graphical_abstract_pages": [
+        2,
+        3,
+        4
+      ],
+      "embedded_figures": 21,
+      "heading_and_plate_pages": [
+        8,
+        11,
+        12,
+        14,
+        16,
+        18,
+        21,
+        22,
+        25,
+        26,
+        27,
+        30,
+        31,
+        32,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ]
+    }
+  },
+  "page_review": {
+    "visual_review": "Reviewed the 50 PDF pages and 46 LibreOffice pages on contact sheets. Checked the new four-panel replication figure at its published size in both editions, the PDF contents, and the two new supplemental tables. The final shorter labels in Tables 8, 9 and 13 occupy complete header rows. Reviewed all nine changed page rasters after this correction. The other 46 PDF and 41 Word rasters match the previously reviewed pages at every pixel. All 21 body figures share their pages with their complete captions.",
+    "bundled_word_renderer": "LibreOfficeDev.app headless, Codex primary runtime 26.1117.12345",
+    "pdf": {
+      "pages": 50,
+      "rasterized_sha256": "b06e46f416a5577086cb37d052428efb81ce4773bf13e2c59f5d1810b6c93eed",
+      "font_sizes_by_character_count": [
+        [
+          "8.97",
+          115801
+        ],
+        [
+          "7.97",
+          5600
+        ],
+        [
+          "9.96",
+          2076
+        ]
+      ],
+      "minimum_ink_margin_across_pages_pt": [
+        47.57,
+        48.86,
+        48.21,
+        18.64
+      ]
+    },
+    "word": {
+      "pages": 46,
+      "rasterized_sha256": "94bb5563214a866a459be669c67fec95fa7f8cce113ad3904ed4e20b69d343ec",
+      "font_sizes_by_character_count": [
+        [
+          "9.0",
+          132289
+        ],
+        [
+          "16.0",
+          2142
+        ],
+        [
+          "12.0",
+          1328
+        ]
+      ],
+      "minimum_ink_margin_across_pages_pt": [
+        43.71,
+        50.14,
+        48.86,
+        49.5
+      ]
+    },
+    "word_input_sha256": "665f4c830cceaae0a5df0708dbe8d414355111177ee0180c35b491ca2a17b632",
+    "native_word_math": 302,
+    "plate_png_count": 21,
+    "plate_width_pixel_range": [
+      2132,
+      2340
+    ],
+    "input_hashes": {
+      "editions/figure_registry.json": "2c61e9f8e801b34453791619ea3a8a242f815effa5cb50ae3a4fee9ebadfda9f",
+      "evidence/manuscript_bindings.json": "77f727b8c7cd5f2881c91cc3a737b80163357be0714477b239762c0ec6cc71e7",
+      "manuscript/config.yaml": "011cba20bce53f6cee98c64410e28692e64224a0c50357a75dd0bb2a69c610ce"
+    },
+    "all_figures_with_caption_on_same_page": {
+      "pdf": 21,
+      "word": 21
+    },
+    "complete_registered_captions": {
+      "pdf": {
+        "sha256": "b06e46f416a5577086cb37d052428efb81ce4773bf13e2c59f5d1810b6c93eed",
+        "registered_captions": [
+          {
+            "figure": 1,
+            "page": 8,
+            "complete_caption": true
+          },
+          {
+            "figure": 2,
+            "page": 11,
+            "complete_caption": true
+          },
+          {
+            "figure": 3,
+            "page": 12,
+            "complete_caption": true
+          },
+          {
+            "figure": 4,
+            "page": 14,
+            "complete_caption": true
+          },
+          {
+            "figure": 5,
+            "page": 16,
+            "complete_caption": true
+          },
+          {
+            "figure": 6,
+            "page": 18,
+            "complete_caption": true
+          },
+          {
+            "figure": 7,
+            "page": 21,
+            "complete_caption": true
+          },
+          {
+            "figure": 8,
+            "page": 22,
+            "complete_caption": true
+          },
+          {
+            "figure": 9,
+            "page": 25,
+            "complete_caption": true
+          },
+          {
+            "figure": 10,
+            "page": 26,
+            "complete_caption": true
+          },
+          {
+            "figure": 11,
+            "page": 27,
+            "complete_caption": true
+          },
+          {
+            "figure": 12,
+            "page": 30,
+            "complete_caption": true
+          },
+          {
+            "figure": 13,
+            "page": 31,
+            "complete_caption": true
+          },
+          {
+            "figure": 14,
+            "page": 32,
+            "complete_caption": true
+          },
+          {
+            "figure": 15,
+            "page": 36,
+            "complete_caption": true
+          },
+          {
+            "figure": 16,
+            "page": 37,
+            "complete_caption": true
+          },
+          {
+            "figure": 17,
+            "page": 38,
+            "complete_caption": true
+          },
+          {
+            "figure": 18,
+            "page": 39,
+            "complete_caption": true
+          },
+          {
+            "figure": 19,
+            "page": 40,
+            "complete_caption": true
+          },
+          {
+            "figure": 20,
+            "page": 41,
+            "complete_caption": true
+          },
+          {
+            "figure": 21,
+            "page": 42,
+            "complete_caption": true
+          }
+        ],
+        "toc": {
+          "physical_page": 5,
+          "complete": true,
+          "following_page": 6,
+          "following_heading": "1 Abstract",
+          "number_to_heading_gaps_pt": {
+            "10.10": 7.01,
+            "10.11": 6.58,
+            "10.12": 7.01,
+            "10.13": 6.58,
+            "10.14": 7.01
+          }
+        }
+      },
+      "word": {
+        "sha256": "94bb5563214a866a459be669c67fec95fa7f8cce113ad3904ed4e20b69d343ec",
+        "registered_captions": [
+          {
+            "figure": 1,
+            "page": 6,
+            "complete_caption": true
+          },
+          {
+            "figure": 2,
+            "page": 9,
+            "complete_caption": true
+          },
+          {
+            "figure": 3,
+            "page": 10,
+            "complete_caption": true
+          },
+          {
+            "figure": 4,
+            "page": 12,
+            "complete_caption": true
+          },
+          {
+            "figure": 5,
+            "page": 14,
+            "complete_caption": true
+          },
+          {
+            "figure": 6,
+            "page": 16,
+            "complete_caption": true
+          },
+          {
+            "figure": 7,
+            "page": 19,
+            "complete_caption": true
+          },
+          {
+            "figure": 8,
+            "page": 20,
+            "complete_caption": true
+          },
+          {
+            "figure": 9,
+            "page": 23,
+            "complete_caption": true
+          },
+          {
+            "figure": 10,
+            "page": 24,
+            "complete_caption": true
+          },
+          {
+            "figure": 11,
+            "page": 25,
+            "complete_caption": true
+          },
+          {
+            "figure": 12,
+            "page": 28,
+            "complete_caption": true
+          },
+          {
+            "figure": 13,
+            "page": 29,
+            "complete_caption": true
+          },
+          {
+            "figure": 14,
+            "page": 29,
+            "complete_caption": true
+          },
+          {
+            "figure": 15,
+            "page": 34,
+            "complete_caption": true
+          },
+          {
+            "figure": 16,
+            "page": 35,
+            "complete_caption": true
+          },
+          {
+            "figure": 17,
+            "page": 36,
+            "complete_caption": true
+          },
+          {
+            "figure": 18,
+            "page": 36,
+            "complete_caption": true
+          },
+          {
+            "figure": 19,
+            "page": 37,
+            "complete_caption": true
+          },
+          {
+            "figure": 20,
+            "page": 38,
+            "complete_caption": true
+          },
+          {
+            "figure": 21,
+            "page": 39,
+            "complete_caption": true
+          }
+        ]
+      }
+    },
+    "supplemental_tables": {
+      "tables": 18,
+      "table_cells_in_each_edition": 634,
+      "order": [
+        "tbl:ontology",
+        "tbl:sample_sweep",
+        "tbl:family_support",
+        "tbl:pairedsuccess",
+        "tbl:depth-fiber",
+        "tbl:matched-terminal",
+        "tbl:transport-area",
+        "tbl:lexical-crossing",
+        "tbl:pretrained-donors",
+        "tbl:matched-geometry-donor",
+        "tbl:fresh-targets",
+        "tbl:seal-bat-peaks",
+        "tbl:seal-bat-fiber",
+        "tbl:training_outcomes",
+        "tbl:seed-replication",
+        "tbl:seed-depth",
+        "tbl:causal-seed-donors",
+        "tbl:four-cohorts"
+      ],
+      "cell_counts": [
+        140,
+        30,
+        16,
+        18,
+        30,
+        42,
+        18,
+        25,
+        54,
+        28,
+        30,
+        72,
+        40,
+        20,
+        15,
+        16,
+        20,
+        20
+      ],
+      "editions": [
+        "combined HTML",
+        "split HTML",
+        "DOCX"
+      ]
+    },
+    "table_pagination": {
+      "pdf": {
+        "table_caption_pages": {
+          "1": 42,
+          "2": 44,
+          "3": 44,
+          "4": 45,
+          "5": 45,
+          "6": 45,
+          "7": 45,
+          "8": 45,
+          "9": 46,
+          "10": 46,
+          "11": 46,
+          "12": 46,
+          "13": 47,
+          "14": 47,
+          "15": 47,
+          "16": 47,
+          "17": 47,
+          "18": 48
+        },
+        "first_table": 42,
+        "last_table": 48,
+        "signed_interval_count": 10
+      },
+      "word": {
+        "table_caption_pages": {
+          "1": 39,
+          "2": 41,
+          "3": 41,
+          "4": 41,
+          "5": 42,
+          "6": 42,
+          "7": 42,
+          "8": 42,
+          "9": 42,
+          "10": 43,
+          "11": 43,
+          "12": 43,
+          "13": 43,
+          "14": 44,
+          "15": 44,
+          "16": 44,
+          "17": 44,
+          "18": 44
+        },
+        "first_table": 39,
+        "last_table": 44,
+        "signed_interval_count": 10
+      }
+    },
+    "cover_pages": [
+      "PDF physical page 1",
+      "Word physical page 1"
+    ],
+    "graphical_abstracts": [
+      {
+        "physical_page": 2,
+        "title": "What a semantic map measures",
+        "image_sha256": "7fdcf006fd87b9b6f106f3e54d930712fb85a790fd82c87625d3e30b0044012e",
+        "pdf_title_caption_on_same_page": true,
+        "word_title_caption_on_same_page": true
+      },
+      {
+        "physical_page": 3,
+        "title": "Peaks, choices and fiber interventions",
+        "image_sha256": "c1f04246a742cc922d2f8e307b1987e5c77ce22ac9788aca21b1129e798eccc6",
+        "pdf_title_caption_on_same_page": true,
+        "word_title_caption_on_same_page": true
+      },
+      {
+        "physical_page": 4,
+        "title": "How to use the atlas",
+        "image_sha256": "00fc21e98a685224180d64df6897cc3cfdadc70d2490be2f8fbd03e5e349ec90",
+        "pdf_title_caption_on_same_page": true,
+        "word_title_caption_on_same_page": true
+      }
+    ],
+    "physical_graphical_positions": {
+      "pdf": {
+        "source_sha256": "b06e46f416a5577086cb37d052428efb81ce4773bf13e2c59f5d1810b6c93eed",
+        "graphical_pages": [
+          {
+            "physical_page": 2,
+            "visible_folio": 2,
+            "title": "What a semantic map measures",
+            "image_sha256": "7fdcf006fd87b9b6f106f3e54d930712fb85a790fd82c87625d3e30b0044012e",
+            "printed_image_box_points": [
+              59.29,
+              95.06,
+              552.71,
+              650.38
+            ],
+            "native_title_above_image": true,
+            "native_caption_below_image": true
+          },
+          {
+            "physical_page": 3,
+            "visible_folio": 3,
+            "title": "Peaks, choices and fiber interventions",
+            "image_sha256": "c1f04246a742cc922d2f8e307b1987e5c77ce22ac9788aca21b1129e798eccc6",
+            "printed_image_box_points": [
+              59.29,
+              94.01,
+              552.71,
+              649.33
+            ],
+            "native_title_above_image": true,
+            "native_caption_below_image": true
+          },
+          {
+            "physical_page": 4,
+            "visible_folio": 4,
+            "title": "How to use the atlas",
+            "image_sha256": "00fc21e98a685224180d64df6897cc3cfdadc70d2490be2f8fbd03e5e349ec90",
+            "printed_image_box_points": [
+              59.29,
+              92.88,
+              552.71,
+              648.19
+            ],
+            "native_title_above_image": true,
+            "native_caption_below_image": true
+          }
+        ]
+      },
+      "word": {
+        "source_sha256": "94bb5563214a866a459be669c67fec95fa7f8cce113ad3904ed4e20b69d343ec",
+        "graphical_pages": [
+          {
+            "physical_page": 2,
+            "visible_folio": null,
+            "title": "What a semantic map measures",
+            "image_sha256": "7fdcf006fd87b9b6f106f3e54d930712fb85a790fd82c87625d3e30b0044012e",
+            "printed_image_box_points": [
+              58.0,
+              77.15,
+              558.4,
+              640.35
+            ],
+            "native_title_above_image": true,
+            "native_caption_below_image": true
+          },
+          {
+            "physical_page": 3,
+            "visible_folio": null,
+            "title": "Peaks, choices and fiber interventions",
+            "image_sha256": "c1f04246a742cc922d2f8e307b1987e5c77ce22ac9788aca21b1129e798eccc6",
+            "printed_image_box_points": [
+              58.0,
+              77.15,
+              558.4,
+              640.35
+            ],
+            "native_title_above_image": true,
+            "native_caption_below_image": true
+          },
+          {
+            "physical_page": 4,
+            "visible_folio": null,
+            "title": "How to use the atlas",
+            "image_sha256": "00fc21e98a685224180d64df6897cc3cfdadc70d2490be2f8fbd03e5e349ec90",
+            "printed_image_box_points": [
+              58.0,
+              77.15,
+              558.4,
+              640.35
+            ],
+            "native_title_above_image": true,
+            "native_caption_below_image": true
+          }
+        ],
+        "footer_parts": []
+      }
+    },
+    "graphical_manifest_sha256": "225e8fa861aff57104605f750c20f5eee385a95b24670cdc99b66004e91daab9"
+  },
+  "manuscript_bindings": {
+    "distinct": 537,
+    "substitutions": 629
+  },
+  "offline_atlas": {
+    "atlas_sha256": "b73635755834cf3f81d7f4f275608fd9547f43bab4952fdd882fcbc18a533904",
+    "browser": "157.0.8103.79",
+    "peak_checks": 24000,
+    "matrix_checks": 200,
+    "donor_contrasts": 80,
+    "named_donor_omissions": 1920,
+    "raw_case_readouts": 64,
+    "widths": [
+      1240,
+      760,
+      390,
+      320
+    ],
+    "errors": [],
+    "network": []
+  },
+  "offline_reader": {
+    "edition_sha256": "3b0a4c5eb14441e5d3c4306ef09510532a6455fa0f67348dcd6b81d0c17bebbd",
+    "pages": 50,
+    "layouts": 5,
+    "routes": 5
+  },
+  "package": {
+    "version": "SEMWEFT 0.8.0",
+    "compared_native_cells": 480,
+    "compared_decisions": 12000,
+    "installed_package_files": 68,
+    "png_export": true,
+    "svg_export": true,
+    "wheel_sha256": "8391585b12b331559cd02106eddd926bb0aed81ee57a195392a8e3f9f2b02fdc"
+  },
+  "pytest_warnings_as_errors": {
+    "8.4.2": 177,
+    "9.0.3": 177
+  },
+  "scientific_replay": {
+    "fresh_seal_bat_peaks_and_donor_logits_checked": true,
+    "crossed_peak_deletions_recomputed": true,
+    "fresh_token_panel_checked": true,
+    "crossed_lexical_and_option_order_results": true,
+    "paired_pretrained_donor_logits": true,
+    "four_cohort_seed_synthesis": true,
+    "cross_model_peaks_and_family_resampling": true,
+    "propagated_logit_effects": true,
+    "donor_interchange_and_training_seed_effects": true,
+    "integrated_family_contrasts": true,
+    "layer_results_recomputed": true,
+    "seed_contrasts_recomputed": true,
+    "checkpoint_depth_summary_checked": true,
+    "joint_peak_fiber_counts_checked": true,
+    "manuscript_variables_checked": true,
+    "generic_qwen_profile_checked": true,
+    "readout_sweep_checked": true,
+    "block_sensitivity_checked": true,
+    "qwen_prompts": 32,
+    "public_history_revisions": 12,
+    "paired_edit_fixtures": 12,
+    "file_backed_branches": 60,
+    "training_checkpoints": 100,
+    "sample_sizes": 5,
+    "external_bytes_checked": true,
+    "public_git_objects_checked": true,
+    "frozen_model_bytes_checked": true
+  },
+  "docs": {
+    "documents": 18,
+    "local_link_occurrences": 208,
+    "fragment_occurrences": 27,
+    "shell_blocks_syntax_checked": 35
+  },
+  "assets": [
+    {
+      "name": "SEMWEFT-0.8.0-editions.zip",
+      "sha256": "ff897dc5b9fb148a50dfd2cec407c2416c28f9c7a7262774ad7bfb06e2fee35b",
+      "size": 40160649
+    },
+    {
+      "name": "SEMWEFT.pdf",
+      "sha256": "b06e46f416a5577086cb37d052428efb81ce4773bf13e2c59f5d1810b6c93eed",
+      "size": 10127903
+    },
+    {
+      "name": "semweft-0.8.0-py3-none-any.whl",
+      "sha256": "8391585b12b331559cd02106eddd926bb0aed81ee57a195392a8e3f9f2b02fdc",
+      "size": 151960
+    }
+  ],
+  "release_inputs_sha256": {
+    "CHANGELOG.md": "1421798a0148df8f48496bf8a33b3a950ab596f94037e3f93122ed86331b82e5",
+    "README.md": "0196a0a62c03a2d00b4b2f771a75ee36eee16445ff2d0869251d48914b8c2d5f",
+    "atlas/generalization.html": "b73635755834cf3f81d7f4f275608fd9547f43bab4952fdd882fcbc18a533904",
+    "data/causal_protocol.json": "d344787bdca0dbf88d95501c629022c05f65eac5ec3dc536f2f87d3723486dcf",
+    "data/figure_catalog.toml": "0bbfb77545fcd7e14b6d463abde4d4e568d1fab79bb13a65af2e96cc0c9d2d99",
+    "data/fresh_targets.json": "0b7767dae56b0d69a8b0269038fcd491a3fa326e792972a46e0f8170691d99f2",
+    "data/lexical_design.json": "a23c66ee99f42fa8eb2f5f66ec26b26e3ad34f6fc01838942b0fa38710770d61",
+    "data/pretrained_donor.json": "0ab4123f5f4465ff0f6739edb7fcf2e995a1e960042a1fa468035112ca5f8bdc",
+    "data/pretrained_donor_dose.json": "0fa5644a07a2baf6b5206f90e42c53ff2d0d3922508df6c21b4cc7c80e708c55",
+    "data/seal_bat.json": "5c7cc01f7cd6cfd36929e69d7b73c67faebaa76faca7c6e2df5f1dfcf19da172",
+    "data/seal_bat_donors.json": "7fcbfbed968aab26440444e74241c66d13a7bc5c995e7617806512a0e8656eb3",
+    "distribution/semweft-0.8.0-py3-none-any.whl": "8391585b12b331559cd02106eddd926bb0aed81ee57a195392a8e3f9f2b02fdc",
+    "docs/ANALYSIS.md": "9edfb61c602bcedd9089150cf388141b9200d0e998b2eee5aaff24044bbf60af",
+    "docs/MANUSCRIPT.md": "5bb17bbd5273c95eedd67e5b97f957136d3824497dc58a2b66f034a919ce84ae",
+    "docs/README.md": "6e3ee2347e6b4d43482e0cf70365029506b601959bc97a366c3d585e84c762ec",
+    "docs/SEAL_BAT_REPLICATION.md": "fb471addceb28303ff736241a948a665dd81d5066064d70fb1993b755172a3c5",
+    "editions/SEMWEFT.docx": "665f4c830cceaae0a5df0708dbe8d414355111177ee0180c35b491ca2a17b632",
+    "editions/SEMWEFT.pdf": "b06e46f416a5577086cb37d052428efb81ce4773bf13e2c59f5d1810b6c93eed",
+    "editions/SHA256SUMS": "3b0a4c5eb14441e5d3c4306ef09510532a6455fa0f67348dcd6b81d0c17bebbd",
+    "editions/figure_registry.json": "2c61e9f8e801b34453791619ea3a8a242f815effa5cb50ae3a4fee9ebadfda9f",
+    "evidence/manuscript_bindings.json": "77f727b8c7cd5f2881c91cc3a737b80163357be0714477b239762c0ec6cc71e7",
+    "evidence/peak_stability.json": "d2a75496d1e8a1a526b208a9d45560d7d7561d9ed1cc1a091f90140f1ac0d213",
+    "evidence/seal_bat_donor_manifest.json": "2cc16f1fb9540fac05d5231679f6943a5939c036fb8faad4143408426ba7bfa3",
+    "evidence/seal_bat_donor_qwen.npz": "94b9b9c5b4109cd4c81cbe97d63f970a8a4518e282cb3511b0f94afbfbbfde8f",
+    "evidence/seal_bat_donor_qwen_audit.json": "0c0f1c5955f7a4bbebcd88e3655fb5e238ef285b3ba0011474c17ed31615faa7",
+    "evidence/seal_bat_donor_results.json": "3ef3e99e8b8649cadeccbe61bd4c09fa5610b2ee450a938b2984d4c4b8cbd5de",
+    "evidence/seal_bat_donor_smol.npz": "7a95a921a9fec936772d930453948cad02f396756e05a0be863550f84e291db7",
+    "evidence/seal_bat_donor_smol_audit.json": "a5611f2b468c36fb6a52d529618cb565f6f26b44b12ed000059fed65138d7134",
+    "evidence/seal_bat_manifest.json": "00b5fc97731dbea9e3085f6b65ba2a4da5c95bf6d25d99596b0f5e774990c79d",
+    "evidence/seal_bat_observations.npz": "908029ce9ec8549b27eb57f56d84c7335fe5ff3149086fbf3019c77512b220cb",
+    "evidence/seal_bat_peaks.json": "873b11e463c266da5ad163bd6bbd024f55f9c547607d1db7991b946b9be76b69",
+    "evidence/seal_bat_registration.json": "903d807f23e1de10afd2d1dcea13b41ffd454f4797e37db0cf5842615c4e5516",
+    "manuscript/00_abstract.md": "afd533e733bc4c5416693f42b934f1605e961714090ba44a7acda655ea53ccc3",
+    "manuscript/01_introduction.md": "6eff1a8d9e6760d7cf1c8ef1401fce3e2e51f5c85902afb4147b3715e4fed19e",
+    "manuscript/10g_seal_bat_replication.md": "822abd5e2285ac5bba17d29de484ad2568be42078f7751bf5a7450cfc1904c0e",
+    "manuscript/10zzzzzzz_seal_bat_replication.md": "fcfe6b521228dd99948fc60d55db52fd39853eba1922adf92ad8b767ebf8983b",
+    "manuscript/92_supplement_pretrained.md": "8f68f2b9fe3e7357fc6ada034b50668636ff25139b1d7b6d53b927a823807ed1",
+    "manuscript/config.yaml": "011cba20bce53f6cee98c64410e28692e64224a0c50357a75dd0bb2a69c610ce",
+    "manuscript/graphical/manifest.json": "225e8fa861aff57104605f750c20f5eee385a95b24670cdc99b66004e91daab9",
+    "manuscript/preamble.md": "33557a912aa3ccef9ceb621d6e3be65b4076b8f4f7716677a97366834e92b8e4",
+    "output/figures/figure_registry.json": "2c61e9f8e801b34453791619ea3a8a242f815effa5cb50ae3a4fee9ebadfda9f",
+    "output/figures/seal_bat_replication.png": "627a1af1346f13d5b0a13dd014581326775b9dc24c3c6677969a50a018bafaad",
+    "pyproject.toml": "5712f048a0714df07abfabc9746221ff093abfdc51b3153c2375fe551756279f",
+    "scripts/build_atlas.py": "9f348992b4db5cf26ae34283eb94cddc48108b752ea661c88e0b1cdef2459605",
+    "scripts/build_generalization_atlas.py": "5341f84ef1e9a12fe3867ae62f6db107a2e996cc3903d5fcb1537d0dc8f3091f",
+    "scripts/generalization_explorer/app.js": "e0dfe42ed07e841a317fb23b09294596c5ee98930d5c5311b116bca653b1aea9",
+    "scripts/generalization_explorer/peak_stability.js": "7411ccd039bf4992d08ccb76cbbb4dfe0d1803ed80af0e7bc2bb4b6a4ff7dc33",
+    "scripts/generalization_explorer/seal_bat.js": "2eb7377f1b36d08c83efa789b712d2f84a2475b0ec737041e5a3bedc2713b2a9",
+    "scripts/generalization_explorer/template.html": "725d9cadfec85fee380c048beedd2669031f77b03204ff72d6816450a5ff06e1",
+    "scripts/paper_bindings.py": "be76cb6642ba2ca39911b64b599b7ee3d56f8e6b2f73da338b295031ff21a379",
+    "scripts/paper_seal_bat_values.py": "de0cc61c42ac2b157e6cc9b8e0195506e1ceae4418723fc3edb4d4af8a77d028",
+    "scripts/render.py": "32cf95be8eed8cd77a896081ef50d9486c9298a3c346457d93949685a7a161a2",
+    "scripts/seal_bat_analyze.py": "d677b282c93fdf2f07f2fe7e346193de4bfc33220650ac9d948750b3383638ae",
+    "scripts/seal_bat_donor_analyze.py": "73239b1711186a8f4c64315e06df420a182afe75958a03cb28daabb9f6e27c1c",
+    "scripts/seal_bat_donor_run.py": "5d3d1aaed736a6dfd528975ba18e0d42bc6504b4ffe4aa8ac449d88821a6c82d",
+    "scripts/seal_bat_run.py": "98dad770fc6805061cb5df3792db828981f58f704c83404ed99f69c4a236735c",
+    "scripts/verify_evidence.py": "345b68c3b82b39494023cd5362442a7b6b7ce221491fa0189052852ace1864f6",
+    "src/semweft/depth_projection.py": "866b75df1c27836a2eb13c8a507af4a266c1fa6362265f7601561209031d37b1",
+    "src/semweft/depth_statistics.py": "4bad403cbfdc0b362b8d625febd93419e5eac5e029bd1d7450df5651fb7f331d",
+    "src/semweft/fresh_targets.py": "ddf932c197a6bb57f1d11693378775488de8b87fc221fc08c7792d955b04a612",
+    "src/semweft/lexical_capture.py": "e4fb0b3e8245aaeb3ab204fa316e7c26cf2c0383b6b09385c988b3403044d820",
+    "src/semweft/lexical_statistics.py": "0c4bc3671ea49fd635edd0907721641610ac37095a844723c2bcf4b6520f0028",
+    "src/semweft/peak_stability.py": "32e49329a52b20009f97951bc4bceddf015bc53697fa6f15cbc9c359064364af",
+    "src/semweft/seal_bat_plate.py": "fb944fe1502f62a5a7b9e0b277c96985083507ab665dbb1233839d9bfc07ff22",
+    "src/semweft/statistics.py": "804838f3087763afeb3d5ca9175ac91ef5ac4cb85534b0ff31a61ef75d3fde7b",
+    "tests/browser_seal_bat.cjs": "9f2e96eecee4359d220e2da772f478710b4d38df2383d389dd59b213b2469c4d",
+    "tests/test_seal_bat_atlas.py": "70a5b5987b0a1016d32c8895602f384ea24aeb7dfa709c0a735b374fd41c4481",
+    "tests/test_seal_bat_donor_replay.py": "59e54f13b0f6ab5c4e1884ef7231e8884060642d3569ec2ad5d7ffd0414748da",
+    "tests/test_seal_bat_replication.py": "253c46e615c9da94fada54c52ffcbd3112addd73dc8bf4b81e293e672287543c",
+    "uv.lock": "d079b8795b8cd25365912f321fe6bfe00655887c353e588bff3aedb05b6fac24"
+  }
+}

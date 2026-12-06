@@ -1,0 +1,29 @@
+{
+  "inputs_sha256": {
+    "data/training_weights.toml": "bb0fb24499dd5492c53d275a578a32eaf4d9c8465ad3240f104bbf5535de01fd",
+    "data/training_transfer.toml": "966b756b8d0154da4d05dd6a3f62707c233f94b192107a6e77803b34064bb13e",
+    "evidence/training_transfer_registration.json": "36652fb6c82fc4542613431e6eda1789f9858672708b5a2253dcad241d98226f",
+    "evidence/training_transfer_results.json": "be07567184c909bb5ade8fc836932b0dfd972489c1a740accc755910ec950a99",
+    "evidence/budget_results.json": "9e63f539960b809e6941e5bdab32776723ab97ec9d1b2714a360ce06062f0d24",
+    "scripts/offline.py": "56470aa558d490f225631499f5cab5998a91e3ff184a86ce6b26e5fd84992455",
+    "scripts/reproduce.py": "54cadf5b7221f9f3b851e83a7dd35711a64aa038e49b8d4e13a7f97d94cd84d3",
+    "scripts/weight_run.py": "ec5439e84d862ca43e10392b6908eb780c5d529505ca4225caf313cae93a44b2",
+    "scripts/weight_offline.py": "200879f4beefe5ea068bef6e62951cef276cec152326c727fa40a0f77b29b122",
+    "src/semweft/training.py": "f698f1e42305b745a14978e3c6d2227594cbca01bd1c29c00a5b02e200c6cf3e",
+    "src/semweft/training_corpus.py": "08edf150daed4d6a5039898e23819f09a90267a68837f3be0b18d24a283025d2",
+    "src/semweft/seed_reload.py": "28004e2244cf34c188a436c681f6d9ae7524378d14ddb867ce3129104a1eeb5d",
+    "src/semweft/transfer_panel.py": "ffacf97dce8339fc371f59b2ab27b058c70cabc414f9ee7ea58e020cd35593be",
+    "src/semweft/transfer_checkpoint_score.py": "d82397ea57bc96b1d7d40b1ceea10a96878c5a32b0c38fffe49e8272bc7b8e96",
+    "src/semweft/seed_design.py": "e0cf801a49e2fccdb43305b2163d8e0306fb315474a75b6246521989013ae100",
+    "src/semweft/weight_experiment.py": "02187ce342f809b39dae4030bc41c33a8b9a1a02d8e69b26b8d0413526ae81b1",
+    "src/semweft/budget.py": "6c180f4c8bd882646568a50be39e37260aedfa9ec61173c14b07d55a68d3b033",
+    "src/semweft/panel_transport.py": "6a39898014338b870fdd481d36a77b079f0f0001227aa3f2acdf0c788ecc5d53",
+    "src/semweft/cohorts.py": "a64c5ebeeb0ca801962833a57a31c5c5c9e4ff1e8aaa9c717413f762c94fa607",
+    "runtimes/training/pyproject.toml": "bc66169b7f0bb2cb5f0d44f7e1d2362662e4de3b917616ec25a6e174f5989a9c",
+    "runtimes/training/uv.lock": "3a1aad91678585612616f665cbbb085361abd855ff8557b255b46811e5558816"
+  },
+  "utc": "2026-11-19T04:11:53.377405+00:00",
+  "head": "dd3df4709c3d8bdbbb6e902c4218cc1c2bcf7f7f",
+  "initial_registration_sha256": "9fc18af5c42a3504dfd505c0a26147d008c246fa7738a70b6dae08cb2486cf51",
+  "amendment": "Checkpoint scoring uses inference mode for its in-place target mask. Initial attempts stopped in the zero-weight arm before measuring dose effects; design, weights, estimands and seeds are unchanged."
+}

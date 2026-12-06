@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc 3.14">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="author" content="Daniel Ari Friedman">
+  <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
+  <title>SEMWEFT</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+
+
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+<style id="semweft-edition-layout">body{font-size:15px;max-width:52em;padding:1.4rem 22px;line-height:1.43}header#title-block-header h1.title{border-bottom:0}nav[data-edition-navigation]{display:flex;align-items:baseline;gap:.75em;flex-wrap:wrap}figure img{max-width:100%;height:auto} table{font-variant-numeric:tabular-nums}@media(max-width:600px){body{padding:1rem .8rem} table{display:block;overflow-x:auto} span.math.display{display:block;overflow-x:auto}}:root{--semweft-link:#9C1E28;--semweft-link-on-dark:#FFB6BC}
+body a[href]:any-link{color:var(--semweft-link);text-decoration-line:underline;text-decoration-thickness:.075em;text-underline-offset:.17em}
+body a[href]:hover{ text-decoration-thickness:.14em }
+body a[href]:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.dark-link-surface,body a.skip-link:any-link{--semweft-link:var(--semweft-link-on-dark)}
+#TOC a[href]:any-link{color:var(--semweft-link)}
+@media screen and (prefers-color-scheme:dark){:root{--semweft-link:var(--semweft-link-on-dark)}html,body,main,#TOC,.toc{color:var(--web-text);background-color:var(--web-bg)}h1,h2,h3,h4,h5,h6{color:var(--web-text)}th,td,tr:nth-child(even),blockquote,:not(pre)>code{color:var(--web-text);background-color:var(--web-surface)}}
+</style></head>
+<body>
+<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__98_supplement_y_ledger.html">Previous section</a>  <a href="manuscript__99_references.html">Next section</a>  <a href="evidence/index.html">Trace manuscript variables</a><a href="atlas/index.html">Explore the prefix fields</a><a href="atlas/depth.html">Explore layers and training seeds</a><a href="atlas/transfer.html">Compare models and residual edits</a><a href="atlas/prompts.html">Inspect individual token logits</a><a href="atlas/generalization.html">Test new clues and fiber donors</a><a href="atlas/factorial.html">Compare displayed and scored answer tokens</a><a href="atlas/dose.html">Trace fiber edits across doses</a><a href="atlas/crossing.html">Cross prompt formats and clue origins</a><a href="atlas/context.html">Test fiber and donor edits on new contexts</a><a href="atlas/angles.html">Rotate the lexical chart</a><a href="atlas/components.html">Separate chart and fiber edits</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h2 data-number="15.15" id="sec:stage-supplement"><span class="header-section-number">15.15</span> Training stage, raw-state
+checks and training controls</h2>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 44: Terminal projected peak rule and displayed choices on the component battery, by checkpoint. Wins and margin…"><table id="tbl:stage-peaks" style="width:99%;" data-responsive-table="true">
+<caption>Table 44: Terminal projected peak rule and displayed choices on
+the component battery, by checkpoint. Wins and margins use the jointly
+held-out endings of each word. Margins are intended-minus-alternative
+logits in nats.</caption>
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Checkpoint</th>
+<th style="text-align: left;">Word</th>
+<th style="text-align: left;">Full sample</th>
+<th style="text-align: right;">Joint omissions</th>
+<th style="text-align: right;">Single omissions</th>
+<th style="text-align: right;">Intended wins</th>
+<th style="text-align: right;">Mean margin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">pass</td>
+<td style="text-align: right;">16/16</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">81/128</td>
+<td style="text-align: right;">+0.579</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">pass</td>
+<td style="text-align: right;">16/16</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">74/128</td>
+<td style="text-align: right;">+0.230</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">pass</td>
+<td style="text-align: right;">16/16</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">67/128</td>
+<td style="text-align: right;">+0.068</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">pass</td>
+<td style="text-align: right;">16/16</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">79/128</td>
+<td style="text-align: right;">+0.319</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">pass</td>
+<td style="text-align: right;">16/16</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">62/128</td>
+<td style="text-align: right;">-0.041</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">pass</td>
+<td style="text-align: right;">16/16</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">57/128</td>
+<td style="text-align: right;">-0.170</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 45: Opposite-minus-same donor contrasts at the terminal cut in nats, with order-averaged allocations. Additive…"><table id="tbl:stage-donors" data-responsive-table="true">
+<caption>Table 45: Opposite-minus-same donor contrasts at the terminal
+cut in nats, with order-averaged allocations. Additive failures count
+strict disagreements between the joint edit and the sum of separately
+normalized chart-only and fiber-only margins.</caption>
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Checkpoint</th>
+<th style="text-align: left;">Word</th>
+<th style="text-align: right;">Whole donor</th>
+<th style="text-align: right;">Chart allocation</th>
+<th style="text-align: right;">Fiber allocation</th>
+<th style="text-align: right;">Interaction</th>
+<th style="text-align: right;">Additive failures, same</th>
+<th style="text-align: right;">Additive failures, opposite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: right;">-1.159</td>
+<td style="text-align: right;">+0.061</td>
+<td style="text-align: right;">-1.219</td>
+<td style="text-align: right;">+0.001</td>
+<td style="text-align: right;">6/384</td>
+<td style="text-align: right;">5/384</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: right;">-0.461</td>
+<td style="text-align: right;">-0.592</td>
+<td style="text-align: right;">+0.131</td>
+<td style="text-align: right;">-0.004</td>
+<td style="text-align: right;">4/384</td>
+<td style="text-align: right;">7/384</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: right;">-0.136</td>
+<td style="text-align: right;">-1.217</td>
+<td style="text-align: right;">+1.081</td>
+<td style="text-align: right;">-0.002</td>
+<td style="text-align: right;">1/384</td>
+<td style="text-align: right;">5/384</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: right;">-0.639</td>
+<td style="text-align: right;">-1.534</td>
+<td style="text-align: right;">+0.895</td>
+<td style="text-align: right;">-0.003</td>
+<td style="text-align: right;">0/384</td>
+<td style="text-align: right;">5/384</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: right;">+0.082</td>
+<td style="text-align: right;">-0.897</td>
+<td style="text-align: right;">+0.979</td>
+<td style="text-align: right;">-0.001</td>
+<td style="text-align: right;">0/384</td>
+<td style="text-align: right;">1/384</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: right;">+0.339</td>
+<td style="text-align: right;">-1.253</td>
+<td style="text-align: right;">+1.592</td>
+<td style="text-align: right;">-0.004</td>
+<td style="text-align: right;">0/384</td>
+<td style="text-align: right;">16/384</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 46: Hybrid cue states at the terminal cut. Norm ratio divides the hybrid norm by the receiver norm. Nearest dis…"><table id="tbl:hybrid-support" data-responsive-table="true">
+<caption>Table 46: Hybrid cue states at the terminal cut. Norm ratio
+divides the hybrid norm by the receiver norm. Nearest distance is the
+Euclidean distance to the closest intact cue state of the same word,
+divided by the median nearest-neighbor distance among intact
+states.</caption>
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Checkpoint</th>
+<th style="text-align: left;">Hybrid</th>
+<th style="text-align: right;">Median norm ratio</th>
+<th style="text-align: right;">Largest norm ratio</th>
+<th style="text-align: right;">Median cosine to receiver</th>
+<th style="text-align: right;">Median nearest distance</th>
+<th style="text-align: right;">Upper-decile nearest distance</th>
+<th style="text-align: right;">Largest nearest distance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;">chart only</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.116</td>
+<td style="text-align: right;">0.999</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">1.16</td>
+<td style="text-align: right;">2.20</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;">fiber only</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.123</td>
+<td style="text-align: right;">0.986</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">1.16</td>
+<td style="text-align: right;">2.20</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;">chart only</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.042</td>
+<td style="text-align: right;">0.997</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">2.02</td>
+<td style="text-align: right;">2.66</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;">fiber only</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.089</td>
+<td style="text-align: right;">0.988</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">2.02</td>
+<td style="text-align: right;">2.66</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;">chart only</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.088</td>
+<td style="text-align: right;">0.998</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">1.77</td>
+<td style="text-align: right;">2.23</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;">fiber only</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.087</td>
+<td style="text-align: right;">0.981</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">1.77</td>
+<td style="text-align: right;">2.23</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 47: Projected peak rule after refitting the terminal anchor axis on calibration subsets, each omitting a calibr…"><table id="tbl:chart-refits" data-responsive-table="true">
+<caption>Table 47: Projected peak rule after refitting the terminal
+anchor axis on calibration subsets, each omitting a calibration format
+or a calibration clue. Evaluation material is unchanged. Rotation is
+measured from the axis fitted on all calibration material.</caption>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Checkpoint</th>
+<th style="text-align: left;">Word</th>
+<th style="text-align: right;">Refits passing on the full sample</th>
+<th style="text-align: right;">Refits passing every omission</th>
+<th style="text-align: right;">Largest axis rotation (degrees)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">10.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">10.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">9.9</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">15.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">8.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">12.5</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 48: Frozen head read through three charts fitted on calibration cue states and evaluated on held cue states. Er…"><table id="tbl:head-error" style="width:99%;" data-responsive-table="true">
+<caption>Table 48: Frozen head read through three charts fitted on
+calibration cue states and evaluated on held cue states. Error and
+centered margin are root mean squares about the calibration center. The
+head plane is spanned by the scored head-row differences.</caption>
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Checkpoint</th>
+<th style="text-align: left;">Word</th>
+<th style="text-align: left;">Chart</th>
+<th style="text-align: right;">Omitted head weight (%)</th>
+<th style="text-align: left;">Error per token pair (nats)</th>
+<th style="text-align: left;">Sign agreement per token pair (%)</th>
+<th style="text-align: left;">Centered margin per token pair (nats)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Principal plane</td>
+<td style="text-align: right;">98.6</td>
+<td style="text-align: left;">1.32, 1.35</td>
+<td style="text-align: left;">100, 91</td>
+<td style="text-align: left;">3.51, 2.90</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Sense-mean direction</td>
+<td style="text-align: right;">99.1</td>
+<td style="text-align: left;">3.65, 2.21</td>
+<td style="text-align: left;">39, 66</td>
+<td style="text-align: left;">3.51, 2.90</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Head plane</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: left;">0.00, 0.00</td>
+<td style="text-align: left;">100, 100</td>
+<td style="text-align: left;">3.51, 2.90</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Principal plane</td>
+<td style="text-align: right;">99.1</td>
+<td style="text-align: left;">1.62, 1.31</td>
+<td style="text-align: left;">80, 70</td>
+<td style="text-align: left;">2.39, 2.10</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Sense-mean direction</td>
+<td style="text-align: right;">99.2</td>
+<td style="text-align: left;">2.04, 1.47</td>
+<td style="text-align: left;">69, 74</td>
+<td style="text-align: left;">2.39, 2.10</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Head plane</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: left;">0.00, 0.00</td>
+<td style="text-align: left;">100, 100</td>
+<td style="text-align: left;">2.39, 2.10</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Principal plane</td>
+<td style="text-align: right;">99.2</td>
+<td style="text-align: left;">0.89, 1.26</td>
+<td style="text-align: left;">100, 74</td>
+<td style="text-align: left;">2.20, 2.46</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Sense-mean direction</td>
+<td style="text-align: right;">99.6</td>
+<td style="text-align: left;">2.22, 1.87</td>
+<td style="text-align: left;">51, 69</td>
+<td style="text-align: left;">2.20, 2.46</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Head plane</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: left;">0.00, 0.00</td>
+<td style="text-align: left;">100, 100</td>
+<td style="text-align: left;">2.20, 2.46</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Principal plane</td>
+<td style="text-align: right;">99.3</td>
+<td style="text-align: left;">1.43, 1.17</td>
+<td style="text-align: left;">93, 82</td>
+<td style="text-align: left;">2.69, 2.33</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Sense-mean direction</td>
+<td style="text-align: right;">99.5</td>
+<td style="text-align: left;">2.56, 1.66</td>
+<td style="text-align: left;">55, 75</td>
+<td style="text-align: left;">2.69, 2.33</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Head plane</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: left;">0.00, 0.00</td>
+<td style="text-align: left;">100, 100</td>
+<td style="text-align: left;">2.69, 2.33</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Principal plane</td>
+<td style="text-align: right;">99.0</td>
+<td style="text-align: left;">1.53, 1.70</td>
+<td style="text-align: left;">77, 83</td>
+<td style="text-align: left;">2.23, 2.99</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Sense-mean direction</td>
+<td style="text-align: right;">99.6</td>
+<td style="text-align: left;">2.11, 2.80</td>
+<td style="text-align: left;">63, 64</td>
+<td style="text-align: left;">2.23, 2.99</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Head plane</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: left;">0.00, 0.00</td>
+<td style="text-align: left;">100, 100</td>
+<td style="text-align: left;">2.23, 2.99</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Principal plane</td>
+<td style="text-align: right;">99.6</td>
+<td style="text-align: left;">1.77, 1.38</td>
+<td style="text-align: left;">63, 77</td>
+<td style="text-align: left;">2.11, 2.09</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Sense-mean direction</td>
+<td style="text-align: right;">99.8</td>
+<td style="text-align: left;">1.98, 1.66</td>
+<td style="text-align: left;">69, 72</td>
+<td style="text-align: left;">2.11, 2.09</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Head plane</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: left;">0.00, 0.00</td>
+<td style="text-align: left;">100, 100</td>
+<td style="text-align: left;">2.11, 2.09</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 49: Endpoint differences in held-out accuracy between matched training arms across 48 seeds, in percentage poin…"><table id="tbl:training-controls" data-responsive-table="true">
+<caption>Table 49: Endpoint differences in held-out accuracy between
+matched training arms across 48 seeds, in percentage points of 64 held
+cases. The sign reference is the exact two-sided fraction under sign
+symmetry, unadjusted.</caption>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Contrast</th>
+<th style="text-align: right;">Mean difference (points)</th>
+<th style="text-align: left;">Exact interval</th>
+<th style="text-align: left;">Seeds positive/zero/negative</th>
+<th style="text-align: right;">Sign reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Fixed center minus field</td>
+<td style="text-align: right;">-7.16</td>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>11.65</mn><mo>,</mo><mi>−</mi><mn>2.51</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-11.65,
+-2.51]</annotation></semantics></math></span></td>
+<td style="text-align: left;">14/5/29</td>
+<td style="text-align: right;">0.0041</td>
+</tr>
+<tr>
+<td style="text-align: left;">Fixed center minus ordinary</td>
+<td style="text-align: right;">+12.34</td>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>+</mi><mn>7.03</mn><mo>,</mo><mi>+</mi><mn>17.45</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[+7.03,
++17.45]</annotation></semantics></math></span></td>
+<td style="text-align: left;">37/0/11</td>
+<td style="text-align: right;">0.0001</td>
+</tr>
+<tr>
+<td style="text-align: left;">Field, second arrangement minus field</td>
+<td style="text-align: right;">+3.12</td>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>1.69</mn><mo>,</mo><mi>+</mi><mn>7.88</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1.69,
++7.88]</annotation></semantics></math></span></td>
+<td style="text-align: left;">28/4/16</td>
+<td style="text-align: right;">0.2171</td>
+</tr>
+<tr>
+<td style="text-align: left;">Field, third arrangement minus field</td>
+<td style="text-align: right;">+0.16</td>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>5.31</mn><mo>,</mo><mi>+</mi><mn>5.63</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-5.31,
++5.63]</annotation></semantics></math></span></td>
+<td style="text-align: left;">20/5/23</td>
+<td style="text-align: right;">0.9634</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 50: Endpoint means by arm across 48 seeds. The ordinary, shuffled and classifier arms are the archived fits, fo…"><table id="tbl:control-arms" data-responsive-table="true">
+<caption>Table 50: Endpoint means by arm across 48 seeds. The ordinary,
+shuffled and classifier arms are the archived fits, for which the two
+geometric columns were not recomputed.</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Arm</th>
+<th style="text-align: right;">Mean accuracy (%)</th>
+<th style="text-align: right;">Mean discrepancy from own targets</th>
+<th style="text-align: right;">Mean squared distance from own
+centers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Field</td>
+<td style="text-align: right;">84.05</td>
+<td style="text-align: right;">0.469</td>
+<td style="text-align: right;">1.365</td>
+</tr>
+<tr>
+<td style="text-align: left;">Fixed center</td>
+<td style="text-align: right;">76.89</td>
+<td style="text-align: right;">0.606</td>
+<td style="text-align: right;">1.775</td>
+</tr>
+<tr>
+<td style="text-align: left;">Field, second arrangement</td>
+<td style="text-align: right;">87.17</td>
+<td style="text-align: right;">0.371</td>
+<td style="text-align: right;">1.136</td>
+</tr>
+<tr>
+<td style="text-align: left;">Field, third arrangement</td>
+<td style="text-align: right;">84.21</td>
+<td style="text-align: right;">0.471</td>
+<td style="text-align: right;">2.248</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ordinary</td>
+<td style="text-align: right;">64.55</td>
+<td style="text-align: right;">not measured</td>
+<td style="text-align: right;">not measured</td>
+</tr>
+<tr>
+<td style="text-align: left;">Shuffled</td>
+<td style="text-align: right;">75.03</td>
+<td style="text-align: right;">not measured</td>
+<td style="text-align: right;">not measured</td>
+</tr>
+<tr>
+<td style="text-align: left;">Classifier</td>
+<td style="text-align: right;">70.57</td>
+<td style="text-align: right;">not measured</td>
+<td style="text-align: right;">not measured</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 51: Crossed answer-vocabulary battery by checkpoint. Wins count intended displayed tokens on the jointly held-o…"><table id="tbl:stage-battery" style="width:99%;" data-responsive-table="true">
+<caption>Table 51: Crossed answer-vocabulary battery by checkpoint. Wins
+count intended displayed tokens on the jointly held-out questions. Fiber
+effects are mean opposite-minus-same changes of the intended margin
+under equal-length edits, in nats.</caption>
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Checkpoint</th>
+<th style="text-align: right;">Nouns passing, full sample</th>
+<th style="text-align: right;">Nouns passing every omission</th>
+<th style="text-align: right;">Intended wins</th>
+<th style="text-align: right;">Order reversals (%)</th>
+<th style="text-align: right;">Fiber effect, earlier cut</th>
+<th style="text-align: right;">Fiber effect, terminal cut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: right;">7/8</td>
+<td style="text-align: right;">6/8</td>
+<td style="text-align: right;">1,574/2,048</td>
+<td style="text-align: right;">21.1</td>
+<td style="text-align: right;">-0.391</td>
+<td style="text-align: right;">-0.471</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: right;">7/8</td>
+<td style="text-align: right;">5/8</td>
+<td style="text-align: right;">1,541/2,048</td>
+<td style="text-align: right;">21.2</td>
+<td style="text-align: right;">-0.239</td>
+<td style="text-align: right;">+0.271</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: right;">7/8</td>
+<td style="text-align: right;">6/8</td>
+<td style="text-align: right;">1,331/2,048</td>
+<td style="text-align: right;">33.5</td>
+<td style="text-align: right;">-0.406</td>
+<td style="text-align: right;">-0.070</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 52: Crossed answer-vocabulary battery by noun. Columns follow the post-trained checkpoint, its base release and…"><table id="tbl:stage-battery-words" style="width:99%;" data-responsive-table="true">
+<caption>Table 52: Crossed answer-vocabulary battery by noun. Columns
+follow the post-trained checkpoint, its base release and the smaller
+base checkpoint. Fiber effects are in nats.</caption>
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Noun</th>
+<th style="text-align: right;">Wins, post-trained</th>
+<th style="text-align: right;">Wins, base</th>
+<th style="text-align: right;">Wins, smaller base</th>
+<th style="text-align: right;">Terminal fiber effect, post-trained</th>
+<th style="text-align: right;">Terminal fiber effect, base</th>
+<th style="text-align: right;">Terminal fiber effect, smaller base</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: right;">171/256</td>
+<td style="text-align: right;">179/256</td>
+<td style="text-align: right;">136/256</td>
+<td style="text-align: right;">+0.747</td>
+<td style="text-align: right;">+1.760</td>
+<td style="text-align: right;">+0.902</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: right;">185/256</td>
+<td style="text-align: right;">171/256</td>
+<td style="text-align: right;">153/256</td>
+<td style="text-align: right;">-0.941</td>
+<td style="text-align: right;">+0.466</td>
+<td style="text-align: right;">-0.107</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>bank</em></td>
+<td style="text-align: right;">205/256</td>
+<td style="text-align: right;">204/256</td>
+<td style="text-align: right;">176/256</td>
+<td style="text-align: right;">+0.018</td>
+<td style="text-align: right;">-0.585</td>
+<td style="text-align: right;">-0.236</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>crane</em></td>
+<td style="text-align: right;">228/256</td>
+<td style="text-align: right;">216/256</td>
+<td style="text-align: right;">171/256</td>
+<td style="text-align: right;">+0.594</td>
+<td style="text-align: right;">+0.683</td>
+<td style="text-align: right;">+0.320</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>mouse</em></td>
+<td style="text-align: right;">208/256</td>
+<td style="text-align: right;">200/256</td>
+<td style="text-align: right;">175/256</td>
+<td style="text-align: right;">-0.828</td>
+<td style="text-align: right;">+0.713</td>
+<td style="text-align: right;">-0.292</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>spring</em></td>
+<td style="text-align: right;">214/256</td>
+<td style="text-align: right;">212/256</td>
+<td style="text-align: right;">208/256</td>
+<td style="text-align: right;">+0.264</td>
+<td style="text-align: right;">+0.361</td>
+<td style="text-align: right;">+0.498</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>trunk</em></td>
+<td style="text-align: right;">174/256</td>
+<td style="text-align: right;">178/256</td>
+<td style="text-align: right;">152/256</td>
+<td style="text-align: right;">-2.230</td>
+<td style="text-align: right;">-1.671</td>
+<td style="text-align: right;">-1.231</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>club</em></td>
+<td style="text-align: right;">189/256</td>
+<td style="text-align: right;">181/256</td>
+<td style="text-align: right;">160/256</td>
+<td style="text-align: right;">-1.395</td>
+<td style="text-align: right;">+0.447</td>
+<td style="text-align: right;">-0.412</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 53: Readers of the full frozen-head margin fitted on calibration cue states of the component battery. Errors ar…"><table id="tbl:fitted-readers" style="width:99%;" data-responsive-table="true">
+<caption>Table 53: Readers of the full frozen-head margin fitted on
+calibration cue states of the component battery. Errors are root mean
+squares in nats, averaged over the token pairs of a word. Sign agreement
+compares each prediction with the full margin on jointly held
+endings.</caption>
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Checkpoint</th>
+<th style="text-align: left;">Word</th>
+<th style="text-align: left;">Reader</th>
+<th style="text-align: right;">Held-format error</th>
+<th style="text-align: right;">Held-clue error</th>
+<th style="text-align: right;">Jointly held error</th>
+<th style="text-align: left;">Sign agreement per token pair (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Frozen head through the plane</td>
+<td style="text-align: right;">1.33</td>
+<td style="text-align: right;">1.52</td>
+<td style="text-align: right;">1.46</td>
+<td style="text-align: left;">76, 73</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Linear fit on the plane</td>
+<td style="text-align: right;">1.33</td>
+<td style="text-align: right;">1.52</td>
+<td style="text-align: right;">1.46</td>
+<td style="text-align: left;">76, 73</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Local-constant fit on the plane</td>
+<td style="text-align: right;">1.21</td>
+<td style="text-align: right;">1.48</td>
+<td style="text-align: right;">1.40</td>
+<td style="text-align: left;">80, 83</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Ridge fit on leading components</td>
+<td style="text-align: right;">0.70</td>
+<td style="text-align: right;">0.74</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: left;">88, 89</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Rank-one reduced fit</td>
+<td style="text-align: right;">1.19</td>
+<td style="text-align: right;">1.18</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: left;">88, 78</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Frozen head through the plane</td>
+<td style="text-align: right;">1.38</td>
+<td style="text-align: right;">1.46</td>
+<td style="text-align: right;">1.34</td>
+<td style="text-align: left;">84, 86</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Linear fit on the plane</td>
+<td style="text-align: right;">1.38</td>
+<td style="text-align: right;">1.46</td>
+<td style="text-align: right;">1.34</td>
+<td style="text-align: left;">84, 86</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Local-constant fit on the plane</td>
+<td style="text-align: right;">1.32</td>
+<td style="text-align: right;">1.48</td>
+<td style="text-align: right;">1.39</td>
+<td style="text-align: left;">85, 88</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Ridge fit on leading components</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">0.79</td>
+<td style="text-align: right;">0.84</td>
+<td style="text-align: left;">88, 99</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Rank-one reduced fit</td>
+<td style="text-align: right;">1.46</td>
+<td style="text-align: right;">1.59</td>
+<td style="text-align: right;">1.40</td>
+<td style="text-align: left;">82, 91</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Frozen head through the plane</td>
+<td style="text-align: right;">1.29</td>
+<td style="text-align: right;">1.31</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: left;">83, 86</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Linear fit on the plane</td>
+<td style="text-align: right;">1.29</td>
+<td style="text-align: right;">1.31</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: left;">83, 86</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Local-constant fit on the plane</td>
+<td style="text-align: right;">1.04</td>
+<td style="text-align: right;">1.23</td>
+<td style="text-align: right;">1.15</td>
+<td style="text-align: left;">84, 93</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Ridge fit on leading components</td>
+<td style="text-align: right;">0.62</td>
+<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">1.13</td>
+<td style="text-align: left;">73, 90</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Rank-one reduced fit</td>
+<td style="text-align: right;">1.10</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: right;">1.41</td>
+<td style="text-align: left;">86, 80</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Frozen head through the plane</td>
+<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">1.05</td>
+<td style="text-align: right;">1.08</td>
+<td style="text-align: left;">83, 71</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Linear fit on the plane</td>
+<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">1.05</td>
+<td style="text-align: right;">1.08</td>
+<td style="text-align: left;">83, 71</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Local-constant fit on the plane</td>
+<td style="text-align: right;">0.71</td>
+<td style="text-align: right;">0.78</td>
+<td style="text-align: right;">0.79</td>
+<td style="text-align: left;">82, 71</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Ridge fit on leading components</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.56</td>
+<td style="text-align: right;">0.68</td>
+<td style="text-align: left;">84, 85</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Rank-one reduced fit</td>
+<td style="text-align: right;">1.09</td>
+<td style="text-align: right;">1.13</td>
+<td style="text-align: right;">1.19</td>
+<td style="text-align: left;">81, 77</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Frozen head through the plane</td>
+<td style="text-align: right;">1.56</td>
+<td style="text-align: right;">1.51</td>
+<td style="text-align: right;">1.57</td>
+<td style="text-align: left;">83, 60</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Linear fit on the plane</td>
+<td style="text-align: right;">1.56</td>
+<td style="text-align: right;">1.51</td>
+<td style="text-align: right;">1.57</td>
+<td style="text-align: left;">83, 60</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Local-constant fit on the plane</td>
+<td style="text-align: right;">1.27</td>
+<td style="text-align: right;">1.33</td>
+<td style="text-align: right;">1.32</td>
+<td style="text-align: left;">83, 66</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Ridge fit on leading components</td>
+<td style="text-align: right;">0.67</td>
+<td style="text-align: right;">0.71</td>
+<td style="text-align: right;">0.83</td>
+<td style="text-align: left;">85, 78</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">Rank-one reduced fit</td>
+<td style="text-align: right;">1.41</td>
+<td style="text-align: right;">1.41</td>
+<td style="text-align: right;">1.52</td>
+<td style="text-align: left;">83, 72</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Frozen head through the plane</td>
+<td style="text-align: right;">1.52</td>
+<td style="text-align: right;">1.56</td>
+<td style="text-align: right;">1.62</td>
+<td style="text-align: left;">83, 79</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Linear fit on the plane</td>
+<td style="text-align: right;">1.52</td>
+<td style="text-align: right;">1.56</td>
+<td style="text-align: right;">1.62</td>
+<td style="text-align: left;">83, 79</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Local-constant fit on the plane</td>
+<td style="text-align: right;">1.24</td>
+<td style="text-align: right;">1.39</td>
+<td style="text-align: right;">1.39</td>
+<td style="text-align: left;">83, 92</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Ridge fit on leading components</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.57</td>
+<td style="text-align: left;">85, 96</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">Rank-one reduced fit</td>
+<td style="text-align: right;">1.22</td>
+<td style="text-align: right;">1.46</td>
+<td style="text-align: right;">1.42</td>
+<td style="text-align: left;">80, 86</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 54: Endpoint differences in held-out accuracy between the plane-classifier arm and archived arms across 48 seed…"><table id="tbl:plane-control" data-responsive-table="true">
+<caption>Table 54: Endpoint differences in held-out accuracy between the
+plane-classifier arm and archived arms across 48 seeds, in percentage
+points.</caption>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Contrast</th>
+<th style="text-align: right;">Mean difference (points)</th>
+<th style="text-align: left;">Exact interval</th>
+<th style="text-align: left;">Seeds positive/zero/negative</th>
+<th style="text-align: right;">Sign reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Plane classifier minus field</td>
+<td style="text-align: right;">-17.61</td>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>23.60</mn><mo>,</mo><mi>−</mi><mn>11.30</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-23.60,
+-11.30]</annotation></semantics></math></span></td>
+<td style="text-align: left;">8/0/40</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr>
+<td style="text-align: left;">Plane classifier minus ordinary</td>
+<td style="text-align: right;">+1.89</td>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>1.86</mn><mo>,</mo><mi>+</mi><mn>5.63</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1.86,
++5.63]</annotation></semantics></math></span></td>
+<td style="text-align: left;">26/1/21</td>
+<td style="text-align: right;">0.3409</td>
+</tr>
+<tr>
+<td style="text-align: left;">Plane classifier minus classifier</td>
+<td style="text-align: right;">-4.13</td>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>8.89</mn><mo>,</mo><mi>+</mi><mn>0.65</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-8.89,
++0.65]</annotation></semantics></math></span></td>
+<td style="text-align: left;">23/0/25</td>
+<td style="text-align: right;">0.1015</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 55: Endpoint differences between the field arm without self-pairs and other arms across 48 seeds. Class standar…"><table id="tbl:unbiased-field" data-responsive-table="true">
+<caption>Table 55: Endpoint differences between the field arm without
+self-pairs and other arms across 48 seeds. Class standard deviations are
+per chart axis, averaged over classes; their reference is the exact sign
+test. Accuracy rows compare the rerun registered field arm, ordinary
+training and the fixed-center arm.</caption>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Contrast</th>
+<th style="text-align: right;">Mean difference</th>
+<th style="text-align: left;">Range or exact interval</th>
+<th style="text-align: left;">Seeds positive/zero/negative</th>
+<th style="text-align: right;">Sign reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Class SD on training families, without
+minus with self-pairs</td>
+<td style="text-align: right;">+0.256</td>
+<td style="text-align: left;">from +0.188 to +0.300</td>
+<td style="text-align: left;">48/0/0</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr>
+<td style="text-align: left;">Class SD on held-out families, without
+minus with self-pairs</td>
+<td style="text-align: right;">+0.090</td>
+<td style="text-align: left;">from -0.085 to +0.300</td>
+<td style="text-align: left;">41/0/7</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr>
+<td style="text-align: left;">Held-out accuracy, field without
+self-pairs minus field (points)</td>
+<td style="text-align: right;">-4.56</td>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>8.33</mn><mo>,</mo><mi>−</mi><mn>0.68</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-8.33,
+-0.68]</annotation></semantics></math></span></td>
+<td style="text-align: left;">15/4/29</td>
+<td style="text-align: right;">0.0257</td>
+</tr>
+<tr>
+<td style="text-align: left;">Held-out accuracy, field without
+self-pairs minus ordinary (points)</td>
+<td style="text-align: right;">+14.94</td>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>+</mi><mn>10.12</mn><mo>,</mo><mi>+</mi><mn>19.63</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[+10.12,
++19.63]</annotation></semantics></math></span></td>
+<td style="text-align: left;">38/3/7</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr>
+<td style="text-align: left;">Held-out accuracy, field without
+self-pairs minus fixed center (points)</td>
+<td style="text-align: right;">+2.60</td>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>2.51</mn><mo>,</mo><mi>+</mi><mn>7.58</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-2.51,
++7.58]</annotation></semantics></math></span></td>
+<td style="text-align: left;">27/1/20</td>
+<td style="text-align: right;">0.3295</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 56: Mean change of the recipient’s intended margin in nats when one site’s residual is replaced by that of the…"><table id="tbl:anchor-patching" data-responsive-table="true">
+<caption>Table 56: Mean change of the recipient’s intended margin in
+nats when one site’s residual is replaced by that of the matched
+opposite-sense prompt, with the number of reversed winners in brackets.
+Each cell averages 256 prompts. Anchor patches with the clue after the
+anchor, and anchor patches at the embedding and terminal cuts, are
+structural controls.</caption>
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Checkpoint</th>
+<th style="text-align: left;">Clue order</th>
+<th style="text-align: left;">Site</th>
+<th style="text-align: right;">Embedding</th>
+<th style="text-align: right;">1/4 depth</th>
+<th style="text-align: right;">1/2 depth</th>
+<th style="text-align: right;">3/4 depth</th>
+<th style="text-align: right;">Terminal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Qwen post-trained</td>
+<td style="text-align: left;">clue before</td>
+<td style="text-align: left;">anchor</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">-0.281 [14]</td>
+<td style="text-align: right;">-0.161 [4]</td>
+<td style="text-align: right;">-0.083 [3]</td>
+<td style="text-align: right;">+0.000 [0]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen post-trained</td>
+<td style="text-align: left;">clue before</td>
+<td style="text-align: left;">cue</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">+0.014 [2]</td>
+<td style="text-align: right;">+0.011 [11]</td>
+<td style="text-align: right;">-0.742 [25]</td>
+<td style="text-align: right;">-0.569 [24]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen post-trained</td>
+<td style="text-align: left;">clue after</td>
+<td style="text-align: left;">anchor</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">+0.000 [0]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen post-trained</td>
+<td style="text-align: left;">clue after</td>
+<td style="text-align: left;">cue</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">+0.009 [3]</td>
+<td style="text-align: right;">+0.009 [11]</td>
+<td style="text-align: right;">-1.003 [35]</td>
+<td style="text-align: right;">-0.734 [30]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;">clue before</td>
+<td style="text-align: left;">anchor</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">-0.249 [28]</td>
+<td style="text-align: right;">-0.180 [33]</td>
+<td style="text-align: right;">-0.085 [24]</td>
+<td style="text-align: right;">+0.000 [0]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;">clue before</td>
+<td style="text-align: left;">cue</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">-0.009 [7]</td>
+<td style="text-align: right;">+0.016 [14]</td>
+<td style="text-align: right;">-0.497 [54]</td>
+<td style="text-align: right;">-0.164 [54]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;">clue after</td>
+<td style="text-align: left;">anchor</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">+0.000 [0]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;">clue after</td>
+<td style="text-align: left;">cue</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">-0.008 [0]</td>
+<td style="text-align: right;">+0.027 [9]</td>
+<td style="text-align: right;">-0.367 [57]</td>
+<td style="text-align: right;">+0.108 [62]</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2 base</td>
+<td style="text-align: left;">clue before</td>
+<td style="text-align: left;">anchor</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">-0.113 [23]</td>
+<td style="text-align: right;">-0.254 [33]</td>
+<td style="text-align: right;">-0.269 [30]</td>
+<td style="text-align: right;">+0.000 [0]</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2 base</td>
+<td style="text-align: left;">clue before</td>
+<td style="text-align: left;">cue</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">-0.002 [3]</td>
+<td style="text-align: right;">+0.021 [8]</td>
+<td style="text-align: right;">-0.342 [49]</td>
+<td style="text-align: right;">+0.265 [40]</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2 base</td>
+<td style="text-align: left;">clue after</td>
+<td style="text-align: left;">anchor</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">+0.000 [0]</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2 base</td>
+<td style="text-align: left;">clue after</td>
+<td style="text-align: left;">cue</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">-0.001 [2]</td>
+<td style="text-align: right;">+0.017 [14]</td>
+<td style="text-align: right;">-0.420 [44]</td>
+<td style="text-align: right;">+0.320 [50]</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2 instruct</td>
+<td style="text-align: left;">clue before</td>
+<td style="text-align: left;">anchor</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">-0.087 [5]</td>
+<td style="text-align: right;">-0.133 [5]</td>
+<td style="text-align: right;">-0.140 [7]</td>
+<td style="text-align: right;">+0.000 [0]</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2 instruct</td>
+<td style="text-align: left;">clue before</td>
+<td style="text-align: left;">cue</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">+0.001 [3]</td>
+<td style="text-align: right;">+0.044 [2]</td>
+<td style="text-align: right;">-0.102 [15]</td>
+<td style="text-align: right;">+0.333 [24]</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2 instruct</td>
+<td style="text-align: left;">clue after</td>
+<td style="text-align: left;">anchor</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">+0.000 [0]</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2 instruct</td>
+<td style="text-align: left;">clue after</td>
+<td style="text-align: left;">cue</td>
+<td style="text-align: right;">+0.000 [0]</td>
+<td style="text-align: right;">-0.003 [2]</td>
+<td style="text-align: right;">+0.057 [4]</td>
+<td style="text-align: right;">-0.076 [12]</td>
+<td style="text-align: right;">+0.403 [20]</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 57: Intact choices on the anchor-patching battery by clue order. Margins are intended-minus-alternative logits…"><table id="tbl:anchor-accuracy" style="width:99%;" data-responsive-table="true">
+<caption>Table 57: Intact choices on the anchor-patching battery by clue
+order. Margins are intended-minus-alternative logits in nats.</caption>
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Checkpoint</th>
+<th style="text-align: left;">Clue order</th>
+<th style="text-align: right;">Intended wins</th>
+<th style="text-align: right;">Mean margin</th>
+<th style="text-align: right;"><em>seal</em> wins</th>
+<th style="text-align: right;"><em>bat</em> wins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Qwen post-trained</td>
+<td style="text-align: left;">clue before</td>
+<td style="text-align: right;">130/256</td>
+<td style="text-align: right;">+0.285</td>
+<td style="text-align: right;">62/128</td>
+<td style="text-align: right;">68/128</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen post-trained</td>
+<td style="text-align: left;">clue after</td>
+<td style="text-align: right;">139/256</td>
+<td style="text-align: right;">+0.367</td>
+<td style="text-align: right;">68/128</td>
+<td style="text-align: right;">71/128</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;">clue before</td>
+<td style="text-align: right;">139/256</td>
+<td style="text-align: right;">+0.082</td>
+<td style="text-align: right;">66/128</td>
+<td style="text-align: right;">73/128</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen base</td>
+<td style="text-align: left;">clue after</td>
+<td style="text-align: right;">129/256</td>
+<td style="text-align: right;">-0.054</td>
+<td style="text-align: right;">66/128</td>
+<td style="text-align: right;">63/128</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2 base</td>
+<td style="text-align: left;">clue before</td>
+<td style="text-align: right;">128/256</td>
+<td style="text-align: right;">-0.132</td>
+<td style="text-align: right;">60/128</td>
+<td style="text-align: right;">68/128</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2 base</td>
+<td style="text-align: left;">clue after</td>
+<td style="text-align: right;">107/256</td>
+<td style="text-align: right;">-0.160</td>
+<td style="text-align: right;">51/128</td>
+<td style="text-align: right;">56/128</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2 instruct</td>
+<td style="text-align: left;">clue before</td>
+<td style="text-align: right;">120/256</td>
+<td style="text-align: right;">-0.166</td>
+<td style="text-align: right;">55/128</td>
+<td style="text-align: right;">65/128</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2 instruct</td>
+<td style="text-align: left;">clue after</td>
+<td style="text-align: right;">120/256</td>
+<td style="text-align: right;">-0.202</td>
+<td style="text-align: right;">57/128</td>
+<td style="text-align: right;">63/128</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 58: Component battery on the SmolLM2 base checkpoint and its instruction-tuned release. Contrasts and allocatio…"><table id="tbl:family-components" style="width:99%;" data-responsive-table="true">
+<caption>Table 58: Component battery on the SmolLM2 base checkpoint and
+its instruction-tuned release. Contrasts and allocations are
+opposite-minus-same donor effects at the terminal cut in nats.</caption>
+<colgroup>
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Checkpoint</th>
+<th style="text-align: left;">Word</th>
+<th style="text-align: left;">Full sample</th>
+<th style="text-align: right;">Joint omissions</th>
+<th style="text-align: right;">Intended wins</th>
+<th style="text-align: right;">Whole donor</th>
+<th style="text-align: right;">Chart allocation</th>
+<th style="text-align: right;">Fiber allocation</th>
+<th style="text-align: right;">Additive failures, same</th>
+<th style="text-align: right;">Additive failures, opposite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">SmolLM2 base</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">pass</td>
+<td style="text-align: right;">16/16</td>
+<td style="text-align: right;">57/128</td>
+<td style="text-align: right;">+0.339</td>
+<td style="text-align: right;">-1.253</td>
+<td style="text-align: right;">+1.592</td>
+<td style="text-align: right;">0/384</td>
+<td style="text-align: right;">16/384</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2 base</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">pass</td>
+<td style="text-align: right;">16/16</td>
+<td style="text-align: right;">62/128</td>
+<td style="text-align: right;">+0.082</td>
+<td style="text-align: right;">-0.897</td>
+<td style="text-align: right;">+0.979</td>
+<td style="text-align: right;">0/384</td>
+<td style="text-align: right;">1/384</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2 instruct</td>
+<td style="text-align: left;"><em>seal</em></td>
+<td style="text-align: left;">pass</td>
+<td style="text-align: right;">16/16</td>
+<td style="text-align: right;">62/128</td>
+<td style="text-align: right;">+0.238</td>
+<td style="text-align: right;">-0.543</td>
+<td style="text-align: right;">+0.781</td>
+<td style="text-align: right;">0/384</td>
+<td style="text-align: right;">0/384</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2 instruct</td>
+<td style="text-align: left;"><em>bat</em></td>
+<td style="text-align: left;">pass</td>
+<td style="text-align: right;">16/16</td>
+<td style="text-align: right;">64/128</td>
+<td style="text-align: right;">+0.212</td>
+<td style="text-align: right;">-0.427</td>
+<td style="text-align: right;">+0.638</td>
+<td style="text-align: right;">0/384</td>
+<td style="text-align: right;">0/384</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 59: Crossed answer-vocabulary battery on the SmolLM2 base checkpoint and its instruction-tuned release. Fiber e…"><table id="tbl:family-battery" style="width:99%;" data-responsive-table="true">
+<caption>Table 59: Crossed answer-vocabulary battery on the SmolLM2 base
+checkpoint and its instruction-tuned release. Fiber effects are in
+nats.</caption>
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Checkpoint</th>
+<th style="text-align: right;">Nouns passing, full sample</th>
+<th style="text-align: right;">Nouns passing every omission</th>
+<th style="text-align: right;">Intended wins</th>
+<th style="text-align: right;">Order reversals (%)</th>
+<th style="text-align: right;">Fiber effect, earlier cut</th>
+<th style="text-align: right;">Fiber effect, terminal cut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">SmolLM2 base</td>
+<td style="text-align: right;">7/8</td>
+<td style="text-align: right;">6/8</td>
+<td style="text-align: right;">1,331/2,048</td>
+<td style="text-align: right;">33.5</td>
+<td style="text-align: right;">-0.406</td>
+<td style="text-align: right;">-0.070</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM2 instruct</td>
+<td style="text-align: right;">6/8</td>
+<td style="text-align: right;">3/8</td>
+<td style="text-align: right;">1,300/2,048</td>
+<td style="text-align: right;">26.8</td>
+<td style="text-align: right;">-0.530</td>
+<td style="text-align: right;">-0.336</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 60: Validation-grammar test at the preselected weight, across 10 fresh seeds. The new frames were scored once."><table id="tbl:validation-grammar" data-responsive-table="true">
+<caption>Table 60: Validation-grammar test at the preselected weight,
+across 10 fresh seeds. The new frames were scored once.</caption>
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Panel</th>
+<th style="text-align: left;">Contrast</th>
+<th style="text-align: right;">Update-integrated (points)</th>
+<th style="text-align: left;">Exact interval</th>
+<th style="text-align: left;">Seeds positive/negative</th>
+<th style="text-align: right;">Sign reference</th>
+<th style="text-align: right;">Last update (points)</th>
+<th style="text-align: left;">Exact interval, last update</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">New frames</td>
+<td style="text-align: left;">field minus shuffled</td>
+<td style="text-align: right;">+5.50</td>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>+</mi><mn>2.72</mn><mo>,</mo><mi>+</mi><mn>8.39</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[+2.72,
++8.39]</annotation></semantics></math></span></td>
+<td style="text-align: left;">9/1</td>
+<td style="text-align: right;">0.0059</td>
+<td style="text-align: right;">+6.17</td>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>+</mi><mn>1.09</mn><mo>,</mo><mi>+</mi><mn>11.88</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[+1.09,
++11.88]</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td style="text-align: left;">New frames</td>
+<td style="text-align: left;">field minus ordinary</td>
+<td style="text-align: right;">+11.30</td>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>+</mi><mn>6.50</mn><mo>,</mo><mi>+</mi><mn>15.54</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[+6.50,
++15.54]</annotation></semantics></math></span></td>
+<td style="text-align: left;">8/2</td>
+<td style="text-align: right;">0.0078</td>
+<td style="text-align: right;">+18.59</td>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>+</mi><mn>10.94</mn><mo>,</mo><mi>+</mi><mn>26.41</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[+10.94,
++26.41]</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Legacy families</td>
+<td style="text-align: left;">field minus shuffled</td>
+<td style="text-align: right;">+7.09</td>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>+</mi><mn>3.28</mn><mo>,</mo><mi>+</mi><mn>11.66</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[+3.28,
++11.66]</annotation></semantics></math></span></td>
+<td style="text-align: left;">10/0</td>
+<td style="text-align: right;">0.0020</td>
+<td style="text-align: right;">+4.53</td>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>+</mi><mn>1.41</mn><mo>,</mo><mi>+</mi><mn>8.75</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[+1.41,
++8.75]</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Legacy families</td>
+<td style="text-align: left;">field minus ordinary</td>
+<td style="text-align: right;">+2.94</td>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>3.34</mn><mo>,</mo><mi>+</mi><mn>8.81</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-3.34,
++8.81]</annotation></semantics></math></span></td>
+<td style="text-align: left;">6/4</td>
+<td style="text-align: right;">0.3750</td>
+<td style="text-align: right;">+4.22</td>
+<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>3.44</mn><mo>,</mo><mi>+</mi><mn>12.50</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-3.44,
++12.50]</annotation></semantics></math></span></td>
+</tr>
+</tbody>
+</table></div>
+</main>
+</body>
+</html>

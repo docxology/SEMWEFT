@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc 3.14">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="author" content="Daniel Ari Friedman">
+  <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
+  <title>SEMWEFT</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+
+
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+<style id="semweft-edition-layout">body{font-size:15px;max-width:52em;padding:1.4rem 22px;line-height:1.43}header#title-block-header h1.title{border-bottom:0}nav[data-edition-navigation]{display:flex;align-items:baseline;gap:.75em;flex-wrap:wrap}figure img{max-width:100%;height:auto} table{font-variant-numeric:tabular-nums}@media(max-width:600px){body{padding:1rem .8rem} table{display:block;overflow-x:auto} span.math.display{display:block;overflow-x:auto}}:root{--semweft-link:#9C1E28;--semweft-link-on-dark:#FFB6BC}
+body a[href]:any-link{color:var(--semweft-link);text-decoration-line:underline;text-decoration-thickness:.075em;text-underline-offset:.17em}
+body a[href]:hover{ text-decoration-thickness:.14em }
+body a[href]:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.dark-link-surface,body a.skip-link:any-link{--semweft-link:var(--semweft-link-on-dark)}
+#TOC a[href]:any-link{color:var(--semweft-link)}
+@media screen and (prefers-color-scheme:dark){:root{--semweft-link:var(--semweft-link-on-dark)}html,body,main,#TOC,.toc{color:var(--web-text);background-color:var(--web-bg)}h1,h2,h3,h4,h5,h6{color:var(--web-text)}th,td,tr:nth-child(even),blockquote,:not(pre)>code{color:var(--web-text);background-color:var(--web-surface)}}
+</style></head>
+<body>
+<nav aria-label="Edition navigation" data-edition-navigation="true"><a href="index.html">Complete manuscript</a>  <a href="manuscript__00_abstract.html">Previous section</a>  <a href="manuscript__01z_direction.html">Next section</a>  <a href="evidence/index.html">Trace manuscript variables</a><a href="atlas/index.html">Explore the prefix fields</a><a href="atlas/depth.html">Explore layers and training seeds</a><a href="atlas/transfer.html">Compare models and residual edits</a><a href="atlas/prompts.html">Inspect individual token logits</a><a href="atlas/generalization.html">Test new clues and fiber donors</a><a href="atlas/factorial.html">Compare displayed and scored answer tokens</a><a href="atlas/dose.html">Trace fiber edits across doses</a><a href="atlas/crossing.html">Cross prompt formats and clue origins</a><a href="atlas/context.html">Test fiber and donor edits on new contexts</a><a href="atlas/angles.html">Rotate the lexical chart</a><a href="atlas/components.html">Separate chart and fiber edits</a></nav><a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="2" id="sec:intro"><span class="header-section-number">2</span> What a semantic map can
+recover</h1>
+<p>One selected prompt supplies the clue “the slugger prepared for a
+home run” before the word <em>bat</em>. At the later answer cue, a
+2-dimensional chart of the Qwen3-0.6B state gives log-odds of +0.21 nats
+(natural-logarithm units) for <em>animal</em> relative to
+<em>sport</em>. The part of the same state outside the chart contributes
+-2.57 nats relative to the training-mean fiber. Including it gives full
+log-odds of -2.36 nats. The chart gives a preference for <em>animal</em>
+and the complete state gives a preference for <em>sport</em> sec. <a href="manuscript__05b_depth_results.html#sec:depth-results">6.5</a>, tbl. <a href="manuscript__92_supplement_pretrained.html#tbl:depth-fiber">5</a>. The weights, prompt and vocabulary
+entries are identical in these readings. Which aspects of a decision can
+a semantic map preserve?</p>
+<h2 data-number="2.1" id="from-contexts-to-peaks"><span class="header-section-number">2.1</span> From contexts to peaks</h2>
+<p>The premise that a word’s surroundings reveal its sense has a long
+empirical history. Schütze grouped occurrences by the vectors of their
+surrounding contexts to discriminate senses without labeled training
+examples <span class="citation" data-cites="schutze1998">(<a href="index.html#ref-schutze1998" role="doc-biblioref">Schütze 1998</a>)</span>.
+The Word-in-Context benchmark asks whether two uses of the same word
+share a meaning, giving a representation an external criterion for
+success <span class="citation" data-cites="pilehvar2019">(<a href="index.html#ref-pilehvar2019" role="doc-biblioref">Pilehvar and
+Camacho-Collados 2019</a>)</span>. Supplying candidate senses changes
+that task and can improve judgments of same-word usage <span class="citation" data-cites="zhou2026wic">(<a href="index.html#ref-zhou2026wic" role="doc-biblioref">Zhou et al. 2026</a>)</span>. Our output measure
+specifies a pair of continuation tokens, whereas the benchmark asks
+whether a pair of contextual uses shares a reading at its own
+granularity. Contextual language models supply a representation for each
+occurrence at each layer. Their geometry also changes with depth,
+including the extent to which vectors concentrate in common directions
+<span class="citation" data-cites="ethayarajh2019">(<a href="index.html#ref-ethayarajh2019" role="doc-biblioref">Ethayarajh
+2019</a>)</span>. Reif and colleagues visualized the fine-grained
+geometry of word senses in BERT, and contextual sense-vector methods
+assign a sense by comparing a usage with sense-specific representations
+<span class="citation" data-cites="reif2019 loureiro2019">(<a href="index.html#ref-reif2019" role="doc-biblioref">Reif et al. 2019</a>; <a href="index.html#ref-loureiro2019" role="doc-biblioref">Loureiro and Jorge
+2019</a>)</span>. Our anchor maps ask when such separation persists
+across smoothing widths and held-out materials, then relate it to a
+later decoder decision. In our lexical study the <em>anchor</em> is the
+occurrence of the ambiguous word, and a disambiguating clue precedes it.
+Zeng and colleagues study the complementary case, in which clarifying
+evidence arrives after the ambiguous token. They trace how subsequent
+positions retrieve information from that token <span class="citation" data-cites="zeng2026drift">(<a href="index.html#ref-zeng2026drift" role="doc-biblioref">Zeng et al. 2026</a>)</span>. Our <em>decision
+cue</em> comes after the anchor, once the prompt has offered the
+candidate continuations. We can therefore change the order of those
+options while preserving the entire prefix through the anchor. A change
+in preference under this manipulation identifies sensitivity to
+information supplied downstream of the mapped word eq. <a href="manuscript__07_lexical.html#eq:lexical-order">22</a>.</p>
+<p>An authored contrast assigns a sense in advance. Haber and Poesio
+instead collected graded similarity and co-predication judgments from
+people. Some related interpretations occupied intermediate positions
+between an identical reading and an unrelated meaning, and contextual
+embeddings recovered some distinctions more consistently than others
+<span class="citation" data-cites="haber2021">(<a href="index.html#ref-haber2021" role="doc-biblioref">Haber and Poesio 2021</a>)</span>. Usage-level
+judgments test the granularity imposed by an experimenter’s binary
+labels, and they can be collected even when an inventory assigns
+discrete senses <span class="citation" data-cites="erk2009 trott2021rawc">(<a href="index.html#ref-erk2009" role="doc-biblioref">Erk et al. 2009</a>; <a href="index.html#ref-trott2021rawc" role="doc-biblioref">Trott and Bergen 2021</a>)</span>. A pair of peaks
+for an authored contrast gives evidence about the selected readings and
+prompts, and the scope section states what it leaves open sec. <a href="manuscript__11_scope.html#sec:scope">12</a>.</p>
+<p>A density peak summarizes where a set of contexts falls after
+projection and smoothing. Two populations with overlapping coordinates
+can give a single peak even with unlimited samples. Conversely, an
+isolated observation can form a peak at a sufficiently narrow bandwidth.
+Silverman used bandwidth to investigate multimodality, and the mode tree
+of Minnotte and Scott follows the locations of modes across smoothing
+scales <span class="citation" data-cites="silverman1981 minnotte1993">(<a href="index.html#ref-silverman1981" role="doc-biblioref">Silverman 1981</a>; <a href="index.html#ref-minnotte1993" role="doc-biblioref">Minnotte and Scott 1993</a>)</span>. We add a
+linguistic criterion to the geometric one. We ask whether the prominent
+maxima match the sense medians one to one and survive removal of each
+held-out format and each held-out clue pair eq. <a href="manuscript__05_depth.html#eq:peak-stability">17</a>. We also compare the senses
+<em>within</em> each format–clue pair. On the Qwen map for <em>bat</em>,
+16 of 16 paired shifts point in the calibration-defined direction. The
+number of prominent marginal maxima at the registered bandwidth is 1
+sec. <a href="manuscript__07_lexical.html#sec:lexical">8</a>, tbl. <a href="manuscript__92_supplement_pretrained.html#tbl:lexical-crossing">8</a>. A population construction shows that
+these outcomes are compatible <a href="manuscript__07d_geometry_decisions.html#prop:paired-unimodality">Proposition 11</a>. These two summaries
+preserve different information from the same observations.</p>
+<p>A projection can also conceal distinctions already present within the
+display plane. We therefore compare marginal peaks along calibrated
+directions with stationary points of the bivariate density itself. For a
+planar Gaussian mixture, finding a maximum requires checking the
+gradient and curvature, and the sense labels provide an independent
+check on who occupies its basin. Changing the viewing direction,
+changing the kernel width and removing a family of prompts answer
+different questions about replication sec. <a href="manuscript__08n_planar_modes.html#sec:planar-modes">9.14</a>.</p>
+<h2 data-number="2.2" id="from-a-hidden-trajectory-to-a-prediction"><span class="header-section-number">2.2</span> From a hidden trajectory to a
+prediction</h2>
+<p>SEMWEFT tracks a sequence of hidden states through a specified chart.
+Occupation density measures how much sampled mass falls per unit chart
+length or area. Semantic intensity averages a named score near each
+location, for example the log-odds of <em>animal</em> against
+<em>sport</em>. Directed current weights each passage by its signed
+displacement and its clock. Reversing a path illustrates why the clock
+belongs in the observation. The path spends the same time near each
+point while its current changes sign. The experiment can follow
+successive tokens under fixed weights, one token through successive
+blocks, or fixed probes across training checkpoints. Each choice defines
+what a displacement means. The measurements in this paper also differ in
+what they take as input, and a table of measurement sites separates them
+before any result is quoted tbl. <a href="manuscript__98_supplement_y_ledger.html#tbl:measurement-sites">41</a>. Its rows after the anchor density
+correspond, in order, to the frozen lens eq. <a href="manuscript__05_depth.html#eq:depth-lens">14</a>, the additive residual eq. <a href="manuscript__04_context.html#eq:qwenreadout">13</a>, the propagated donor effects eqns. <a href="manuscript__07b_donors.html#eq:matched-donor">23</a>, <a href="manuscript__09d_seed_interchange.html#eq:seed-interchange">39</a>
+and the mixed difference eq. <a href="manuscript__08l_component_interactions.html#eq:component-interaction">34</a>.</p>
+<div id="def:experimentstate" class="definition" title="Observation identity">
+<p><strong>Definition 1 (Observation identity).</strong> An observation
+specifies the model and weights, input prefix, positional index, layer,
+and readout. An experimental comparison also specifies which of these
+stayed fixed and which changed.</p>
+</div>
+<div id="prop:orientation" class="proposition" title="Orientation and occupation">
+<p><strong>Proposition 1 (Orientation and occupation).</strong>
+Reversing a finite path while reversing its segment durations preserves
+every smoothed occupation value and negates every smoothed current
+vector. Adding a curve in the kernel of a linear chart preserves both
+displayed fields.</p>
+</div>
+<p>Even a fully directed path can have several lifts to hidden space <a href="#prop:orientation">Proposition 1</a> fig. <a href="manuscript__01z_direction.html#fig:direction">1</a>. For an orthogonal chart, the <em>fiber</em>
+over one location is the set of all hidden states with those displayed
+coordinates. If the readout is affine in the measured state, its weight
+in the perpendicular directions determines exactly how much the omitted
+component changes an answer. Its signed contribution is observable in
+the opening example eqns. <a href="manuscript__02_theory.html#eq:lift">4</a>, <a href="manuscript__04_context.html#eq:qwenreadout">13</a>. A geometric direction acquires a causal
+interpretation only under assumptions about the representation and the
+intervention <span class="citation" data-cites="park2024">(<a href="index.html#ref-park2024" role="doc-biblioref">Park et al. 2024</a>)</span>.
+A test at an intermediate layer holds the displayed coordinates fixed
+and replaces the perpendicular component with one drawn from a matched
+donor <a href="manuscript__07b_donors.html#def:matched-donor">Definition 8</a>. The remaining
+blocks then run, and both final token logits are measured. Equalizing
+the two edit lengths isolates sensitivity to their directions at that
+dose. Makelov and colleagues showed that a subspace patch can activate a
+pathway that ordinarily has little influence. The resulting contrast
+therefore measures the model’s response to this specified edit and donor
+population <span class="citation" data-cites="geiger2021 makelov2023 zhang2024patch">(<a href="index.html#ref-geiger2021" role="doc-biblioref">Geiger et al. 2021</a>; <a href="index.html#ref-makelov2023" role="doc-biblioref">Makelov et al. 2024</a>; <a href="index.html#ref-zhang2024patch" role="doc-biblioref">Zhang and Nanda
+2024</a>)</span>. Distributed alignment search learns a subspace by
+optimizing an interchange objective <span class="citation" data-cites="geiger2024das">(<a href="index.html#ref-geiger2024das" role="doc-biblioref">Geiger et al. 2024</a>)</span>. Our chart is chosen
+before the intervention from calibration geometry, so its downstream
+consequences can be tested separately from how it was fitted.</p>
+<p>The same distinction applies to interventions. Restoring the donor’s
+chart coordinates alone, its perpendicular residual alone, and both
+together measures whether the contributions add on the output scale.
+Averaging the marginal contributions over the possible orders gives an
+allocation with an explicit interaction term <span class="citation" data-cites="shapley1953value sundararajan2020interaction">(<a href="index.html#ref-shapley1953value" role="doc-biblioref">Shapley 1953</a>; <a href="index.html#ref-sundararajan2020interaction" role="doc-biblioref">Sundararajan et al. 2020</a>)</span>. At the
+terminal cut we can trace that interaction through the actual
+normalization and vocabulary head <a href="manuscript__08p_terminal_interaction.html#prop:normalizer-interaction">Proposition 14</a>. At earlier cuts
+the remaining blocks participate in the response. Recording both token
+logits preserves that difference in interpretation.</p>
+<h2 data-number="2.3" id="what-the-experiments-can-test"><span class="header-section-number">2.3</span> What the experiments can
+test</h2>
+<p>For a lexical audit, we fit each chart on calibration contexts and
+follow the same word through the model’s native layers. Clues and
+presentation formats vary independently. Holding out both tests whether
+the observed separation transfers when the wording and the form of the
+question both change. We then remove an entire held-out format together
+with an entire held-out clue and repeat the peak measurement on the
+remaining contexts. This asks whether the observed shape depends on
+their joint coverage sec. <a href="manuscript__07h_peak_stability.html#sec:peak-stability">8.9</a>.
+Reversing the offered answers measures the stability of the decoder’s
+choice within each context. A fresh pair of words tests transfer to
+different continuation tokens. The per-word comparison places the anchor
+peaks, paired order outcomes and terminal donor effects side by side
+figs. <a href="manuscript__07e_matched_outcomes.html#fig:matched-outcomes">12</a>, <a href="manuscript__07g_fresh_targets_plate.html#fig:fresh-targets">13</a>. Revisiting <em>seal</em> and
+<em>bat</em> with new contexts and new continuation tokens tests whether
+their earlier peak patterns recur, then locates the decoder cuts at
+which a matched change to the fiber shifts the final token margin
+sec. <a href="manuscript__08a_seal_bat_replication.html#sec:seal-bat-replication">9.1</a>.</p>
+<p>An answer token introduces a second measurement choice. Holtzman and
+colleagues showed how multiple acceptable expressions can divide the
+probability assigned to a concept. Zhao and colleagues estimated answer
+preferences on content-free inputs and used that estimate to recalibrate
+few-shot predictions <span class="citation" data-cites="holtzman2021 zhao2021">(<a href="index.html#ref-holtzman2021" role="doc-biblioref">Holtzman et al. 2021</a>; <a href="index.html#ref-zhao2021" role="doc-biblioref">Zhao et al. 2021</a>)</span>. We retain the
+ordinary decoder logits so a change of wording remains visible. Sclar
+and colleagues varied meaning-preserving prompt formats and found that
+their rankings transferred weakly between models <span class="citation" data-cites="sclar2024">(<a href="index.html#ref-sclar2024" role="doc-biblioref">Sclar et al. 2024</a>)</span>. In the larger
+lexical study, each anchor prefix leads to several displays of candidate
+words. At every resulting cue we score all registered candidate pairs,
+including those absent from the display. This separates a response to
+text the model read from a response to which vocabulary entries the
+analyst chose to compare <a href="manuscript__03b_factorial_estimands.html#def:crossed-margin">Definition
+3</a>.</p>
+<p>For a training experiment, the field becomes an objective. Small
+decoders start from paired initial weights, see the same minibatches and
+receive ordinary, field-aligned, classifier or shuffled-target
+supervision. Differences on held-out prompts can then be compared across
+seeds on the common corpus tbl. <a href="manuscript__93_supplement_training.html#tbl:four-cohorts">18</a>. For
+a historical trajectory, ordered revisions provide a clock, while a
+prospective file-edit experiment supplies alternative future inputs that
+can actually be replayed. In each application the investigator can name
+the unit being varied, the geometry held fixed and the observation that
+would contradict an interpretation of the map eqns. <a href="manuscript__02_theory.html#eq:occupation">1</a>, <a href="manuscript__02_theory.html#eq:current">3</a>, tbl. <a href="manuscript__90_supplement_ontology.html#tbl:ontology">1</a>.</p>
+<p>An endpoint edit leaves a further question. Does a smaller step in
+the same direction produce the corresponding fraction of the change in
+log odds? We test that question on new prompts by varying edit length
+within each matched recipient and comparing its measured response with
+the straight line between its own endpoints eq. <a href="manuscript__08c_fiber_dose.html#eq:dose-chord">27</a>, fig. <a href="manuscript__08d_fiber_dose_plate.html#fig:fiber-dose">16</a>. A
+separate prospective cohort asks when fitting a target field and
+improving continuation accuracy occur in the same training seed tbl. <a href="manuscript__95_supplement_dose.html#tbl:confirmation-seeds">22</a>. The decoder edit changes an
+inference-time state. The training comparison changes the objective used
+to learn the weights.</p>
+<p>A discrepancy across prompt batteries raises a sharper experimental
+question. Holding the chart fixed, can the same clues produce different
+geometry when placed in another set of frames? We address it by crossing
+the source of each component and retaining the prompt, paired responses
+and deletion outcomes for each cell sec. <a href="manuscript__08e_material_crossing.html#sec:material-crossing">9.5</a>. A separate analysis recovers the
+entire interval on which two matched terminal edits choose different
+words sec. <a href="manuscript__08g_decision_windows.html#sec:decision-windows">9.7</a>. The training study
+uses the optimizer clock to ask when a gain appears during learning
+sec. <a href="manuscript__09i_training_budget.html#sec:training-budget">10.11</a>.</p>
+<p>A missing peak has several possible explanations with different
+experimental consequences. A second viewing direction may uncover
+separation hidden by the original projection; replacing the contexts may
+restore a peak across the original direction; and neither observation
+establishes what a downstream token margin will do. We test these
+explanations by rotating a held lexical cloud in a calibration-fitted
+plane, independently regenerating the prompt materials, and editing
+matched cue states before replaying the remaining decoder blocks. The
+training experiment asks a related question at the level of the
+evaluation corpus: does the advantage of a field objective transfer to
+newly authored grammar families? secs. <a href="manuscript__08h_context_transfer.html#sec:context-transfer">9.8</a>, <a href="manuscript__08j_angular_fields.html#sec:angular-fields">9.10</a>, tbl. <a href="manuscript__98_supplement_training_transfer.html#tbl:training-transfer">30</a></p>
+<p>The paper is ordered by what a reader needs first. The measurement
+model defines the fields, the chart and its fiber, the units of
+replication and what a chart retains about a named decision sec. <a href="manuscript__02m_uncertainty.html#sec:uncertainty">3.3</a>. The largest frozen-decoder experiment
+follows, then the smaller studies that developed its instruments, then
+the studies of the focal anchors on new materials secs. <a href="manuscript__03_battery.html#sec:crossed-battery">4</a>, <a href="manuscript__08_focal.html#sec:focal-anchors">9</a>.
+The focal-anchor chapter ends with comparisons of base releases against
+their post-trained successors in two model families, checks that need
+raw states, and a test of whether the state at the ambiguous word
+reaches the answer secs. <a href="manuscript__08r_training_stage.html#sec:training-stage">9.18</a>, <a href="manuscript__08s_raw_state_checks.html#sec:raw-state-checks">9.20</a>, <a href="manuscript__08t_anchor_patching.html#sec:anchor-patching">9.21</a>. The training experiments form a
+single chapter across their cohorts and end with matched control
+objectives and a loss weight fixed in advance on a validation grammar
+secs. <a href="manuscript__09_training.html#sec:training">10</a>, <a href="manuscript__09n_training_controls.html#sec:training-controls">10.16</a>, <a href="manuscript__09o_validation_grammar.html#sec:validation-grammar">10.17</a>. A discussion and a statement
+of scope close the main text secs. <a href="manuscript__10_discussion.html#sec:discussion">11</a>, <a href="manuscript__11_scope.html#sec:scope">12</a>. A mathematical appendix holds the population
+example and the frame constructions, and a second appendix holds the
+code-edit and repository-history applications secs. <a href="manuscript__80_appendix_modes.html#sec:math-appendix">13</a>, <a href="manuscript__85_code.html#sec:code">14</a>.</p>
+</main>
+</body>
+</html>
