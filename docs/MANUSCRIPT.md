@@ -1,6 +1,6 @@
 # Rebuilding the manuscript and atlas
 
-The private project carries the scientific sources and a pinned renderer contract. The public template at commit `f89c4cf959d42854e09dfb46c2fdf3340b4dcdfd` supplies the Pandoc, Crossref, LaTeX, native math and formalism filters. Use a dedicated template checkout with the project slot `projects/working/semweft` available. The renderer requires Pandoc, pandoc-crossref, XeLaTeX and Poppler on PATH, plus the template Python environment with lxml, pypdf, PyYAML and Pillow. [Build command](../README.md#rebuild-the-paper)
+This project carries the scientific sources and a pinned renderer contract. The public template at commit `f89c4cf959d42854e09dfb46c2fdf3340b4dcdfd` supplies the Pandoc, Crossref, LaTeX, native math and formalism filters. Use a dedicated template checkout with the project slot `projects/working/semweft` available. The renderer requires Pandoc, pandoc-crossref, XeLaTeX and Poppler on PATH, plus the template Python environment with lxml, pypdf, PyYAML and Pillow. [Build command](../README.md#rebuild-the-paper)
 
 ## From a measurement to a paragraph
 
