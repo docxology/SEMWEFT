@@ -1,5 +1,7 @@
 # SEMWEFT
 
+**Publication:** SEMWEFT — Daniel Ari Friedman. Archived on Zenodo (all versions): [10.5281/zenodo.24910333](https://doi.org/10.5281/zenodo.24910333) · release 0.20.0: [10.5281/zenodo.24910334](https://doi.org/10.5281/zenodo.24910334)
+
 **Semantic Embedding Maps With Explicit Fiber Terms**
 
 Daniel Ari Friedman · Version 0.20.0
