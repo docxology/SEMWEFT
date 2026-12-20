@@ -20,7 +20,7 @@ python3.12 scripts/verify_release.py
 python3.12 scripts/verify_release.py --assets "$RELEASE_DOWNLOADS"
 ```
 
-The PDF places the three [graphical abstracts](graphical/README.md) on pages 2–4. The bundled HTML opens at `html/index.html` after extraction. Releases up to v0.18.2 keep their sources in the root `manuscript/` folder at their tags. [Release receipts](../../evidence/) · [Edition checksums](../../editions/SHA256SUMS) · [Edition verifier](../../scripts/verify_editions.py)
+The PDF places the three graphical abstracts on pages 2–4. The bundled HTML opens at `html/index.html` after extraction. Releases up to v0.18.2 keep their sources in the root `manuscript/` folder at their tags. [Release receipts](../../evidence/) · [Edition checksums](../../editions/SHA256SUMS) · [Edition verifier](../../scripts/verify_editions.py)
 
 ## Build a current edition
 
