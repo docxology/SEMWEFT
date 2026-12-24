@@ -1,5 +1,6 @@
 {
   "inputs": {
+    "CITATION.cff": "5ab505ae7af84df2dfcfb82105bbc3d0d3e9aa9bde8c224010e8bfc445d3b8a7",
     "data/anchor_design.json": "6fdcbc94446a2bed980c35ab6c3a96542bf3dc42f6f43c33aa23c67ec0f066b4",
     "data/angular_design.json": "4cf04eafd19f751a98fcdd4cf624b884f9654ed8829e9c28ec67e38719d8c6e8",
     "data/causal_protocol.json": "d344787bdca0dbf88d95501c629022c05f65eac5ec3dc536f2f87d3723486dcf",
@@ -38,7 +39,7 @@
     "data/visual_examples.toml": "75a8efa7a4808007ecca4890f3a0983d77a015498a3f7b655a163b626869a408",
     "docs/manuscript/graphical/applications.png": "de7a0b3f26beb7f2e9a98979fe25cce67a04d0a84beb156357b953f118eef23e",
     "docs/manuscript/graphical/inference.png": "4813b8b8abed8b9b4a105d32ea7c1e8b3d5771420918910fb51f1e744d513563",
-    "docs/manuscript/graphical/manifest.json": "3690cef7bde9595ede896cac567b99e61a904eab885e9c722ad7d59e53765e25",
+    "docs/manuscript/graphical/manifest.json": "305181b94ce7905cd373da21b496e6fde87228616bcde4392b79cdfd7aae0116",
     "docs/manuscript/graphical/system.png": "b0aadd3748cf09085ca71e653f864aea1f6ebd83100191e8632318fe2c7afa50",
     "docs/manuscript/references.bib": "c4c0f6405b81aa763467ffcf7b3db8e01a18f94eed8de243f540e77a45c155c7",
     "evidence/anchor_registration.json": "953f340b4707abd2ef3ff7d80b0e154c86dc1a31f44f61317d6fa6ed68331278",
@@ -221,7 +222,7 @@
     "scripts/paper_ledger_values.py": "aacadd75d5a78438c8c58feaa0babdcc1379f2da66ccc83892ba7975212991be",
     "scripts/paper_legacy_values.py": "d47e08992b74e6b5e78147414d9c7034f0483cb61a1852e5f6dc60da1af27d30",
     "scripts/paper_lexical_values.py": "beaf840d9736f86d701dafedd22003e12302be473f949d8e8a5b65b44a2a24c1",
-    "scripts/paper_metadata_values.py": "a6b37482d4b821a3a8deda004e00c3fec3ccc69a1c71955e9b9dd99211137e7b",
+    "scripts/paper_metadata_values.py": "91b72d08a702e63e7ff581bee33a4377aafe9c1d9f26923067ea5ad2aa809746",
     "scripts/paper_normalizer_values.py": "fc0c81a1c30778ec3651991fe4c10cd55c5787b011e84b997bcbd1321766d520",
     "scripts/paper_planar_values.py": "38a31878467694b2ce660e28b6ccf32cfd74ffc69a516e815e80b0151e508c58",
     "scripts/paper_projection_values.py": "d3bee41171f3475b87ddf9b565ac77bdd66402ab4da72436a834d82a0fb531f6",
@@ -998,6 +999,7 @@
         "scripts/paper_metadata_values.py"
       ],
       "inputs": [
+        "CITATION.cff",
         "data/causal_protocol.json",
         "data/publication.yaml",
         "pyproject.toml"
@@ -3060,14 +3062,17 @@
       }
     },
     "docs/manuscript/11_scope.md": {
-      "resolved_text_sha256": "5f5410a26448fdf13446396f1a41ad401e79a5cc548b7e834f9879d29466a4a9",
-      "source_sha256": "dcd81e156484525027fe247bfc635043bea2f2da31bc871683e7003e7cbdd79b",
+      "resolved_text_sha256": "b07e77ca44c610d1322a12c4937ea630bbbd78ff79ba5eea798d35de8dcf22d9",
+      "source_sha256": "3ed6dd5d05e96381ac0eef91bcf9c474d6f8edb2c69f67bceb5ea4ff9eb61663",
       "uses": {
         "FX_MODEL_N": 1,
         "FX_WORDS": 1,
         "MODEL_QWEN_REPO": 1,
         "MODEL_SMOL_REPO": 1,
-        "PACKAGE_VERSION": 1
+        "PACKAGE_VERSION": 2,
+        "ZENODO_CONCEPT_DOI": 1,
+        "ZENODO_VERSION": 2,
+        "ZENODO_VERSION_DOI": 1
       }
     },
     "docs/manuscript/80_appendix_modes.md": {
@@ -11728,7 +11733,7 @@
           "path": "docs/manuscript/06_transfer.md"
         },
         {
-          "column": 686,
+          "column": 827,
           "line": 15,
           "path": "docs/manuscript/11_scope.md"
         }
@@ -12133,7 +12138,7 @@
           "path": "docs/manuscript/06_transfer.md"
         },
         {
-          "column": 712,
+          "column": 853,
           "line": 15,
           "path": "docs/manuscript/11_scope.md"
         }
@@ -12695,13 +12700,18 @@
           "path": "docs/manuscript/11_scope.md"
         },
         {
+          "column": 673,
+          "line": 15,
+          "path": "docs/manuscript/11_scope.md"
+        },
+        {
           "column": 13,
           "line": 4,
           "path": "data/publication.yaml"
         }
       ],
       "provider": "publication",
-      "uses": 2,
+      "uses": 3,
       "value": "0.21.0"
     },
     "PAPER_SUBTITLE": {
@@ -20593,6 +20603,47 @@
       "provider": "transfer",
       "uses": 1,
       "value": "24"
+    },
+    "ZENODO_CONCEPT_DOI": {
+      "occurrences": [
+        {
+          "column": 616,
+          "line": 15,
+          "path": "docs/manuscript/11_scope.md"
+        }
+      ],
+      "provider": "publication",
+      "uses": 1,
+      "value": "10.5281/zenodo.24910333"
+    },
+    "ZENODO_VERSION": {
+      "occurrences": [
+        {
+          "column": 478,
+          "line": 15,
+          "path": "docs/manuscript/11_scope.md"
+        },
+        {
+          "column": 562,
+          "line": 15,
+          "path": "docs/manuscript/11_scope.md"
+        }
+      ],
+      "provider": "publication",
+      "uses": 2,
+      "value": "0.20.0"
+    },
+    "ZENODO_VERSION_DOI": {
+      "occurrences": [
+        {
+          "column": 536,
+          "line": 15,
+          "path": "docs/manuscript/11_scope.md"
+        }
+      ],
+      "provider": "publication",
+      "uses": 1,
+      "value": "10.5281/zenodo.24910334"
     }
   }
 }
