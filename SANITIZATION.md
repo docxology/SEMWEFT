@@ -157,7 +157,9 @@ M  pyproject.toml
 M  scripts/angular_reader.html
 M  scripts/build_depth_explorer.py
 M  scripts/cross_peaks.py
+M  scripts/fresh_targets_analyze.py
 M  scripts/lexical_analyze.py
+M  scripts/paper_metadata_values.py
 A  scripts/record_match.py
 M  scripts/verify_release.py
 A  tests/package-lock.json
@@ -167,6 +169,7 @@ M  tests/test_anchor_family_validation.py
 M  tests/test_depth_study.py
 A  tests/test_manuscript_availability.py
 M  tests/test_release_paths.py
+A  tests/test_sanitization.py
 M  tests/test_stage_study.py
 M  uv.lock
 ```
