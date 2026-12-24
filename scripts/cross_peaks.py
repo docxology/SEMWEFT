@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -15,6 +14,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from semweft.cross_peaks import project_anchors, summarize
 from semweft.depth_design import prompts
 from semweft.qwen import digest, write_json
+from record_match import same_record
 
 
 def read(path):
@@ -24,22 +24,6 @@ def read(path):
 def require(ok, message):
     if not ok:
         raise ValueError(message)
-
-
-def same_record(actual, expected, tolerance=1e-9):
-    """Compare records while allowing last-bit floating point differences across platforms."""
-    if isinstance(expected, dict):
-        return isinstance(actual, dict) and actual.keys() == expected.keys() and all(
-            same_record(actual[key], expected[key], tolerance) for key in expected)
-    if isinstance(expected, list):
-        return isinstance(actual, list) and len(actual) == len(expected) and all(
-            same_record(item, original, tolerance) for item, original in zip(actual, expected))
-    if isinstance(expected, bool) or expected is None or isinstance(expected, str):
-        return actual == expected
-    if isinstance(expected, (int, float)):
-        return isinstance(actual, (int, float)) and math.isclose(
-            actual, expected, rel_tol=tolerance, abs_tol=1e-12)
-    return actual == expected
 
 
 def source_inputs():

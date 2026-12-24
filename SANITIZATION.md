@@ -157,6 +157,8 @@ M  pyproject.toml
 M  scripts/angular_reader.html
 M  scripts/build_depth_explorer.py
 M  scripts/cross_peaks.py
+M  scripts/lexical_analyze.py
+A  scripts/record_match.py
 M  scripts/verify_release.py
 A  tests/package-lock.json
 A  tests/package.json
