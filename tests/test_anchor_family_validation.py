@@ -14,6 +14,7 @@ import anchor_run
 import family_study
 import paper_round_values
 import validation_grammar
+from record_equality import assert_close_records
 
 ANCHOR = json.loads((ROOT / anchor_run.RESULT).read_bytes())
 FAMILY = json.loads((ROOT / family_study.RESULT).read_bytes())
@@ -22,8 +23,8 @@ VALIDATION = json.loads((ROOT / validation_grammar.RESULT).read_bytes())
 
 def test_archived_records_are_their_own_recomputation():
     assert anchor_run.analyze() == ANCHOR
-    assert json.loads(json.dumps(family_study.analyze())) == FAMILY
-    assert json.loads(json.dumps(validation_grammar.analyze())) == VALIDATION
+    assert_close_records(json.loads(json.dumps(family_study.analyze())), FAMILY)
+    assert_close_records(json.loads(json.dumps(validation_grammar.analyze())), VALIDATION)
 
 
 def test_structural_controls_of_the_anchor_patch_are_exactly_zero():

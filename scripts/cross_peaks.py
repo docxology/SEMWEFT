@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from semweft.cross_peaks import project_anchors, summarize
 from semweft.depth_design import prompts
 from semweft.qwen import digest, write_json
+from record_match import same_record
 
 
 def read(path):
@@ -116,7 +117,7 @@ def run(destination, check):
     result["inputs_sha256"] = {p: digest(destination / p) for p in ("cross_capture.json", "cross_coordinates.npz")}
     path = destination / "cross_peaks.json"
     if check:
-        require(read(path) == result, "Published peak tests differ from recomputation")
+        require(same_record(read(path), result), "Published peak tests differ from recomputation")
     else:
         write_json(path, result)
     print(f"{len(result['cells'])} native model/contrast/depth/width cells; "

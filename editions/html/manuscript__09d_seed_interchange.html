@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -647,11 +648,12 @@ alternative clue index between the donor senses eq. <a href="manuscript__07b_do
 is a test of this original donor policy. At each cut we edit the
 unnormalized residual of the single decision token. All other positions
 keep their recipient states, so a subsequent attention block can still
-read the recipient’s original context. The projector <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></span> selects the 2 native coordinates on
-which the field training loss acts after final normalization. With <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></span> the recipient site and <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math></span> the matched donor site, the interchange
+read the recipient’s original context. The projector <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></span> selects the 2 native coordinates on
+which the field training loss acts after final normalization. With <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></span> the recipient site and <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math></span> the matched donor site, the interchange
 operator is</p>
-<p><span id="eq:seed-interchange"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>F</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>P</mi><mi>r</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>I</mi><mi>N</mi></msub><mo>−</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mi>d</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>T</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>P</mi><mi>d</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>I</mi><mi>N</mi></msub><mo>−</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mi>r</mi><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>39</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T_F(r,d)=Pr+(I_N-P)d,\qquad
-T_C(r,d)=Pd+(I_N-P)r.\qquad{(39)}</annotation></semantics></math></span></span></p>
+<p><span id="eq:seed-interchange"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mi>F</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>P</mi><mi>r</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>I</mi><mi>N</mi></msub><mo>−</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mi>d</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>T</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>P</mi><mi>d</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>I</mi><mi>N</mi></msub><mo>−</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mi>r</mi><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>39</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+T_F(r,d)=Pr+(I_N-P)d,\qquad T_C(r,d)=Pd+(I_N-P)r.
+\qquad{(39)}</annotation></semantics></math></span></span></p>
 <p>We replay the remaining blocks, normalization and readout after each
 edit in eq. <a href="#eq:seed-interchange">39</a>. The primary outcome
 for a seed is its mean final target-minus-foil margin under
@@ -689,11 +691,13 @@ effect to semantic content per coordinate.</p>
 show how donor effects vary across training updates and recipient
 sites.</p>
 <p>The measured baseline and the opposite-donor fiber, chart and full
-swaps form a complete factorial design. If <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><annotation encoding="application/x-tex">g_{ab}</annotation></semantics></math></span> is the final target-minus-foil
-margin with chart source <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></span> and
-fiber source <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></span> (recipient or
+swaps form a complete factorial design. If <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>g</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><annotation encoding="application/x-tex">g_{ab}</annotation></semantics></math></span> is the final target-minus-foil
+margin with chart source <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></span> and
+fiber source <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></span> (recipient or
 donor), their descriptive interaction is</p>
-<p><span id="eq:seed-factorial"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>g</mi><mrow><mi>d</mi><mi>d</mi></mrow></msub><mo>−</mo><msub><mi>g</mi><mrow><mi>d</mi><mi>r</mi></mrow></msub><mo>−</mo><msub><mi>g</mi><mrow><mi>r</mi><mi>d</mi></mrow></msub><mo>+</mo><msub><mi>g</mi><mrow><mi>r</mi><mi>r</mi></mrow></msub><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>40</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\eta(r,d)=g_{dd}-g_{dr}-g_{rd}+g_{rr}.\qquad{(40)}</annotation></semantics></math></span></span></p>
+<p><span id="eq:seed-factorial"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>η</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>g</mi><mrow><mi>d</mi><mi>d</mi></mrow></msub><mo>−</mo><msub><mi>g</mi><mrow><mi>d</mi><mi>r</mi></mrow></msub><mo>−</mo><msub><mi>g</mi><mrow><mi>r</mi><mi>d</mi></mrow></msub><mo>+</mo><msub><mi>g</mi><mrow><mi>r</mi><mi>r</mi></mrow></msub><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>40</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\eta(r,d)=g_{dd}-g_{dr}-g_{rd}+g_{rr}.
+\qquad{(40)}</annotation></semantics></math></span></span></p>
 <p>At the terminal cut, <a href="#prop:terminal-donor">Proposition
 16</a> makes the downstream map positionwise. Reversing a donor pair
 exchanges the chart and fiber source labels and reverses the

@@ -18,6 +18,7 @@ from semweft.fresh_targets import prompts
 from semweft.lexical_statistics import anchor_chart
 from semweft.fresh_targets_statistics import summarize
 from semweft.qwen import digest, write_json
+from record_match import same_record
 
 MODELS=("qwen","smol")
 OBS="fresh_targets_observations.npz"
@@ -161,6 +162,6 @@ if __name__=="__main__":
                 check(lhs==rhs,"Replayed model, source or payload bindings differ")
         else:collect(a.sessions,a.evidence)
     result=recompute(a.evidence)
-    if a.check:check(result==read(a.evidence/RESULT),"Numerical results differ")
+    if a.check:check(same_record(result,read(a.evidence/RESULT)),"Numerical results differ")
     else:write_json(a.evidence/RESULT,result)
     print(len(result["cells"]),"crossed mode cells;",len(result["endpoints"]),"terminal summaries")

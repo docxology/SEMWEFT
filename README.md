@@ -4,7 +4,7 @@
 
 **Semantic Embedding Maps With Explicit Fiber Terms**
 
-Daniel Ari Friedman · Version 0.20.0
+Daniel Ari Friedman · Version 0.21.0
 
 A low-dimensional map of a language model can separate two meanings of *bat* even when its density has only one peak. SEMWEFT follows a hidden state across token prefixes and decoder layers, estimates where trajectories concentrate, and measures what a one- or two-coordinate chart leaves out. At the final cue, an edit to that omitted component can change the odds of the next token. The experiments record both candidate logits before and after the edit.
 
@@ -42,7 +42,7 @@ The peak-stability view shows whether two sense-matched peaks survive removal of
 | Follow a training objective across layers, checkpoints and matched seeds | [Depth atlas](editions/html/atlas/depth.html) · [Five-cohort comparison](docs/SEED_SERIES.md) |
 | Reproduce a study or work with your own observations | [Experiment environments](docs/EXPERIMENTS.md) · [Python API and CLI](docs/ANALYSIS.md) · [Rendering guide](docs/MANUSCRIPT.md) |
 
-From a local checkout, open `editions/html/index.html` in a browser. The reader links to the individual sections, plots, supplemental tables and eleven interactive atlas pages. For an offline copy without a checkout, extract the edition ZIP attached to the [v0.20.0 release](https://github.com/docxology/SEMWEFT/releases/tag/v0.20.0) or archived on [Zenodo](https://doi.org/10.5281/zenodo.24910334), keeping the HTML directory and its assets together. The release also provides the PDF and the installable wheel.
+From a local checkout, open `editions/html/index.html` in a browser. The reader links to the individual sections, plots, supplemental tables and eleven interactive atlas pages. For an offline copy without a checkout, extract the edition ZIP attached to the [latest release](https://github.com/docxology/SEMWEFT/releases) or archived on [Zenodo](https://doi.org/10.5281/zenodo.24910334), keeping the HTML directory and its assets together. The release also provides the PDF and the installable wheel.
 
 A later study replays the component battery on the base release of the post-trained Qwen checkpoint and keeps raw states. The peaks pass in every checkpoint, while the donor allocations of the base release resemble those of SmolLM2. On the eight-noun battery the base release answers almost as well as its successor, so most of the gap in displayed choices lies between model families. Matched training controls show that attraction to a class center recovers much of the gain from field training, and a classifier on the chart coordinates alone gives none. The field loss counts each example's pairing with itself, which weakens its pull toward the target spread; on training families its classes contract well inside it. Patching the ambiguous word itself shows that its state reaches the answer, a second model family shows the same effect of post-training, and a loss weight fixed in advance on a validation grammar holds up on new frames. [Anchor, family and validation](docs/ANCHOR_AND_FAMILY.md) · [Training stage, raw states and controls](docs/TRAINING_STAGE.md)
 
@@ -57,7 +57,7 @@ A later study replays the component battery on the base release of the post-trai
 Run the following from the root of this checkout in an activated Python 3.12 environment. The example writes a dataset, a configurable TOML profile, the trajectory fields and peak-stability decisions, and their figures into a new temporary directory. It runs without model weights.
 
 ```sh
-python -m pip install './distribution/semweft-0.20.0-py3-none-any.whl[stability,plot]'
+python -m pip install './distribution/semweft-0.21.0-py3-none-any.whl[stability,plot]'
 example_dir="$(mktemp -d "${TMPDIR:-/tmp}/semweft.XXXXXXXX")/demo"
 semweft example "$example_dir"
 semweft analyze "$example_dir/trajectories.json" --config "$example_dir/analysis.toml" --output "$example_dir/fields.json"
@@ -66,13 +66,13 @@ semweft stability "$example_dir/peak_stability.json" --output "$example_dir/stab
 semweft plot "$example_dir/stability.json" --output "$example_dir/stability.svg"
 ```
 
-The analysis fits the chart on training states and estimates fields on the configured split. Supply a time per state for irregular sampling and an affine readout to measure the chart and fiber terms. Python callers can reuse the fit, field, decision and paired-cohort estimators independently. [Dataset, configuration and API reference](docs/ANALYSIS.md) · [Version 0.20.0 wheel](distribution/semweft-0.20.0-py3-none-any.whl)
+The analysis fits the chart on training states and estimates fields on the configured split. Supply a time per state for irregular sampling and an affine readout to measure the chart and fiber terms. Python callers can reuse the fit, field, decision and paired-cohort estimators independently. [Dataset, configuration and API reference](docs/ANALYSIS.md) · [Version 0.21.0 wheel](distribution/semweft-0.21.0-py3-none-any.whl)
 
 ## License and citation
 
 The code is released under the [MIT License](LICENSE). The manuscript text and figures are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Third-party material in `data/history.json` keeps the terms in `data/history.LICENSE`. Cite the release recorded in [CITATION.cff](CITATION.cff).
 
-Release 0.20.0 is archived on Zenodo: version DOI [10.5281/zenodo.24910334](https://doi.org/10.5281/zenodo.24910334) (v0.20.0) and concept DOI [10.5281/zenodo.24910333](https://doi.org/10.5281/zenodo.24910333) (all versions). This repository is a frozen public archive of that release; later releases appear as new versions of the Zenodo record. [SANITIZATION.md](SANITIZATION.md) lists how the archive differs from the development tree. Earlier releases and most earlier development commits were not published, so links to them from the changelog and guides do not resolve here. Links to files at the six study commits under the `study-epoch` tag do.
+Release 0.20.0 is archived on Zenodo: version DOI [10.5281/zenodo.24910334](https://doi.org/10.5281/zenodo.24910334) (v0.20.0) and concept DOI [10.5281/zenodo.24910333](https://doi.org/10.5281/zenodo.24910333) (all versions). Version 0.21.0 is a documentation revision of that archive: the availability statement names the public repository and the Zenodo identifiers, and the three editions are re-rendered without a change to any measurement. [SANITIZATION.md](SANITIZATION.md) lists how the archive differs from the development tree. Earlier releases and most earlier development commits were not published, so links to them from the changelog and guides do not resolve here. Links to files at the six study commits under the `study-epoch` tag do.
 
 ## Rebuild the paper
 

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -709,7 +710,7 @@ tests.</caption>
 <td style="text-align: left;">Field minus ordinary</td>
 <td style="text-align: right;">+16.25</td>
 <td style="text-align: right;">+4.91</td>
-<td style="text-align: center;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>10.94</mn><mo>,</mo><mi>+</mi><mn>18.75</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-10.94,
+<td style="text-align: center;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>10.94</mn><mo>,</mo><mi>+</mi><mn>18.75</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-10.94,
 +18.75]</annotation></semantics></math></span></td>
 <td style="text-align: right;">+9.64</td>
 </tr>
@@ -717,7 +718,7 @@ tests.</caption>
 <td style="text-align: left;">Field minus shuffled</td>
 <td style="text-align: right;">+2.50</td>
 <td style="text-align: right;">+3.35</td>
-<td style="text-align: center;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>7.14</mn><mo>,</mo><mi>+</mi><mn>12.28</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-7.14,
+<td style="text-align: center;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>7.14</mn><mo>,</mo><mi>+</mi><mn>12.28</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-7.14,
 +12.28]</annotation></semantics></math></span></td>
 <td style="text-align: right;">+2.99</td>
 </tr>
@@ -783,7 +784,7 @@ opposite-sense fiber or chart transfer.</caption>
 <tr>
 <th style="text-align: left;">Cut</th>
 <th style="text-align: left;">Change (nats) [95% CI]</th>
-<th style="text-align: right;">Holm <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math></span></th>
+<th style="text-align: right;">Holm <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math></span></th>
 <th style="text-align: right;">Fiber flips (%)</th>
 <th style="text-align: right;">Chart flips (%)</th>
 </tr>
@@ -835,28 +836,28 @@ same objectives, architecture and evaluation corpus.</caption>
 <tr>
 <td style="text-align: left;">Original</td>
 <td style="text-align: right;">5</td>
-<td style="text-align: right;">+16.25 <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>+</mi><mn>3.75</mn><mo>,</mo><mi>+</mi><mn>24.69</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[+3.75, +24.69]</annotation></semantics></math></span></td>
-<td style="text-align: right;">+2.50 <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>11.88</mn><mo>,</mo><mi>+</mi><mn>12.19</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-11.88, +12.19]</annotation></semantics></math></span></td>
+<td style="text-align: right;">+16.25 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>+</mi><mn>3.75</mn><mo>,</mo><mi>+</mi><mn>24.69</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[+3.75, +24.69]</annotation></semantics></math></span></td>
+<td style="text-align: right;">+2.50 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>11.88</mn><mo>,</mo><mi>+</mi><mn>12.19</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-11.88, +12.19]</annotation></semantics></math></span></td>
 </tr>
 <tr>
 <td style="text-align: left;">Replication</td>
 <td style="text-align: right;">7</td>
-<td style="text-align: right;">+4.91 <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>10.94</mn><mo>,</mo><mi>+</mi><mn>18.75</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-10.94, +18.75]</annotation></semantics></math></span></td>
-<td style="text-align: right;">+3.35 <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>7.14</mn><mo>,</mo><mi>+</mi><mn>12.28</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-7.14,
+<td style="text-align: right;">+4.91 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>10.94</mn><mo>,</mo><mi>+</mi><mn>18.75</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-10.94, +18.75]</annotation></semantics></math></span></td>
+<td style="text-align: right;">+3.35 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>7.14</mn><mo>,</mo><mi>+</mi><mn>12.28</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-7.14,
 +12.28]</annotation></semantics></math></span></td>
 </tr>
 <tr>
 <td style="text-align: left;">Interchange</td>
 <td style="text-align: right;">8</td>
-<td style="text-align: right;">+24.80 <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>+</mi><mn>11.72</mn><mo>,</mo><mi>+</mi><mn>37.30</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[+11.72, +37.30]</annotation></semantics></math></span></td>
-<td style="text-align: right;">+5.66 <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>4.30</mn><mo>,</mo><mi>+</mi><mn>17.77</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-4.30,
+<td style="text-align: right;">+24.80 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>+</mi><mn>11.72</mn><mo>,</mo><mi>+</mi><mn>37.30</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[+11.72, +37.30]</annotation></semantics></math></span></td>
+<td style="text-align: right;">+5.66 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>4.30</mn><mo>,</mo><mi>+</mi><mn>17.77</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-4.30,
 +17.77]</annotation></semantics></math></span></td>
 </tr>
 <tr>
 <td style="text-align: left;">Generalization</td>
 <td style="text-align: right;">10</td>
-<td style="text-align: right;">+24.53 <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>+</mi><mn>15.31</mn><mo>,</mo><mi>+</mi><mn>34.38</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[+15.31, +34.38]</annotation></semantics></math></span></td>
-<td style="text-align: right;">+13.28 <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>+</mi><mn>2.97</mn><mo>,</mo><mi>+</mi><mn>22.97</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[+2.97, +22.97]</annotation></semantics></math></span></td>
+<td style="text-align: right;">+24.53 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>+</mi><mn>15.31</mn><mo>,</mo><mi>+</mi><mn>34.38</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[+15.31, +34.38]</annotation></semantics></math></span></td>
+<td style="text-align: right;">+13.28 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>+</mi><mn>2.97</mn><mo>,</mo><mi>+</mi><mn>22.97</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[+2.97, +22.97]</annotation></semantics></math></span></td>
 </tr>
 </tbody>
 </table></div>

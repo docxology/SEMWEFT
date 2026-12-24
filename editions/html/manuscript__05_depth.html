@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -649,15 +650,16 @@ of prefix position and completed decoder block. A token path fixes the
 block and varies the position. A depth path fixes the position and
 varies the block.</p>
 </div>
-<p>Write <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">h_{itk}</annotation></semantics></math></span> for the residual
-state of prompt <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span> at token <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math></span> after <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></span> completed blocks. At <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k=0</annotation></semantics></math></span> it is the embedding. For a token pair
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b)</annotation></semantics></math></span>, apply the frozen model’s
-final normalization <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">norm</mi><annotation encoding="application/x-tex">\operatorname{norm}</annotation></semantics></math></span> and its original
+<p>Write <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>h</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">h_{itk}</annotation></semantics></math></span> for the residual
+state of prompt <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span> at token <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math></span> after <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></span> completed blocks. At <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k=0</annotation></semantics></math></span> it is the embedding. For a token pair
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b)</annotation></semantics></math></span>, apply the frozen model’s
+final normalization <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi mathvariant="normal">norm</mi><annotation encoding="application/x-tex">\operatorname{norm}</annotation></semantics></math></span> and its original
 vocabulary weights to each recorded state. The resulting depth score
 is</p>
-<p><span id="eq:depth-lens"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">norm</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>s</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow><mrow><mi>a</mi><mi>b</mi></mrow></msubsup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>w</mi><mi>a</mi></msub><mo>−</mo><msub><mi>w</mi><mi>b</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup><msub><mi>x</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub><mo>+</mo><msub><mi>β</mi><mi>a</mi></msub><mo>−</mo><msub><mi>β</mi><mi>b</mi></msub><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>14</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x_{itk}=\operatorname{norm}(h_{itk}),\qquad
-s_{itk}^{ab}=(w_a-w_b)^\top x_{itk}+\beta_a-\beta_b
-.\qquad{(14)}</annotation></semantics></math></span></span></p>
+<p><span id="eq:depth-lens"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">norm</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>s</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow><mrow><mi>a</mi><mi>b</mi></mrow></msubsup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>w</mi><mi>a</mi></msub><mo>−</mo><msub><mi>w</mi><mi>b</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup><msub><mi>x</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub><mo>+</mo><msub><mi>β</mi><mi>a</mi></msub><mo>−</mo><msub><mi>β</mi><mi>b</mi></msub><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>14</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+x_{itk}=\operatorname{norm}(h_{itk}),\qquad s_{itk}^{ab}=(w_a-w_b)^\top
+x_{itk}+\beta_a-\beta_b .
+\qquad{(14)}</annotation></semantics></math></span></span></p>
 <p>At the last block eq. <a href="#eq:depth-lens">14</a> is the deployed
 logit difference, checked separately against the complete vocabulary
 head. At earlier blocks it is a diagnostic readout applied before the
@@ -675,15 +677,15 @@ the terminal decision cue separately. Lens scores always use the
 corresponding normalized state. A layer-specific, training-only PCA
 reveals the local organization of the prompt cloud. Its axes can rotate
 from one layer to another. For measuring actual motion we additionally
-use one terminal training frame <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mo>*</mo></msub><annotation encoding="application/x-tex">P_*</annotation></semantics></math></span>
+use one terminal training frame <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>P</mi><mo>*</mo></msub><annotation encoding="application/x-tex">P_*</annotation></semantics></math></span>
 per anchor or cue and contrast. For a given path the fraction of squared
 step length visible in that fixed display is</p>
-<p><span id="eq:depth-motion"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><msup><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>P</mi><mo>*</mo></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>t</mi><mo>,</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup></mrow><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><msup><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>t</mi><mo>,</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>15</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M(P_*)=\frac{\sum_{k=1}^{K}\lVert
-P_*(x_{itk}-x_{it,k-1})\rVert^2}
-{\sum_{k=1}^{K}\lVert
-x_{itk}-x_{it,k-1}\rVert^2}.\qquad{(15)}</annotation></semantics></math></span></span></p>
-<p>In eq. <a href="#eq:depth-motion">15</a>, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mo>*</mo></msub><annotation encoding="application/x-tex">P_*</annotation></semantics></math></span> denotes the orthogonal projector and
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></span> the number of decoder blocks, and
+<p><span id="eq:depth-motion"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><msup><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>P</mi><mo>*</mo></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>t</mi><mo>,</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup></mrow><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><msup><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>t</mi><mo>,</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>15</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+M(P_*)=\frac{\sum_{k=1}^{K}\lVert P_*(x_{itk}-x_{it,k-1})\rVert^2}
+{\sum_{k=1}^{K}\lVert x_{itk}-x_{it,k-1}\rVert^2}.
+\qquad{(15)}</annotation></semantics></math></span></span></p>
+<p>In eq. <a href="#eq:depth-motion">15</a>, <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>P</mi><mo>*</mo></msub><annotation encoding="application/x-tex">P_*</annotation></semantics></math></span> denotes the orthogonal projector and
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></span> the number of decoder blocks, and
 paths with zero total displacement have no defined fraction. Distances
 between coordinates in successive independently fitted charts would
 include frame motion in the numerator. The fixed frame removes that
@@ -693,9 +695,9 @@ slices in <a href="#def:depth-trace">Definition 4</a>.</p>
 fiber</h2>
 <div id="def:chart-margin" class="definition" title="Chart margin and signed fiber">
 <p><strong>Definition 5 (Chart margin and signed fiber).</strong> Let
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math></span> denote the training intercept
-plus the contribution retained by the chart, and let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math></span> be the signed contribution of the
-complementary coordinates. The chart margin for the named pair is <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>A</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert A\rvert</annotation></semantics></math></span> in nats.</p>
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math></span> denote the training intercept
+plus the contribution retained by the chart, and let <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math></span> be the signed contribution of the
+complementary coordinates. The chart margin for the named pair is <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>A</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert A\rvert</annotation></semantics></math></span> in nats.</p>
 </div>
 <div id="prop:strict-reversal" class="proposition" title="Strict preference reversal">
 <p><strong>Proposition 7 (Strict preference reversal).</strong> For a
@@ -704,11 +706,13 @@ preferred token exactly when the fiber opposes the chart and exceeds its
 margin in magnitude.</p>
 </div>
 <p>For such a pair, multiplication of the signed scores gives</p>
-<p><span id="eq:reversal"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>F</mi><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mn>0</mn><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><mrow><mi mathvariant="normal">sgn</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>F</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mrow><mi mathvariant="normal">sgn</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.222em"></mspace><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> and </mtext><mspace width="0.333em"></mspace></mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">|</mo><mi>F</mi><mo stretchy="false" form="postfix">|</mo><mo>&gt;</mo><mo stretchy="false" form="prefix">|</mo><mi>A</mi><mo stretchy="false" form="postfix">|</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>16</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A(A+F)&lt;0\quad\Longleftrightarrow\quad
+<p><span id="eq:reversal"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>F</mi><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mn>0</mn><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><mrow><mi mathvariant="normal">sgn</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>F</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mrow><mi mathvariant="normal">sgn</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.222em"></mspace><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> and </mtext><mspace width="0.333em"></mspace></mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">|</mo><mi>F</mi><mo stretchy="false" form="postfix">|</mo><mo>&gt;</mo><mo stretchy="false" form="prefix">|</mo><mi>A</mi><mo stretchy="false" form="postfix">|</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>16</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+A(A+F)&lt;0\quad\Longleftrightarrow\quad
 \operatorname{sgn}(F)=-\operatorname{sgn}(A)\ \text{ and }\ \lvert
-F\rvert&gt;\lvert A\rvert.\qquad{(16)}</annotation></semantics></math></span></span></p>
-<p>Indeed, divide the left inequality by <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mn>2</mn></msup><annotation encoding="application/x-tex">A^2</annotation></semantics></math></span> to obtain <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>/</mi><mi>A</mi><mo>&lt;</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">F/A&lt;-1</annotation></semantics></math></span>. This also proves the
-sufficient stability condition <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>F</mi><mo stretchy="false" form="postfix">|</mo><mo>&lt;</mo><mo stretchy="false" form="prefix">|</mo><mi>A</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert
+F\rvert&gt;\lvert A\rvert.
+\qquad{(16)}</annotation></semantics></math></span></span></p>
+<p>Indeed, divide the left inequality by <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msup><mi>A</mi><mn>2</mn></msup><annotation encoding="application/x-tex">A^2</annotation></semantics></math></span> to obtain <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>F</mi><mi>/</mi><mi>A</mi><mo>&lt;</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">F/A&lt;-1</annotation></semantics></math></span>. This also proves the
+sufficient stability condition <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>F</mi><mo stretchy="false" form="postfix">|</mo><mo>&lt;</mo><mo stretchy="false" form="prefix">|</mo><mi>A</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert
 F\rvert&lt;\lvert A\rvert</annotation></semantics></math></span>. A large reinforcing fiber can change
 the log-odds substantially without changing the preferred token. Exact
 ties are counted separately. The implemented binary rule selects the
@@ -738,12 +742,13 @@ of the pooled marginal density, each with prominence at least 6% of the
 peak density. The rule fits no separate density for either sense. The
 held-out sense medians must be at least 0.50 training standard
 deviations apart. Each sorted peak must lie within 0.65 standard
-deviations of its matched median. Let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I(G)</annotation></semantics></math></span> denote this indicator for the full
-evaluation roster <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math></span> of families.
+deviations of its matched median. Let <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I(G)</annotation></semantics></math></span> denote this indicator for the full
+evaluation roster <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math></span> of families.
 Robust survival requires the original indicator and the indicator from
 each whole-family deletion,</p>
-<p><span id="eq:peak-stability"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>k</mi><mo>,</mo><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><munder><mo>∏</mo><mrow><mi>g</mi><mo>∈</mo><mi>G</mi></mrow></munder><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mi>g</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>17</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R_{k,c}(\ell)=I(G)\prod_{g\in G}
-I(G\setminus\{g\}).\qquad{(17)}</annotation></semantics></math></span></span></p>
+<p><span id="eq:peak-stability"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mrow><mi>k</mi><mo>,</mo><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><munder><mo>∏</mo><mrow><mi>g</mi><mo>∈</mo><mi>G</mi></mrow></munder><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>∖</mo><mo stretchy="false" form="prefix">{</mo><mi>g</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>17</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+R_{k,c}(\ell)=I(G)\prod_{g\in G} I(G\setminus\{g\}).
+\qquad{(17)}</annotation></semantics></math></span></span></p>
 <p>All deletions reuse the training frame, bandwidth and grid. A
 constant training chart has no scale for this test and is ineligible.
 The matching rule excludes small oscillations unrelated to the sense

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -636,7 +637,7 @@ preferred continuation changes? A successful endpoint substitution gives
 little information about the path to that endpoint. Activation addition
 varies a residual-stream coefficient to control generation <span class="citation" data-cites="rimsky2024">(<a href="index.html#ref-rimsky2024" role="doc-biblioref">Rimsky et al. 2024</a>)</span>. Patching studies
 show that the measured effect also depends on the intervention and the
-response variable <span class="citation" data-cites="zhang2024patch">(<a href="index.html#ref-zhang2024patch" role="doc-biblioref">Zhang and Nanda
+response variable <span class="citation" data-cites="zhang2024patch">(<a href="index.html#ref-zhang2024patch" role="doc-biblioref">F. Zhang and Nanda
 2024</a>)</span>. Here each recipient keeps its prompt, its cue position
 and its chart coordinates. We vary only the length of the displacement
 toward an individual donor. We measure both final token logits at each
@@ -655,16 +656,17 @@ registered fractions 0, 0.25, 0.5, 0.75, 1. The later blocks and final
 normalizer propagated every edited state to the vocabulary head.</p>
 <div id="def:dose-chord" class="definition" title="Paired dose contrast and chord departure">
 <p><strong>Definition 10 (Paired dose contrast and chord
-departure).</strong> For recipient <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span> and alternate clue <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></span>, let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mrow><mi>i</mi><mi>j</mi><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">m_{ija}(\xi)</annotation></semantics></math></span> be the
-intended-minus-alternative logit after scaling donor direction <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></span> by dose <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math></span>. Let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>o</mi><annotation encoding="application/x-tex">o</annotation></semantics></math></span> and <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math></span> denote the opposite- and same-sense
+departure).</strong> For recipient <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span> and alternate clue <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></span>, let <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>m</mi><mrow><mi>i</mi><mi>j</mi><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">m_{ija}(\xi)</annotation></semantics></math></span> be the
+intended-minus-alternative logit after scaling donor direction <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></span> by dose <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math></span>. Let <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>o</mi><annotation encoding="application/x-tex">o</annotation></semantics></math></span> and <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math></span> denote the opposite- and same-sense
 directions. The contrast and its departure from endpoint interpolation
 are</p>
 </div>
-<p><span id="eq:dose-chord"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>m</mi><mrow><mi>i</mi><mi>j</mi><mi>o</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>m</mi><mrow><mi>i</mi><mi>j</mi><mi>s</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>ξ</mi><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>27</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D_{ij}(\xi)=m_{ijo}(\xi)-m_{ijs}(\xi),\qquad
-E_{ij}(\xi)=D_{ij}(\xi)-(1-\xi)D_{ij}(0)-\xi
-D_{ij}(1).\qquad{(27)}</annotation></semantics></math></span></span></p>
-<p>At each dose we average <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">D_{ij}</annotation></semantics></math></span>
-over matched recipient–clue pairs. We report both the mean signed <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">E_{ij}</annotation></semantics></math></span> and the mean of its absolute
+<p><span id="eq:dose-chord"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>m</mi><mrow><mi>i</mi><mi>j</mi><mi>o</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>m</mi><mrow><mi>i</mi><mi>j</mi><mi>s</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>ξ</mi><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>27</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+D_{ij}(\xi)=m_{ijo}(\xi)-m_{ijs}(\xi),\qquad
+E_{ij}(\xi)=D_{ij}(\xi)-(1-\xi)D_{ij}(0)-\xi D_{ij}(1).
+\qquad{(27)}</annotation></semantics></math></span></span></p>
+<p>At each dose we average <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">D_{ij}</annotation></semantics></math></span>
+over matched recipient–clue pairs. We report both the mean signed <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">E_{ij}</annotation></semantics></math></span> and the mean of its absolute
 value. Opposing bends can cancel in the signed mean. A strict preference
 reversal requires opposite nonzero intended margins for the arms at the
 same dose. A tie stays in the denominator and is recorded separately.
@@ -672,14 +674,16 @@ Each joint omission removes a held format and a held clue, including
 that clue wherever it served as a donor.</p>
 <div id="prop:dose-curvature" class="proposition" title="Curvature required by a chord departure">
 <p><strong>Proposition 12 (Curvature required by a chord
-departure).</strong> If a paired contrast <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math></span> is twice continuously differentiable on
-the closed dose interval, then for every interior dose <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math></span> there is a dose <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ξ</mi><mo>*</mo></msup><annotation encoding="application/x-tex">\xi^\ast</annotation></semantics></math></span> between the endpoints at which
+departure).</strong> If a paired contrast <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math></span> is twice continuously differentiable on
+the closed dose interval, then for every interior dose <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math></span> there is a dose <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msup><mi>ξ</mi><mo>*</mo></msup><annotation encoding="application/x-tex">\xi^\ast</annotation></semantics></math></span> between the endpoints at which
 eq. <a href="#eq:dose-curvature">28</a> holds.</p>
 </div>
-<p><span id="eq:dose-curvature"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>ξ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>D</mi><mo>″</mo></msup><mo stretchy="false" form="prefix">(</mo><msup><mi>ξ</mi><mo>*</mo></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>28</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">E(\xi)=-\tfrac{1}{2}\xi(1-\xi)D''(\xi^\ast).\qquad{(28)}</annotation></semantics></math></span></span></p>
-<p>To see this, subtract the endpoint line from <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>ξ</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D(\xi')</annotation></semantics></math></span>, then subtract <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>ξ</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>ξ</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">[</mo><mi>ξ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">E(\xi)\xi'(1-\xi')/[\xi(1-\xi)]</annotation></semantics></math></span>.
-The resulting function of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ξ</mi><mo>′</mo></msup><annotation encoding="application/x-tex">\xi'</annotation></semantics></math></span>
-vanishes at both endpoints and at <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math></span>. Applying Rolle’s theorem twice gives
+<p><span id="eq:dose-curvature"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>ξ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>D</mi><mo>″</mo></msup><mo stretchy="false" form="prefix">(</mo><msup><mi>ξ</mi><mo>*</mo></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>28</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+E(\xi)=-\tfrac{1}{2}\xi(1-\xi)D''(\xi^\ast).
+\qquad{(28)}</annotation></semantics></math></span></span></p>
+<p>To see this, subtract the endpoint line from <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>ξ</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D(\xi')</annotation></semantics></math></span>, then subtract <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>ξ</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>ξ</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">[</mo><mi>ξ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">E(\xi)\xi'(1-\xi')/[\xi(1-\xi)]</annotation></semantics></math></span>.
+The resulting function of <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msup><mi>ξ</mi><mo>′</mo></msup><annotation encoding="application/x-tex">\xi'</annotation></semantics></math></span>
+vanishes at both endpoints and at <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math></span>. Applying Rolle’s theorem twice gives
 the identity. A nonzero departure therefore supplies a lower bound on
 the maximum absolute curvature along the contrast path. A small value at
 the sampled doses leaves open what happens between them. Integrated
@@ -688,12 +692,13 @@ along a specified path <span class="citation" data-cites="sundararajan2017">(<a 
 observations here are finite changes in the output logits
 themselves.</p>
 <p>Even at the last block a straight edit in the raw residual can give a
-curved logit response. For a terminal state <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math></span>, a fixed displacement <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math></span>, RMS scale vector <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math></span>, head-row difference <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span>, width <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math></span>, stabilizer <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϵ</mi><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math></span> and pair bias <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span>, RMS normalization gives</p>
-<p><span id="eq:terminal-dose"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>β</mi><mo>+</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo>⊙</mo><mi>g</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>+</mo><mi>ξ</mi><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><msqrt><mrow><mi>ϵ</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="postfix">∥</mo><mi>h</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>ξ</mi><mo stretchy="false" form="prefix">⟨</mo><mi>h</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><msup><mi>ξ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">∥</mo><mi>v</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>N</mi></mrow></msqrt></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>29</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m(\xi)=\beta+\frac{(w\odot g)^\top(h+\xi v)}
-{\sqrt{\epsilon+(\|h\|^2+2\xi\langle
-h,v\rangle+\xi^2\|v\|^2)/N}}.\qquad{(29)}</annotation></semantics></math></span></span></p>
+curved logit response. For a terminal state <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math></span>, a fixed displacement <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math></span>, RMS scale vector <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math></span>, head-row difference <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span>, width <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math></span>, stabilizer <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>ϵ</mi><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math></span> and pair bias <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span>, RMS normalization gives</p>
+<p><span id="eq:terminal-dose"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>β</mi><mo>+</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo>⊙</mo><mi>g</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>+</mo><mi>ξ</mi><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><msqrt><mrow><mi>ϵ</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="postfix">‖</mo><mi>h</mi><msup><mo stretchy="false" form="postfix">‖</mo><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>ξ</mi><mo stretchy="false" form="prefix">⟨</mo><mi>h</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><msup><mi>ξ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">‖</mo><mi>v</mi><msup><mo stretchy="false" form="postfix">‖</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>N</mi></mrow></msqrt></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>29</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+m(\xi)=\beta+\frac{(w\odot g)^\top(h+\xi v)}
+{\sqrt{\epsilon+(\|h\|^2+2\xi\langle h,v\rangle+\xi^2\|v\|^2)/N}}.
+\qquad{(29)}</annotation></semantics></math></span></span></p>
 <p>The numerator is affine in the dose and its normalizing scale depends
-on the dose <span class="citation" data-cites="rmsnorm2019">(<a href="index.html#ref-rmsnorm2019" role="doc-biblioref">Zhang and Sennrich
+on the dose <span class="citation" data-cites="rmsnorm2019">(<a href="index.html#ref-rmsnorm2019" role="doc-biblioref">B. Zhang and Sennrich
 2019</a>)</span>. Using the actual head rows and terminal states, eq. <a href="#eq:terminal-dose">29</a> reconstructed 11,520 sampled target
 logits along 1,152 matched arm paths. The maximum absolute errors were
 0.0000276 nats in Qwen and 0.0000204 nats in SmolLM2. The terminal atlas

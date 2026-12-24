@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -645,17 +646,19 @@ localized. This retrospective analysis reuses the anchor states from the
 crossed-material study sec. <a href="manuscript__08e_material_crossing.html#sec:material-crossing">9.5</a>.</p>
 <div id="def:angular-incidence" class="definition" title="Finite angular peak incidence">
 <p><strong>Definition 13 (Finite angular peak incidence).</strong> Let
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></span> contain the leading calibration
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></span> contain the leading calibration
 principal scores divided by their respective calibration standard
-deviations. For each unoriented line <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>θ</mi></msub><annotation encoding="application/x-tex">e_\theta</annotation></semantics></math></span>, let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>e</mi><mi>θ</mi><mi>⊤</mi></msubsup><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I_\ell(e_\theta^\top b)</annotation></semantics></math></span> indicate that the
+deviations. For each unoriented line <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>e</mi><mi>θ</mi></msub><annotation encoding="application/x-tex">e_\theta</annotation></semantics></math></span>, let <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>I</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>e</mi><mi>θ</mi><mi>⊤</mi></msubsup><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I_\ell(e_\theta^\top b)</annotation></semantics></math></span> indicate that the
 held projection passes the previous sense-matched peak rule at width
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span>. On the specified angular grid
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Θ</mi><annotation encoding="application/x-tex">\Theta</annotation></semantics></math></span>, the incidence is</p>
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span>. On the specified angular grid
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi mathvariant="normal">Θ</mi><annotation encoding="application/x-tex">\Theta</annotation></semantics></math></span>, the incidence is</p>
 </div>
-<p><span id="eq:angular-incidence"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>I</mi><mo accent="true">‾</mo></mover><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mrow><mi mathvariant="normal">card</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>θ</mi><mo>∈</mo><mi mathvariant="normal">Θ</mi></mrow></munder><msub><mi>I</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>e</mi><mi>θ</mi><mi>⊤</mi></msubsup><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>e</mi><mi>θ</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mi>θ</mi><mo>,</mo><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mi>θ</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>33</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\bar
+<p><span id="eq:angular-incidence"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover><mi>I</mi><mo accent="true">‾</mo></mover><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mrow><mi mathvariant="normal">card</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>θ</mi><mo>∈</mo><mi mathvariant="normal">Θ</mi></mrow></munder><msub><mi>I</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>e</mi><mi>θ</mi><mi>⊤</mi></msubsup><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>e</mi><mi>θ</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mi>θ</mi><mo>,</mo><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mi>θ</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>33</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\bar
 I_\ell(\Theta)=\frac{1}{\operatorname{card}(\Theta)}\sum_{\theta\in\Theta}
 I_\ell(e_\theta^\top b),\qquad
-e_\theta=(\cos\theta,\sin\theta)^\top .\qquad{(33)}</annotation></semantics></math></span></span></p>
+e_\theta=(\cos\theta,\sin\theta)^\top .
+\qquad{(33)}</annotation></semantics></math></span></span></p>
 <p>Whitening sets the relative units of the principal coordinates.
 Uniform angles in this plane generally weight the directions differently
 from uniform angles before whitening. Each word and cut has its own fit.

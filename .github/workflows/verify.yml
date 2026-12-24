@@ -1,0 +1,76 @@
+name: Verify release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch the study-epoch tag
+        run: git fetch --no-tags origin tag study-epoch
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.14.0"
+          enable-cache: true
+      - name: Install Pandoc
+        run: |
+          case "$(uname -m)" in
+            arm64) archive=pandoc-3.14-arm64-macOS.zip ;;
+            *) archive=pandoc-3.14-x86_64-macOS.zip ;;
+          esac
+          curl -fsSL -o /tmp/pandoc.zip "https://github.com/jgm/pandoc/releases/download/3.14/$archive"
+          mkdir -p "$HOME/.local/pandoc"
+          unzip -q /tmp/pandoc.zip -d "$HOME/.local/pandoc"
+          echo "$(dirname "$(find "$HOME/.local/pandoc" -name pandoc -type f | head -1)")" >> "$GITHUB_PATH"
+      - name: Provision the locked Python 3.12 environment
+        run: uv sync --locked --python 3.12
+      - name: Run the test suite
+        run: uv run --locked python -m pytest -q
+      - name: Verify evidence, bindings and the release record
+        run: |
+          uv run --locked python scripts/verify_evidence.py
+          uv run --locked python scripts/seed_intervals.py --check
+          uv run --locked python scripts/claim_ledger.py --check
+          uv run --locked python scripts/stage_analyze.py --check
+          uv run --locked python scripts/stage_raw_checks.py --check
+          uv run --locked python scripts/training_controls.py --check
+          uv run --locked python scripts/anchor_run.py --check
+          uv run --locked python scripts/family_study.py --check
+          uv run --locked python scripts/validation_grammar.py --check
+          uv run --locked python scripts/paper_bindings.py --check
+          uv run --locked python scripts/verify_release.py
+
+  browser:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.12.0"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install NumPy for the browser probes
+        run: python3 -m pip install numpy==2.2.6
+      - name: Install pinned Playwright and Chromium
+        run: |
+          npm ci --prefix tests
+          npx --prefix tests playwright install chromium
+      - name: Run the browser regressions
+        run: |
+          for test in tests/browser_*.cjs; do
+            echo "== $test"
+            node "$test"
+          done

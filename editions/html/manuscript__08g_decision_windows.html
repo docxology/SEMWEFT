@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -640,17 +641,17 @@ including fractions between the acquired forward passes?</p>
 <div id="prop:decision-window" class="proposition" title="Disagreement along two matched terminal edits">
 <p><strong>Proposition 13 (Disagreement along two matched terminal
 edits).</strong> Suppose the token gap in each donor arm has the form
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><msub><mi>c</mi><mi>j</mi></msub><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mrow><mi mathvariant="normal">rms</mi><mo>⁡</mo></mrow><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a+c_j\xi)/\operatorname{rms}_j(\xi)</annotation></semantics></math></span> with
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">rms</mi><mo>⁡</mo></mrow><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\operatorname{rms}_j(\xi)&gt;0</annotation></semantics></math></span>. The
-arms share the recipient intercept <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></span>. Their region of strict disagreement
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><msub><mi>c</mi><mi>j</mi></msub><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mrow><mi mathvariant="normal">rms</mi><mo>⁡</mo></mrow><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a+c_j\xi)/\operatorname{rms}_j(\xi)</annotation></semantics></math></span> with
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mrow><mi mathvariant="normal">rms</mi><mo>⁡</mo></mrow><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\operatorname{rms}_j(\xi)&gt;0</annotation></semantics></math></span>. The
+arms share the recipient intercept <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></span>. Their region of strict disagreement
 over the unit dose range is empty or a single interval, with ties
 excluded.</p>
 </div>
-<p><span id="eq:decision-window"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒲</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>ξ</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo><mo>:</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><msub><mi>c</mi><mi>s</mi></msub><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><msub><mi>c</mi><mi>o</mi></msub><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">|</mo><mi mathvariant="script">𝒲</mi><mo stretchy="false" form="postfix">|</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msub><mi>χ</mi><mi mathvariant="script">𝒲</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>ξ</mi><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>31</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal
-W=\{\xi\in[0,1]:(a+c_s \xi)(a+c_o \xi)&lt;0\},\qquad
-\lvert\mathcal W\rvert=\int_0^1 \chi_{\mathcal W}(\xi)\,d\xi
-.\qquad{(31)}</annotation></semantics></math></span></span></p>
-<p>Here <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>χ</mi><mi mathvariant="script">𝒲</mi></msub><annotation encoding="application/x-tex">\chi_{\mathcal W}</annotation></semantics></math></span> is the
+<p><span id="eq:decision-window"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">𝒲</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>ξ</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo><mo>:</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><msub><mi>c</mi><mi>s</mi></msub><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><msub><mi>c</mi><mi>o</mi></msub><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">|</mo><mi mathvariant="script">𝒲</mi><mo stretchy="false" form="postfix">|</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msub><mi>χ</mi><mi mathvariant="script">𝒲</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>ξ</mi><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>31</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\mathcal W=\{\xi\in[0,1]:(a+c_s \xi)(a+c_o \xi)&lt;0\},\qquad
+\lvert\mathcal W\rvert=\int_0^1 \chi_{\mathcal W}(\xi)\,d\xi .
+\qquad{(31)}</annotation></semantics></math></span></span></p>
+<p>Here <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>χ</mi><mi mathvariant="script">𝒲</mi></msub><annotation encoding="application/x-tex">\chi_{\mathcal W}</annotation></semantics></math></span> is the
 indicator of strict disagreement. Each affine gap can change sign only
 at its own root. With a nonzero common initial gap, disagreement starts
 when the earlier in-range root changes an arm’s sign and ends if the

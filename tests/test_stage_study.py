@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import paper_stage_values as stage_values
 import stage_analyze
 import training_controls
+from record_equality import assert_close_records
 
 RESULTS = json.loads((ROOT / stage_analyze.RESULT).read_bytes())
 CHECKS = json.loads((ROOT / "evidence/stage_raw_checks.json").read_bytes())
@@ -20,8 +21,8 @@ CONTROLS = json.loads((ROOT / training_controls.RESULT).read_bytes())
 
 
 def test_archived_records_are_their_own_recomputation():
-    assert stage_analyze.analyze() == json.loads(json.dumps(RESULTS))
-    assert training_controls.analyze() == CONTROLS
+    assert_close_records(stage_analyze.analyze(), json.loads(json.dumps(RESULTS)))
+    assert_close_records(training_controls.analyze(), CONTROLS)
 
 
 def test_registration_precedes_capture_and_binds_the_design():

@@ -1,5 +1,10 @@
 # Release history
 
+## 0.21.0 · 2026-12-23
+
+- The availability statement in the Scope section now names the public repository and the Zenodo version and concept DOIs, and the print, Word and offline web editions are re-rendered from the updated source. No measurement, table, figure or numerical claim changes.
+- The release check rejects undocumented tracked additions and receipt-listed files that changed, and records the sanitization redaction explicitly. A continuous integration workflow runs the documented tests, evidence checks and release check on a fresh clone, and runs the browser regressions against pinned Node, Playwright and Chromium versions.
+
 ## 0.20.0 · 2026-12-06
 
 - The installed wheel became a publication surface: its metadata now carries the readme, the MIT AND Apache-2.0 license expression, authors, keywords, classifiers and project URLs, and the eleven modules that draw the publication plates stay out of the archive. The provenance check accepts only those display fields and that named exclusion. `compare_preferences` names its tie rule: the recorded default `"first"`, with `"class"` available where an exact zero forms its own sign class.

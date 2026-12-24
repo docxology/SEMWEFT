@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -661,7 +662,7 @@ opposite-sense margin for the same recipient and donor clue. This
 pairing holds edit length and recipient context fixed. Final logit
 differences distinguish a change in preference strength from a change in
 which continuation wins sec. <a href="manuscript__07b_donors.html#sec:donor-specificity">8.3</a>,
-<span class="citation" data-cites="zhang2024patch">(<a href="index.html#ref-zhang2024patch" role="doc-biblioref">Zhang and Nanda
+<span class="citation" data-cites="zhang2024patch">(<a href="index.html#ref-zhang2024patch" role="doc-biblioref">F. Zhang and Nanda
 2024</a>)</span>, tbl. <a href="manuscript__92_supplement_pretrained.html#tbl:seal-bat-fiber">13</a>.</p>
 <p>At the registered terminal width, 4 of 4 fresh word–checkpoint
 combinations passed the full test and every omission. For Qwen’s

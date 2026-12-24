@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -679,25 +680,25 @@ fitted frame named in each experiment.</caption>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>,</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">h,
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>h</mi><mo>,</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">h,
 x</annotation></semantics></math></span></td>
 <td style="text-align: left;">Hidden state and head input</td>
 <td style="text-align: left;">Raw residual vector; the same state after
 the final normalization</td>
-<td style="text-align: left;">One vector per observed prefix; <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></span> is what the vocabulary head reads</td>
+<td style="text-align: left;">One vector per observed prefix; <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></span> is what the vocabulary head reads</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>,</mo><mi>P</mi><mo>,</mo><mi>b</mi><mo>,</mo><mover><mi>h</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">V, P, b, \bar
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>V</mi><mo>,</mo><mi>P</mi><mo>,</mo><mi>b</mi><mo>,</mo><mover><mi>h</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">V, P, b, \bar
 h</annotation></semantics></math></span></td>
 <td style="text-align: left;">Display frame, its projector, point and
 center</td>
-<td style="text-align: left;">Orthonormal columns <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math></span> with projector <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>V</mi><msup><mi>V</mi><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">P=VV^\top</annotation></semantics></math></span>; coordinates in model units; a
-subscript on <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></span> names rank, cut or
+<td style="text-align: left;">Orthonormal columns <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math></span> with projector <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>P</mi><mo>=</mo><mi>V</mi><msup><mi>V</mi><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">P=VV^\top</annotation></semantics></math></span>; coordinates in model units; a
+subscript on <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></span> names rank, cut or
 fixed frame</td>
-<td style="text-align: left;">Center on the training mean <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>h</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar h</annotation></semantics></math></span>, then project</td>
+<td style="text-align: left;">Center on the training mean <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mover><mi>h</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar h</annotation></semantics></math></span>, then project</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>b</mi></msub><annotation encoding="application/x-tex">F_b</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>F</mi><mi>b</mi></msub><annotation encoding="application/x-tex">F_b</annotation></semantics></math></span></td>
 <td style="text-align: left;">Affine fiber</td>
 <td style="text-align: left;">Inverse image of a fixed display
 point</td>
@@ -705,21 +706,21 @@ point</td>
 lift within the fiber</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\rho_\ell(u)</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>ρ</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\rho_\ell(u)</annotation></semantics></math></span></td>
 <td style="text-align: left;">Occupation density</td>
 <td style="text-align: left;">Probability per unit length or area</td>
 <td style="text-align: left;">Normalized kernel estimate at bandwidth
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span></td>
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span></td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s_\ell(u)</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>s</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s_\ell(u)</annotation></semantics></math></span></td>
 <td style="text-align: left;">Semantic intensity</td>
 <td style="text-align: left;">Natural log-odds</td>
 <td style="text-align: left;">Kernel average of a named continuation
 contrast</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">J_\ell(u)</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>J</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">J_\ell(u)</annotation></semantics></math></span></td>
 <td style="text-align: left;">Directed current</td>
 <td style="text-align: left;">Displacement per unit time and chart
 volume</td>
@@ -727,63 +728,63 @@ volume</td>
 divided by total duration</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>σ</mi><mo>,</mo><mi>ℓ</mi></mrow><annotation encoding="application/x-tex">a,\sigma,\ell</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>a</mi><mo>,</mo><mi>σ</mi><mo>,</mo><mi>ℓ</mi></mrow><annotation encoding="application/x-tex">a,\sigma,\ell</annotation></semantics></math></span></td>
 <td style="text-align: left;">Mixture scale</td>
 <td style="text-align: left;">Coordinates of the calibrated field</td>
 <td style="text-align: left;">Half the component separation,
 within-component SD, kernel SD</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>O</mi><mi>i</mi></msub><annotation encoding="application/x-tex">O_i</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>O</mi><mi>i</mi></msub><annotation encoding="application/x-tex">O_i</annotation></semantics></math></span></td>
 <td style="text-align: left;">Frame change</td>
-<td style="text-align: left;">Orthogonal matrix on patch <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span></td>
+<td style="text-align: left;">Orthogonal matrix on patch <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span></td>
 <td style="text-align: left;">Change both coordinates and readout
 coefficients</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi>i</mi><mi>e</mi></mrow></msub><annotation encoding="application/x-tex">R_{ie}</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>R</mi><mrow><mi>i</mi><mi>e</mi></mrow></msub><annotation encoding="application/x-tex">R_{ie}</annotation></semantics></math></span></td>
 <td style="text-align: left;">Restriction</td>
 <td style="text-align: left;">Linear map into an overlap space</td>
 <td style="text-align: left;">Compare two incident patches in a common
 stalk</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">\delta
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>δ</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">\delta
 s</annotation></semantics></math></span></td>
 <td style="text-align: left;">Gluing residual</td>
 <td style="text-align: left;">Difference of restricted measurements</td>
 <td style="text-align: left;">Zero for a compatible assignment</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math></span></td>
 <td style="text-align: left;">Prefix position</td>
 <td style="text-align: left;">Token index in a fixed input</td>
 <td style="text-align: left;">Teacher-forced prefix with exact token
 ID</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math></span></td>
 <td style="text-align: left;">Training time</td>
 <td style="text-align: left;">Completed optimizer updates</td>
 <td style="text-align: left;">Same held-out probes at each
 checkpoint</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></span></td>
 <td style="text-align: left;">Edit decision</td>
 <td style="text-align: left;">Step in a prospective fixture</td>
 <td style="text-align: left;">Current file, chosen patch, updated
 file</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math></span></td>
 <td style="text-align: left;">Historical revision</td>
 <td style="text-align: left;">First-parent integration event</td>
 <td style="text-align: left;">Frozen function source and persistent
 token spans</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ν</mi><mi>d</mi><mi>X</mi></msubsup><mo>,</mo><msubsup><mi>ν</mi><mi>d</mi><mi>w</mi></msubsup></mrow><annotation encoding="application/x-tex">\nu^X_d,
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msubsup><mi>ν</mi><mi>d</mi><mi>X</mi></msubsup><mo>,</mo><msubsup><mi>ν</mi><mi>d</mi><mi>w</mi></msubsup></mrow><annotation encoding="application/x-tex">\nu^X_d,
 \nu^w_d</annotation></semantics></math></span></td>
 <td style="text-align: left;">State variance and readout alignment</td>
 <td style="text-align: left;">Dimensionless fractions</td>
@@ -791,35 +792,35 @@ token spans</td>
 norm preserved by the same projector</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>R</mi><mi>d</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">R_d^2</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msubsup><mi>R</mi><mi>d</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">R_d^2</annotation></semantics></math></span></td>
 <td style="text-align: left;">Held-out coefficient of determination</td>
 <td style="text-align: left;">Dimensionless, at most one</td>
 <td style="text-align: left;">Evaluate the fixed chart prediction
 against measured decoder contrasts on held-out cues</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>g</mi></msub><annotation encoding="application/x-tex">d_g</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>d</mi><mi>g</mi></msub><annotation encoding="application/x-tex">d_g</annotation></semantics></math></span></td>
 <td style="text-align: left;">Paired block difference</td>
 <td style="text-align: left;">Natural units of the endpoint</td>
 <td style="text-align: left;">Subtract the reference arm within the same
 seed, family or fixture</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">F</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n_{\mathrm{eff,F}}(u)</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">F</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n_{\mathrm{eff,F}}(u)</annotation></semantics></math></span></td>
 <td style="text-align: left;">Local family support</td>
 <td style="text-align: left;">Effective number of prompt families</td>
 <td style="text-align: left;">Inverse concentration of the normalized
 kernel mass across families at a chart location</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">h_{itk}</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>h</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">h_{itk}</annotation></semantics></math></span></td>
 <td style="text-align: left;">Residual state</td>
 <td style="text-align: left;">Prompt × prefix × completed block</td>
 <td style="text-align: left;">Embedding at depth zero, residual output
 after subsequent blocks</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">norm</mi><mo>⁡</mo></mrow><mo>,</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\operatorname{norm}, x_{itk}</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mrow><mi mathvariant="normal">norm</mi><mo>⁡</mo></mrow><mo>,</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>t</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\operatorname{norm}, x_{itk}</annotation></semantics></math></span></td>
 <td style="text-align: left;">Final normalization and lens state</td>
 <td style="text-align: left;">Original normalized decoder
 coordinates</td>
@@ -827,7 +828,7 @@ coordinates</td>
 at every observed residual cut</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">A,
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo>,</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">A,
 F</annotation></semantics></math></span></td>
 <td style="text-align: left;">Chart score and fiber term</td>
 <td style="text-align: left;">Pairwise log-odds in nats</td>
@@ -835,14 +836,14 @@ F</annotation></semantics></math></span></td>
 intercept, and its complementary contribution</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span></td>
 <td style="text-align: left;">Pair bias difference</td>
 <td style="text-align: left;">Nats</td>
 <td style="text-align: left;">Subtract the two vocabulary-head biases of
 the scored token pair</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mo>*</mo></msub><mo>,</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P_*,
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>P</mi><mo>*</mo></msub><mo>,</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P_*,
 M(P_*)</annotation></semantics></math></span></td>
 <td style="text-align: left;">Fixed frame and visible motion</td>
 <td style="text-align: left;">Orthogonal projector and dimensionless
@@ -851,7 +852,7 @@ fraction</td>
 one terminal training frame</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>k</mi><mo>,</mo><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">R_{k,c}(\ell)</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>R</mi><mrow><mi>k</mi><mo>,</mo><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">R_{k,c}(\ell)</annotation></semantics></math></span></td>
 <td style="text-align: left;">Peak survival</td>
 <td style="text-align: left;">Binary decision for a layer, contrast and
 bandwidth</td>
@@ -859,7 +860,7 @@ bandwidth</td>
 before and after every family deletion</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="script">𝒮</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msub><mi>R</mi><mrow><mi mathvariant="script">ℱ</mi><mi mathvariant="script">𝒞</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I(\mathcal S),
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="script">𝒮</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msub><mi>R</mi><mrow><mi mathvariant="script">ℱ</mi><mi mathvariant="script">𝒞</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I(\mathcal S),
 R_{\mathcal F\mathcal C}</annotation></semantics></math></span></td>
 <td style="text-align: left;">Peak detection and deletion
 sensitivity</td>
@@ -869,7 +870,7 @@ fraction, undefined on a constant calibration chart</td>
 the fraction of format–clue deletions that pass</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>,</mo><mi>g</mi><mo>,</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">G, g,
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>G</mi><mo>,</mo><mi>g</mi><mo>,</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">G, g,
 a</annotation></semantics></math></span></td>
 <td style="text-align: left;">Block set, block and arm</td>
 <td style="text-align: left;">Whole prompt families or paired seeds</td>
@@ -878,21 +879,21 @@ initialization and minibatch schedule together when comparing
 objectives</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>m</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>G</mi><mo>′</mo></msup><mo>,</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msub><mi>R</mi><mi>c</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I_{mc}(G',\ell), R_c(\ell)</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>I</mi><mrow><mi>m</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>G</mi><mo>′</mo></msup><mo>,</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msub><mi>R</mi><mi>c</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I_{mc}(G',\ell), R_c(\ell)</annotation></semantics></math></span></td>
 <td style="text-align: left;">Single-model and joint peak criteria</td>
 <td style="text-align: left;">Binary outcome on matched family sets</td>
 <td style="text-align: left;">Test each map within its own frame and
 preserve the pairing of model observations</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">[</mo><mi>h</mi><mo>←</mo><mi>r</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">H_k[h\leftarrow r]</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>H</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">[</mo><mi>h</mi><mo>←</mo><mi>r</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">H_k[h\leftarrow r]</annotation></semantics></math></span></td>
 <td style="text-align: left;">Residual-row replacement</td>
 <td style="text-align: left;">Sequence state at a completed block</td>
 <td style="text-align: left;">Change the cue row while retaining the
 other positions</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>m</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>,</mo><msubsup><mi>δ</mi><mrow><mi>i</mi><mi>m</mi><mi>k</mi></mrow><mi>F</mi></msubsup></mrow><annotation encoding="application/x-tex">L_{m,k},\delta^F_{imk}</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>L</mi><mrow><mi>m</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>,</mo><msubsup><mi>δ</mi><mrow><mi>i</mi><mi>m</mi><mi>k</mi></mrow><mi>F</mi></msubsup></mrow><annotation encoding="application/x-tex">L_{m,k},\delta^F_{imk}</annotation></semantics></math></span></td>
 <td style="text-align: left;">Downstream score and intervention
 effect</td>
 <td style="text-align: left;">Final logit difference in nats</td>
@@ -900,7 +901,7 @@ effect</td>
 and edited states</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>a</mi><mo accent="true">‾</mo></mover><mrow><mi>m</mi><mi>g</mi></mrow></msub><annotation encoding="application/x-tex">\bar
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mover><mi>a</mi><mo accent="true">‾</mo></mover><mrow><mi>m</mi><mi>g</mi></mrow></msub><annotation encoding="application/x-tex">\bar
 a_{mg}</annotation></semantics></math></span></td>
 <td style="text-align: left;">Integrated absolute effect</td>
 <td style="text-align: left;">Nats (average over the dimensionless
@@ -909,7 +910,7 @@ normalized depth span)</td>
 and one prompt family</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>F</mi></msub><mo>,</mo><msub><mi>T</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">T_F,
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>T</mi><mi>F</mi></msub><mo>,</mo><msub><mi>T</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">T_F,
 T_C</annotation></semantics></math></span></td>
 <td style="text-align: left;">Matched donor operators</td>
 <td style="text-align: left;">Edited raw cue residual</td>
@@ -917,7 +918,7 @@ T_C</annotation></semantics></math></span></td>
 donor and a recipient</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mo>−</mo></msub><mo>,</mo><msub><mi>b</mi><mo>+</mo></msub></mrow><annotation encoding="application/x-tex">b_-,
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>b</mi><mo>−</mo></msub><mo>,</mo><msub><mi>b</mi><mo>+</mo></msub></mrow><annotation encoding="application/x-tex">b_-,
 b_+</annotation></semantics></math></span></td>
 <td style="text-align: left;">Matched sense coordinates</td>
 <td style="text-align: left;">One coordinate per sense on the frozen
@@ -926,7 +927,7 @@ training axis</td>
 before marginalizing</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mrow><mi>i</mi><mi>B</mi></mrow></msub><annotation encoding="application/x-tex">D_{iB}</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>D</mi><mrow><mi>i</mi><mi>B</mi></mrow></msub><annotation encoding="application/x-tex">D_{iB}</annotation></semantics></math></span></td>
 <td style="text-align: left;">Matched donor specificity</td>
 <td style="text-align: left;">Final intended-token logit difference in
 nats</td>
@@ -934,7 +935,7 @@ nats</td>
 from one alternative clue under the same component transfer</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math></span></td>
 <td style="text-align: left;">Paired fiber displacement length</td>
 <td style="text-align: left;">Euclidean norm in model residual
 units</td>
@@ -942,7 +943,7 @@ units</td>
 shorter observed length</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n_j(y)</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>n</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n_j(y)</annotation></semantics></math></span></td>
 <td style="text-align: left;">Sign-assignment multiplicity</td>
 <td style="text-align: left;">Integer count indexed by signed total and
 number of seeds</td>
@@ -950,7 +951,7 @@ number of seeds</td>
 the next paired count difference</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><annotation encoding="application/x-tex">D_{ab}</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>D</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><annotation encoding="application/x-tex">D_{ab}</annotation></semantics></math></span></td>
 <td style="text-align: left;">Displayed and scored margin</td>
 <td style="text-align: left;">Final intended-minus-alternative logit,
 nats</td>
@@ -958,21 +959,21 @@ nats</td>
 sense, prefix and sense order fixed</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><msub><mi>W</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">S_{ij},W_{ij}</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><msub><mi>W</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">S_{ij},W_{ij}</annotation></semantics></math></span></td>
 <td style="text-align: left;">Display and readout contributions</td>
 <td style="text-align: left;">Signed changes in margin, nats</td>
 <td style="text-align: left;">Average the two orders of substitution
 from pair i to pair j</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ζ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">\zeta_{ij}</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>ζ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">\zeta_{ij}</annotation></semantics></math></span></td>
 <td style="text-align: left;">Display by readout interaction</td>
 <td style="text-align: left;">Difference of paired effects, nats</td>
 <td style="text-align: left;">Subtract the display effect at the old
 scoring pair from that at the new pair</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi mathvariant="script">ℱ</mi></msub><mo>,</mo><msub><mi>n</mi><mi mathvariant="script">𝒞</mi></msub></mrow><annotation encoding="application/x-tex">n_{\mathcal
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>n</mi><mi mathvariant="script">ℱ</mi></msub><mo>,</mo><msub><mi>n</mi><mi mathvariant="script">𝒞</mi></msub></mrow><annotation encoding="application/x-tex">n_{\mathcal
 F},n_{\mathcal C}</annotation></semantics></math></span></td>
 <td style="text-align: left;">Crossed material counts</td>
 <td style="text-align: left;">Distinct formats and within-word clue
@@ -981,7 +982,7 @@ pairs</td>
 conditions within each cell</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>,</mo><msub><mi>η</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">U,\eta_2</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>U</mi><mo>,</mo><msub><mi>η</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">U,\eta_2</annotation></semantics></math></span></td>
 <td style="text-align: left;">Multi-contrast readout and omitted
 norm</td>
 <td style="text-align: left;">Matrix of head-weight differences and
@@ -990,7 +991,7 @@ dimensionless fraction</td>
 contrasts and measure squared weight norm outside it</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo>,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">\xi,
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>ξ</mi><mo>,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">\xi,
 q</annotation></semantics></math></span></td>
 <td style="text-align: left;">Dose and matched edit length</td>
 <td style="text-align: left;">Dimensionless fraction and residual-state
@@ -999,7 +1000,7 @@ units</td>
 by the dose in each donor direction</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D_{ij}(\xi),E_{ij}(\xi)</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D_{ij}(\xi),E_{ij}(\xi)</annotation></semantics></math></span></td>
 <td style="text-align: left;">Paired contrast and chord departure</td>
 <td style="text-align: left;">Logit difference or interpolation residual
 in nats</td>
@@ -1007,7 +1008,7 @@ in nats</td>
 sense and cue fixed across doses</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>,</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">g,\epsilon</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>g</mi><mo>,</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">g,\epsilon</annotation></semantics></math></span></td>
 <td style="text-align: left;">RMS gain and stabilizer</td>
 <td style="text-align: left;">Learned featurewise gain and stabilizer in
 squared-state units</td>
@@ -1015,7 +1016,7 @@ squared-state units</td>
 before reading the target vocabulary rows</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mrow><mi>f</mi><mi>c</mi></mrow></msub><mo>,</mo><msub><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="script">ℱ</mi><mo>×</mo><mi mathvariant="script">𝒞</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\mu_{fc},\Delta_{\mathcal F\times\mathcal
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>μ</mi><mrow><mi>f</mi><mi>c</mi></mrow></msub><mo>,</mo><msub><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="script">ℱ</mi><mo>×</mo><mi mathvariant="script">𝒞</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\mu_{fc},\Delta_{\mathcal F\times\mathcal
 C}</annotation></semantics></math></span></td>
 <td style="text-align: left;">Material cell mean and interaction</td>
 <td style="text-align: left;">Units of the selected outcome</td>
@@ -1023,7 +1024,7 @@ C}</annotation></semantics></math></span></td>
 source on the same calibrated chart</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒲</mi><mo>,</mo><mo stretchy="false" form="prefix">|</mo><mi mathvariant="script">𝒲</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\mathcal
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi mathvariant="script">𝒲</mi><mo>,</mo><mo stretchy="false" form="prefix">|</mo><mi mathvariant="script">𝒲</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\mathcal
 W,\lvert\mathcal W\rvert</annotation></semantics></math></span></td>
 <td style="text-align: left;">Disagreement interval and its length</td>
 <td style="text-align: left;">Unit-dose coordinate and dimensionless
@@ -1032,14 +1033,14 @@ fraction</td>
 between paired donor arms</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Γ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\Gamma_i</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi mathvariant="normal">Γ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\Gamma_i</annotation></semantics></math></span></td>
 <td style="text-align: left;">Mean gain over the optimizer budget</td>
 <td style="text-align: left;">Held-out accuracy fraction</td>
 <td style="text-align: left;">Integrate paired checkpoint differences
 linearly over the saved update spacing</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>I</mi><mo accent="true">‾</mo></mover><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\bar
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mover><mi>I</mi><mo accent="true">‾</mo></mover><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\bar
 I_\ell(\Theta)</annotation></semantics></math></span></td>
 <td style="text-align: left;">Incidence of sense-matched modes across
 viewing directions</td>
@@ -1048,7 +1049,7 @@ viewing directions</td>
 on each line and count passing peak decisions</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>D</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow><mi>a</mi></msubsup><annotation encoding="application/x-tex">D^a_{r,k}</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msubsup><mi>D</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow><mi>a</mi></msubsup><annotation encoding="application/x-tex">D^a_{r,k}</annotation></semantics></math></span></td>
 <td style="text-align: left;">Final margin difference between paired
 donor arms</td>
 <td style="text-align: left;">Nats</td>
@@ -1056,14 +1057,14 @@ donor arms</td>
 opposite-sense and same-sense cue interventions</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Θ</mi><annotation encoding="application/x-tex">\Theta</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi mathvariant="normal">Θ</mi><annotation encoding="application/x-tex">\Theta</annotation></semantics></math></span></td>
 <td style="text-align: left;">Grid of lexical viewing directions</td>
 <td style="text-align: left;">Angles in the whitened plane</td>
 <td style="text-align: left;">The sensitivity grid offsets each line
 from its primary angle</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>r</mi></msub><annotation encoding="application/x-tex">T_r</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>T</mi><mi>r</mi></msub><annotation encoding="application/x-tex">T_r</annotation></semantics></math></span></td>
 <td style="text-align: left;">Change in field advantage across
 evaluation panels</td>
 <td style="text-align: left;">Difference of held-out accuracy
@@ -1072,15 +1073,15 @@ fractions</td>
 within each seed, then average the update-integrated contrasts</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>γ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\gamma_j</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>γ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\gamma_j</annotation></semantics></math></span></td>
 <td style="text-align: left;">Reciprocal terminal RMS at intervention
-corner <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></span></td>
+corner <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></span></td>
 <td style="text-align: left;">Inverse residual-stream units</td>
 <td style="text-align: left;">Compute from the native input norm and the
 checkpoint normalization constant</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>m</mi><mo accent="true">̃</mo></mover><mi>j</mi></msub><annotation encoding="application/x-tex">\tilde
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mover><mi>m</mi><mo accent="true">̃</mo></mover><mi>j</mi></msub><annotation encoding="application/x-tex">\tilde
 m_j</annotation></semantics></math></span></td>
 <td style="text-align: left;">Effective token-head numerator</td>
 <td style="text-align: left;">Nats times residual-stream units</td>
@@ -1088,7 +1089,7 @@ m_j</annotation></semantics></math></span></td>
 measured RMS denominator</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">\Delta
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">\Delta
 m</annotation></semantics></math></span></td>
 <td style="text-align: left;">Chart–fiber interaction</td>
 <td style="text-align: left;">Natural-log odds (nats)</td>
@@ -1096,7 +1097,7 @@ m</annotation></semantics></math></span></td>
 only plus receiver, within a matched donor</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℒ</mi><mo>,</mo><mi>κ</mi></mrow><annotation encoding="application/x-tex">\mathcal
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi mathvariant="script">ℒ</mi><mo>,</mo><mi>κ</mi></mrow><annotation encoding="application/x-tex">\mathcal
 L,\kappa</annotation></semantics></math></span></td>
 <td style="text-align: left;">Field loss and its kernel</td>
 <td style="text-align: left;">Field discrepancy; unit-diagonal Gaussian
@@ -1105,7 +1106,7 @@ kernel</td>
 between the empirical and target chart distributions</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span></td>
+<td style="text-align: left;"><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span></td>
 <td style="text-align: left;">Auxiliary field weight</td>
 <td style="text-align: left;">Loss conversion coefficient</td>
 <td style="text-align: left;">Scale the field discrepancy before adding

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -666,12 +667,14 @@ held-out sense medians, and both retain a matched pair after removal of
 every one of the same evaluation families. A third prominent maximum
 fails the criterion.</p>
 </div>
-<p>For each family <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math></span> in the
-evaluation roster <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math></span>, let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>m</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>G</mi><mo>′</mo></msup><mo>,</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I_{mc}(G',\ell)</annotation></semantics></math></span> indicate that the
-registered peak-and-median rule succeeds in model <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math></span> for contrast <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math></span>, bandwidth <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span> and family collection <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>G</mi><mo>′</mo></msup><mo>⊆</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">G'\subseteq G</annotation></semantics></math></span>. The paired criterion
+<p>For each family <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math></span> in the
+evaluation roster <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math></span>, let <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>I</mi><mrow><mi>m</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>G</mi><mo>′</mo></msup><mo>,</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I_{mc}(G',\ell)</annotation></semantics></math></span> indicate that the
+registered peak-and-median rule succeeds in model <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math></span> for contrast <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math></span>, bandwidth <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span> and family collection <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>G</mi><mo>′</mo></msup><mo>⊆</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">G'\subseteq G</annotation></semantics></math></span>. The paired criterion
 in <a href="#def:joint-peak">Definition 6</a> is</p>
-<p><span id="eq:joint-peak"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>c</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∏</mo><mi>m</mi></munder><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>I</mi><mrow><mi>m</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>,</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo><munder><mo>∏</mo><mrow><mi>g</mi><mo>∈</mo><mi>G</mi></mrow></munder><msub><mi>I</mi><mrow><mi>m</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mi>g</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>18</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R_c(\ell)=\prod_{m}\left[I_{mc}(G,\ell)\prod_{g\in
-G}I_{mc}(G\setminus\{g\},\ell)\right].\qquad{(18)}</annotation></semantics></math></span></span></p>
+<p><span id="eq:joint-peak"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>c</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∏</mo><mi>m</mi></munder><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>I</mi><mrow><mi>m</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>,</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo><munder><mo>∏</mo><mrow><mi>g</mi><mo>∈</mo><mi>G</mi></mrow></munder><msub><mi>I</mi><mrow><mi>m</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>∖</mo><mo stretchy="false" form="prefix">{</mo><mi>g</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>18</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+R_c(\ell)=\prod_{m}\left[I_{mc}(G,\ell)\prod_{g\in
+G}I_{mc}(G\setminus\{g\},\ell)\right].
+\qquad{(18)}</annotation></semantics></math></span></span></p>
 <p>The anchor is the word in its disambiguating context, before the
 sentence listing the possible answers. At each cut we apply the model’s
 final normalization to the raw anchor residual and fit its first

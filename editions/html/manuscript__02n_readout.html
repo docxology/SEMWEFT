@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -640,22 +641,23 @@ the terminal cue retain 34.79% of training variance. Whether they
 preserve the decoder’s distinction between <em>finance</em> and
 <em>geography</em> depends on where the contrast vector points. We
 measured three quantities for each identifiable training-PCA cut. Let
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math></span> hold the training states centered
-on their training mean, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>d</mi></msub><annotation encoding="application/x-tex">P_d</annotation></semantics></math></span> be the
-rank-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math></span> orthogonal projector, and
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span> be the difference of the two
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math></span> hold the training states centered
+on their training mean, <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>P</mi><mi>d</mi></msub><annotation encoding="application/x-tex">P_d</annotation></semantics></math></span> be the
+rank-<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math></span> orthogonal projector, and
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span> be the difference of the two
 output-weight vectors. The first fraction measures variation among
 states. The second measures the orientation of this particular readout.
 The third measures prediction error relative to variation among the
 held-out logits.</p>
-<p><span id="eq:alignment"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ν</mi><mi>d</mi><mi>X</mi></msubsup><mo>=</mo><mfrac><msubsup><mrow><mo stretchy="true" form="prefix">‖</mo><mi>X</mi><msub><mi>P</mi><mi>d</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mi>F</mi><mn>2</mn></msubsup><msubsup><mrow><mo stretchy="true" form="prefix">‖</mo><mi>X</mi><mo stretchy="true" form="postfix">‖</mo></mrow><mi>F</mi><mn>2</mn></msubsup></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>ν</mi><mi>d</mi><mi>w</mi></msubsup><mo>=</mo><mfrac><msup><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>P</mi><mi>d</mi></msub><mi>w</mi><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup><msup><mrow><mo stretchy="true" form="prefix">‖</mo><mi>w</mi><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>R</mi><mi>d</mi><mn>2</mn></msubsup><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>H</mi></mrow></munder><mo stretchy="false" form="prefix">(</mo><msub><mi>s</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>s</mi><mo accent="true">̂</mo></mover><mrow><mi>i</mi><mo>,</mo><mi>d</mi></mrow></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>H</mi></mrow></munder><mo stretchy="false" form="prefix">(</mo><msub><mi>s</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>s</mi><mo accent="true">‾</mo></mover><mi>H</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>7</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\nu^X_d=\frac{\lVert X P_d\rVert_F^2}{\lVert
-X\rVert_F^2},\qquad
+<p><span id="eq:alignment"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>ν</mi><mi>d</mi><mi>X</mi></msubsup><mo>=</mo><mfrac><msubsup><mrow><mo stretchy="true" form="prefix">‖</mo><mi>X</mi><msub><mi>P</mi><mi>d</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mi>F</mi><mn>2</mn></msubsup><msubsup><mrow><mo stretchy="true" form="prefix">‖</mo><mi>X</mi><mo stretchy="true" form="postfix">‖</mo></mrow><mi>F</mi><mn>2</mn></msubsup></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>ν</mi><mi>d</mi><mi>w</mi></msubsup><mo>=</mo><mfrac><msup><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>P</mi><mi>d</mi></msub><mi>w</mi><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup><msup><mrow><mo stretchy="true" form="prefix">‖</mo><mi>w</mi><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>R</mi><mi>d</mi><mn>2</mn></msubsup><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>H</mi></mrow></munder><mo stretchy="false" form="prefix">(</mo><msub><mi>s</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>s</mi><mo accent="true">̂</mo></mover><mrow><mi>i</mi><mo>,</mo><mi>d</mi></mrow></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>H</mi></mrow></munder><mo stretchy="false" form="prefix">(</mo><msub><mi>s</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>s</mi><mo accent="true">‾</mo></mover><mi>H</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>7</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\nu^X_d=\frac{\lVert X P_d\rVert_F^2}{\lVert X\rVert_F^2},\qquad
 \nu^w_d=\frac{\lVert P_d w\rVert^2}{\lVert w\rVert^2},\qquad
 R_d^2=1-\frac{\sum_{i\in H}(s_i-\hat s_{i,d})^2}{\sum_{i\in H}(s_i-\bar
-s_H)^2}.\qquad{(7)}</annotation></semantics></math></span></span></p>
-<p>Here <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math></span> indexes the held-out cue
-states and <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>i</mi></msub><annotation encoding="application/x-tex">s_i</annotation></semantics></math></span> is the measured
-token logit difference. For prediction, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>s</mi><mo accent="true">̂</mo></mover><mrow><mi>i</mi><mo>,</mo><mi>d</mi></mrow></msub><annotation encoding="application/x-tex">\hat
+s_H)^2}.
+\qquad{(7)}</annotation></semantics></math></span></span></p>
+<p>Here <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math></span> indexes the held-out cue
+states and <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>s</mi><mi>i</mi></msub><annotation encoding="application/x-tex">s_i</annotation></semantics></math></span> is the measured
+token logit difference. For prediction, <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mover><mi>s</mi><mo accent="true">̂</mo></mover><mrow><mi>i</mi><mo>,</mo><mi>d</mi></mrow></msub><annotation encoding="application/x-tex">\hat
 s_{i,d}</annotation></semantics></math></span> uses the training intercept from the frozen head and
 the chart term from <a href="manuscript__04_context.html#prop:qwenreadout">Proposition 6</a>. The
 slope and intercept stay fixed throughout the sweep in fig. <a href="manuscript__02nz_readout_plate.html#fig:readout-sweep">3</a>. The first two fractions in eq. <a href="#eq:alignment">7</a> are nondecreasing across nested PCA
@@ -664,29 +666,30 @@ coordinates, so the same monotonicity does not follow for the held-out
 coefficient.</p>
 <div id="prop:readoutaxis" class="proposition" title="A sufficient axis for an affine contrast">
 <p><strong>Proposition 2 (A sufficient axis for an affine
-contrast).</strong> For a nonzero readout vector <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span>, the coordinate along <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">‖</mo><mi>w</mi><mo stretchy="true" form="postfix">‖</mo></mrow></mrow><annotation encoding="application/x-tex">w/\lVert w\rVert</annotation></semantics></math></span> and the training
+contrast).</strong> For a nonzero readout vector <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span>, the coordinate along <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>w</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">‖</mo><mi>w</mi><mo stretchy="true" form="postfix">‖</mo></mrow></mrow><annotation encoding="application/x-tex">w/\lVert w\rVert</annotation></semantics></math></span> and the training
 intercept determine the entire affine contrast of any final-normalized
 state.</p>
 </div>
 <p>Indeed, projecting a centered state onto that line preserves its
-inner product with <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span>. This provides
+inner product with <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span>. This provides
 a positive control for the algebra of <a href="manuscript__04_context.html#prop:qwenreadout">Proposition 6</a>. Its axis is chosen with the
 output weights in hand. It measures how economically this one decision
 can be displayed.</p>
 <div id="prop:conditional-risk" class="proposition" title="Readout error at a fixed chart resolution">
 <p><strong>Proposition 3 (Readout error at a fixed chart
-resolution).</strong> For a square-integrable token contrast <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math></span> and displayed coordinate <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></span>, write <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>s</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>s</mi><mo>∣</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\bar
+resolution).</strong> For a square-integrable token contrast <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math></span> and displayed coordinate <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></span>, write <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mover><mi>s</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>s</mi><mo>∣</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\bar
 s(b)=\mathbb E[s\mid b]</annotation></semantics></math></span>. For every square-integrable chart
-reader <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math></span>, expected squared error
+reader <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math></span>, expected squared error
 splits into conditional variance and squared deviation from the
 conditional mean as in eq. <a href="#eq:conditional-risk">8</a>.</p>
 </div>
-<p><span id="eq:conditional-risk"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>−</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mrow><mi mathvariant="normal">Var</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>∣</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mover><mi>s</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbb
-E[(s-g(b))^2]=\mathbb E[\operatorname{Var}(s\mid b)]+\mathbb E[(\bar
-s(b)-g(b))^2].\qquad{(8)}</annotation></semantics></math></span></span></p>
-<p>Expand the square after adding and subtracting <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>s</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\bar s(b)</annotation></semantics></math></span>. Its cross term vanishes
-because <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>−</mo><mover><mi>s</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s-\bar s(b)</annotation></semantics></math></span> has conditional
-mean zero given <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></span>. The first term
+<p><span id="eq:conditional-risk"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>−</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mrow><mi mathvariant="normal">Var</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>∣</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mover><mi>s</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\mathbb E[(s-g(b))^2]=\mathbb E[\operatorname{Var}(s\mid b)]+\mathbb
+E[(\bar s(b)-g(b))^2].
+\qquad{(8)}</annotation></semantics></math></span></span></p>
+<p>Expand the square after adding and subtracting <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mover><mi>s</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\bar s(b)</annotation></semantics></math></span>. Its cross term vanishes
+because <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>s</mi><mo>−</mo><mover><mi>s</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s-\bar s(b)</annotation></semantics></math></span> has conditional
+mean zero given <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></span>. The first term
 in eq. <a href="#eq:conditional-risk">8</a> measures variation among
 states sharing a displayed coordinate under the specified sampling
 distribution. The second measures the cost of the chosen reader. Our
@@ -695,7 +698,7 @@ can include both terms, so that error alone cannot identify the best
 prediction attainable from the displayed coordinates <a href="#prop:conditional-risk">Proposition 3</a>.</p>
 <p>On the frozen Qwen3-0.6B capture, the first principal component
 explains 20.19% of training-state variance, contains 2.29% of the
-squared readout norm and reaches held-out <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>0.821</mn></mrow><annotation encoding="application/x-tex">R^2=0.821</annotation></semantics></math></span>. The displayed plane’s score is
+squared readout norm and reaches held-out <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>0.821</mn></mrow><annotation encoding="application/x-tex">R^2=0.821</annotation></semantics></math></span>. The displayed plane’s score is
 0.773. All 15 nonzero training components together account for 4.38% of
 the squared readout norm and reach 0.750 on held-out families. The
 decoder-aligned line carries 0.60% of training-state variance yet
@@ -708,7 +711,7 @@ best dimension on future prompts.</p>
 unit. We passed all 831 captured prefix states through its example
 profile, fitted the chart to 403 training prefixes, and evaluated 428
 held-out prefixes across 16 separate paths. Its planar prediction of the
-prefix contrast had held-out <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mi>−</mi><mn>0.039</mn></mrow><annotation encoding="application/x-tex">R^2=-0.039</annotation></semantics></math></span>, where zero denotes prediction
+prefix contrast had held-out <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mi>−</mi><mn>0.039</mn></mrow><annotation encoding="application/x-tex">R^2=-0.039</annotation></semantics></math></span>, where zero denotes prediction
 by the held-out mean in eq. <a href="#eq:alignment">7</a>. Restoring the
 signed fiber gave a maximum absolute discrepancy of 0.000023 nats from
 the stored prefix readouts. The terminal-cue result and this prefix

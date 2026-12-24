@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -645,17 +646,18 @@ budget were paired. All checkpoints were scored on the same 64 legacy
 and 128 new grammar examples.</p>
 <div id="def:weight-specificity" class="definition" title="Label-specific benefit at a training coefficient">
 <p><strong>Definition 19 (Label-specific benefit at a training
-coefficient).</strong> For seed <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span>,
-coefficient <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span> and a fixed
-prompt panel, let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Gamma_i(\lambda)</annotation></semantics></math></span>
+coefficient).</strong> For seed <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span>,
+coefficient <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span> and a fixed
+prompt panel, let <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Gamma_i(\lambda)</annotation></semantics></math></span>
 denote the update-integrated accuracy with correct labels minus that
-with shuffled labels on that panel, using the interpolation in eq. <a href="manuscript__09i_training_budget.html#eq:budget-gain">42</a>. For adjacent tested coefficients <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>&lt;</mo><msup><mi>λ</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">\lambda&lt;\lambda'</annotation></semantics></math></span>, the paired
+with shuffled labels on that panel, using the interpolation in eq. <a href="manuscript__09i_training_budget.html#eq:budget-gain">42</a>. For adjacent tested coefficients <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>λ</mi><mo>&lt;</mo><msup><mi>λ</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">\lambda&lt;\lambda'</annotation></semantics></math></span>, the paired
 change in that benefit is</p>
 </div>
-<p><span id="eq:weight-increment"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>,</mo><msup><mi>λ</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>G</mi></mrow></munder><mo stretchy="false" form="prefix">[</mo><msub><mi mathvariant="normal">Γ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>λ</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi mathvariant="normal">Γ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><mrow><mo stretchy="false" form="prefix">|</mo><mi>G</mi><mo stretchy="false" form="postfix">|</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>44</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta\Gamma(\lambda,\lambda')=\frac{\sum_{i\in
-G} [\Gamma_i(\lambda')-\Gamma_i(\lambda)]}{\lvert
-G\rvert},\qquad{(44)}</annotation></semantics></math></span></span></p>
-<p>where <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math></span> is the set of matched
+<p><span id="eq:weight-increment"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>,</mo><msup><mi>λ</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>G</mi></mrow></munder><mo stretchy="false" form="prefix">[</mo><msub><mi mathvariant="normal">Γ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>λ</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi mathvariant="normal">Γ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><mrow><mo stretchy="false" form="prefix">|</mo><mi>G</mi><mo stretchy="false" form="postfix">|</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>44</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\Delta\Gamma(\lambda,\lambda')=\frac{\sum_{i\in G}
+[\Gamma_i(\lambda')-\Gamma_i(\lambda)]}{\lvert G\rvert},
+\qquad{(44)}</annotation></semantics></math></span></span></p>
+<p>where <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math></span> is the set of matched
 seeds. This difference tests the effect of increasing the strength
 assigned to correct geometry beyond changes attributable to a shuffled
 objective at the same strength. Its interpretation is conditional on the

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -644,13 +645,15 @@ and clue together retained the match in 6 of 12 cases in Qwen3-0.6B and
 had failed in the later crossed materials sec. <a href="manuscript__08e_material_crossing.html#sec:material-crossing">9.5</a>.</p>
 <div id="def:context-suffix" class="definition" title="Donor-arm contrast in receiver context">
 <p><strong>Definition 12 (Donor-arm contrast in receiver
-context).</strong> Let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L_{r,k}(h)</annotation></semantics></math></span>
+context).</strong> Let <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>L</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L_{r,k}(h)</annotation></semantics></math></span>
 denote the final intended-minus-alternative logit margin obtained by
-replacing the last cue state of receiver <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></span> at cut <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></span> with <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math></span> and running the decoder suffix. For
-treatment <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></span>, compare a source with
+replacing the last cue state of receiver <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></span> at cut <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></span> with <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math></span> and running the decoder suffix. For
+treatment <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></span>, compare a source with
 the opposite intended sense to a source with the receiver’s sense.</p>
 </div>
-<p><span id="eq:context-suffix-contrast"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>D</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow><mi>a</mi></msubsup><mo>=</mo><msub><mi>L</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>h</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">p</mi></mrow><mi>a</mi></msubsup><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>L</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>h</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi></mrow><mi>a</mi></msubsup><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>32</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D^a_{r,k}=L_{r,k}(h^a_{\mathrm{opp}})-L_{r,k}(h^a_{\mathrm{same}}).\qquad{(32)}</annotation></semantics></math></span></span></p>
+<p><span id="eq:context-suffix-contrast"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>D</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow><mi>a</mi></msubsup><mo>=</mo><msub><mi>L</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>h</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">p</mi></mrow><mi>a</mi></msubsup><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>L</mi><mrow><mi>r</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>h</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi></mrow><mi>a</mi></msubsup><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>32</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+D^a_{r,k}=L_{r,k}(h^a_{\mathrm{opp}})-L_{r,k}(h^a_{\mathrm{same}}).
+\qquad{(32)}</annotation></semantics></math></span></span></p>
 <p>The fiber treatment removes the donor displacement along the
 calibration plane and gives the remaining directions equal length. The
 whole-state treatment inserts the actual donor cue state at its natural
@@ -660,7 +663,7 @@ direction and displacement length. It cannot isolate a contribution from
 the displayed plane by subtraction. An identity replacement checks the
 hook. At the terminal cut the whole-donor result can also be checked
 against the intact donor’s own logits, since no earlier recipient tokens
-enter the remaining readout <span class="citation" data-cites="geiger2021 makelov2023 zhang2024patch">(<a href="index.html#ref-geiger2021" role="doc-biblioref">Geiger et al. 2021</a>; <a href="index.html#ref-makelov2023" role="doc-biblioref">Makelov et al. 2024</a>; <a href="index.html#ref-zhang2024patch" role="doc-biblioref">Zhang and Nanda
+enter the remaining readout <span class="citation" data-cites="geiger2021 makelov2023 zhang2024patch">(<a href="index.html#ref-geiger2021" role="doc-biblioref">Geiger et al. 2021</a>; <a href="index.html#ref-makelov2023" role="doc-biblioref">Makelov et al. 2024</a>; <a href="index.html#ref-zhang2024patch" role="doc-biblioref">F. Zhang and Nanda
 2024</a>)</span>.</p>
 <p>For Qwen3-0.6B <em>bat</em>, the mean fiber contrasts were +0.012,
 +0.074, -1.165, -3.353 nats from the earliest tested cut to the terminal
