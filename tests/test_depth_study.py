@@ -29,7 +29,7 @@ def test_tied_constant_embedding_and_rank_one_chart():
     states[:,2]=[-2,-1,1,2]
     f=fit_frame(states)
     assert f.rank==1 and f.explained==pytest.approx(1.)
-    np.testing.assert_array_equal(f.project([[100.,2.,1.],[0.,2.,1.]]),[[1.,0.],[1.,0.]])
+    np.testing.assert_allclose(f.project([[100.,2.,1.],[0.,2.,1.]]),[[1.,0.],[1.,0.]],rtol=0,atol=1e-12)
     assert r_squared(np.ones(5),np.zeros(5)) is None
 
 

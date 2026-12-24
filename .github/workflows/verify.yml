@@ -24,6 +24,8 @@ jobs:
         with:
           version: "0.14.0"
           enable-cache: true
+      - name: Install Pandoc
+        run: sudo apt-get update && sudo apt-get install -y pandoc
       - name: Provision the locked Python 3.12 environment
         run: uv sync --locked --python 3.12
       - name: Run the test suite

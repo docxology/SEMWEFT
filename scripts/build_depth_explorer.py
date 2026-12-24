@@ -86,7 +86,7 @@ def assemble(root=ROOT):
                 raise ValueError(
                     f"Recomputed curve disagrees: {key}, {depth}, {bandwidth}"
                 )
-            peaks.append({**recorded, "density": packed(curve["density"])})
+            peaks.append({**recorded, "density": packed(np.round(curve["density"], 12))})
     return {
         "schema": 1,
         "pairs": {key: capture["contrasts"][key] for key in pair_keys},

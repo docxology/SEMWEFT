@@ -33,6 +33,8 @@ M  CHANGELOG.md
 M  CITATION.cff
 M  README.md
 M  SANITIZATION.md
+M  atlas/angles.html
+M  atlas/depth.html
 M  data/publication.yaml
 A  distribution/semweft-0.21.0-py3-none-any.whl
 M  docs/ANALYSIS.md
@@ -47,6 +49,8 @@ M  editions/SEMWEFT-cover.png
 M  editions/SEMWEFT.docx
 M  editions/SEMWEFT.pdf
 M  editions/SHA256SUMS
+M  editions/html/atlas/angles.html
+M  editions/html/atlas/depth.html
 M  editions/html/evidence/index.html
 M  editions/html/evidence/manuscript_bindings.json
 M  editions/html/index.html
@@ -150,11 +154,18 @@ M  evidence/cover.json
 M  evidence/manuscript_bindings.json
 A  evidence/release_0_21_0.json
 M  pyproject.toml
+M  scripts/angular_reader.html
+M  scripts/build_depth_explorer.py
+M  scripts/cross_peaks.py
 M  scripts/verify_release.py
 A  tests/package-lock.json
 A  tests/package.json
+A  tests/record_equality.py
+M  tests/test_anchor_family_validation.py
+M  tests/test_depth_study.py
 A  tests/test_manuscript_availability.py
 M  tests/test_release_paths.py
+M  tests/test_stage_study.py
 M  uv.lock
 ```
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -23,6 +24,22 @@ def read(path):
 def require(ok, message):
     if not ok:
         raise ValueError(message)
+
+
+def same_record(actual, expected, tolerance=1e-9):
+    """Compare records while allowing last-bit floating point differences across platforms."""
+    if isinstance(expected, dict):
+        return isinstance(actual, dict) and actual.keys() == expected.keys() and all(
+            same_record(actual[key], expected[key], tolerance) for key in expected)
+    if isinstance(expected, list):
+        return isinstance(actual, list) and len(actual) == len(expected) and all(
+            same_record(item, original, tolerance) for item, original in zip(actual, expected))
+    if isinstance(expected, bool) or expected is None or isinstance(expected, str):
+        return actual == expected
+    if isinstance(expected, (int, float)):
+        return isinstance(actual, (int, float)) and math.isclose(
+            actual, expected, rel_tol=tolerance, abs_tol=1e-12)
+    return actual == expected
 
 
 def source_inputs():
@@ -116,7 +133,7 @@ def run(destination, check):
     result["inputs_sha256"] = {p: digest(destination / p) for p in ("cross_capture.json", "cross_coordinates.npz")}
     path = destination / "cross_peaks.json"
     if check:
-        require(read(path) == result, "Published peak tests differ from recomputation")
+        require(same_record(read(path), result), "Published peak tests differ from recomputation")
     else:
         write_json(path, result)
     print(f"{len(result['cells'])} native model/contrast/depth/width cells; "
