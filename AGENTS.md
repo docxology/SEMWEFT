@@ -15,8 +15,8 @@ describes the package and release entrypoints.
   Trace numerical claims through the registered evidence and
   [source binding ledger](evidence/manuscript_bindings.json).
 - Keep every published tag, its release receipt under [`evidence/`](evidence/)
-  and its edition assets intact; the latest published release is v0.20.0
-  ([receipt](evidence/release_0_20_0.json)). The [release check](scripts/verify_release.py)
+  and its edition assets intact; the latest published release is v0.21.0
+  ([receipt](evidence/release_0_21_0.json)). The [release check](scripts/verify_release.py)
   verifies the retained inputs and assets. Use the
   [edition verifier](scripts/verify_editions.py) on fresh PDF, offline HTML,
   and Word exports when manuscript inputs change.

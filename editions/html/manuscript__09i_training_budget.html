@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -642,12 +643,14 @@ principle of first defining a meaningful within-unit summary and then
 analyzing those summaries across independent units <span class="citation" data-cites="matthews1990">(<a href="index.html#ref-matthews1990" role="doc-biblioref">Matthews et al. 1990</a>)</span>.</p>
 <div id="def:budget-gain" class="definition" title="Gain averaged over the update budget">
 <p><strong>Definition 17 (Gain averaged over the update
-budget).</strong> Let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>δ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">\delta_{ij}</annotation></semantics></math></span>
+budget).</strong> Let <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>δ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">\delta_{ij}</annotation></semantics></math></span>
 be a paired difference in the fraction of held examples answered
-correctly by seed <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span> at update <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\tau_j</annotation></semantics></math></span>, for saved updates <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mn>0</mn></msub><mo>&lt;</mo><mi>…</mi><mo>&lt;</mo><msub><mi>τ</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\tau_0&lt;\dots&lt;\tau_n</annotation></semantics></math></span>. The normalized
+correctly by seed <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span> at update <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>τ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\tau_j</annotation></semantics></math></span>, for saved updates <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>τ</mi><mn>0</mn></msub><mo>&lt;</mo><mi>…</mi><mo>&lt;</mo><msub><mi>τ</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\tau_0&lt;\dots&lt;\tau_n</annotation></semantics></math></span>. The normalized
 integral of its piecewise-linear interpolant is</p>
 </div>
-<p><span id="eq:budget-gain"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo stretchy="false" form="prefix">(</mo><msub><mi>τ</mi><mi>j</mi></msub><mo>−</mo><msub><mi>τ</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>δ</mi><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>δ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><msub><mi>τ</mi><mi>n</mi></msub><mo>−</mo><msub><mi>τ</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>42</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Gamma_i=\frac{\sum_{j=1}^{n}(\tau_j-\tau_{j-1})(\delta_{i,j-1}+\delta_{ij})}{2(\tau_n-\tau_0)}.\qquad{(42)}</annotation></semantics></math></span></span></p>
+<p><span id="eq:budget-gain"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo stretchy="false" form="prefix">(</mo><msub><mi>τ</mi><mi>j</mi></msub><mo>−</mo><msub><mi>τ</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>δ</mi><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>δ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><msub><mi>τ</mi><mi>n</mi></msub><mo>−</mo><msub><mi>τ</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>42</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\Gamma_i=\frac{\sum_{j=1}^{n}(\tau_j-\tau_{j-1})(\delta_{i,j-1}+\delta_{ij})}{2(\tau_n-\tau_0)}.
+\qquad{(42)}</annotation></semantics></math></span></span></p>
 <p>A long gap between checkpoints contributes proportionally more weight
 than a short gap. The estimand averages the stipulated interpolant over
 the registered update interval. It does not measure unobserved

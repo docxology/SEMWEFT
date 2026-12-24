@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -656,13 +657,15 @@ sense-matched pair requires exactly as many strict maxima as senses,
 complete assignment of the observations, and a strict majority of each
 sense in a different basin.</p>
 </div>
-<p>Let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mo>−</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>ℓ</mi></mrow><annotation encoding="application/x-tex">r_i=(b_i-u)/\ell</annotation></semantics></math></span> be the
-standardized displacement from the query location <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math></span> to observation <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span>, and let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>i</mi></msub><annotation encoding="application/x-tex">w_i</annotation></semantics></math></span> be its Gaussian kernel weight
+<p>Let <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mo>−</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>ℓ</mi></mrow><annotation encoding="application/x-tex">r_i=(b_i-u)/\ell</annotation></semantics></math></span> be the
+standardized displacement from the query location <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math></span> to observation <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span>, and let <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>w</mi><mi>i</mi></msub><annotation encoding="application/x-tex">w_i</annotation></semantics></math></span> be its Gaussian kernel weight
 normalized across the sample. Then the dimensionless local gradient and
 curvature are</p>
-<p><span id="eq:planar-curvature"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mi>∇</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><msub><mi>ρ</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><msub><mi>r</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>ℓ</mi><mi>∇</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>ℓ</mi><mi>∇</mi><mi mathvariant="normal">log</mi><msub><mi>ρ</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mrow><mi mathvariant="normal">Cov</mi><mo>⁡</mo></mrow><mi>w</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>r</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>I</mi><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>35</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ell\nabla\log\rho_\ell(u)=\sum_i w_i r_i,\qquad
+<p><span id="eq:planar-curvature"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ℓ</mi><mi>∇</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><msub><mi>ρ</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><msub><mi>r</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>ℓ</mi><mi>∇</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>ℓ</mi><mi>∇</mi><mi mathvariant="normal">log</mi><msub><mi>ρ</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mrow><mi mathvariant="normal">Cov</mi><mo>⁡</mo></mrow><mi>w</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>r</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>I</mi><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>35</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\ell\nabla\log\rho_\ell(u)=\sum_i w_i r_i,\qquad
 \ell\nabla\!\left(\ell\nabla\log\rho_\ell(u)\right)=\operatorname{Cov}_{w}(r_i)-I
-.\qquad{(35)}</annotation></semantics></math></span></span></p>
+.
+\qquad{(35)}</annotation></semantics></math></span></span></p>
 <p>We traced 464 eligible cut–material fields at 0.35 calibration SD and
 varied the terminal bandwidth across 0.18, 0.35, 0.7, 1.1 SD. At the
 primary width, later-format, later-clue <em>seal</em> yielded 1 strict

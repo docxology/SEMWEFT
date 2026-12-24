@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -645,24 +646,25 @@ single-factor results at the primary terminal bandwidth provide earlier
 checks against which to verify the calculation.</p>
 <div id="def:peak-support" class="definition" title="Peak support under crossed deletions">
 <p><strong>Definition 9 (Peak support under crossed deletions).</strong>
-Fix the model, word, native decoder cut, and bandwidth. Let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="script">𝒮</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I(\mathcal S)</annotation></semantics></math></span> equal one when the anchor
-coordinates in retained sample <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒮</mi><annotation encoding="application/x-tex">\mathcal
+Fix the model, word, native decoder cut, and bandwidth. Let <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="script">𝒮</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I(\mathcal S)</annotation></semantics></math></span> equal one when the anchor
+coordinates in retained sample <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi mathvariant="script">𝒮</mi><annotation encoding="application/x-tex">\mathcal
 S</annotation></semantics></math></span> have exactly two qualifying maxima matched to the two sense
 medians, and zero when the rule fails. If the calibration scale vanishes
 to numerical precision, the indicator is undefined.</p>
 </div>
-<p>The held-out sample <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒮</mi><annotation encoding="application/x-tex">\mathcal S</annotation></semantics></math></span>
-crosses a set of formats <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℱ</mi><annotation encoding="application/x-tex">\mathcal F</annotation></semantics></math></span>
-with paired clues <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒞</mi><annotation encoding="application/x-tex">\mathcal C</annotation></semantics></math></span>. Each
+<p>The held-out sample <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi mathvariant="script">𝒮</mi><annotation encoding="application/x-tex">\mathcal S</annotation></semantics></math></span>
+crosses a set of formats <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi mathvariant="script">ℱ</mi><annotation encoding="application/x-tex">\mathcal F</annotation></semantics></math></span>
+with paired clues <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi mathvariant="script">𝒞</mi><annotation encoding="application/x-tex">\mathcal C</annotation></semantics></math></span>. Each
 crossing contributes both senses once, before alternative-order prompts
-diverge. Write <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">𝒮</mi><mrow><mi>−</mi><mi>f</mi><mo>,</mo><mi>−</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">\mathcal S_{-f,-c}</annotation></semantics></math></span>
-for all observations whose format differs from <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math></span> <strong>and</strong> whose clue differs
-from <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math></span>. At an eligible cut the
+diverge. Write <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi mathvariant="script">𝒮</mi><mrow><mi>−</mi><mi>f</mi><mo>,</mo><mi>−</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">\mathcal S_{-f,-c}</annotation></semantics></math></span>
+for all observations whose format differs from <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math></span> <strong>and</strong> whose clue differs
+from <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math></span>. At an eligible cut the
 fraction of joint deletions passing the rule is</p>
-<p><span id="eq:peak-retention"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="script">ℱ</mi><mi mathvariant="script">𝒞</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mo stretchy="false" form="prefix">|</mo><mi mathvariant="script">ℱ</mi><mo stretchy="false" form="postfix">|</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">|</mo><mi mathvariant="script">𝒞</mi><mo stretchy="false" form="postfix">|</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>f</mi><mo>∈</mo><mi mathvariant="script">ℱ</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>c</mi><mo>∈</mo><mi mathvariant="script">𝒞</mi></mrow></munder><mi>I</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="script">𝒮</mi><mrow><mi>−</mi><mi>f</mi><mo>,</mo><mi>−</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>25</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R_{\mathcal
-F\mathcal C}=\frac{1}{\lvert\mathcal F\rvert\,\lvert\mathcal
+<p><span id="eq:peak-retention"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="script">ℱ</mi><mi mathvariant="script">𝒞</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mo stretchy="false" form="prefix">|</mo><mi mathvariant="script">ℱ</mi><mo stretchy="false" form="postfix">|</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">|</mo><mi mathvariant="script">𝒞</mi><mo stretchy="false" form="postfix">|</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>f</mi><mo>∈</mo><mi mathvariant="script">ℱ</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>c</mi><mo>∈</mo><mi mathvariant="script">𝒞</mi></mrow></munder><mi>I</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="script">𝒮</mi><mrow><mi>−</mi><mi>f</mi><mo>,</mo><mi>−</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>25</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+R_{\mathcal F\mathcal C}=\frac{1}{\lvert\mathcal F\rvert\,\lvert\mathcal
 C\rvert}\sum_{f\in\mathcal F}\sum_{c\in\mathcal C} I(\mathcal
-S_{-f,-c}).\qquad{(25)}</annotation></semantics></math></span></span></p>
+S_{-f,-c}).
+\qquad{(25)}</annotation></semantics></math></span></span></p>
 <p>A joint deletion removes the entire row and column of the held-out
 crossing. From 16 paired observations it leaves 9 pairs, or 18 anchor
 observations. A format deletion leaves 12 pairs, and a single clue
@@ -694,17 +696,18 @@ decoder’s final decision fig. <a href="manuscript__07e_matched_outcomes.html#
 <p>The precision of an average over this crossing depends on which
 levels can vary. To see why, consider a hypothetical population of
 independently sampled formats and clue pairs for one fixed word. Let
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mrow><mi>f</mi><mi>c</mi></mrow></msub><mo>=</mo><mi>μ</mi><mo>+</mo><msub><mi>ϕ</mi><mi>f</mi></msub><mo>+</mo><msub><mi>ψ</mi><mi>c</mi></msub><mo>+</mo><msub><mi>e</mi><mrow><mi>f</mi><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">Y_{fc}=\mu+\phi_f+\psi_c+e_{fc}</annotation></semantics></math></span> be
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>Y</mi><mrow><mi>f</mi><mi>c</mi></mrow></msub><mo>=</mo><mi>μ</mi><mo>+</mo><msub><mi>ϕ</mi><mi>f</mi></msub><mo>+</mo><msub><mi>ψ</mi><mi>c</mi></msub><mo>+</mo><msub><mi>e</mi><mrow><mi>f</mi><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">Y_{fc}=\mu+\phi_f+\psi_c+e_{fc}</annotation></semantics></math></span> be
 a scalar per cell, averaged over both senses and all registered answer
 conditions. Take the centered row, column and cell terms to be mutually
-independent, with constant variances <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>ϕ</mi><mn>2</mn></msubsup><mo>,</mo><msubsup><mi>σ</mi><mi>ψ</mi><mn>2</mn></msubsup><mo>,</mo><msubsup><mi>σ</mi><mi>e</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\sigma_\phi^2,\sigma_\psi^2,\sigma_e^2</annotation></semantics></math></span>
+independent, with constant variances <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msubsup><mi>σ</mi><mi>ϕ</mi><mn>2</mn></msubsup><mo>,</mo><msubsup><mi>σ</mi><mi>ψ</mi><mn>2</mn></msubsup><mo>,</mo><msubsup><mi>σ</mi><mi>e</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\sigma_\phi^2,\sigma_\psi^2,\sigma_e^2</annotation></semantics></math></span>
 within their respective collections and independence across levels. For
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi mathvariant="script">ℱ</mi></msub><annotation encoding="application/x-tex">n_{\mathcal F}</annotation></semantics></math></span> formats crossed with
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi mathvariant="script">𝒞</mi></msub><annotation encoding="application/x-tex">n_{\mathcal C}</annotation></semantics></math></span> clues,</p>
-<p><span id="eq:crossed-variance"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Var</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>Y</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><msubsup><mi>σ</mi><mi>ϕ</mi><mn>2</mn></msubsup><msub><mi>n</mi><mi mathvariant="script">ℱ</mi></msub></mfrac><mo>+</mo><mfrac><msubsup><mi>σ</mi><mi>ψ</mi><mn>2</mn></msubsup><msub><mi>n</mi><mi mathvariant="script">𝒞</mi></msub></mfrac><mo>+</mo><mfrac><msubsup><mi>σ</mi><mi>e</mi><mn>2</mn></msubsup><mrow><msub><mi>n</mi><mi mathvariant="script">ℱ</mi></msub><msub><mi>n</mi><mi mathvariant="script">𝒞</mi></msub></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>26</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{Var}(\bar
-Y)=\frac{\sigma_\phi^2}{n_{\mathcal F}}
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>n</mi><mi mathvariant="script">ℱ</mi></msub><annotation encoding="application/x-tex">n_{\mathcal F}</annotation></semantics></math></span> formats crossed with
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>n</mi><mi mathvariant="script">𝒞</mi></msub><annotation encoding="application/x-tex">n_{\mathcal C}</annotation></semantics></math></span> clues,</p>
+<p><span id="eq:crossed-variance"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">Var</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>Y</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><msubsup><mi>σ</mi><mi>ϕ</mi><mn>2</mn></msubsup><msub><mi>n</mi><mi mathvariant="script">ℱ</mi></msub></mfrac><mo>+</mo><mfrac><msubsup><mi>σ</mi><mi>ψ</mi><mn>2</mn></msubsup><msub><mi>n</mi><mi mathvariant="script">𝒞</mi></msub></mfrac><mo>+</mo><mfrac><msubsup><mi>σ</mi><mi>e</mi><mn>2</mn></msubsup><mrow><msub><mi>n</mi><mi mathvariant="script">ℱ</mi></msub><msub><mi>n</mi><mi mathvariant="script">𝒞</mi></msub></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>26</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\operatorname{Var}(\bar Y)=\frac{\sigma_\phi^2}{n_{\mathcal F}}
 +\frac{\sigma_\psi^2}{n_{\mathcal C}}+\frac{\sigma_e^2}{n_{\mathcal F}
-n_{\mathcal C}}.\qquad{(26)}</annotation></semantics></math></span></span></p>
+n_{\mathcal C}}.
+\qquad{(26)}</annotation></semantics></math></span></span></p>
 <p>Indeed, the mean contains the average of each distinct format effect
 once, each distinct clue effect once, and every cell residual once.
 Repeating answer orders, scoring other vocabulary entries or replaying a

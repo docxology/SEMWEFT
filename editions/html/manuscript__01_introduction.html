@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -754,7 +755,7 @@ the two edit lengths isolates sensitivity to their directions at that
 dose. Makelov and colleagues showed that a subspace patch can activate a
 pathway that ordinarily has little influence. The resulting contrast
 therefore measures the model’s response to this specified edit and donor
-population <span class="citation" data-cites="geiger2021 makelov2023 zhang2024patch">(<a href="index.html#ref-geiger2021" role="doc-biblioref">Geiger et al. 2021</a>; <a href="index.html#ref-makelov2023" role="doc-biblioref">Makelov et al. 2024</a>; <a href="index.html#ref-zhang2024patch" role="doc-biblioref">Zhang and Nanda
+population <span class="citation" data-cites="geiger2021 makelov2023 zhang2024patch">(<a href="index.html#ref-geiger2021" role="doc-biblioref">Geiger et al. 2021</a>; <a href="index.html#ref-makelov2023" role="doc-biblioref">Makelov et al. 2024</a>; <a href="index.html#ref-zhang2024patch" role="doc-biblioref">F. Zhang and Nanda
 2024</a>)</span>. Distributed alignment search learns a subspace by
 optimizing an interchange objective <span class="citation" data-cites="geiger2024das">(<a href="index.html#ref-geiger2024das" role="doc-biblioref">Geiger et al. 2024</a>)</span>. Our chart is chosen
 before the intervention from calibration geometry, so its downstream

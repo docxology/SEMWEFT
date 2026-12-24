@@ -6,12 +6,19 @@ from hashlib import sha256, file_digest
 import json
 from pathlib import Path
 import re
+import subprocess
 import tomllib
 from zipfile import ZipFile
 
 from edition_inventory import verify_checksums
 
 ROOT=Path(__file__).resolve().parents[1]
+# Tracked files that the archive adds beside the release inputs.
+ARCHIVE_ONLY = ("SANITIZATION.md",)
+# The public archive redacts one machine-local path from the development tree.
+# SANITIZATION.md documents the change. The receipt keeps the development
+# digest, so only this exact public digest is accepted for the sanitized file.
+REDACTED = {"evidence/release_0_9_0.json": "484865b615976374126360688d88d8813992839f920b75c7c21638a8b99b6062"}
 
 
 def checked_file(root, relative):
@@ -28,18 +35,39 @@ def digest(path):
         return file_digest(stream,"sha256").hexdigest()
 
 
-def verify(root=ROOT, assets=None):
+def tracked_paths(root):
+    """Return the checkout's tracked paths, or None outside a Git work tree."""
+    if not (root/".git").exists():
+        return None
+    result=subprocess.run(["git","-C",str(root),"ls-files","-z"],capture_output=True,timeout=120)
+    if result.returncode:
+        raise ValueError("Could not list the tracked release files")
+    return {path for path in result.stdout.decode("utf-8").split("\0") if path}
+
+
+def verify(root=ROOT, assets=None, tracked=None):
     root=root.resolve()
     version=tomllib.loads((root/"pyproject.toml").read_text())["project"]["version"]
     if not re.fullmatch(r"\d+\.\d+\.\d+",version):
         raise ValueError("Expected a numeric release triplet")
     key="release_"+version.replace(".","_")+".json"
-    receipt=json.loads(checked_file(root,"evidence/"+key).read_bytes())
+    receipt_path="evidence/"+key
+    receipt=json.loads(checked_file(root,receipt_path).read_bytes())
     if receipt["release"]!="v"+version or not receipt["release_inputs_sha256"]:
         raise ValueError("Release identity or source inventory differs")
-    for path,expected in receipt["release_inputs_sha256"].items():
-        if path=="evidence/"+key or digest(checked_file(root,path))!=expected:
+    inputs=receipt["release_inputs_sha256"]
+    for path,expected in inputs.items():
+        if path==receipt_path:
+            continue
+        actual=digest(checked_file(root,path))
+        expected=REDACTED.get(path,expected)
+        if actual!=expected:
             raise ValueError(f"Release input differs: {path}")
+    files=tracked if tracked is not None else tracked_paths(root)
+    if files is not None:
+        undocumented=sorted(set(files)-set(inputs)-{receipt_path,*ARCHIVE_ONLY})
+        if undocumented:
+            raise ValueError("Undocumented tracked addition: "+", ".join(undocumented[:5]))
     edition=root/"editions"
     count=verify_checksums(edition)
     if receipt["editions"]["sha256_files"]!=count:

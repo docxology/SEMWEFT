@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -633,25 +634,25 @@ body a[href]:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 semantic field</h1>
 <h2 data-number="3.1" id="what-carries-the-intensity"><span class="header-section-number">3.1</span> What carries the
 intensity?</h2>
-<p>Let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>N</mi></msup></mrow><annotation encoding="application/x-tex">h_i\in\mathbb R^N</annotation></semantics></math></span> denote a
+<p>Let <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>N</mi></msup></mrow><annotation encoding="application/x-tex">h_i\in\mathbb R^N</annotation></semantics></math></span> denote a
 hidden state extracted at a specified token position, layer, and
-training checkpoint. Fix a chart <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo>:</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>N</mi></msup><mo>→</mo><mi>B</mi><mo>⊆</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">\pi:\mathbb
-R^N\to B\subseteq\mathbb R^d</annotation></semantics></math></span>, with <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">d\in\{1,2\}</annotation></semantics></math></span>. The units of the color bar
+training checkpoint. Fix a chart <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>π</mi><mo>:</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>N</mi></msup><mo>→</mo><mi>B</mi><mo>⊆</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">\pi:\mathbb
+R^N\to B\subseteq\mathbb R^d</annotation></semantics></math></span>, with <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">d\in\{1,2\}</annotation></semantics></math></span>. The units of the color bar
 follow from the observation. Counting visits yields mass per unit chart
 length or area. Averaging a separately defined score over visits yields
 units of that score. In a region with sparse visits the second quantity
 can have large sampling uncertainty even when the plotted colors appear
 smooth. We label the two quantities occupation density and semantic
 intensity throughout the figures.</p>
-<p>For an interpolated hidden path <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>:</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">]</mo><mo>→</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>N</mi></msup></mrow><annotation encoding="application/x-tex">h:[0,T]\to\mathbb R^N</annotation></semantics></math></span>, write <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>π</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b(t)=\pi(h(t))</annotation></semantics></math></span>. The probability of
-occupying a measurable region <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Ω</mi><annotation encoding="application/x-tex">\Omega</annotation></semantics></math></span> and the corresponding smoothed
+<p>For an interpolated hidden path <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>h</mi><mo>:</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">]</mo><mo>→</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>N</mi></msup></mrow><annotation encoding="application/x-tex">h:[0,T]\to\mathbb R^N</annotation></semantics></math></span>, write <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>π</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b(t)=\pi(h(t))</annotation></semantics></math></span>. The probability of
+occupying a measurable region <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi mathvariant="normal">Ω</mi><annotation encoding="application/x-tex">\Omega</annotation></semantics></math></span> and the corresponding smoothed
 density are</p>
-<p><span id="eq:occupation"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>b</mi></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><msub><mn mathvariant="bold">𝟏</mn><mi mathvariant="normal">Ω</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>ρ</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><msub><mi>K</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mu_b(\Omega)=\frac{1}{T}\int_0^T
-\mathbf{1}_{\Omega}(b(t))\,dt,\qquad
-\rho_\ell(u)=\frac{1}{T}\int_0^T K_\ell(u-b(t))\,dt
-.\qquad{(1)}</annotation></semantics></math></span></span></p>
-<p>Here <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>ℓ</mi></msub><annotation encoding="application/x-tex">K_\ell</annotation></semantics></math></span> is a normalized
-isotropic Gaussian of standard deviation <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span> in chart units. Repeated visits and
+<p><span id="eq:occupation"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>μ</mi><mi>b</mi></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><msub><mn mathvariant="bold">𝟏</mn><mi mathvariant="normal">Ω</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>ρ</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><msub><mi>K</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\mu_b(\Omega)=\frac{1}{T}\int_0^T \mathbf{1}_{\Omega}(b(t))\,dt,\qquad
+\rho_\ell(u)=\frac{1}{T}\int_0^T K_\ell(u-b(t))\,dt .
+\qquad{(1)}</annotation></semantics></math></span></span></p>
+<p>Here <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>K</mi><mi>ℓ</mi></msub><annotation encoding="application/x-tex">K_\ell</annotation></semantics></math></span> is a normalized
+isotropic Gaussian of standard deviation <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span> in chart units. Repeated visits and
 slow passages add dwell mass in eq. <a href="#eq:occupation">1</a>. A
 corpus of unrelated prompts defines an empirical distribution over
 prompts; assigning a temporal order to those prompts requires an
@@ -660,13 +661,14 @@ step are three distinct orderings. A fixed layer observed at successive
 prefixes supplies a token trajectory. Repeated checkpoints evaluated on
 the same probes supply a learning trajectory.</p>
 <p>The semantic intensity is a regression on the chart. For observations
-with chart locations <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_i</annotation></semantics></math></span>, scores
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>i</mi></msub><annotation encoding="application/x-tex">s_i</annotation></semantics></math></span> and nonnegative clock or
-sampling weights <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math></span> that sum to
+with chart locations <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_i</annotation></semantics></math></span>, scores
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>s</mi><mi>i</mi></msub><annotation encoding="application/x-tex">s_i</annotation></semantics></math></span> and nonnegative clock or
+sampling weights <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math></span> that sum to
 unity,</p>
-<p><span id="eq:intensity"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>a</mi><mi>i</mi></msub><msub><mi>K</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mover><mi>s</mi><mo accent="true">‾</mo></mover><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>a</mi><mi>i</mi></msub><msub><mi>K</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi>s</mi><mi>i</mi></msub></mrow><mrow><msub><mi>ρ</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\rho_\ell(u)=\sum_i a_i K_\ell(u-b_i),\qquad
-\bar s_\ell(u)=\frac{\sum_i a_i K_\ell(u-b_i)\,s_i}{\rho_\ell(u)}
-.\qquad{(2)}</annotation></semantics></math></span></span></p>
+<p><span id="eq:intensity"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ρ</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>a</mi><mi>i</mi></msub><msub><mi>K</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mover><mi>s</mi><mo accent="true">‾</mo></mover><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>a</mi><mi>i</mi></msub><msub><mi>K</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi>s</mi><mi>i</mi></msub></mrow><mrow><msub><mi>ρ</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\rho_\ell(u)=\sum_i a_i K_\ell(u-b_i),\qquad
+\bar s_\ell(u)=\frac{\sum_i a_i K_\ell(u-b_i)\,s_i}{\rho_\ell(u)} .
+\qquad{(2)}</annotation></semantics></math></span></span></p>
 <p>The second expression in eq. <a href="#eq:intensity">2</a> is the
 Nadaraya–Watson local-constant estimator of the score given the chart
 location, with the observation clock supplying the weights <span class="citation" data-cites="nadaraya1964 watson1964">(<a href="index.html#ref-nadaraya1964" role="doc-biblioref">Nadaraya 1964</a>; <a href="index.html#ref-watson1964" role="doc-biblioref">Watson 1964</a>)</span>. The
@@ -675,7 +677,7 @@ segment midpoints, each segment carries the mean of its endpoint scores.
 The denominator is the local occupation weight and determines where an
 estimate has support. A Gaussian kernel is positive everywhere, so a
 masked cell reports insufficient support or numerical underflow. When
-the score is a log-odds, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>s</mi><mo accent="true">‾</mo></mover><mi>ℓ</mi></msub><annotation encoding="application/x-tex">\bar
+the score is a log-odds, <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mover><mi>s</mi><mo accent="true">‾</mo></mover><mi>ℓ</mi></msub><annotation encoding="application/x-tex">\bar
 s_\ell</annotation></semantics></math></span> is a local mean of pairwise log-odds. A mean of log
 ratios generally differs from the log ratio of mean token probabilities.
 Uniform weight per prefix gives a longer passage more influence. The
@@ -690,10 +692,10 @@ those bandwidths.</p>
 <p>A directed companion of the heatmap weights each observation by
 velocity. For a differentiable path, its smoothed current and divergence
 satisfy</p>
-<p><span id="eq:current"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mover><mi>b</mi><mo accent="true">̇</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>K</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>∇</mi><mspace width="-0.167em"></mspace><mo>⋅</mo><msub><mi>J</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msub><mi>K</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>K</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><mi>T</mi></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">J_\ell(u)=\frac{1}{T}\int_0^T \dot
-b(t)K_\ell(u-b(t))\,dt,\qquad
-\nabla\!\cdot
-J_\ell(u)=\frac{K_\ell(u-b(0))-K_\ell(u-b(T))}{T}.\qquad{(3)}</annotation></semantics></math></span></span></p>
+<p><span id="eq:current"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>J</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mover><mi>b</mi><mo accent="true">̇</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>K</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>∇</mi><mspace width="-0.167em"></mspace><mo>⋅</mo><msub><mi>J</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msub><mi>K</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>K</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><mi>T</mi></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+J_\ell(u)=\frac{1}{T}\int_0^T \dot b(t)K_\ell(u-b(t))\,dt,\qquad
+\nabla\!\cdot J_\ell(u)=\frac{K_\ell(u-b(0))-K_\ell(u-b(T))}{T}.
+\qquad{(3)}</annotation></semantics></math></span></span></p>
 <p>The identity follows by differentiating the kernel along the path. It
 is a smoothed instance of the weak transport identity for occupation
 measures <span class="citation" data-cites="lasserre2008">(<a href="index.html#ref-lasserre2008" role="doc-biblioref">Lasserre et al.
@@ -701,13 +703,13 @@ measures <span class="citation" data-cites="lasserre2008">(<a href="index.html#r
 identity describes an ordered path without positing a physical dynamics
 for the model. An arrow in a current plot is a signed displacement per
 unit time per unit chart volume. A local velocity estimate would be
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>ℓ</mi></msub><mi>/</mi><msub><mi>ρ</mi><mi>ℓ</mi></msub></mrow><annotation encoding="application/x-tex">J_\ell/\rho_\ell</annotation></semantics></math></span> under a support
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>J</mi><mi>ℓ</mi></msub><mi>/</mi><msub><mi>ρ</mi><mi>ℓ</mi></msub></mrow><annotation encoding="application/x-tex">J_\ell/\rho_\ell</annotation></semantics></math></span> under a support
 mask and has different units. Neither is a transition probability. For
-observations <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(t_i,b_i)</annotation></semantics></math></span> we evaluate
-the kernel at each segment midpoint. The masses for <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ρ</mi><mi>ℓ</mi></msub><annotation encoding="application/x-tex">\rho_\ell</annotation></semantics></math></span> are <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>t</mi><mi>i</mi></msub><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\Delta t_i/T</annotation></semantics></math></span> and the vector weights for
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>J</mi><mi>ℓ</mi></msub><annotation encoding="application/x-tex">J_\ell</annotation></semantics></math></span> are <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>b</mi><mi>i</mi></msub><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\Delta b_i/T</annotation></semantics></math></span>. The endpoint formula holds
+observations <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(t_i,b_i)</annotation></semantics></math></span> we evaluate
+the kernel at each segment midpoint. The masses for <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>ρ</mi><mi>ℓ</mi></msub><annotation encoding="application/x-tex">\rho_\ell</annotation></semantics></math></span> are <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>t</mi><mi>i</mi></msub><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\Delta t_i/T</annotation></semantics></math></span> and the vector weights for
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>J</mi><mi>ℓ</mi></msub><annotation encoding="application/x-tex">J_\ell</annotation></semantics></math></span> are <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>b</mi><mi>i</mi></msub><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\Delta b_i/T</annotation></semantics></math></span>. The endpoint formula holds
 for the continuous definition; midpoint quadrature approximates its
-divergence. Under <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>b</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b^{\mathrm{rev}}(t)=b(T-t)</annotation></semantics></math></span> the occupation
+divergence. Under <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>b</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b^{\mathrm{rev}}(t)=b(T-t)</annotation></semantics></math></span> the occupation
 is identical and the current changes sign. These identities also hold
 for the sampled rule when the reversed path inherits the reversed
 segment durations. For a closed path, the endpoint terms cancel;
@@ -716,18 +718,18 @@ same dwell measure, opposite currents can cancel as well. A measured
 current therefore constrains direction while allowing multiple ordered
 histories.</p>
 <h2 data-number="3.2" id="a-chart-and-its-fiber"><span class="header-section-number">3.2</span> A chart and its fiber</h2>
-<p>Take a linear chart with orthonormal columns <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mrow><mi>N</mi><mo>×</mo><mi>d</mi></mrow></msup></mrow><annotation encoding="application/x-tex">V\in\mathbb R^{N\times d}</annotation></semantics></math></span> and an
-orthonormal complement <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math></span>. Its
-ambient projector is <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>V</mi><msup><mi>V</mi><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">P=VV^\top</annotation></semantics></math></span>;
-where several charts appear, a subscript on <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></span> names the rank, the cut or the fixed
-frame of its chart. Centering at the training mean <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>h</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar h</annotation></semantics></math></span> gives</p>
-<p><span id="eq:lift"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><msup><mi>V</mi><mi>⊤</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>−</mo><mover><mi>h</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>z</mi><mo>=</mo><msup><mi>Q</mi><mi>⊤</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>−</mo><mover><mi>h</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>h</mi><mo>=</mo><mover><mi>h</mi><mo accent="true">‾</mo></mover><mo>+</mo><mi>V</mi><mi>b</mi><mo>+</mo><mi>Q</mi><mi>z</mi><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">b=V^\top(h-\bar
-h),\qquad z=Q^\top(h-\bar h),\qquad h=\bar h+Vb+Qz
-.\qquad{(4)}</annotation></semantics></math></span></span></p>
-<p>All lifts of one point <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></span> lie on
-the affine fiber <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>h</mi><mo accent="true">‾</mo></mover><mo>+</mo><mi>V</mi><mi>b</mi><mo>+</mo><mrow><mi mathvariant="normal">ker</mi><mo>⁡</mo></mrow><msup><mi>V</mi><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">\bar h+Vb+\ker
-V^\top</annotation></semantics></math></span>. Adding any curve <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi>η</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Q\eta(t)</annotation></semantics></math></span> changes the hidden process while
-preserving <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b(t)</annotation></semantics></math></span> and every
+<p>Take a linear chart with orthonormal columns <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>V</mi><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mrow><mi>N</mi><mo>×</mo><mi>d</mi></mrow></msup></mrow><annotation encoding="application/x-tex">V\in\mathbb R^{N\times d}</annotation></semantics></math></span> and an
+orthonormal complement <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math></span>. Its
+ambient projector is <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>P</mi><mo>=</mo><mi>V</mi><msup><mi>V</mi><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">P=VV^\top</annotation></semantics></math></span>;
+where several charts appear, a subscript on <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></span> names the rank, the cut or the fixed
+frame of its chart. Centering at the training mean <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mover><mi>h</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar h</annotation></semantics></math></span> gives</p>
+<p><span id="eq:lift"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>b</mi><mo>=</mo><msup><mi>V</mi><mi>⊤</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>−</mo><mover><mi>h</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>z</mi><mo>=</mo><msup><mi>Q</mi><mi>⊤</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>−</mo><mover><mi>h</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>h</mi><mo>=</mo><mover><mi>h</mi><mo accent="true">‾</mo></mover><mo>+</mo><mi>V</mi><mi>b</mi><mo>+</mo><mi>Q</mi><mi>z</mi><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+b=V^\top(h-\bar h),\qquad z=Q^\top(h-\bar h),\qquad h=\bar h+Vb+Qz .
+\qquad{(4)}</annotation></semantics></math></span></span></p>
+<p>All lifts of one point <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></span> lie on
+the affine fiber <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mover><mi>h</mi><mo accent="true">‾</mo></mover><mo>+</mo><mi>V</mi><mi>b</mi><mo>+</mo><mrow><mi mathvariant="normal">ker</mi><mo>⁡</mo></mrow><msup><mi>V</mi><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">\bar h+Vb+\ker
+V^\top</annotation></semantics></math></span>. Adding any curve <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>Q</mi><mi>η</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Q\eta(t)</annotation></semantics></math></span> changes the hidden process while
+preserving <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b(t)</annotation></semantics></math></span> and every
 base-space quantity in eq. <a href="#eq:occupation">1</a> and eq. <a href="#eq:current">3</a>. This is a constructive non-identifiability
 result. For principal component analysis (PCA), large explained variance
 quantifies preserved second moment; its ordering contains no

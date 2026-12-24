@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -645,18 +646,19 @@ of relatedness would require observations such as graded judgments on
 controlled word-in-context pairs <span class="citation" data-cites="trott2021rawc">(<a href="index.html#ref-trott2021rawc" role="doc-biblioref">Trott and Bergen 2021</a>)</span>.</p>
 <div id="def:material-interaction" class="definition" title="Interaction of fixed material origins">
 <p><strong>Definition 11 (Interaction of fixed material
-origins).</strong> Let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mrow><mi>f</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">\mu_{fc}</annotation></semantics></math></span> be
-an equally weighted held-cell mean, where <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math></span> labels the format origin and <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math></span> labels the clue origin. Subscripts
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">E</mi><annotation encoding="application/x-tex">\mathrm E</annotation></semantics></math></span> and <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">L</mi><annotation encoding="application/x-tex">\mathrm L</annotation></semantics></math></span> below denote the earlier and
-later sources. A format effect conditional on clue origin is <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mi mathvariant="script">ℱ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>μ</mi><mrow><mi mathvariant="normal">L</mi><mi>c</mi></mrow></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi mathvariant="normal">E</mi><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta_{\mathcal F}(c)=\mu_{\mathrm
+origins).</strong> Let <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>μ</mi><mrow><mi>f</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">\mu_{fc}</annotation></semantics></math></span> be
+an equally weighted held-cell mean, where <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math></span> labels the format origin and <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math></span> labels the clue origin. Subscripts
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi mathvariant="normal">E</mi><annotation encoding="application/x-tex">\mathrm E</annotation></semantics></math></span> and <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi mathvariant="normal">L</mi><annotation encoding="application/x-tex">\mathrm L</annotation></semantics></math></span> below denote the earlier and
+later sources. A format effect conditional on clue origin is <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mi mathvariant="script">ℱ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>μ</mi><mrow><mi mathvariant="normal">L</mi><mi>c</mi></mrow></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi mathvariant="normal">E</mi><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta_{\mathcal F}(c)=\mu_{\mathrm
 Lc}-\mu_{\mathrm Ec}</annotation></semantics></math></span>. The marginal format effect averages these
 conditional effects, and their difference is the interaction.</p>
 </div>
-<p><span id="eq:material-interaction"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi mathvariant="normal">Δ</mi><mo accent="true">¯</mo></mover><mi mathvariant="script">ℱ</mi></msub><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false" form="prefix">{</mo><msub><mi mathvariant="normal">Δ</mi><mi mathvariant="script">ℱ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">E</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi mathvariant="normal">Δ</mi><mi mathvariant="script">ℱ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">L</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="script">ℱ</mi><mo>×</mo><mi mathvariant="script">𝒞</mi></mrow></msub><mo>=</mo><msub><mi mathvariant="normal">Δ</mi><mi mathvariant="script">ℱ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">L</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi mathvariant="normal">Δ</mi><mi mathvariant="script">ℱ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">E</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>30</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\overline{\Delta}_{\mathcal
-F}=\tfrac{1}{2}\{\Delta_{\mathcal F}(\mathrm E)+\Delta_{\mathcal
-F}(\mathrm L)\},\qquad
+<p><span id="eq:material-interaction"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover><mi mathvariant="normal">Δ</mi><mo accent="true">¯</mo></mover><mi mathvariant="script">ℱ</mi></msub><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false" form="prefix">{</mo><msub><mi mathvariant="normal">Δ</mi><mi mathvariant="script">ℱ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">E</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi mathvariant="normal">Δ</mi><mi mathvariant="script">ℱ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">L</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="script">ℱ</mi><mo>×</mo><mi mathvariant="script">𝒞</mi></mrow></msub><mo>=</mo><msub><mi mathvariant="normal">Δ</mi><mi mathvariant="script">ℱ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">L</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi mathvariant="normal">Δ</mi><mi mathvariant="script">ℱ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">E</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>30</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\overline{\Delta}_{\mathcal F}=\tfrac{1}{2}\{\Delta_{\mathcal F}(\mathrm
+E)+\Delta_{\mathcal F}(\mathrm L)\},\qquad
 \Delta_{\mathcal F\times\mathcal C}=\Delta_{\mathcal F}(\mathrm
-L)-\Delta_{\mathcal F}(\mathrm E).\qquad{(30)}</annotation></semantics></math></span></span></p>
+L)-\Delta_{\mathcal F}(\mathrm E).
+\qquad{(30)}</annotation></semantics></math></span></span></p>
 <p>Exchanging the roles of format and clue gives the same interaction.
 This is a contrast among observed, deliberately selected materials.
 Factorial designs can support randomization-based inference when the
@@ -680,9 +682,9 @@ checkpoints. tbl. <a href="manuscript__96_supplement_crossing.html#tbl:crossing
 <p>For the secondary centered decision, subtract the calibration mean
 token gap for the same displayed pair, scored pair and order. With
 balanced senses this offset cancels in the mean intended margin. With
-raw token gaps <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>A</mi></msub><mo>,</mo><msub><mi>y</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">y_A,y_B</annotation></semantics></math></span> and a shared
-offset <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>y</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar y</annotation></semantics></math></span>, the centered
-intended gaps sum to <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>A</mi></msub><mo>−</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>B</mi></msub><mo>−</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>y</mi><mi>A</mi></msub><mo>−</mo><msub><mi>y</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">(y_A-\bar y)-(y_B-\bar
+raw token gaps <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>y</mi><mi>A</mi></msub><mo>,</mo><msub><mi>y</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">y_A,y_B</annotation></semantics></math></span> and a shared
+offset <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mover><mi>y</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar y</annotation></semantics></math></span>, the centered
+intended gaps sum to <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>A</mi></msub><mo>−</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>B</mi></msub><mo>−</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>y</mi><mi>A</mi></msub><mo>−</mo><msub><mi>y</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">(y_A-\bar y)-(y_B-\bar
 y)=y_A-y_B</annotation></semantics></math></span>. Strict winner counts can still change when either
 gap crosses the decision threshold. We retain the raw logits so this
 diagnostic can be inspected independently of the model’s own choice. The

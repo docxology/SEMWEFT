@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -674,13 +675,13 @@ landscape uses the fixed <em>bank</em> chart for every prefix, including
 held-out prefixes away from the word of interest.</p>
 <h2 data-number="5.2" id="what-the-discarded-coordinates-contribute"><span class="header-section-number">5.2</span> What the discarded coordinates
 contribute</h2>
-<p>Let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span> be the difference between
-the two unembedding rows, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span>
-their bias difference, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math></span> the
-training-cue mean and <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>d</mi></msub><annotation encoding="application/x-tex">P_d</annotation></semantics></math></span> the
-orthogonal projector onto the first <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math></span> training-cue principal components.
-Write <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></span> for the cue state after the
-model’s final normalization, the input of the vocabulary head; <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math></span> is reserved for raw residuals. Because
+<p>Let <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span> be the difference between
+the two unembedding rows, <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span>
+their bias difference, <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math></span> the
+training-cue mean and <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>P</mi><mi>d</mi></msub><annotation encoding="application/x-tex">P_d</annotation></semantics></math></span> the
+orthogonal projector onto the first <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math></span> training-cue principal components.
+Write <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></span> for the cue state after the
+model’s final normalization, the input of the vocabulary head; <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math></span> is reserved for raw residuals. Because
 the vocabulary normalizer cancels in a probability ratio, the
 conditional comparison can be decomposed exactly.</p>
 <div id="prop:qwenreadout" class="proposition" title="Signed decoder contribution of a fiber">
@@ -689,18 +690,19 @@ fiber).</strong> For a linear vocabulary head, the log-odds of the two
 fixed tokens split into an intercept, a chart contribution, and a signed
 residual.</p>
 </div>
-<p><span id="eq:qwenreadout"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mfrac><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">e</mi></mrow><mo>∣</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">y</mi></mrow><mo>∣</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>=</mo><mi>β</mi><mo>+</mo><msup><mi>w</mi><mi>⊤</mi></msup><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>+</mo><msup><mi>w</mi><mi>⊤</mi></msup><msub><mi>P</mi><mi>d</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msup><mi>w</mi><mi>⊤</mi></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>I</mi><mi>N</mi></msub><mo>−</mo><msub><mi>P</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>13</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L(x)=\log\frac{p(\mathrm{ finance }\mid
-x)}{p(\mathrm{ geography }\mid x)}
-= \beta+w^\top \bar x+w^\top P_d(x-\bar x)+w^\top(I_N-P_d)(x-\bar
-x).\qquad{(13)}</annotation></semantics></math></span></span></p>
+<p><span id="eq:qwenreadout"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mfrac><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">e</mi></mrow><mo>∣</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">y</mi></mrow><mo>∣</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>=</mo><mi>β</mi><mo>+</mo><msup><mi>w</mi><mi>⊤</mi></msup><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>+</mo><msup><mi>w</mi><mi>⊤</mi></msup><msub><mi>P</mi><mi>d</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msup><mi>w</mi><mi>⊤</mi></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>I</mi><mi>N</mi></msub><mo>−</mo><msub><mi>P</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>13</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+L(x)=\log\frac{p(\mathrm{ finance }\mid x)}{p(\mathrm{ geography }\mid
+x)}
+= \beta+w^\top \bar x+w^\top P_d(x-\bar x)+w^\top(I_N-P_d)(x-\bar x).
+\qquad{(13)}</annotation></semantics></math></span></span></p>
 <p>To obtain eq. <a href="#eq:qwenreadout">13</a>, subtract the two
-logits and insert <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>d</mi></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>I</mi><mi>N</mi></msub><mo>−</mo><msub><mi>P</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>I</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">P_d+(I_N-P_d)=I_N</annotation></semantics></math></span>, the identity on <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi mathvariant="double-struck">ℝ</mi><mi>N</mi></msup><annotation encoding="application/x-tex">\mathbb R^N</annotation></semantics></math></span>. Because <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar x</annotation></semantics></math></span> is the training mean, the fiber
-term is the deviation of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mi>⊤</mi></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>I</mi><mi>N</mi></msub><mo>−</mo><msub><mi>P</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">w^\top(I_N-P_d)x</annotation></semantics></math></span> from its training mean,
+logits and insert <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>P</mi><mi>d</mi></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>I</mi><mi>N</mi></msub><mo>−</mo><msub><mi>P</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>I</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">P_d+(I_N-P_d)=I_N</annotation></semantics></math></span>, the identity on <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msup><mi mathvariant="double-struck">ℝ</mi><mi>N</mi></msup><annotation encoding="application/x-tex">\mathbb R^N</annotation></semantics></math></span>. Because <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mover><mi>x</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar x</annotation></semantics></math></span> is the training mean, the fiber
+term is the deviation of <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>w</mi><mi>⊤</mi></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>I</mi><mi>N</mi></msub><mo>−</mo><msub><mi>P</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">w^\top(I_N-P_d)x</annotation></semantics></math></span> from its training mean,
 whose value the intercept carries. The final term is the part of this
 particular decision that distinguishing states within the fiber can
 recover. Its sign can oppose the chart term. A large residual norm alone
-says little about a decision if <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span>
-is nearly orthogonal to that residual. Conversely, replacing <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span> with another token pair changes the
+says little about a decision if <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span>
+is nearly orthogonal to that residual. Conversely, replacing <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span> with another token pair changes the
 measured intensity even with identical hidden states and chart
 coordinates. Relating a linear direction to a causal intervention on a
 concept requires additional assumptions <span class="citation" data-cites="park2024">(<a href="index.html#ref-park2024" role="doc-biblioref">Park
@@ -722,21 +724,21 @@ measures a constrained comparison among candidates that share the full
 vocabulary with other continuations.</p>
 <p>In the selected pair from the <code>python_doc</code> family, the
 anchor probe recovered 2 of 2 annotated senses. At the terminal cue the
-full <em>finance</em>-minus-<em>geography</em> log-odds were <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>6.62</mn></mrow><annotation encoding="application/x-tex">+6.62</annotation></semantics></math></span> nats for the first sense and <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>4.19</mn></mrow><annotation encoding="application/x-tex">+4.19</annotation></semantics></math></span> for the second. For the latter
-prompt the 2-coordinate chart contributed <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1.57</mn></mrow><annotation encoding="application/x-tex">-1.57</annotation></semantics></math></span> nats, the residual contributed
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>2.54</mn></mrow><annotation encoding="application/x-tex">+2.54</annotation></semantics></math></span>, and the training-mean
-intercept contributed <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>3.22</mn></mrow><annotation encoding="application/x-tex">+3.22</annotation></semantics></math></span>. The
+full <em>finance</em>-minus-<em>geography</em> log-odds were <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>+</mi><mn>6.62</mn></mrow><annotation encoding="application/x-tex">+6.62</annotation></semantics></math></span> nats for the first sense and <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>+</mi><mn>4.19</mn></mrow><annotation encoding="application/x-tex">+4.19</annotation></semantics></math></span> for the second. For the latter
+prompt the 2-coordinate chart contributed <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>−</mi><mn>1.57</mn></mrow><annotation encoding="application/x-tex">-1.57</annotation></semantics></math></span> nats, the residual contributed
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>+</mi><mn>2.54</mn></mrow><annotation encoding="application/x-tex">+2.54</annotation></semantics></math></span>, and the training-mean
+intercept contributed <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>+</mi><mn>3.22</mn></mrow><annotation encoding="application/x-tex">+3.22</annotation></semantics></math></span>. The
 sign of their sum determines the model’s binary preference.</p>
 <p>We predicted full log-odds on held-out cues by retaining only the
 training intercept and chart contribution. The held-out coefficient
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mi>/</mi><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi></mrow></mrow><annotation encoding="application/x-tex">1-\mathrm{SSE}/\mathrm{SST}</annotation></semantics></math></span>, one
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mi>/</mi><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi></mrow></mrow><annotation encoding="application/x-tex">1-\mathrm{SSE}/\mathrm{SST}</annotation></semantics></math></span>, one
 minus the ratio of the residual to the total sum of squares, was 0.821
 on the leading axis and 0.773 on the displayed plane. PCA orders
 directions by training-state variance. Out-of-sample prediction of a
 particular readout can worsen when an additional component changes the
 displayed contribution. On the displayed plane the absolute residual
 contribution averaged 0.837 nats. Adding the signed residual back gave a
-maximum absolute discrepancy of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.00000147</mn><annotation encoding="application/x-tex">0.00000147</annotation></semantics></math></span> nats from the actual
+maximum absolute discrepancy of <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mn>0.00000147</mn><annotation encoding="application/x-tex">0.00000147</annotation></semantics></math></span> nats from the actual
 full-vocabulary-head contrast over all 32 passages and the measured
 projection ranks. The numerator and denominator tokens, measurement
 position, split, and retained dimension are necessary parts of this

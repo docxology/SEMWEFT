@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -644,26 +645,27 @@ fit. The full terminal peak rule passed in 4 of 4 word–model panels at
 clue omission tbl. <a href="manuscript__98_supplement_u_components.html#tbl:component-peaks">32</a>.</p>
 <div id="def:component-interaction" class="definition" title="Within-donor suffix interaction">
 <p><strong>Definition 14 (Within-donor suffix interaction).</strong> For
-a raw receiver state <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math></span>, donor
-displacement <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math></span>, and orthogonal cue
-projector <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></span>, let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>C</mi></msub><mo>=</mo><mi>P</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">d_C=Pd</annotation></semantics></math></span> and <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>F</mi></msub><mo>=</mo><mi>d</mi><mo>−</mo><msub><mi>d</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">d_F=d-d_C</annotation></semantics></math></span>. Write <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>h</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">m(h')</annotation></semantics></math></span> for the recipient-intended
-logit margin after resuming the decoder at raw state <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>h</mi><mo>′</mo></msup><annotation encoding="application/x-tex">h'</annotation></semantics></math></span> with the receiver prefix fixed.
+a raw receiver state <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math></span>, donor
+displacement <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math></span>, and orthogonal cue
+projector <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></span>, let <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>d</mi><mi>C</mi></msub><mo>=</mo><mi>P</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">d_C=Pd</annotation></semantics></math></span> and <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>d</mi><mi>F</mi></msub><mo>=</mo><mi>d</mi><mo>−</mo><msub><mi>d</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">d_F=d-d_C</annotation></semantics></math></span>. Write <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>m</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>h</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">m(h')</annotation></semantics></math></span> for the recipient-intended
+logit margin after resuming the decoder at raw state <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msup><mi>h</mi><mo>′</mo></msup><annotation encoding="application/x-tex">h'</annotation></semantics></math></span> with the receiver prefix fixed.
 The mixed difference compares the change from adding the chart
 displacement before and after the fiber displacement.</p>
 </div>
-<p><span id="eq:component-interaction"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>m</mi><mo>=</mo><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>+</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>+</mo><msub><mi>d</mi><mi>C</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>+</mo><msub><mi>d</mi><mi>F</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>34</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta
-m=m(h+d)-m(h+d_C)-m(h+d_F)+m(h).\qquad{(34)}</annotation></semantics></math></span></span></p>
+<p><span id="eq:component-interaction"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>m</mi><mo>=</mo><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>+</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>+</mo><msub><mi>d</mi><mi>C</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>+</mo><msub><mi>d</mi><mi>F</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>34</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\Delta m=m(h+d)-m(h+d_C)-m(h+d_F)+m(h).
+\qquad{(34)}</annotation></semantics></math></span></span></p>
 <p>The same expression results when the components exchange roles. The
 mean marginal contribution of the chart across their possible insertion
-orders is <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>+</mo><msub><mi>d</mi><mi>C</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>m</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">m(h+d_C)-m(h)+\Delta m/2</annotation></semantics></math></span>.
-The corresponding fiber allocation is <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>+</mo><msub><mi>d</mi><mi>F</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>m</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">m(h+d_F)-m(h)+\Delta m/2</annotation></semantics></math></span>. Their sum
+orders is <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>+</mo><msub><mi>d</mi><mi>C</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>m</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">m(h+d_C)-m(h)+\Delta m/2</annotation></semantics></math></span>.
+The corresponding fiber allocation is <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>+</mo><msub><mi>d</mi><mi>F</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>m</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">m(h+d_F)-m(h)+\Delta m/2</annotation></semantics></math></span>. Their sum
 recovers the observed whole-donor effect. This is the Shapley allocation
 for the set function defined by these interventions. The mixed
-difference <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">\Delta m</annotation></semantics></math></span> is symmetric in
+difference <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">\Delta m</annotation></semantics></math></span> is symmetric in
 chart and fiber. It measures how the marginal effect of adding a
 component changes when the other component is already present.
 Reordering the additive state updates gives the same final state, so
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">\Delta m</annotation></semantics></math></span> records non-additivity of
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">\Delta m</annotation></semantics></math></span> records non-additivity of
 the response and carries no information about a temporal order <span class="citation" data-cites="shapley1953value sundararajan2020interaction">(<a href="index.html#ref-shapley1953value" role="doc-biblioref">Shapley 1953</a>; <a href="index.html#ref-sundararajan2020interaction" role="doc-biblioref">Sundararajan et al. 2020</a>)</span>. An allocation
 can be negative. Each value depends on the fitted plane, chosen donor,
 receiver context, and output margin.</p>

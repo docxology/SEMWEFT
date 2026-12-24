@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -635,24 +636,28 @@ controls with known answers. They support the measurement model without
 entering any empirical count.</p>
 <h2 data-number="13.1" id="why-a-peak-disappears"><span class="header-section-number">13.1</span> Why a peak disappears</h2>
 <p>Consider two equally weighted univariate Gaussians, both with
-variance <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math></span>, whose centers
-are <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">-a</annotation></semantics></math></span> and <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">+a</annotation></semantics></math></span>. Convolution with a Gaussian of
-bandwidth <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span> gives the same two
-centers and variance <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>+</mo><msup><mi>ℓ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma_\ell^2=\sigma^2+\ell^2</annotation></semantics></math></span>. Writing
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒩</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>;</mo><mi>μ</mi><mo>,</mo><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal N(x;\mu,\sigma_\ell^2)</annotation></semantics></math></span> for
-the Gaussian density with mean <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span>
+variance <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math></span>, whose centers
+are <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>−</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">-a</annotation></semantics></math></span> and <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>+</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">+a</annotation></semantics></math></span>. Convolution with a Gaussian of
+bandwidth <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span> gives the same two
+centers and variance <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>+</mo><msup><mi>ℓ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma_\ell^2=\sigma^2+\ell^2</annotation></semantics></math></span>. Writing
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi mathvariant="script">𝒩</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>;</mo><mi>μ</mi><mo>,</mo><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal N(x;\mu,\sigma_\ell^2)</annotation></semantics></math></span> for
+the Gaussian density with mean <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span>
 and that variance gives</p>
-<p><span id="eq:mix"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi mathvariant="script">𝒩</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>;</mo><mi>a</mi><mo>,</mo><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi mathvariant="script">𝒩</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>;</mo><mi>−</mi><mi>a</mi><mo>,</mo><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><mrow><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt><mspace width="0.167em"></mspace><msub><mi>σ</mi><mi>ℓ</mi></msub></mrow></mfrac><mrow><mi mathvariant="normal">cosh</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>x</mi><mi>/</mi><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>45</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_\ell(x)=\tfrac12\mathcal
-N(x;a,\sigma_\ell^2)+\tfrac12\mathcal N(x;-a,\sigma_\ell^2)
-=\frac{\exp[-(x^2+a^2)/(2\sigma_\ell^2)]}{\sqrt{2\pi}\,\sigma_\ell}\cosh(ax/\sigma_\ell^2).\qquad{(45)}</annotation></semantics></math></span></span></p>
+<p><span id="eq:mix"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>p</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi mathvariant="script">𝒩</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>;</mo><mi>a</mi><mo>,</mo><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi mathvariant="script">𝒩</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>;</mo><mi>−</mi><mi>a</mi><mo>,</mo><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><mrow><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt><mspace width="0.167em"></mspace><msub><mi>σ</mi><mi>ℓ</mi></msub></mrow></mfrac><mrow><mi mathvariant="normal">cosh</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>x</mi><mi>/</mi><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>45</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+p_\ell(x)=\tfrac12\mathcal N(x;a,\sigma_\ell^2)+\tfrac12\mathcal
+N(x;-a,\sigma_\ell^2)
+=\frac{\exp[-(x^2+a^2)/(2\sigma_\ell^2)]}{\sqrt{2\pi}\,\sigma_\ell}\cosh(ax/\sigma_\ell^2).
+\qquad{(45)}</annotation></semantics></math></span></span></p>
 <p>At a stationary point the log derivative vanishes. Its fixed-point
 equation and the center curvature are</p>
-<p><span id="eq:bifurcation"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>a</mi><mrow><mi mathvariant="normal">tanh</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>x</mi><mi>/</mi><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>p</mi><mi>ℓ</mi><mo>″</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>p</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mfrac><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup></mrow><msubsup><mi>σ</mi><mi>ℓ</mi><mn>4</mn></msubsup></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>46</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=a\tanh(ax/\sigma_\ell^2),\qquad
-p_\ell''(0)=p_\ell(0)\frac{a^2-\sigma_\ell^2}{\sigma_\ell^4}.\qquad{(46)}</annotation></semantics></math></span></span></p>
+<p><span id="eq:bifurcation"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mi>a</mi><mrow><mi mathvariant="normal">tanh</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>x</mi><mi>/</mi><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>p</mi><mi>ℓ</mi><mo>″</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>p</mi><mi>ℓ</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mfrac><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup></mrow><msubsup><mi>σ</mi><mi>ℓ</mi><mn>4</mn></msubsup></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>46</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+x=a\tanh(ax/\sigma_\ell^2),\qquad
+p_\ell''(0)=p_\ell(0)\frac{a^2-\sigma_\ell^2}{\sigma_\ell^4}.
+\qquad{(46)}</annotation></semantics></math></span></span></p>
 <p>On the positive half-line the right-hand side of eq. <a href="#eq:bifurcation">46</a> is increasing and strictly concave for
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&gt;0</annotation></semantics></math></span>, with initial slope <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mi>/</mi><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">a^2/\sigma_\ell^2</annotation></semantics></math></span> and finite asymptote
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></span>. Thus there are two distinct
-maxima exactly when <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mo>&gt;</mo><mn>2</mn><msqrt><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>+</mo><msup><mi>ℓ</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">2a&gt;2\sqrt{\sigma^2+\ell^2}</annotation></semantics></math></span>. At
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&gt;0</annotation></semantics></math></span>, with initial slope <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mi>/</mi><msubsup><mi>σ</mi><mi>ℓ</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">a^2/\sigma_\ell^2</annotation></semantics></math></span> and finite asymptote
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></span>. Thus there are two distinct
+maxima exactly when <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>2</mn><mi>a</mi><mo>&gt;</mo><mn>2</mn><msqrt><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>+</mo><msup><mi>ℓ</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">2a&gt;2\sqrt{\sigma^2+\ell^2}</annotation></semantics></math></span>. At
 equality there is one flat-topped maximum at zero. For a Gaussian kernel
 density estimate (KDE) this boundary describes the
 <strong>expected</strong> estimator under this population. Finite
@@ -664,21 +669,22 @@ results on the modes of a mixture of normal distributions <span class="citation"
 broader Gaussian mixtures, and Silverman treats bandwidth as a parameter
 governing empirical modality <span class="citation" data-cites="raylindsay2005 silverman1981">(<a href="index.html#ref-raylindsay2005" role="doc-biblioref">Ray and Lindsay 2005</a>; <a href="index.html#ref-silverman1981" role="doc-biblioref">Silverman
 1981</a>)</span>.</p>
-<p>A fitted density with parameters <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span>, a reported point, and a counted
-mode answer three different questions. For observations <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math></span> and an estimated density <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>p</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat p</annotation></semantics></math></span> they can be written</p>
-<p><span id="eq:objectives"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mo>∈</mo><munder><mi mathvariant="normal">arg max</mi><mi>θ</mi></munder><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo>∈</mo><munder><mi mathvariant="normal">arg max</mi><mi>x</mi></munder><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi mathvariant="script">ℳ</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>:</mo><mspace width="0.222em"></mspace><mi>x</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> is a strict local maximum of </mtext><mspace width="0.333em"></mspace></mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">}</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>47</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\hat\theta\in\operatorname*{arg\,max}_{\theta}\sum_{i=1}^{n}\log
+<p>A fitted density with parameters <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span>, a reported point, and a counted
+mode answer three different questions. For observations <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math></span> and an estimated density <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mover><mi>p</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat p</annotation></semantics></math></span> they can be written</p>
+<p><span id="eq:objectives"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mo>∈</mo><munder><mi mathvariant="normal">arg max</mi><mi>θ</mi></munder><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo>∈</mo><munder><mi mathvariant="normal">arg max</mi><mi>x</mi></munder><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi mathvariant="script">ℳ</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>:</mo><mspace width="0.222em"></mspace><mi>x</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> is a strict local maximum of </mtext><mspace width="0.333em"></mspace></mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">}</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>47</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\hat\theta\in\operatorname*{arg\,max}_{\theta}\sum_{i=1}^{n}\log
 p_\theta(x_i),
 \qquad
 \hat x\in\operatorname*{arg\,max}_{x}\hat p(x),
 \qquad
-\mathcal M(\hat p)=\{x:\ x\text{ is a strict local maximum of }\hat
-p\}.\qquad{(47)}</annotation></semantics></math></span></span></p>
+\mathcal M(\hat p)=\{x:\ x\text{ is a strict local maximum of }\hat p\}.
+\qquad{(47)}</annotation></semantics></math></span></span></p>
 <p>Reporting one global maximizer in eq. <a href="#eq:objectives">47</a>
 discards the other modes by construction. Estimating a single Gaussian
 can absorb multiple source populations into one wide component. A
 bandwidth can merge modes even with unlimited data, as eq. <a href="#eq:bifurcation">46</a> illustrates. With finite samples a rare
-component of mass <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span> can be absent
-entirely with probability <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>w</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">(1-w)^n</annotation></semantics></math></span>
+component of mass <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span> can be absent
+entirely with probability <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>w</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">(1-w)^n</annotation></semantics></math></span>
 under independent draws. Finally, a two-component likelihood can
 converge to a stationary solution determined by initialization. In
 fixed-variance Gaussian expectation–maximization (EM), equal means
@@ -694,8 +700,8 @@ component from concentrating on a single observation; the fit still
 carries no proof of global optimality <span class="citation" data-cites="dempster1977">(<a href="index.html#ref-dempster1977" role="doc-biblioref">Dempster et al. 1977</a>)</span>.</p>
 <p>The phase study treats the maxima of the underlying generating
 density as targets. A recovered sample must have the same number of
-interior peaks, each with absolute prominence at least <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.005</mn><annotation encoding="application/x-tex">0.005</annotation></semantics></math></span>, and an order-preserving match
-within <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.6</mn><mi>σ</mi></mrow><annotation encoding="application/x-tex">0.6\sigma</annotation></semantics></math></span>. Both requirements
+interior peaks, each with absolute prominence at least <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mn>0.005</mn><annotation encoding="application/x-tex">0.005</annotation></semantics></math></span>, and an order-preserving match
+within <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>0.6</mn><mi>σ</mi></mrow><annotation encoding="application/x-tex">0.6\sigma</annotation></semantics></math></span>. Both requirements
 matter. An over-rough estimate can place small extra maxima near
 isolated samples; a broad fit can give plausible validation likelihood
 while omitting a real mode. The eq. <a href="#eq:bifurcation">46</a>

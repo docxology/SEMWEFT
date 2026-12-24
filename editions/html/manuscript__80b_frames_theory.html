@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -631,15 +632,16 @@ body a[href]:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 <main id="main-content" tabindex="-1">
 <h2 data-number="13.3" id="sec:frames-appendix"><span class="header-section-number">13.3</span> Frames, transport and a
 compatibility test</h2>
-<p>For a two-coordinate fiber use <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>i</mi></msub><annotation encoding="application/x-tex">z_i</annotation></semantics></math></span> at vertex <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span> and an orthogonal transport <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">U_{ij}</annotation></semantics></math></span> from vertex <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span> to vertex <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></span>. Changing frames by independent
-rotations <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mi>i</mi></msub><mo>,</mo><msub><mi>O</mi><mi>j</mi></msub><mo>∈</mo><mi>S</mi><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O_i,O_j\in SO(2)</annotation></semantics></math></span>
+<p>For a two-coordinate fiber use <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>z</mi><mi>i</mi></msub><annotation encoding="application/x-tex">z_i</annotation></semantics></math></span> at vertex <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span> and an orthogonal transport <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>U</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">U_{ij}</annotation></semantics></math></span> from vertex <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span> to vertex <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></span>. Changing frames by independent
+rotations <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>O</mi><mi>i</mi></msub><mo>,</mo><msub><mi>O</mi><mi>j</mi></msub><mo>∈</mo><mi>S</mi><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O_i,O_j\in SO(2)</annotation></semantics></math></span>
 transforms each local fiber and edge residual as</p>
-<p><span id="eq:gauge"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>z</mi><mi>i</mi><mo>′</mo></msubsup><mo>=</mo><msub><mi>O</mi><mi>i</mi></msub><msub><mi>z</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>U</mi><mrow><mi>i</mi><mi>j</mi></mrow><mo>′</mo></msubsup><mo>=</mo><msub><mi>O</mi><mi>j</mi></msub><msub><mi>U</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msubsup><mi>O</mi><mi>i</mi><mi>⊤</mi></msubsup><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>z</mi><mi>j</mi><mo>′</mo></msubsup><mo>−</mo><msubsup><mi>U</mi><mrow><mi>i</mi><mi>j</mi></mrow><mo>′</mo></msubsup><msubsup><mi>z</mi><mi>i</mi><mo>′</mo></msubsup><mo>=</mo><msub><mi>O</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>j</mi></msub><mo>−</mo><msub><mi>U</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>z</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>48</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z_i'=O_i
-z_i,\qquad U_{ij}'=O_j U_{ij}O_i^\top,\qquad
-z_j'-U_{ij}'z_i'=O_j(z_j-U_{ij}z_i).\qquad{(48)}</annotation></semantics></math></span></span></p>
+<p><span id="eq:gauge"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>z</mi><mi>i</mi><mo>′</mo></msubsup><mo>=</mo><msub><mi>O</mi><mi>i</mi></msub><msub><mi>z</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>U</mi><mrow><mi>i</mi><mi>j</mi></mrow><mo>′</mo></msubsup><mo>=</mo><msub><mi>O</mi><mi>j</mi></msub><msub><mi>U</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msubsup><mi>O</mi><mi>i</mi><mi>⊤</mi></msubsup><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>z</mi><mi>j</mi><mo>′</mo></msubsup><mo>−</mo><msubsup><mi>U</mi><mrow><mi>i</mi><mi>j</mi></mrow><mo>′</mo></msubsup><msubsup><mi>z</mi><mi>i</mi><mo>′</mo></msubsup><mo>=</mo><msub><mi>O</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>j</mi></msub><mo>−</mo><msub><mi>U</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>z</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>48</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+z_i'=O_i z_i,\qquad U_{ij}'=O_j U_{ij}O_i^\top,\qquad
+z_j'-U_{ij}'z_i'=O_j(z_j-U_{ij}z_i).
+\qquad{(48)}</annotation></semantics></math></span></span></p>
 <p>The Euclidean residual norm survives the change of coordinates.
 Rotating a whole plot once tests only a single shared frame; eq. <a href="#eq:gauge">48</a> permits a different rotation at each vertex. In
-the smooth charted model <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">U_{ij}</annotation></semantics></math></span> may
+the smooth charted model <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>U</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">U_{ij}</annotation></semantics></math></span> may
 discretize a chosen connection. The data pipeline must define or
 estimate those maps before making claims about transport in an empirical
 model. Here the synthetic example supplies the maps and checks
@@ -652,17 +654,17 @@ Gauge-equivariant constructions likewise require an explicit group
 action and transformation law for the observables <span class="citation" data-cites="cohen2019">(<a href="index.html#ref-cohen2019" role="doc-biblioref">Cohen et al. 2019</a>)</span>.</p>
 <p>A cellular sheaf on a graph assigns a vector space to each vertex and
 edge, and a linear restriction map from each incident vertex to its
-edge. A proposed family of local coordinates <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>s</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s=(s_i)</annotation></semantics></math></span> is globally compatible exactly
+edge. A proposed family of local coordinates <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>s</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>s</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s=(s_i)</annotation></semantics></math></span> is globally compatible exactly
 when its oriented coboundary vanishes on every edge. The energy below
 collects the squared discrepancies <span class="citation" data-cites="curry2014 hansen2019">(<a href="index.html#ref-curry2014" role="doc-biblioref">Curry 2014</a>; <a href="index.html#ref-hansen2019" role="doc-biblioref">Hansen and Ghrist 2019</a>)</span>.</p>
-<p><span id="eq:sheaf"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>δ</mi><mi>s</mi><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>e</mi><mo>:</mo><mi>i</mi><mo>→</mo><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>R</mi><mrow><mi>j</mi><mi>e</mi></mrow></msub><msub><mi>s</mi><mi>j</mi></msub><mo>−</mo><msub><mi>R</mi><mrow><mi>i</mi><mi>e</mi></mrow></msub><msub><mi>s</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi mathvariant="script">ℰ</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>e</mi></munder><mo stretchy="false" form="postfix">∥</mo><mo stretchy="false" form="prefix">(</mo><mi>δ</mi><mi>s</mi><msub><mo stretchy="false" form="postfix">)</mo><mi>e</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>s</mi><mo>∈</mo><mrow><mi mathvariant="normal">ker</mi><mo>⁡</mo></mrow><mi>δ</mi><mspace width="0.222em"></mspace><mo>⇔</mo><mspace width="0.222em"></mspace><mi mathvariant="script">ℰ</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>49</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(\delta s)_{e:i\to
-j}=R_{j e}s_j-R_{i e}s_i,\qquad
+<p><span id="eq:sheaf"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>δ</mi><mi>s</mi><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>e</mi><mo>:</mo><mi>i</mi><mo>→</mo><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>R</mi><mrow><mi>j</mi><mi>e</mi></mrow></msub><msub><mi>s</mi><mi>j</mi></msub><mo>−</mo><msub><mi>R</mi><mrow><mi>i</mi><mi>e</mi></mrow></msub><msub><mi>s</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi mathvariant="script">ℰ</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>e</mi></munder><mo stretchy="false" form="postfix">‖</mo><mo stretchy="false" form="prefix">(</mo><mi>δ</mi><mi>s</mi><msub><mo stretchy="false" form="postfix">)</mo><mi>e</mi></msub><msup><mo stretchy="false" form="postfix">‖</mo><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>s</mi><mo>∈</mo><mrow><mi mathvariant="normal">ker</mi><mo>⁡</mo></mrow><mi>δ</mi><mspace width="0.222em"></mspace><mo>⇔</mo><mspace width="0.222em"></mspace><mi mathvariant="script">ℰ</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>49</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+(\delta s)_{e:i\to j}=R_{j e}s_j-R_{i e}s_i,\qquad
 \mathcal E(s)=\sum_{e}\| (\delta s)_e\|^2,\qquad
-s\in\ker\delta\ \Longleftrightarrow\ \mathcal E(s)=0
-.\qquad{(49)}</annotation></semantics></math></span></span></p>
-<p>For a triangle, choose vertex frames <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>O</mi><mi>i</mi></msub><annotation encoding="application/x-tex">O_i</annotation></semantics></math></span> and edge frames <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>e</mi></msub><annotation encoding="application/x-tex">H_e</annotation></semantics></math></span> with restrictions <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>i</mi><mi>e</mi></mrow></msub><mo>=</mo><msub><mi>H</mi><mi>e</mi></msub><msubsup><mi>O</mi><mi>i</mi><mi>⊤</mi></msubsup></mrow><annotation encoding="application/x-tex">R_{ie}=H_eO_i^\top</annotation></semantics></math></span>. A shared physical
-vector <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></span> defines local sections
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><msub><mi>O</mi><mi>i</mi></msub><mi>b</mi></mrow><annotation encoding="application/x-tex">s_i=O_ib</annotation></semantics></math></span>. Multiplying out eq. <a href="#eq:sheaf">49</a> gives <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>e</mi></msub><mi>b</mi><mo>−</mo><msub><mi>H</mi><mi>e</mi></msub><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_eb-H_eb=0</annotation></semantics></math></span> on every edge. A local
+s\in\ker\delta\ \Longleftrightarrow\ \mathcal E(s)=0 .
+\qquad{(49)}</annotation></semantics></math></span></span></p>
+<p>For a triangle, choose vertex frames <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>O</mi><mi>i</mi></msub><annotation encoding="application/x-tex">O_i</annotation></semantics></math></span> and edge frames <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>H</mi><mi>e</mi></msub><annotation encoding="application/x-tex">H_e</annotation></semantics></math></span> with restrictions <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>R</mi><mrow><mi>i</mi><mi>e</mi></mrow></msub><mo>=</mo><msub><mi>H</mi><mi>e</mi></msub><msubsup><mi>O</mi><mi>i</mi><mi>⊤</mi></msubsup></mrow><annotation encoding="application/x-tex">R_{ie}=H_eO_i^\top</annotation></semantics></math></span>. A shared physical
+vector <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></span> defines local sections
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><msub><mi>O</mi><mi>i</mi></msub><mi>b</mi></mrow><annotation encoding="application/x-tex">s_i=O_ib</annotation></semantics></math></span>. Multiplying out eq. <a href="#eq:sheaf">49</a> gives <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>H</mi><mi>e</mi></msub><mi>b</mi><mo>−</mo><msub><mi>H</mi><mi>e</mi></msub><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_eb-H_eb=0</annotation></semantics></math></span> on every edge. A local
 perturbation at one vertex generates equal-norm discrepancies on its two
 incident edges and zero on the opposite edge. Edge-frame rotations
 preserve all discrepancy norms. This example specifies each stalk, map
@@ -672,8 +674,8 @@ between them.</p>
 <p>For the synthetic lift we also reconstructed each physical fiber
 coordinate from its rotated representation and co-rotated a unit linear
 readout. Across all 361 states, the largest reconstruction error was
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.22</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.22\times10^{-16}</annotation></semantics></math></span> and the largest
-scalar-readout error was <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.22</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.22\times10^{-16}</annotation></semantics></math></span>. A frame-dependent
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>2.22</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.22\times10^{-16}</annotation></semantics></math></span> and the largest
+scalar-readout error was <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>2.22</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.22\times10^{-16}</annotation></semantics></math></span>. A frame-dependent
 change in the plotted coordinate can therefore coexist with agreement in
 a specified prediction.</p>
 <p>The synthetic frame and projection controls appear together in
@@ -685,18 +687,19 @@ preserve a peak?</h3>
 projector unchanged. Reflecting a one-dimensional axis reverses the
 ordering of the sense medians and of the peak locations together. A
 general change of coordinate also changes the local unit of length. For
-a strictly increasing differentiable map <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y=g(x)</annotation></semantics></math></span> with <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>g</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g'(x)&gt;0</annotation></semantics></math></span>, the density of the same
+a strictly increasing differentiable map <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>y</mi><mo>=</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y=g(x)</annotation></semantics></math></span> with <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>g</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g'(x)&gt;0</annotation></semantics></math></span>, the density of the same
 observations in the new coordinate is</p>
-<p><span id="eq:density-coordinate"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>Y</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msup><mi>g</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>50</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_Y(g(x))=\frac{p_X(x)}{g'(x)}
-.\qquad{(50)}</annotation></semantics></math></span></span></p>
+<p><span id="eq:density-coordinate"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>p</mi><mi>Y</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msup><mi>g</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>50</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+p_Y(g(x))=\frac{p_X(x)}{g'(x)} .
+\qquad{(50)}</annotation></semantics></math></span></span></p>
 <p>Take a standard normal coordinate and choose its own cumulative
-distribution as <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math></span>. The change of
+distribution as <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math></span>. The change of
 variables in eq. <a href="#eq:density-coordinate">50</a> gives a
 constant density throughout the open unit interval. Every observation
 retains its rank, while the original central maximum disappears. For an
-affine rescaling <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">y=ax+c</annotation></semantics></math></span> with <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a\ne0</annotation></semantics></math></span>, Gaussian smoothing commutes with
-the change if the bandwidth is also multiplied by <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>a</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|a|</annotation></semantics></math></span>. The resulting density rescales by
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>a</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">1/|a|</annotation></semantics></math></span>. This preserves relative
+affine rescaling <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">y=ax+c</annotation></semantics></math></span> with <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>a</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a\ne0</annotation></semantics></math></span>, Gaussian smoothing commutes with
+the change if the bandwidth is also multiplied by <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>a</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|a|</annotation></semantics></math></span>. The resulting density rescales by
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>a</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">1/|a|</annotation></semantics></math></span>. This preserves relative
 prominence, and it explains why we express bandwidth in calibration
 standard deviations. Each layer uses its own calibrated coordinates. A
 comparison of peak counts between layers consequently measures
@@ -704,8 +707,8 @@ recurrence under the declared chart construction. Tracking a single
 density feature in a common coordinate system would require an alignment
 between those charts.</p>
 <p>The same issue arises when comparing models. For an invertible matrix
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math></span>, replacing <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></span> by <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">Tx</annotation></semantics></math></span> and a readout vector <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span> by <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mrow><mi>−</mi><mi>⊤</mi></mrow></msup><mi>w</mi></mrow><annotation encoding="application/x-tex">T^{-\top}w</annotation></semantics></math></span> preserves every dot product
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mi>⊤</mi></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">w^\top x</annotation></semantics></math></span>. A nonorthogonal <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math></span> can nevertheless change distances and
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math></span>, replacing <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></span> by <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>T</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">Tx</annotation></semantics></math></span> and a readout vector <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></span> by <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>T</mi><mrow><mi>−</mi><mi>⊤</mi></mrow></msup><mi>w</mi></mrow><annotation encoding="application/x-tex">T^{-\top}w</annotation></semantics></math></span> preserves every dot product
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>w</mi><mi>⊤</mi></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">w^\top x</annotation></semantics></math></span>. A nonorthogonal <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math></span> can nevertheless change distances and
 which principal component explains the most variance. Roeder and
 colleagues derived linear identifiability under conditions on the model
 family and the diversity of its outputs <span class="citation" data-cites="roeder2021">(<a href="index.html#ref-roeder2021" role="doc-biblioref">Roeder et al. 2021</a>)</span>. Nielsen and

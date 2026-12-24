@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -680,22 +681,22 @@ is meant to preserve <span class="citation" data-cites="nosek2018">(<a href="ind
 endpoints across cohorts are secondary syntheses and carry no
 confirmatory weight.</p>
 <h2 data-number="12.2" id="sec:availability"><span class="header-section-number">12.2</span> Code, data and materials</h2>
-<p>This edition describes release 0.20.0 of the analysis package. The
+<p>This edition describes release 0.21.0 of the analysis package. The
 release holds the installable wheel, the print, Word and offline web
 editions, the interactive atlas, the compact study records under
 <code>evidence/</code>, the designs and registrations under
 <code>data/</code>, and the scripts that rebuild each table and figure
-from those records. The repository and its release assets are private at
-the time of writing. No public archive or persistent identifier has been
-assigned, and access is by request to the author. The code carries the
-MIT License. The checkpoints are public at the pinned revisions of
-<code>Qwen/Qwen3-0.6B</code> and <code>HuggingFaceTB/SmolLM2-135M</code>
-given in sec. <a href="manuscript__06_transfer.html#sec:cross-transfer">7</a>. Full activations and
-training checkpoints are stored outside the repository. Software
-citation practice asks a paper to cite the exact release that produced
-each result <span class="citation" data-cites="smith2016software">(<a href="index.html#ref-smith2016software" role="doc-biblioref">Smith et al.
-2016</a>)</span>. A versioned software reference should replace this
-paragraph once an identifier exists.</p>
+from those records. The repository and its release assets are public at
+<a href="https://github.com/docxology/SEMWEFT" class="uri">https://github.com/docxology/SEMWEFT</a>. The release is
+archived on Zenodo under the version DOI <a href="https://doi.org/10.5281/zenodo.24910334" class="uri">https://doi.org/10.5281/zenodo.24910334</a> and the concept
+DOI <a href="https://doi.org/10.5281/zenodo.24910333" class="uri">https://doi.org/10.5281/zenodo.24910333</a>. The code
+carries the MIT License. The checkpoints are public at the pinned
+revisions of <code>Qwen/Qwen3-0.6B</code> and
+<code>HuggingFaceTB/SmolLM2-135M</code> given in sec. <a href="manuscript__06_transfer.html#sec:cross-transfer">7</a>. Full activations and training
+checkpoints are stored outside the repository. Software citation
+practice asks a paper to cite the exact release that produced each
+result <span class="citation" data-cites="smith2016software">(<a href="index.html#ref-smith2016software" role="doc-biblioref">Smith et al.
+2016</a>)</span>.</p>
 <p>Three levels of checking are kept distinct. The compact verifier
 recomputes summaries from the archived records. Independent audits
 reimplement selected reductions from raw logits. Replaying inference

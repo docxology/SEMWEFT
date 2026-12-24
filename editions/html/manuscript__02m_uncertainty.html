@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -661,16 +662,16 @@ contributions, so loss of cancellation can increase an individual
 residual.</p>
 <h3 data-number="3.3.1" id="matched-training-runs-and-deterministic-edit-fixtures"><span class="header-section-number">3.3.1</span> Matched training runs and
 deterministic edit fixtures</h3>
-<p>For each comparison let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>g</mi></msub><annotation encoding="application/x-tex">d_g</annotation></semantics></math></span>
-denote the candidate outcome minus the reference outcome on block <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math></span> of the block set <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math></span>. The two-sided sign reference counts
+<p>For each comparison let <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>d</mi><mi>g</mi></msub><annotation encoding="application/x-tex">d_g</annotation></semantics></math></span>
+denote the candidate outcome minus the reference outcome on block <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math></span> of the block set <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math></span>. The two-sided sign reference counts
 every assignment of signs to the observed magnitudes, including ties at
 the observed statistic,</p>
-<p><span id="eq:paired-sign"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mo>±</mo></msub><mo>=</mo><msup><mn>2</mn><mrow><mi>−</mi><mo stretchy="false" form="prefix">|</mo><mi>G</mi><mo stretchy="false" form="postfix">|</mo></mrow></msup><munder><mo>∑</mo><mrow><msup><mi>G</mi><mo>′</mo></msup><mo>⊆</mo><mi>G</mi></mrow></munder><mn mathvariant="bold">𝟏</mn><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">{</mo><mrow><mo stretchy="true" form="prefix">|</mo><munder><mo>∑</mo><mrow><mi>g</mi><mo>∈</mo><mi>G</mi><mo>\</mo><msup><mi>G</mi><mo>′</mo></msup></mrow></munder><msub><mi>d</mi><mi>g</mi></msub><mo>−</mo><munder><mo>∑</mo><mrow><mi>g</mi><mo>∈</mo><msup><mi>G</mi><mo>′</mo></msup></mrow></munder><msub><mi>d</mi><mi>g</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mrow><mo stretchy="true" form="prefix">|</mo><munder><mo>∑</mo><mrow><mi>g</mi><mo>∈</mo><mi>G</mi></mrow></munder><msub><mi>d</mi><mi>g</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">}</mo></mrow><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_{\pm}=2^{-\lvert G\rvert}\sum_{G'\subseteq
-G}
+<p><span id="eq:paired-sign"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>p</mi><mo>±</mo></msub><mo>=</mo><msup><mn>2</mn><mrow><mi>−</mi><mo stretchy="false" form="prefix">|</mo><mi>G</mi><mo stretchy="false" form="postfix">|</mo></mrow></msup><munder><mo>∑</mo><mrow><msup><mi>G</mi><mo>′</mo></msup><mo>⊆</mo><mi>G</mi></mrow></munder><mn mathvariant="bold">𝟏</mn><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">{</mo><mrow><mo stretchy="true" form="prefix">|</mo><munder><mo>∑</mo><mrow><mi>g</mi><mo>∈</mo><mi>G</mi><mo>∖</mo><msup><mi>G</mi><mo>′</mo></msup></mrow></munder><msub><mi>d</mi><mi>g</mi></msub><mo>−</mo><munder><mo>∑</mo><mrow><mi>g</mi><mo>∈</mo><msup><mi>G</mi><mo>′</mo></msup></mrow></munder><msub><mi>d</mi><mi>g</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mrow><mo stretchy="true" form="prefix">|</mo><munder><mo>∑</mo><mrow><mi>g</mi><mo>∈</mo><mi>G</mi></mrow></munder><msub><mi>d</mi><mi>g</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">}</mo></mrow><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+p_{\pm}=2^{-\lvert G\rvert}\sum_{G'\subseteq G}
 \mathbf{1}\!\left\{\left|\sum_{g\in G\setminus G'}d_g-\sum_{g\in
 G'}d_g\right|
-\geq \left|\sum_{g\in
-G}d_g\right|\right\}.\qquad{(5)}</annotation></semantics></math></span></span></p>
+\geq \left|\sum_{g\in G}d_g\right|\right\}.
+\qquad{(5)}</annotation></semantics></math></span></span></p>
 <p>The fraction in eq. <a href="#eq:paired-sign">5</a> gives a null
 probability when the paired differences have a joint null distribution
 invariant to independent sign changes, as under independent, symmetric,
@@ -692,44 +693,44 @@ discrepancy eq. <a href="manuscript__09_training.html#eq:training_mmd">37</a> a
 all-token negative log likelihood. Directional agreement between target
 geometry, continuation accuracy and overall predictive loss therefore
 depends on the endpoint. With 5 seeds, the two-sided reference has a
-minimum attainable fraction of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>32</mn></mrow><annotation encoding="application/x-tex">2/32</annotation></semantics></math></span>
+minimum attainable fraction of <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>2</mn><mi>/</mi><mn>32</mn></mrow><annotation encoding="application/x-tex">2/32</annotation></semantics></math></span>
 in the absence of ties. The 12 recorded comparisons share runs and
 endpoints. We report all of them descriptively, with no
 multiplicity-adjusted discovery claim. The source records’
 seed-bootstrap intervals resample the same 5 whole pairs and also
 condition on this corpus.</p>
 <p>For the 12 edit fixtures, the apply-minus-suppress contrast used the
-same correct and foil letter within each pair. Its mean was <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.0442</mn></mrow><annotation encoding="application/x-tex">+0.0442</annotation></semantics></math></span> nats, with 1,282/4,096 sign
+same correct and foil letter within each pair. Its mean was <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>+</mi><mn>0.0442</mn></mrow><annotation encoding="application/x-tex">+0.0442</annotation></semantics></math></span> nats, with 1,282/4,096 sign
 assignments at least as extreme and a leave-one-fixture-out range of
 +0.0165 to +0.0585 nats. Applying the first edit changed final contract
 failure to success in 2 fixtures and success to failure in 3. The paired
-difference in success was thus <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">-1/12</annotation></semantics></math></span>. The finite fixture effects can be
+difference in success was thus <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">-1/12</annotation></semantics></math></span>. The finite fixture effects can be
 observed directly because both counterfactual files were evaluated. A
 population statement about new repositories would need a sampling design
 covering those repositories.</p>
 <h3 data-number="3.3.2" id="one-interval-for-each-seed-level-contrast"><span class="header-section-number">3.3.2</span> One interval for each
 seed-level contrast</h3>
-<p>A percentile bootstrap of the <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>G</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert
+<p>A percentile bootstrap of the <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>G</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert
 G\rvert</annotation></semantics></math></span> paired differences resamples whole blocks with
 replacement and takes quantiles of the resampled mean. Its target is a
-finite distribution over the <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>G</mi><msup><mo stretchy="false" form="postfix">|</mo><mrow><mo stretchy="false" form="prefix">|</mo><mi>G</mi><mo stretchy="false" form="postfix">|</mo></mrow></msup></mrow><annotation encoding="application/x-tex">\lvert
+finite distribution over the <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>G</mi><msup><mo stretchy="false" form="postfix">|</mo><mrow><mo stretchy="false" form="prefix">|</mo><mi>G</mi><mo stretchy="false" form="postfix">|</mo></mrow></msup></mrow><annotation encoding="application/x-tex">\lvert
 G\rvert^{\lvert G\rvert}</annotation></semantics></math></span> equally likely ordered resamples.
 Simulations with different random streams print different endpoints for
 an identical contrast. We compute the distribution itself. For count
 differences on a common test set the resampled sum lies on an integer
-lattice. Convolving the empirical distribution with itself <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>G</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert G\rvert</annotation></semantics></math></span> times gives every
+lattice. Convolving the empirical distribution with itself <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>G</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert G\rvert</annotation></semantics></math></span> times gives every
 attainable mean an exact integer weight. For real-valued differences
 from at most 12 blocks we enumerate each multiplicity vector with its
 multinomial weight. A cohort of seven seeds has 1,716 such vectors and a
 cohort of eight has 6,435.</p>
 <div id="def:exact-interval" class="definition" title="Exact percentile interval">
-<p><strong>Definition 2 (Exact percentile interval).</strong> Let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math></span> be the cumulative distribution of
+<p><strong>Definition 2 (Exact percentile interval).</strong> Let <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi mathvariant="normal">Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math></span> be the cumulative distribution of
 the resampled mean over all ordered resamples of whole blocks. The
-interval at level <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">1-\alpha</annotation></semantics></math></span> has
-endpoints <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>:</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\min\{x:\Phi(x)\geq\alpha/2\}</annotation></semantics></math></span> and <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>:</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\min\{x:\Phi(x)\geq1-\alpha/2\}</annotation></semantics></math></span>.</p>
+interval at level <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">1-\alpha</annotation></semantics></math></span> has
+endpoints <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>:</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\min\{x:\Phi(x)\geq\alpha/2\}</annotation></semantics></math></span> and <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>:</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\min\{x:\Phi(x)\geq1-\alpha/2\}</annotation></semantics></math></span>.</p>
 </div>
 <p>Every endpoint accuracy contrast between matched training arms uses
-<a href="#def:exact-interval">Definition 2</a> at level <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi><mo>=</mo><mn>0.95</mn></mrow><annotation encoding="application/x-tex">1-\alpha=0.95</annotation></semantics></math></span>. Each is computed from the
+<a href="#def:exact-interval">Definition 2</a> at level <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi><mo>=</mo><mn>0.95</mn></mrow><annotation encoding="application/x-tex">1-\alpha=0.95</annotation></semantics></math></span>. Each is computed from the
 paired correct-answer counts of its cohort and reused wherever that
 cohort appears tbls. <a href="manuscript__93_supplement_training.html#tbl:seed-replication">15</a>, <a href="manuscript__93_supplement_training.html#tbl:four-cohorts">18</a>, <a href="manuscript__95_supplement_dose.html#tbl:confirmation-seeds">22</a>. The seed-level interchange
 effects in nats use the same definition tbl. <a href="manuscript__93_supplement_training.html#tbl:causal-seed-donors">17</a>. Removing simulation error leaves
@@ -753,16 +754,17 @@ distributions and only the reference is adjusted for its family of tests
 tbl. <a href="manuscript__98_supplement_training_transfer.html#tbl:training-transfer">30</a>.</p>
 <h3 data-number="3.3.3" id="which-portion-of-a-heatmap-has-support-from-multiple-families"><span class="header-section-number">3.3.3</span> Which portion of a heatmap
 has support from multiple families?</h3>
-<p>At location <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math></span> normalize each
-held-out prefix’s Gaussian weight to <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w_i(u)</annotation></semantics></math></span>. A family with many visits near
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math></span> can contribute most of the local
+<p>At location <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math></span> normalize each
+held-out prefix’s Gaussian weight to <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w_i(u)</annotation></semantics></math></span>. A family with many visits near
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math></span> can contribute most of the local
 mass. Summing weights within families gives a second, coarser
 concentration measure,</p>
-<p><span id="eq:family-support"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>g</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>g</mi></mrow></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">P</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">F</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><munder><mo>∑</mo><mi>g</mi></munder><msub><mi>w</mi><mi>g</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w_g(u)=\sum_{i\in g}w_i(u),\qquad
+<p><span id="eq:family-support"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>w</mi><mi>g</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>g</mi></mrow></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">P</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">F</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><munder><mo>∑</mo><mi>g</mi></munder><msub><mi>w</mi><mi>g</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+w_g(u)=\sum_{i\in g}w_i(u),\qquad
 n_{\mathrm{eff,P}}(u)=\frac{1}{\sum_i w_i(u)^2},\qquad
-n_{\mathrm{eff,F}}(u)=\frac{1}{\sum_g
-w_g(u)^2}.\qquad{(6)}</annotation></semantics></math></span></span></p>
-<p>With equally weighted families, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">F</mi></mrow></msub><annotation encoding="application/x-tex">n_{\mathrm{eff,F}}</annotation></semantics></math></span> equals their count. It
+n_{\mathrm{eff,F}}(u)=\frac{1}{\sum_g w_g(u)^2}.
+\qquad{(6)}</annotation></semantics></math></span></span></p>
+<p>With equally weighted families, <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi><mo mathvariant="normal">,</mo><mi mathvariant="normal">F</mi></mrow></msub><annotation encoding="application/x-tex">n_{\mathrm{eff,F}}</annotation></semantics></math></span> equals their count. It
 approaches one when one family dominates. The effective counts in eq. <a href="#eq:family-support">6</a> describe the composition of kernel
 weights. Serial dependence remains within each prefix path. We retain
 cells with at least 5 effective prefixes, 2 effective families and at

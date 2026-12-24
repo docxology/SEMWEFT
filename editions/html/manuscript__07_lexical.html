@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -649,14 +650,15 @@ determined the chart. We fitted the first principal direction separately
 for each model, word and cut, after applying the model’s final
 normalization to the lexical-anchor state. Each lexical context entered
 this fit once. The training sense means oriented the axis and the
-training coordinate standard deviation set its units. Let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mrow><mi>f</mi><mi>c</mi><mn>0</mn></mrow></msub><annotation encoding="application/x-tex">b_{fc0}</annotation></semantics></math></span> and <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mrow><mi>f</mi><mi>c</mi><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">b_{fc1}</annotation></semantics></math></span> be the resulting anchor
-coordinates of the two senses at format <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math></span> and clue pair <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math></span>. The paired gap and its mean over a set
-of formats <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℱ</mi><annotation encoding="application/x-tex">\mathcal F</annotation></semantics></math></span> and clue
-pairs <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒞</mi><annotation encoding="application/x-tex">\mathcal C</annotation></semantics></math></span> are</p>
-<p><span id="eq:lexical-gap"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi>f</mi><mi>c</mi></mrow></msub><mo>=</mo><msub><mi>b</mi><mrow><mi>f</mi><mi>c</mi><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>b</mi><mrow><mi>f</mi><mi>c</mi><mn>0</mn></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>g</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mn>1</mn><mrow><mo stretchy="false" form="prefix">|</mo><mi mathvariant="script">ℱ</mi><mo stretchy="false" form="postfix">|</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">|</mo><mi mathvariant="script">𝒞</mi><mo stretchy="false" form="postfix">|</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>f</mi><mo>∈</mo><mi mathvariant="script">ℱ</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>c</mi><mo>∈</mo><mi mathvariant="script">𝒞</mi></mrow></munder><msub><mi>g</mi><mrow><mi>f</mi><mi>c</mi></mrow></msub><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>21</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g_{fc}=b_{fc1}-b_{fc0},\qquad \bar
-g=\frac{1}{\lvert\mathcal F\rvert\,\lvert\mathcal
-C\rvert}\sum_{f\in\mathcal F}\sum_{c\in\mathcal
-C}g_{fc}.\qquad{(21)}</annotation></semantics></math></span></span></p>
+training coordinate standard deviation set its units. Let <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>b</mi><mrow><mi>f</mi><mi>c</mi><mn>0</mn></mrow></msub><annotation encoding="application/x-tex">b_{fc0}</annotation></semantics></math></span> and <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>b</mi><mrow><mi>f</mi><mi>c</mi><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">b_{fc1}</annotation></semantics></math></span> be the resulting anchor
+coordinates of the two senses at format <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math></span> and clue pair <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math></span>. The paired gap and its mean over a set
+of formats <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi mathvariant="script">ℱ</mi><annotation encoding="application/x-tex">\mathcal F</annotation></semantics></math></span> and clue
+pairs <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi mathvariant="script">𝒞</mi><annotation encoding="application/x-tex">\mathcal C</annotation></semantics></math></span> are</p>
+<p><span id="eq:lexical-gap"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>g</mi><mrow><mi>f</mi><mi>c</mi></mrow></msub><mo>=</mo><msub><mi>b</mi><mrow><mi>f</mi><mi>c</mi><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>b</mi><mrow><mi>f</mi><mi>c</mi><mn>0</mn></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>g</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mn>1</mn><mrow><mo stretchy="false" form="prefix">|</mo><mi mathvariant="script">ℱ</mi><mo stretchy="false" form="postfix">|</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">|</mo><mi mathvariant="script">𝒞</mi><mo stretchy="false" form="postfix">|</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>f</mi><mo>∈</mo><mi mathvariant="script">ℱ</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>c</mi><mo>∈</mo><mi mathvariant="script">𝒞</mi></mrow></munder><msub><mi>g</mi><mrow><mi>f</mi><mi>c</mi></mrow></msub><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>21</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+g_{fc}=b_{fc1}-b_{fc0},\qquad \bar g=\frac{1}{\lvert\mathcal
+F\rvert\,\lvert\mathcal C\rvert}\sum_{f\in\mathcal F}\sum_{c\in\mathcal
+C}g_{fc}.
+\qquad{(21)}</annotation></semantics></math></span></span></p>
 <p>For each of the 4 format–clue conditions, we evaluated eq. <a href="#eq:lexical-gap">21</a> along with matched-pair concordance and
 the original peak criterion at a bandwidth of 0.35 training SD. A robust
 match required exactly two sense-associated prominent maxima in the
@@ -690,19 +692,20 @@ counterfactual targets an established sensitivity of multiple-choice
 evaluations <span class="citation" data-cites="pezeshkpour2024">(<a href="index.html#ref-pezeshkpour2024" role="doc-biblioref">Pezeshkpour and
 Hruschka 2024</a>)</span>. At each decision cue we read the actual
 logits of the two token alternatives in a fixed semantic order. Write
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mn>0</mn></msub><annotation encoding="application/x-tex">D_0</annotation></semantics></math></span> for the first-minus-second
-token logit difference when the first token is offered first, and <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mn>1</mn></msub><annotation encoding="application/x-tex">D_1</annotation></semantics></math></span> for the same difference with the
-options reversed. The order-averaged margin <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mo>+</mo></msub><annotation encoding="application/x-tex">D_+</annotation></semantics></math></span> and signed order displacement <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mo>−</mo></msub><annotation encoding="application/x-tex">D_-</annotation></semantics></math></span> obey</p>
-<p><span id="eq:lexical-order"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mo>+</mo></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mn>0</mn></msub><mo>+</mo><msub><mi>D</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>D</mi><mo>−</mo></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mn>0</mn></msub><mo>−</mo><msub><mi>D</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>D</mi><mn>0</mn></msub><msub><mi>D</mi><mn>1</mn></msub><mo>=</mo><msubsup><mi>D</mi><mo>+</mo><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>D</mi><mo>−</mo><mn>2</mn></msubsup><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>22</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D_+=(D_0+D_1)/2,\qquad D_-=(D_0-D_1)/2,\qquad
-D_0D_1=D_+^2-D_-^2.\qquad{(22)}</annotation></semantics></math></span></span></p>
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>D</mi><mn>0</mn></msub><annotation encoding="application/x-tex">D_0</annotation></semantics></math></span> for the first-minus-second
+token logit difference when the first token is offered first, and <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>D</mi><mn>1</mn></msub><annotation encoding="application/x-tex">D_1</annotation></semantics></math></span> for the same difference with the
+options reversed. The order-averaged margin <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>D</mi><mo>+</mo></msub><annotation encoding="application/x-tex">D_+</annotation></semantics></math></span> and signed order displacement <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>D</mi><mo>−</mo></msub><annotation encoding="application/x-tex">D_-</annotation></semantics></math></span> obey</p>
+<p><span id="eq:lexical-order"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mo>+</mo></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mn>0</mn></msub><mo>+</mo><msub><mi>D</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>D</mi><mo>−</mo></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mn>0</mn></msub><mo>−</mo><msub><mi>D</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>D</mi><mn>0</mn></msub><msub><mi>D</mi><mn>1</mn></msub><mo>=</mo><msubsup><mi>D</mi><mo>+</mo><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>D</mi><mo>−</mo><mn>2</mn></msubsup><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>22</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+D_+=(D_0+D_1)/2,\qquad D_-=(D_0-D_1)/2,\qquad D_0D_1=D_+^2-D_-^2.
+\qquad{(22)}</annotation></semantics></math></span></span></p>
 <div id="prop:lexical-order-flip" class="proposition" title="Strict option-order reversal">
 <p><strong>Proposition 9 (Strict option-order reversal).</strong> With
 nonzero margins in both option orders, the preferred semantic token
-changes exactly when <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>D</mi><mo>−</mo></msub><mo stretchy="false" form="prefix">|</mo><mo>&gt;</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>D</mi><mo>+</mo></msub><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|D_-|&gt;|D_+|</annotation></semantics></math></span>. Equality puts at least
+changes exactly when <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>D</mi><mo>−</mo></msub><mo stretchy="false" form="prefix">|</mo><mo>&gt;</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>D</mi><mo>+</mo></msub><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|D_-|&gt;|D_+|</annotation></semantics></math></span>. Equality puts at least
 one variant on a decision tie.</p>
 </div>
 <p>The identity in eq. <a href="#eq:lexical-order">22</a> follows by
-multiplying <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mo>+</mo></msub><mo>+</mo><msub><mi>D</mi><mo>−</mo></msub></mrow><annotation encoding="application/x-tex">D_++D_-</annotation></semantics></math></span> and <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mo>+</mo></msub><mo>−</mo><msub><mi>D</mi><mo>−</mo></msub></mrow><annotation encoding="application/x-tex">D_+-D_-</annotation></semantics></math></span>. Qwen’s mean absolute
+multiplying <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>D</mi><mo>+</mo></msub><mo>+</mo><msub><mi>D</mi><mo>−</mo></msub></mrow><annotation encoding="application/x-tex">D_++D_-</annotation></semantics></math></span> and <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>D</mi><mo>+</mo></msub><mo>−</mo><msub><mi>D</mi><mo>−</mo></msub></mrow><annotation encoding="application/x-tex">D_+-D_-</annotation></semantics></math></span>. Qwen’s mean absolute
 first-to-second order shift on the doubly held-out texts was 0.949 nats
 and its mean absolute order-averaged margin was 2.629 nats. The
 corresponding SmolLM2 values were 1.265 and 1.240 nats. Qwen favored the

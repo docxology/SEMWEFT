@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -638,18 +639,18 @@ coordinates overlap. The distinction has a simple population
 example.</p>
 <div id="prop:paired-unimodality" class="proposition" title="Perfect paired ordering within a unimodal field">
 <p><strong>Proposition 11 (Perfect paired ordering within a unimodal
-field).</strong> Let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>b</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar b</annotation></semantics></math></span> be
-Gaussian with variance <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math></span>.
-Define the paired coordinates <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mo>−</mo></msub><mo>=</mo><mover><mi>b</mi><mo accent="true">‾</mo></mover><mo>−</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">b_-=\bar
-b-a</annotation></semantics></math></span> and <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mo>+</mo></msub><mo>=</mo><mover><mi>b</mi><mo accent="true">‾</mo></mover><mo>+</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">b_+=\bar b+a</annotation></semantics></math></span>, with
-equal marginal weights. For <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>a</mi><mo>≤</mo><msqrt><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>+</mo><msup><mi>ℓ</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">0&lt;a\leq\sqrt{\sigma^2+\ell^2}</annotation></semantics></math></span>, every
+field).</strong> Let <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mover><mi>b</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar b</annotation></semantics></math></span> be
+Gaussian with variance <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math></span>.
+Define the paired coordinates <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>b</mi><mo>−</mo></msub><mo>=</mo><mover><mi>b</mi><mo accent="true">‾</mo></mover><mo>−</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">b_-=\bar
+b-a</annotation></semantics></math></span> and <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>b</mi><mo>+</mo></msub><mo>=</mo><mover><mi>b</mi><mo accent="true">‾</mo></mover><mo>+</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">b_+=\bar b+a</annotation></semantics></math></span>, with
+equal marginal weights. For <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>a</mi><mo>≤</mo><msqrt><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>+</mo><msup><mi>ℓ</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">0&lt;a\leq\sqrt{\sigma^2+\ell^2}</annotation></semantics></math></span>, every
 paired difference is positive and the marginal field smoothed with a
-Gaussian kernel of width <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span> has
+Gaussian kernel of width <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span> has
 one mode.</p>
 </div>
-<p>Subtracting the coordinates gives <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mo>+</mo></msub><mo>−</mo><msub><mi>b</mi><mo>−</mo></msub><mo>=</mo><mn>2</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">b_+-b_-=2a</annotation></semantics></math></span> for each realization.
+<p>Subtracting the coordinates gives <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>b</mi><mo>+</mo></msub><mo>−</mo><msub><mi>b</mi><mo>−</mo></msub><mo>=</mo><mn>2</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">b_+-b_-=2a</annotation></semantics></math></span> for each realization.
 Marginalizing over the two senses gives the equally weighted Gaussian
-mixture in eq. <a href="manuscript__80_appendix_modes.html#eq:mix">45</a>, translated by the mean of <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>b</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar b</annotation></semantics></math></span>, whose stationary points satisfy
+mixture in eq. <a href="manuscript__80_appendix_modes.html#eq:mix">45</a>, translated by the mean of <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mover><mi>b</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar b</annotation></semantics></math></span>, whose stationary points satisfy
 eq. <a href="manuscript__80_appendix_modes.html#eq:bifurcation">46</a>. Its unique maximum in the stated
 range proves <a href="#prop:paired-unimodality">Proposition 11</a>. The
 example explains how these two measurements can coexist. The empirical

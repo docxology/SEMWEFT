@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="generator" content="pandoc 3.14">
+  <meta name="generator" content="pandoc 3.15">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta name="author" content="Daniel Ari Friedman">
   <meta name="description" content="Semantic Embedding Maps With Explicit Fiber Terms">
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
 
 
@@ -642,7 +643,7 @@ we visited all 3 other held-out clue indices. Within each of those
 indices one donor preserves the receiver sense and one reverses it. This
 gave 1,152 matched donor comparisons per model and cut. The design uses
 interchange interventions <span class="citation" data-cites="geiger2021">(<a href="index.html#ref-geiger2021" role="doc-biblioref">Geiger et al. 2021</a>)</span> and reports each
-manipulation at its own site, direction and measurement scale <span class="citation" data-cites="zhang2024patch">(<a href="index.html#ref-zhang2024patch" role="doc-biblioref">Zhang and Nanda
+manipulation at its own site, direction and measurement scale <span class="citation" data-cites="zhang2024patch">(<a href="index.html#ref-zhang2024patch" role="doc-biblioref">F. Zhang and Nanda
 2024</a>)</span>.</p>
 <div id="def:matched-donor" class="definition" title="Matched donor specificity">
 <p><strong>Definition 8 (Matched donor specificity).</strong> For a
@@ -652,13 +653,15 @@ The two donors differ in sense. Negative specificity means the
 opposite-sense transfer lowered the intended margin relative to the
 same-sense transfer.</p>
 </div>
-<p>Let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></span> project onto the raw cue
-chart at the chosen cut and let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math></span>
-be <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></span>, <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>N</mi></msub><mo>−</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">I_N-P</annotation></semantics></math></span> or the identity <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>N</mi></msub><annotation encoding="application/x-tex">I_N</annotation></semantics></math></span>. For receiver cue <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></span>, donor cue <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math></span>, and recipient-specific downstream
-score <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>i</mi></msub><annotation encoding="application/x-tex">L_i</annotation></semantics></math></span>, the paired final-logit
-effect for opposite and same donors <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>o</mi></msub><mo>,</mo><msub><mi>d</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">d_o,d_s</annotation></semantics></math></span> is</p>
-<p><span id="eq:matched-donor"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi>i</mi><mi>B</mi></mrow></msub><mo>=</mo><msub><mi>L</mi><mi>i</mi></msub><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mi>B</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mi>o</mi></msub><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>L</mi><mi>i</mi></msub><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mi>B</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mi>s</mi></msub><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>23</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D_{iB}=L_i\!\left(r+B(d_o-r)\right)-L_i\!\left(r+B(d_s-r)\right).\qquad{(23)}</annotation></semantics></math></span></span></p>
-<p>Here <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>i</mi></msub><annotation encoding="application/x-tex">L_i</annotation></semantics></math></span> includes all later
+<p>Let <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></span> project onto the raw cue
+chart at the chosen cut and let <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math></span>
+be <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></span>, <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>I</mi><mi>N</mi></msub><mo>−</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">I_N-P</annotation></semantics></math></span> or the identity <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>I</mi><mi>N</mi></msub><annotation encoding="application/x-tex">I_N</annotation></semantics></math></span>. For receiver cue <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></span>, donor cue <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math></span>, and recipient-specific downstream
+score <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>L</mi><mi>i</mi></msub><annotation encoding="application/x-tex">L_i</annotation></semantics></math></span>, the paired final-logit
+effect for opposite and same donors <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>d</mi><mi>o</mi></msub><mo>,</mo><msub><mi>d</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">d_o,d_s</annotation></semantics></math></span> is</p>
+<p><span id="eq:matched-donor"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mrow><mi>i</mi><mi>B</mi></mrow></msub><mo>=</mo><msub><mi>L</mi><mi>i</mi></msub><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mi>B</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mi>o</mi></msub><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>L</mi><mi>i</mi></msub><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mi>B</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mi>s</mi></msub><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>23</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+D_{iB}=L_i\!\left(r+B(d_o-r)\right)-L_i\!\left(r+B(d_s-r)\right).
+\qquad{(23)}</annotation></semantics></math></span></span></p>
+<p>Here <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>L</mi><mi>i</mi></msub><annotation encoding="application/x-tex">L_i</annotation></semantics></math></span> includes all later
 decoder blocks, the model’s terminal normalization and the original
 vocabulary head, with each prompt’s earlier positions intact. We
 measured eq. <a href="#eq:matched-donor">23</a> at 5 registered cuts
@@ -668,9 +671,9 @@ the embedding imply zero state displacement for these edits.</p>
 protocol fixed an equal-length comparison after a primary-only
 computation had begun and before any outcome inspection. The 4 accepted
 augmented runs began after that protocol was recorded. The earlier
-computation was excluded. For each donor let <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>j</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>I</mi><mi>N</mi></msub><mo>−</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mi>j</mi></msub><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v_j=(I_N-P)(d_j-r)</annotation></semantics></math></span>, and set <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="postfix">∥</mo><msub><mi>v</mi><mi>o</mi></msub><msub><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msub><mo>,</mo><mo stretchy="false" form="postfix">∥</mo><msub><mi>v</mi><mi>s</mi></msub><msub><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q=\min(\|v_o\|_2,\|v_s\|_2)</annotation></semantics></math></span>. Each patch
-adds <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><msub><mi>v</mi><mi>j</mi></msub><mi>/</mi><mo stretchy="false" form="postfix">∥</mo><msub><mi>v</mi><mi>j</mi></msub><msub><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">qv_j/\|v_j\|_2</annotation></semantics></math></span> to the
-recipient, with zero displacement when <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q=0</annotation></semantics></math></span>. The recorded maximum relative
+computation was excluded. For each donor let <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>v</mi><mi>j</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>I</mi><mi>N</mi></msub><mo>−</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mi>j</mi></msub><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v_j=(I_N-P)(d_j-r)</annotation></semantics></math></span>, and set <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>q</mi><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="postfix">‖</mo><msub><mi>v</mi><mi>o</mi></msub><msub><mo stretchy="false" form="postfix">‖</mo><mn>2</mn></msub><mo>,</mo><mo stretchy="false" form="postfix">‖</mo><msub><mi>v</mi><mi>s</mi></msub><msub><mo stretchy="false" form="postfix">‖</mo><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q=\min(\|v_o\|_2,\|v_s\|_2)</annotation></semantics></math></span>. Each patch
+adds <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>q</mi><msub><mi>v</mi><mi>j</mi></msub><mi>/</mi><mo stretchy="false" form="postfix">‖</mo><msub><mi>v</mi><mi>j</mi></msub><msub><mo stretchy="false" form="postfix">‖</mo><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">qv_j/\|v_j\|_2</annotation></semantics></math></span> to the
+recipient, with zero displacement when <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>q</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q=0</annotation></semantics></math></span>. The recorded maximum relative
 discrepancy between the realized pair of stored displacement lengths was
 0.00000031 under the registered relative-error diagnostic. This control
 keeps both edit directions and caps their magnitudes at the shorter
@@ -711,24 +714,25 @@ discrepancy 0.000032. Terminal whole-state swaps were also compared with
 every donor’s original unmodified head.</p>
 <div id="prop:fiber-direction" class="proposition" title="Sensitivity along a chart-preserving edit">
 <p><strong>Proposition 10 (Sensitivity along a chart-preserving
-edit).</strong> For two equal-length fiber edits of size <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q&gt;0</annotation></semantics></math></span>, the difference in downstream
+edit).</strong> For two equal-length fiber edits of size <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>q</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q&gt;0</annotation></semantics></math></span>, the difference in downstream
 margin is an integral of the downstream directional derivative along a
 segment entirely contained in one affine fiber. A rotation of the
 orthonormal basis spanning the same chart leaves both endpoints and the
 measured difference unchanged.</p>
 </div>
-<p>Write <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>v</mi><mo accent="true">̂</mo></mover><mi>o</mi></msub><mo>,</mo><msub><mover><mi>v</mi><mo accent="true">̂</mo></mover><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\hat v_o,\hat v_s</annotation></semantics></math></span> for unit
+<p>Write <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mover><mi>v</mi><mo accent="true">̂</mo></mover><mi>o</mi></msub><mo>,</mo><msub><mover><mi>v</mi><mo accent="true">̂</mo></mover><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\hat v_o,\hat v_s</annotation></semantics></math></span> for unit
 directions of the opposite- and same-sense edits at the recipient cue
-<span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></span>. The segment joining their
-endpoints is <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>r</mi><mo>+</mo><mi>q</mi><mo stretchy="false" form="prefix">[</mo><msub><mover><mi>v</mi><mo accent="true">̂</mo></mover><mi>s</mi></msub><mo>+</mo><mi>ξ</mi><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>v</mi><mo accent="true">̂</mo></mover><mi>o</mi></msub><mo>−</mo><msub><mover><mi>v</mi><mo accent="true">̂</mo></mover><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">r(\xi)=r+q[\hat v_s+\xi(\hat
+<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></span>. The segment joining their
+endpoints is <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>r</mi><mo>+</mo><mi>q</mi><mo stretchy="false" form="prefix">[</mo><msub><mover><mi>v</mi><mo accent="true">̂</mo></mover><mi>s</mi></msub><mo>+</mo><mi>ξ</mi><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>v</mi><mo accent="true">̂</mo></mover><mi>o</mi></msub><mo>−</mo><msub><mover><mi>v</mi><mo accent="true">̂</mo></mover><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">r(\xi)=r+q[\hat v_s+\xi(\hat
 v_o-\hat v_s)]</annotation></semantics></math></span>. Both directions lie in the kernel of the chart,
 so the chart is constant along the segment. With the recipient’s other
 rows fixed and the downstream score continuously differentiable along
 the segment, the fundamental theorem of calculus gives</p>
-<p><span id="eq:fiber-path"><span class="math display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>L</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>q</mi><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>∇</mi><msub><mi>L</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>v</mi><mo accent="true">̂</mo></mover><mi>o</mi></msub><mo>−</mo><msub><mover><mi>v</mi><mo accent="true">̂</mo></mover><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>ξ</mi><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>24</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L_i(r(1))-L_i(r(0))=q\int_0^1\nabla
-L_i(r(\xi))^\top(\hat v_o-\hat v_s)\,d\xi
-.\qquad{(24)}</annotation></semantics></math></span></span></p>
-<p>For <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q=0</annotation></semantics></math></span> the measured difference
+<p><span id="eq:fiber-path"><span class="math display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>L</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>L</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>q</mi><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>∇</mi><msub><mi>L</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>v</mi><mo accent="true">̂</mo></mover><mi>o</mi></msub><mo>−</mo><msub><mover><mi>v</mi><mo accent="true">̂</mo></mover><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>ξ</mi><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="false" form="prefix">(</mo><mn>24</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+L_i(r(1))-L_i(r(0))=q\int_0^1\nabla L_i(r(\xi))^\top(\hat v_o-\hat
+v_s)\,d\xi .
+\qquad{(24)}</annotation></semantics></math></span></span></p>
+<p>For <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>q</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q=0</annotation></semantics></math></span> the measured difference
 is zero. In eq. <a href="#eq:fiber-path">24</a> only the gradient
 component perpendicular to the chart contributes. Rotating the chart
 basis leaves its projector and the perpendicular displacements intact,

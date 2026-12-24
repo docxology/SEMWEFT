@@ -7,7 +7,7 @@ SEMWEFT takes ordered vectors and a scalar score. A language-model example is a 
 The wheel includes a three-dimensional synthetic dataset with three training and three test trajectories. Two trajectories run through similar displayed regions with different hidden readout contributions. In Python 3.12, install the wheel from this checkout and copy its example into a new directory.
 
 ```sh
-python -m pip install './distribution/semweft-0.20.0-py3-none-any.whl[plot]'
+python -m pip install './distribution/semweft-0.21.0-py3-none-any.whl[plot]'
 export SEMWEFT_DEMO="$(mktemp -d "${TMPDIR:-/tmp}/semweft.XXXXXXXX")/demo"
 semweft example "$SEMWEFT_DEMO"
 semweft analyze "$SEMWEFT_DEMO/trajectories.json" --config "$SEMWEFT_DEMO/analysis.toml" --output "$SEMWEFT_DEMO/fields.json"
@@ -181,7 +181,7 @@ Use this command when two labeled senses occur in every combination of a present
 The `stability` extra installs the pinned SciPy peak detector. Add `plot` to render the decision matrix and bandwidth scan. Both dependencies are also included in the `research` extra.
 
 ```sh
-python -m pip install './distribution/semweft-0.20.0-py3-none-any.whl[stability,plot]'
+python -m pip install './distribution/semweft-0.21.0-py3-none-any.whl[stability,plot]'
 example_dir="$(mktemp -d)/examples"
 semweft example "$example_dir"
 semweft stability "$example_dir/peak_stability.json" --output "$example_dir/stability.json"
