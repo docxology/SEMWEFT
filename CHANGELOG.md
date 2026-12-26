@@ -1,5 +1,11 @@
 # Release history
 
+
+## [0.21.0] - 2026-12-25
+
+### Added
+- Standardized documentation, release metadata, CI and verification records.
+
 ## 0.21.0 · 2026-12-23
 
 - The availability statement in the Scope section now names the public repository and the Zenodo version and concept DOIs, and the print, Word and offline web editions are re-rendered from the updated source. No measurement, table, figure or numerical claim changes.
