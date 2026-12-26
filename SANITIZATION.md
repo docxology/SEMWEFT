@@ -188,6 +188,7 @@ M  scripts/publication_config.py
 A  scripts/record_match.py
 A  scripts/render_manuscript.py
 M  scripts/verify_release.py
+M  src/semweft/__init__.py
 A  tests/package-lock.json
 A  tests/package.json
 A  tests/record_equality.py
