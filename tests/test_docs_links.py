@@ -12,10 +12,10 @@ HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$", re.M)
 HTML_ID = re.compile(r"""\bid\s*=\s*["']([^"']+)["']""")
 
 
-def guides():
+def guides(root=ROOT):
     """Repository guides; numbered manuscript pages use Pandoc anchors and are checked by the edition verifier."""
-    pages = [ROOT / "README.md", ROOT / "AGENTS.md", ROOT / "CHANGELOG.md", *sorted((ROOT / "docs").glob("*.md")),
-             ROOT / "docs/manuscript/README.md", ROOT / "manuscript/README.md"]
+    pages = [root / "README.md", root / "AGENTS.md", root / "CHANGELOG.md", *sorted((root / "docs").glob("*.md")),
+             root / "docs/manuscript/README.md", root / "manuscript/README.md"]
     return [page for page in pages if page.is_file()]
 
 
@@ -38,10 +38,10 @@ def anchors(path):
     return frozenset(HTML_ID.findall(text))
 
 
-def exact_case(path):
+def exact_case(path, root=ROOT):
     """True only when every component matches a directory entry exactly, as on a case-sensitive host."""
-    current = ROOT
-    for part in path.relative_to(ROOT).parts:
+    current = root
+    for part in path.relative_to(root).parts:
         if part == "..":
             return False
         if part not in {entry.name for entry in current.iterdir()}:
@@ -50,24 +50,38 @@ def exact_case(path):
     return True
 
 
-def test_relative_links_resolve_with_exact_case_and_anchors():
+def link_problems(root=ROOT):
+    """Return public-guide relative-link failures for *root*."""
     problems = []
-    for page in guides():
+    for page in guides(root):
         text = FENCE.sub("", page.read_text(encoding="utf-8"))
         for target in LINK.findall(text):
             if target.startswith(("http://", "https://", "mailto:")):
                 continue
             location, _, fragment = target.partition("#")
             destination = (page.parent / unquote(location)).resolve() if location else page
-            label = f"{page.relative_to(ROOT)} -> {target}"
-            if not destination.is_relative_to(ROOT) or not destination.exists() or not exact_case(destination):
+            label = f"{page.relative_to(root)} -> {target}"
+            if not destination.is_relative_to(root) or not destination.exists() or not exact_case(destination, root):
                 problems.append(f"{label}: missing or differently cased target")
                 continue
             # Fragments with '=' carry application state for an interactive page, not an element id.
             if fragment and "=" not in fragment and destination.suffix in (".md", ".html"):
                 if unquote(fragment) not in anchors(destination):
                     problems.append(f"{label}: no heading or id named {fragment!r}")
+    return problems
+
+
+def test_relative_links_resolve_with_exact_case_and_anchors():
+    problems = link_problems(ROOT)
     assert not problems, "\n".join(problems)
+
+
+def test_broken_relative_link_is_reported(tmp_path):
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "README.md").write_text("[broken](docs/missing.md)\n", encoding="utf-8")
+    (tmp_path / "docs" / "README.md").write_text("[ok](README.md)\n", encoding="utf-8")
+    problems = link_problems(tmp_path)
+    assert any("missing or differently cased target" in problem for problem in problems)
 
 
 def test_slug_matches_github_rules():

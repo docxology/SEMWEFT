@@ -194,6 +194,7 @@ A  tests/package.json
 A  tests/record_equality.py
 M  tests/test_anchor_family_validation.py
 M  tests/test_depth_study.py
+M  tests/test_docs_links.py
 A  tests/test_manuscript_availability.py
 M  tests/test_release_paths.py
 A  tests/test_sanitization.py

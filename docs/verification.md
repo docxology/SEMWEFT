@@ -9,7 +9,7 @@ uv sync --locked --python 3.12
 uv run --locked python -m pytest -q
 ```
 
-Tests use real tracked records and crafted temporary fixtures under `tests/`; they cover analysis contracts, peak stability, evidence bindings, publication paths, release metadata, and manuscript availability. The CI workflow runs the suite on macOS and verifies evidence, bindings, and the release record.
+Tests use real tracked records and crafted temporary fixtures under `tests/`; they cover analysis contracts, peak stability, evidence bindings, publication paths, release metadata, manuscript availability, and relative documentation links. The CI workflow runs the suite on macOS, explicitly checks documentation links, and verifies evidence, bindings, and the release record.
 
 ## Evidence, bindings, and release record
 
@@ -54,6 +54,7 @@ python scripts/check_compliance.py --root /path/to/SEMWEFT
 | Surface | Verified by | Proves |
 | --- | --- | --- |
 | Unit and contract tests | `python -m pytest -q` | Package, analysis, evidence, and manuscript contract behavior |
+| Documentation links | `python -m pytest tests/test_docs_links.py -q` | Public guide links resolve to exact-case repository files and headings; a negative control verifies broken links fail |
 | Compact evidence | `scripts/verify_evidence.py` and `--check` scripts | Checked-in JSON/NPZ records match the registered studies and bindings |
 | Release integrity | `scripts/verify_release.py` | Tracked source inventory, edition checksums, and PDF/wheel assets match the release record |
 | Versioning | `scripts/check_versioning.py` | `0.21.0` agrees in `pyproject.toml`, `CITATION.cff`, and `CHANGELOG.md` |

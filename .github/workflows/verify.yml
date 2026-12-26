@@ -38,6 +38,8 @@ jobs:
         run: uv sync --locked --python 3.12
       - name: Run the test suite
         run: uv run --locked python -m pytest -q
+      - name: Check documentation links
+        run: uv run --locked python -m pytest tests/test_docs_links.py -q
       - name: Check versioning and standard manuscript
         run: |
           uv pip install --python .venv/bin/python "PyYAML==6.0.3"
