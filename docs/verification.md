@@ -27,7 +27,7 @@ uv run --locked python scripts/validation_grammar.py --check
 uv run --locked python scripts/paper_bindings.py --check
 ```
 
-`scripts/verify_release.py` checks the v0.21.0 release receipt, source inventory hashes, edition checksums, and local PDF/wheel assets. This repository-standard maintenance adds post-release documentation files, so `evidence/release_0_21_0.json` records their digests alongside the unchanged released inputs; released editions, wheel, PDF, and DOIs are untouched.
+`scripts/verify_release.py` checks the v0.21.0 release receipt, source inventory hashes, edition checksums, and local PDF/wheel assets. This repository-standard maintenance adds post-release documentation files, so `evidence/release_0_21_0.json` records their digests alongside the unchanged released inputs. The released PDF, DOCX, wheel, archive assets, tags, and DOIs are untouched; the offline HTML evidence ledger files and `editions/SHA256SUMS` record the updated `scripts/publication_config.py` digest in the binding ledger.
 
 ## Repository-standard checks
 

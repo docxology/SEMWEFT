@@ -82,8 +82,10 @@ release_integrity:
   notes: >-
     The release check rejects undocumented tracked additions and modified release
     inputs. Standard-adoption documentation and modified documentation files are
-    recorded in the receipt inventory with their SHA-256 digests; released editions,
-    wheel, PDF, and DOIs are unchanged.
+    recorded in the receipt inventory with their SHA-256 digests. The released PDF,
+    DOCX, wheel, archive assets, tags, and DOIs are unchanged; the offline HTML
+    evidence ledger files and editions/SHA256SUMS record the updated
+    scripts/publication_config.py digest in evidence/manuscript_bindings.json.
 
 severity_levels:
   - critical
