@@ -184,6 +184,7 @@ M  scripts/cross_peaks.py
 M  scripts/fresh_targets_analyze.py
 M  scripts/lexical_analyze.py
 M  scripts/paper_metadata_values.py
+M  scripts/publication_config.py
 A  scripts/record_match.py
 A  scripts/render_manuscript.py
 M  scripts/verify_release.py
