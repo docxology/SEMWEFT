@@ -25,3 +25,19 @@ The PDF places the three graphical abstracts on pages 2–4. The bundled HTML op
 ## Build a current edition
 
 Use the project's research lock for the scientific inputs and the pinned Template checkout with its separate renderer environment to regenerate all three formats. The current-edition verifier checks source bindings, numerical and phrase concordance, figures, tables, citations and links. Its supplemental table check needs Pandoc on PATH with support for `--math-method=mathml`. [Research environment](../EXPERIMENTS.md#provision-the-two-environments) · [Rebuild command](../../README.md#rebuild-the-paper)
+
+
+## Repository-standard summary sections and offline validation
+
+The canonical numbered pages in this folder contain double-brace uppercase template tokens resolved by the pinned Template pipeline with registered providers and the binding ledger. Those token-driven sources stay intact.
+
+For the docxology public-repository standard, `config.yaml` lists six placeholder-free summary sections under `standard/`:
+
+- [standard/00_abstract.md](standard/00_abstract.md)
+- [standard/01_introduction.md](standard/01_introduction.md)
+- [standard/02_methods.md](standard/02_methods.md)
+- [standard/03_results.md](standard/03_results.md)
+- [standard/04_discussion.md](standard/04_discussion.md)
+- [standard/99_references.md](standard/99_references.md)
+
+They summarize the paper and repository from tracked facts and render offline with `scripts/render_manuscript.py` to `output/manuscript/` with a SHA-256 manifest; see [../guides/manuscript-rendering.md](../guides/manuscript-rendering.md). They are equivalent repository-standard documentation, not a replacement for the token-driven paper or the released PDF/DOCX/HTML editions. Figure staging notes are in [figures/README.md](figures/README.md).

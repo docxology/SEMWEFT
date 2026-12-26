@@ -10,6 +10,19 @@ from manuscript_tokens import substitute
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# Repository-standard ordered placeholder-free summary sections. They are
+# listed for the docxology public-repository standard offline renderer and do
+# not replace the token-driven numbered manuscript pages used by the native
+# Template build.
+STANDARD_FILES = [
+    "standard/00_abstract.md",
+    "standard/01_introduction.md",
+    "standard/02_methods.md",
+    "standard/03_results.md",
+    "standard/04_discussion.md",
+    "standard/99_references.md",
+]
+
 
 def resolved(root):
     from paper_visual_values import cover_alt
@@ -26,7 +39,9 @@ def resolved(root):
             return [visit(item) for item in obj]
         return substitute(obj, metadata, "data/publication.yaml") if isinstance(obj, str) else obj
 
-    return visit(authored)
+    payload = visit(authored)
+    payload["files"] = list(STANDARD_FILES)
+    return payload
 
 
 def sync(root, check=False):

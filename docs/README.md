@@ -1,5 +1,14 @@
 # SEMWEFT documentation
 
+## Repository-standard documentation
+
+- [Documentation index](documentation-index.md) — complete map of documentation pages and guides.
+- [Repository standard](repository-standard.md) — the docxology public-repository standard this repository follows.
+- [Verification](verification.md) — exact test, evidence, release, and standard verification commands.
+- [Getting started](guides/getting-started.md), [testing](guides/testing.md), [manuscript rendering](guides/manuscript-rendering.md), and [versioning and releases](guides/versioning-and-releases.md) — task-oriented guides.
+- [API overview](api/README.md) and [API index](api/index.md) — package, CLI, and Python interface reference.
+- [Release notes v0.21.0](releases/v0.21.0.md) — release record and standard adoption.
+
 Start with the [component experiment](COMPONENT_INTERACTIONS.md) to inspect how much a token decision changes under a matched donor edit, the [planar mode analysis](PLANAR_MODES.md) to test whether projected peaks persist in the plane, or the [training-weight experiment](TRAINING_WEIGHTS.md) for seed-level comparisons of supervision strengths.
 
 The material-transfer studies distinguish a change of viewing direction from a change of text and a change of evaluation corpus. Each guide links to the underlying records and reproduction commands. [Rotating lexical charts](ANGULAR_FIELDS.md) · [Fresh-context capture and audit](TRANSFER_EXPERIMENT.md) · [Interactive context comparison](CONTEXT_ATLAS.md) · [Training transfer across grammar families](TRAINING_TRANSFER.md)

@@ -38,6 +38,12 @@ jobs:
         run: uv sync --locked --python 3.12
       - name: Run the test suite
         run: uv run --locked python -m pytest -q
+      - name: Check versioning and standard manuscript
+        run: |
+          uv pip install --python .venv/bin/python "PyYAML==6.0.3"
+          .venv/bin/python scripts/check_versioning.py
+          .venv/bin/python scripts/render_manuscript.py --root . --formats md,html --output-dir output/manuscript
+          .venv/bin/python scripts/render_manuscript.py --root . --check
       - name: Verify evidence, bindings and the release record
         run: |
           uv run --locked python scripts/verify_evidence.py

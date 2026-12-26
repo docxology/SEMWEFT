@@ -1,0 +1,95 @@
+# Compliance profile for docxology public repositories.
+# Read by scripts/check_compliance.py; keep in sync with docs/repository-standard.md.
+standard: docxology-public-repository-standard
+standard_version: "0.1.0"
+inherits: docxology/template
+
+required_files:
+  - README.md
+  - LICENSE
+  - CITATION.cff
+  - CHANGELOG.md
+  - AGENTS.md
+  - CONTRIBUTING.md
+  - pyproject.toml
+  - docs/README.md
+  - docs/documentation-index.md
+  - docs/repository-standard.md
+  - docs/verification.md
+  - docs/manuscript/README.md
+  - docs/manuscript/config.yaml
+  - docs/manuscript/references.bib
+  - docs/api/README.md
+
+required_directories:
+  - docs
+  - docs/manuscript
+  - docs/api
+  - docs/guides
+  - tests
+  - .github/workflows
+
+recommended_files:
+  - codemeta.json
+  - compliance_profile.yaml
+  - run.sh
+  - docs/releases/v0.21.0.md
+
+tests:
+  minimum_test_files: 1
+  command: "uv run --locked python -m pytest -q"
+
+manuscript:
+  root: docs/manuscript
+  config: docs/manuscript/config.yaml
+  bibliography: docs/manuscript/references.bib
+  render_manifest: output/manuscript/render_manifest.json
+  notes: >-
+    The canonical numbered paper pages under docs/manuscript/ retain double-brace
+    uppercase template tokens resolved only by the pinned Template rendering pipeline
+    (scripts/render.py, Template commit f89c4cf959d42854e09dfb46c2fdf3340b4dcdfd)
+    using registered providers and evidence/manuscript_bindings.json. config.yaml
+    files lists six placeholder-free summary sections under docs/manuscript/standard/
+    that render offline with scripts/render_manuscript.py; they are equivalent
+    repository-standard documentation, not a replacement for the token-driven paper
+    or the released PDF/DOCX/HTML editions.
+
+versioning:
+  scheme: semver-or-calver
+  sources:
+    - pyproject.toml
+    - CITATION.cff
+    - CHANGELOG.md
+  package_layout: >-
+    src/semweft/__init__.py contains only the module docstring and does not define
+    __version__; the project version is declared in pyproject.toml distribution
+    metadata. The versioning.package check is therefore reported as a recommended
+    warning and is expected for this package layout.
+  notes: >-
+    Version 0.21.0 agrees across pyproject.toml, CITATION.cff, CHANGELOG.md newest
+    released heading, and data/publication.yaml. Released editions, tags, assets,
+    and Zenodo DOIs are unchanged by standard adoption.
+
+api_docs:
+  directory: docs/api
+  generated_index: docs/api/index.md
+  mode: hand-maintained package/CLI index linked to source modules
+  command: "uv run --locked python -m pytest -q"
+
+release_integrity:
+  receipt: evidence/release_0_21_0.json
+  verifier: scripts/verify_release.py
+  notes: >-
+    The release check rejects undocumented tracked additions and modified release
+    inputs. Standard-adoption documentation and modified documentation files are
+    recorded in the receipt inventory with their SHA-256 digests. The released PDF,
+    DOCX, wheel, archive assets, tags, and DOIs are unchanged; the offline HTML
+    evidence ledger files and editions/SHA256SUMS record the updated
+    scripts/publication_config.py digest in evidence/manuscript_bindings.json.
+
+severity_levels:
+  - critical
+  - major
+  - medium
+  - minor
+  - ambitious

@@ -1,5 +1,9 @@
 # Release history
 
+## Unreleased
+
+- Adopt the docxology public-repository standard documentation surfaces and offline manuscript validation; no measurement, released PDF/DOCX/wheel asset, DOI, or release tag changes. The release inventory records the post-release documentation additions. `scripts/publication_config.py` adds the standard `files` list to the generated config, and the offline HTML evidence ledger files plus `editions/SHA256SUMS` record its updated digest in the binding ledger.
+
 ## 0.21.0 · 2026-12-23
 
 - The availability statement in the Scope section now names the public repository and the Zenodo version and concept DOIs, and the print, Word and offline web editions are re-rendered from the updated source. No measurement, table, figure or numerical claim changes.
