@@ -1,0 +1,5 @@
+# Discussion and limitations
+
+SEMWEFT's conclusions concern decoder-internal measurements on the published checkpoints and selected English lexical items. The Scope section states that no comparison with human judgments is made or required for the conclusions; a third model family and an independently authored or corpus-sampled evaluation set are listed as later work in [../OPEN_EXPERIMENTS.md](../OPEN_EXPERIMENTS.md). Raw inference replay depends on hash-pinned local model snapshots, and training replay writes checkpoint binaries outside the checkout.
+
+The canonical paper uses authored template tokens resolved by the pinned template pipeline, so offline validation covers six placeholder-free summary sections rather than re-rendering the token-driven pages. Code is released under the MIT License; manuscript text and figures are released under CC BY 4.0, and third-party material in `data/history.json` keeps its own terms in `data/history.LICENSE`. Released editions, tags, DOIs, and release assets must not be moved, deleted, or relabelled by documentation maintenance.
