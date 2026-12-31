@@ -173,6 +173,7 @@ M  editions/html/manuscript__98_supplement_y_ledger.html
 M  editions/html/manuscript__98_supplement_z_stage.html
 M  editions/html/manuscript__99_references.html
 M  evidence/cover.json
+A  evidence/current_sources.json
 M  evidence/manuscript_bindings.json
 A  evidence/release_0_21_0.json
 M  pyproject.toml
@@ -204,15 +205,15 @@ M  uv.lock
 
 ## Effect on the checks
 
-`evidence/release_0_20_0.json` records the SHA-256 of every tracked input of the development
-tag. Here one input, `evidence/release_0_9_0.json`, holds the redacted value, so its recorded
-digest is the "before" value above. `evidence/release_0_21_0.json` records the same
-development digest for that path and the current digest for every other tracked input of this
-release.
+`evidence/release_0_20_0.json` records the development digest for the redacted file.
+The public release check accepts only the exact public digest in the table above.
 
-`scripts/verify_release.py` accepts only the recorded redacted digest above for
-`evidence/release_0_9_0.json`. It rejects any other change to a receipt-listed input and any
-tracked file that the receipt does not record.
+The v0.21.0 tag and the later documentation maintenance tree each retain their own
+`evidence/release_0_21_0.json`. Check the tag with its original receipt.
+For the working tree, `scripts/verify_release.py --current` checks the retained
+maintenance receipt and applies the separate [current source inventory](evidence/current_sources.json)
+to documentation and verification files. Both checks reject undocumented tracked
+additions and unrecorded changes to inputs.
 
 Three checks read files from the study commits with `git show`:
 `scripts/verify_evidence.py` (commit `d53c3b2d…`, through `evidence/study_manifest.json`),

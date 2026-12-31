@@ -3,6 +3,7 @@
 from __future__ import annotations
 import argparse, hashlib, html, json, os, re, shutil, subprocess, sys
 from pathlib import Path
+from urllib.parse import quote, unquote, urlsplit
 import yaml
 
 MANUSCRIPT_DIR = Path("docs/manuscript")
@@ -102,6 +103,19 @@ def _fallback_html(md: str, title: str) -> str:
             "<style>body{max-width:52rem;margin:2rem auto;padding:0 1.25rem;font:16px/1.55 system-ui,sans-serif;}"
             "code,pre{font-family:ui-monospace,monospace;}</style>\n</head>\n<body>\n" + "\n".join(body) + "\n</body>\n</html>\n")
 
+def _section_markdown(source: Path, out: Path) -> str:
+    """Keep inline links to local files relative to the combined document."""
+    def rebase(match):
+        url = urlsplit(match[1])
+        if url.scheme or url.netloc or not url.path or url.path.startswith("/"):
+            return match[1]
+        target = source.parent / unquote(url.path)
+        path = Path(os.path.relpath(target, out)).as_posix()
+        return url._replace(path=quote(path, safe="/-._~")).geturl()
+
+    text = source.read_text(encoding="utf-8").strip()
+    return re.sub(r"(?<=\]\()([^\s()]+)(?=\))", rebase, text)
+
 def render_manuscript(root: Path, output_dir=None, formats=("md", "html", "pdf")):
     root = Path(root).resolve(); checks = validate_manuscript(root)
     failures = [c for c in checks if c["status"] == "fail"]
@@ -110,7 +124,7 @@ def render_manuscript(root: Path, output_dir=None, formats=("md", "html", "pdf")
     config = _load_config(root); base = root / MANUSCRIPT_DIR; names, _ = _listed(root, config)
     paper = config["paper"]; title = str(paper["title"]); version = str(paper["version"])
     out = (Path(output_dir) if output_dir else root / DEFAULT_OUTPUT_DIR).resolve(); out.mkdir(parents=True, exist_ok=True)
-    combined = "\n\n".join((base / n).read_text(encoding="utf-8").strip() for n in names) + "\n"
+    combined = "\n\n".join(_section_markdown(base / n, out) for n in names) + "\n"
     combined_path = out / "_combined_manuscript.md"; combined_path.write_text(combined, encoding="utf-8")
     env = dict(os.environ); env["SOURCE_DATE_EPOCH"] = SOURCE_DATE_EPOCH
     renderers = {"md": "builtin-concat"}; outputs = {"_combined_manuscript.md": _sha256(combined_path)}; skipped = []

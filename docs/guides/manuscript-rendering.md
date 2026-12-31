@@ -25,4 +25,6 @@ They summarize the paper and repository from tracked facts and are equivalent re
 .venv/bin/python scripts/render_manuscript.py --root . --check
 ```
 
+Write local links relative to each section in `standard/`. The renderer adjusts those links for the chosen output directory so the combined Markdown reaches the same files in the checkout.
+
 Rendered output under `output/manuscript/` is ignored and regenerable; `render_manifest.json` records SHA-256 digests of sources, bibliography, config, and outputs. Never hand-edit rendered outputs. Figure links in the token-driven pages resolve under the native render stage; see [../manuscript/figures/README.md](../manuscript/figures/README.md).

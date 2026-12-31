@@ -46,8 +46,9 @@ jobs:
           .venv/bin/python scripts/check_versioning.py
           .venv/bin/python scripts/render_manuscript.py --root . --formats md,html --output-dir output/manuscript
           .venv/bin/python scripts/render_manuscript.py --root . --check
-      - name: Verify evidence, bindings and the release record
+      - name: Verify evidence, bindings and current source hashes
         run: |
+          git show 4b8903d93455d16a747a44adf207985ba250d006:evidence/release_0_21_0.json | cmp - evidence/release_0_21_0.json
           uv run --locked python scripts/verify_evidence.py
           uv run --locked python scripts/seed_intervals.py --check
           uv run --locked python scripts/claim_ledger.py --check
@@ -58,7 +59,15 @@ jobs:
           uv run --locked python scripts/family_study.py --check
           uv run --locked python scripts/validation_grammar.py --check
           uv run --locked python scripts/paper_bindings.py --check
-          uv run --locked python scripts/verify_release.py
+          uv run --locked python scripts/verify_release.py --current
+      - name: Verify the retained v0.21.0 source and assets
+        shell: bash
+        run: |
+          release=$(git rev-parse 'refs/tags/v0.21.0^{commit}')
+          test "$release" = 0aedfef4d14df37921b9fadc3ee87c907e272aef
+          published=$(mktemp -d "$RUNNER_TEMP/semweft-release.XXXXXX")
+          git archive "$release" | tar -xf - -C "$published"
+          uv run --locked python scripts/verify_release.py --root "$published"
       - name: Verify the committed editions
         run: |
           brew install poppler

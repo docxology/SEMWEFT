@@ -15,7 +15,7 @@ Tests use real tracked records and crafted temporary fixtures under `tests/`; th
 
 ```bash
 uv run --locked python scripts/verify_evidence.py
-uv run --locked python scripts/verify_release.py
+uv run --locked python scripts/verify_release.py --current
 uv run --locked python scripts/seed_intervals.py --check
 uv run --locked python scripts/claim_ledger.py --check
 uv run --locked python scripts/stage_analyze.py --check
@@ -27,7 +27,9 @@ uv run --locked python scripts/validation_grammar.py --check
 uv run --locked python scripts/paper_bindings.py --check
 ```
 
-`scripts/verify_release.py` checks the v0.21.0 release receipt, source inventory hashes, edition checksums, and local PDF/wheel assets. This repository-standard maintenance adds post-release documentation files, so `evidence/release_0_21_0.json` records their digests alongside the unchanged released inputs. The released PDF, DOCX, wheel, archive assets, tags, and DOIs are untouched; the offline HTML evidence ledger files and `editions/SHA256SUMS` record the updated `scripts/publication_config.py` digest in the binding ledger.
+The working tree retains the [maintenance receipt](../evidence/release_0_21_0.json) from `4b8903d93455d16a747a44adf207985ba250d006`. Its inventory already includes the repository-standard documentation. Keep that file unchanged. Record SHA-256 digests for reviewed changes to documentation and its checks in [current_sources.json](../evidence/current_sources.json). The `--current` check verifies the retained receipt, uses those digests for the listed paths and checks the remaining inputs, edition checksums, PDF and wheel against the maintenance tree. The [summary render](guides/manuscript-rendering.md) records its own source and output digests.
+
+For the [published edition](manuscript/README.md#check-the-published-edition), run `uv run --locked python scripts/verify_release.py --root "$RELEASE_ROOT"` with the source at tag `v0.21.0` (`0aedfef4d14df37921b9fadc3ee87c907e272aef`). CI reads that commit from local Git history and verifies the tag's own receipt, inputs and assets independently. Add `--assets "$RELEASE_DOWNLOADS"` to check the three downloaded files and each ZIP member.
 
 ## Repository-standard checks
 
@@ -56,7 +58,8 @@ python scripts/check_compliance.py --root /path/to/SEMWEFT
 | Unit and contract tests | `python -m pytest -q` | Package, analysis, evidence, and manuscript contract behavior |
 | Documentation links | `python -m pytest tests/test_docs_links.py -q` | Public guide links resolve to exact-case repository files and headings; a negative control verifies broken links fail |
 | Compact evidence | `scripts/verify_evidence.py` and `--check` scripts | Checked-in JSON/NPZ records match the registered studies and bindings |
-| Release integrity | `scripts/verify_release.py` | Tracked source inventory, edition checksums, and PDF/wheel assets match the release record |
+| Working tree | `scripts/verify_release.py --current` | Maintenance receipt, documented source changes, edition checksums and local assets |
+| Release integrity | `scripts/verify_release.py --root "$RELEASE_ROOT"` | Published source inventory, checksums and assets match the receipt at the tag |
 | Versioning | `scripts/check_versioning.py` | `0.21.0` agrees in `pyproject.toml`, `CITATION.cff`, and `CHANGELOG.md` |
 | Standard manuscript | `scripts/render_manuscript.py` validate/render/`--check` | Six placeholder-free summary sections and manifest digests are valid |
 | Token-driven paper build | Pinned Template pipeline ([MANUSCRIPT.md](MANUSCRIPT.md)) | Rendered PDF, DOCX, and HTML editions with resolved manuscript variables; separate from the offline standard render |

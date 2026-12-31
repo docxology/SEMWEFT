@@ -8,6 +8,8 @@ import pytest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from verify_release import checked_file, verify
 
+ROOT = Path(__file__).resolve().parents[1]
+
 
 def test_release_inventory_is_bound_to_regular_files_in_checkout(tmp_path):
     raw=tmp_path/"evidence"
@@ -74,3 +76,36 @@ def test_sanitized_release_input_matches_only_its_recorded_digest(tmp_path):
         verify(root=root, tracked=tracked | {"evidence/release_0_9_0.json"})
     sanitized.write_bytes((Path(__file__).resolve().parents[1]/"evidence/release_0_9_0.json").read_bytes())
     assert verify(root=root, tracked=tracked | {"evidence/release_0_9_0.json"})["inputs"] == 3
+
+
+def test_current_sources_are_not_the_published_checkout():
+    retained = (ROOT / "evidence/release_0_21_0.json").read_bytes()
+    assert sha256(retained).hexdigest() == "8290b514d2cac2e8a4a03380df82435fb40792aa7b51beca02adfa5e9ee78d58"
+    assert verify(root=ROOT, current=True)["scope"] == "current sources"
+    with pytest.raises(ValueError, match="Published receipt differs"):
+        verify(root=ROOT)
+
+
+@pytest.mark.parametrize("current", [False, True])
+def test_rewriting_an_input_and_its_receipt_cannot_certify_v0210(tmp_path, current):
+    root, tracked = release_checkout(tmp_path, version="0.21.0")
+    relative = "docs/manuscript/11_scope.md"
+    (root / relative).write_bytes(b"changed after publication")
+    path = root / "evidence/release_0_21_0.json"
+    receipt = json.loads(path.read_bytes())
+    receipt["release_inputs_sha256"][relative] = sha256((root / relative).read_bytes()).hexdigest()
+    path.write_text(json.dumps(receipt))
+    with pytest.raises(ValueError, match="receipt differs"):
+        verify(root=root, tracked=tracked, current=current)
+
+
+def test_current_sources_cannot_replace_edition_hashes(tmp_path):
+    root, tracked = release_checkout(tmp_path, version="0.21.0")
+    receipt = "evidence/release_0_21_0.json"
+    (root / receipt).write_bytes((ROOT / receipt).read_bytes())
+    changes = "evidence/current_sources.json"
+    sources = json.loads((ROOT / changes).read_bytes())
+    sources["editions/SEMWEFT.pdf"] = sha256(b"paper").hexdigest()
+    (root / changes).write_text(json.dumps(sources))
+    with pytest.raises(ValueError, match="Invalid current source"):
+        verify(root=root, tracked=tracked | {changes}, current=True)

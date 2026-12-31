@@ -80,12 +80,10 @@ release_integrity:
   receipt: evidence/release_0_21_0.json
   verifier: scripts/verify_release.py
   notes: >-
-    The release check rejects undocumented tracked additions and modified release
-    inputs. Standard-adoption documentation and modified documentation files are
-    recorded in the receipt inventory with their SHA-256 digests. The released PDF,
-    DOCX, wheel, archive assets, tags, and DOIs are unchanged; the offline HTML
-    evidence ledger files and editions/SHA256SUMS record the updated
-    scripts/publication_config.py digest in evidence/manuscript_bindings.json.
+    Verify the published checkout against its own receipt. For the working
+    tree, run scripts/verify_release.py --current with the retained maintenance
+    receipt and evidence/current_sources.json. Both modes check recorded inputs,
+    edition checksums, the local PDF and wheel, and undocumented tracked additions.
 
 severity_levels:
   - critical
