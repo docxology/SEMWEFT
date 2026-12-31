@@ -10,4 +10,4 @@ SEMWEFT owns the authored paper, compact scientific evidence, reproduction scrip
 4. Run the relevant checks in [docs/verification.md](docs/verification.md), including the test suite, evidence checks, release check, version check, and manuscript validation.
 5. Open a pull request with problem, change, and validation evidence. Required CI checks must pass; never commit secrets or provider credentials, force-push, move tags, delete DOIs, or hand-edit generated artifacts.
 
-Released editions, tags, receipts, and Zenodo DOIs must stay intact. If a documentation change adds tracked files, record their digests in the release inventory as this repository's release check requires; never relabel an old measurement or release claim.
+Keep released editions, tags, receipts and Zenodo DOIs intact. Record reviewed documentation changes in the [current source inventory](evidence/current_sources.json). Follow the [verification guide](docs/verification.md) for the separate working tree and published release checks.

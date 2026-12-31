@@ -8,10 +8,10 @@ Tests live under `tests/` and use real tracked evidence, crafted temporary fixtu
 uv sync --locked --python 3.12
 uv run --locked python -m pytest -q
 uv run --locked python scripts/verify_evidence.py
-uv run --locked python scripts/verify_release.py
+uv run --locked python scripts/verify_release.py --current
 ```
 
-The release check verifies the v0.21.0 receipt source inventory, edition checksums, and PDF/wheel assets. Post-release repository-standard documentation is recorded in `evidence/release_0_21_0.json`; released edition files and DOIs stay unchanged. Findings and regeneration rules are documented in [MANUSCRIPT.md](../MANUSCRIPT.md).
+The [verification guide](../verification.md) describes the separate source checks. Run the release verifier without `--current` on the published tag. The current summary render writes its own [source and output manifest](manuscript-rendering.md).
 
 ## CI
 

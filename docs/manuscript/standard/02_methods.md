@@ -1,6 +1,6 @@
 # Methods and repository structure
 
-The repository keeps the package under `src/semweft/`, tests under `tests/`, experiment and publication scripts under `scripts/`, compact evidence under `evidence/`, design metadata under `data/`, rendered editions under `editions/`, documentation under `docs/`, and the authored manuscript under `docs/manuscript/`. Project metadata is in [pyproject.toml](../../pyproject.toml) and the locked Python 3.12 environment is in `uv.lock`.
+The repository keeps the package under `src/semweft/`, tests under `tests/`, experiment and publication scripts under `scripts/`, compact evidence under `evidence/`, design metadata under `data/`, rendered editions under `editions/`, documentation under `docs/`, and the authored manuscript under `docs/manuscript/`. Project metadata is in [pyproject.toml](../../../pyproject.toml) and the locked Python 3.12 environment is in `uv.lock`.
 
 ## Token-driven manuscript and standard summary
 
@@ -10,4 +10,4 @@ For offline repository-standard validation, `config.yaml` lists six placeholder-
 
 ## Verification and reproduction
 
-The locked science environment runs the test suite (`python -m pytest -q`) and compact evidence checks such as `scripts/verify_evidence.py`, `scripts/claim_ledger.py --check`, `scripts/seed_intervals.py --check`, `scripts/paper_bindings.py --check`, and `scripts/verify_release.py`. Raw inference replay needs pinned local model snapshots and a fresh external workspace; training replay uses a separate lock and external checkpoint storage. Exact commands are in [../verification.md](../verification.md) and [../EXPERIMENTS.md](../EXPERIMENTS.md).
+The locked science environment runs the test suite (`python -m pytest -q`) and compact evidence checks such as `scripts/verify_evidence.py`, `scripts/claim_ledger.py --check`, `scripts/seed_intervals.py --check`, `scripts/paper_bindings.py --check`, and `scripts/verify_release.py --current`. Raw inference replay needs pinned local model snapshots and a fresh external workspace; training replay uses a separate lock and external checkpoint storage. Exact commands are in the [verification guide](../../verification.md) and the [experiment guide](../../EXPERIMENTS.md).

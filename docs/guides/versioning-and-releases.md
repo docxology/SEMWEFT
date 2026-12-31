@@ -13,6 +13,6 @@ Check consistency with:
 .venv/bin/python scripts/check_versioning.py
 ```
 
-Release integrity is checked by `uv run --locked python scripts/verify_release.py`, which compares tracked source files against `evidence/release_0_21_0.json`, verifies edition checksums, and checks the local PDF and wheel. Documentation maintenance that adds tracked files records their digests in the release receipt while leaving released editions, assets, tags, and DOIs unchanged. The v0.20.0 archive remains on Zenodo at version DOI `10.5281/zenodo.24910334` and concept DOI `10.5281/zenodo.24910333`.
+Verify a release against the source and receipt at its tag. Record later documentation changes in the [current source inventory](../../evidence/current_sources.json). See the [verification guide](../verification.md) for both checks. The v0.20.0 archive remains on Zenodo at version DOI `10.5281/zenodo.24910334` and concept DOI `10.5281/zenodo.24910333`.
 
 Before a release: keep code, evidence, manuscript, editions, tests, and `CHANGELOG.md` in sync; add release notes under `docs/releases/`; record verification; and tag only with maintainer authorization. Never move or delete tags or minted DOIs, and never hand-edit generated editions or artifacts.

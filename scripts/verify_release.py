@@ -13,6 +13,11 @@ from zipfile import ZipFile
 from edition_inventory import verify_checksums
 
 ROOT=Path(__file__).resolve().parents[1]
+# The release tag and the later maintenance tree contain different inventories.
+# Neither receipt may be rewritten to validate a new checkout.
+PUBLISHED_0_21_0 = "87cf0ef069d3e92d5d32882d893e59c3be0f78b50d09fc20ccc3d59103a2c081"
+MAINTENANCE_0_21_0 = "8290b514d2cac2e8a4a03380df82435fb40792aa7b51beca02adfa5e9ee78d58"
+CURRENT_SOURCES = "evidence/current_sources.json"
 # Tracked files that the archive adds beside the release inputs.
 ARCHIVE_ONLY = ("SANITIZATION.md",)
 # The public archive redacts one machine-local path from the development tree.
@@ -45,27 +50,58 @@ def tracked_paths(root):
     return {path for path in result.stdout.decode("utf-8").split("\0") if path}
 
 
-def verify(root=ROOT, assets=None, tracked=None):
+def current_sources(root):
+    """Allow only documentation and its verification code to differ from the maintenance tree."""
+    changes = json.loads(checked_file(root, CURRENT_SOURCES).read_bytes())
+    allowed = {
+        ".github/workflows/verify.yml", "CHANGELOG.md", "CONTRIBUTING.md", "SANITIZATION.md",
+        "compliance_profile.yaml", "docs/verification.md", "scripts/render_manuscript.py",
+        "scripts/verify_release.py", "tests/test_docs_links.py", "tests/test_release_paths.py",
+    }
+    if not isinstance(changes, dict) or not changes:
+        raise ValueError("Invalid current source inventory")
+    for path, expected in changes.items():
+        guide = re.fullmatch(r"docs/(?:guides|manuscript/standard)/[\w.-]+\.md", path)
+        if (path not in allowed and not guide) or not isinstance(expected, str) or not re.fullmatch(r"[0-9a-f]{64}", expected):
+            raise ValueError(f"Invalid current source: {path}")
+    return changes
+
+
+def verify(root=ROOT, assets=None, tracked=None, *, current=False):
     root=root.resolve()
     version=tomllib.loads((root/"pyproject.toml").read_text())["project"]["version"]
     if not re.fullmatch(r"\d+\.\d+\.\d+",version):
         raise ValueError("Expected a numeric release triplet")
     key="release_"+version.replace(".","_")+".json"
     receipt_path="evidence/"+key
-    receipt=json.loads(checked_file(root,receipt_path).read_bytes())
+    raw = checked_file(root, receipt_path).read_bytes()
+    if current:
+        if assets is not None:
+            raise ValueError("Verify downloaded assets against the published checkout")
+        if version != "0.21.0" or sha256(raw).hexdigest() != MAINTENANCE_0_21_0:
+            raise ValueError("Maintenance receipt differs from the retained source")
+    elif version == "0.21.0" and sha256(raw).hexdigest() != PUBLISHED_0_21_0:
+        raise ValueError("Published receipt differs from v0.21.0. Use --current for the working tree.")
+    receipt=json.loads(raw)
     if receipt["release"]!="v"+version or not receipt["release_inputs_sha256"]:
         raise ValueError("Release identity or source inventory differs")
-    inputs=receipt["release_inputs_sha256"]
+    inputs = receipt["release_inputs_sha256"].copy()
+    if current:
+        inputs.update(current_sources(root))
     for path,expected in inputs.items():
         if path==receipt_path:
             continue
         actual=digest(checked_file(root,path))
         expected=REDACTED.get(path,expected)
         if actual!=expected:
-            raise ValueError(f"Release input differs: {path}")
+            kind = "Current" if current else "Release"
+            raise ValueError(f"{kind} input differs: {path}")
     files=tracked if tracked is not None else tracked_paths(root)
     if files is not None:
-        undocumented=sorted(set(files)-set(inputs)-{receipt_path,*ARCHIVE_ONLY})
+        records = {receipt_path, *ARCHIVE_ONLY}
+        if current:
+            records.add(CURRENT_SOURCES)
+        undocumented = sorted(set(files) - set(inputs) - records)
         if undocumented:
             raise ValueError("Undocumented tracked addition: "+", ".join(undocumented[:5]))
     edition=root/"editions"
@@ -94,12 +130,15 @@ def verify(root=ROOT, assets=None, tracked=None):
             for name,path in expected.items():
                 if sha256(z.read(name)).hexdigest()!=digest(path):
                     raise ValueError(f"Release ZIP member differs: {name}")
-    return dict(version=version,inputs=len(receipt["release_inputs_sha256"]),edition_files=count,
+    return dict(scope="current sources" if current else "release",version=version,inputs=len(inputs),edition_files=count,
                 local_pdf_and_wheel=True,download_directory_checked=assets is not None)
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--assets",type=Path,help="Directory containing the three release downloads")
+    p.add_argument("--root", type=Path, default=ROOT, help="Source tree to verify")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--assets",type=Path,help="Directory containing the three release downloads")
+    mode.add_argument("--current", action="store_true", help="Verify the maintenance tree and current sources")
     args=p.parse_args()
-    print(json.dumps(verify(assets=args.assets),indent=2))
+    print(json.dumps(verify(root=args.root, assets=args.assets, current=args.current),indent=2))
