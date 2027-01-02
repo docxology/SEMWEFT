@@ -2,6 +2,8 @@
 
 Run verification from the root of a source checkout with `uv` and Python 3.12. The scientific lock includes test and analysis dependencies; raw inference replay additionally needs the hash-pinned local model snapshots described in [EXPERIMENTS.md](EXPERIMENTS.md).
 
+Use the retained environments for offline reproduction with registered, hash-pinned inputs. The locked PyTorch and Transformers versions have open security advisories. For external checkpoints or model files, use a separate environment whose dependency versions have been checked against the relevant advisories. [Track the dependency advisories](https://github.com/docxology/SEMWEFT/issues/20).
+
 ## Environment and test suite
 
 ```bash
